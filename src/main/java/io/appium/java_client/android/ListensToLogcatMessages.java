@@ -18,9 +18,10 @@ package io.appium.java_client.android;
 
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.internal.LogBroadcastEndpoints;
+import io.appium.java_client.remote.LogBroadcastEndpoints;
 import io.appium.java_client.ws.StringWebSocketClient;
 
+import java.net.URL;
 import java.util.function.Consumer;
 
 import static io.appium.java_client.service.local.AppiumServiceBuilder.DEFAULT_APPIUM_PORT;
@@ -55,14 +56,15 @@ public interface ListensToLogcatMessages extends ExecutesMethod {
      */
     @Deprecated(since = "11.1.0", forRemoval = true)
     default void startLogcatBroadcast() {
-        LogBroadcastEndpoints.startBroadcast(this, this::getLogcatClient, "logcat");
+        URL serverUrl = LogBroadcastEndpoints.requireServerUrl(this);
+        startLogcatBroadcast(serverUrl.getHost(), serverUrl.getPort());
     }
 
     /**
      * Start logcat messages broadcast via web socket.
      * This method assumes that Appium server is assigned to the default port (4723).
-     * The scheme follows the Appium server this driver is connected to,
-     * defaulting to {@code ws} if unset.
+     * The scheme follows the connected server when targeting its host and port,
+     * otherwise the initial Appium server URL configured on the executor (defaulting to {@code ws}).
      *
      * @param host the name of the host where Appium server is running
      */
@@ -73,8 +75,8 @@ public interface ListensToLogcatMessages extends ExecutesMethod {
 
     /**
      * Start logcat messages broadcast via web socket.
-     * The scheme follows the Appium server this driver is connected to,
-     * defaulting to {@code ws} if unset.
+     * The scheme follows the connected server when targeting its host and port,
+     * otherwise the initial Appium server URL configured on the executor (defaulting to {@code ws}).
      * The socket path is the server-root logcat route; an HTTP base path is not added.
      *
      * @param host the name of the host where Appium server is running

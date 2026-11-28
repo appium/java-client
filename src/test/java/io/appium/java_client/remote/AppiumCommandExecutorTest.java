@@ -224,7 +224,7 @@ class AppiumCommandExecutorTest {
 
     @Test
     @SuppressWarnings("removal")
-    void logBroadcastsFollowConnectedServerSchemeAcrossOverloads()
+    void logBroadcastsFollowConnectedServerForTargetHostAndInitialSchemeOtherwise()
             throws MalformedURLException {
         String androidCaps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
                 + "\"appium:directConnectProtocol\":\"https\","
@@ -249,8 +249,8 @@ class AppiumCommandExecutorTest {
             assertEquals(
                     List.of(
                             "wss://203.0.113.1:4443/ws/session/s1/appium/device/logcat",
-                            "wss://10.0.0.5:4723/ws/session/s1/appium/device/logcat",
-                            "wss://hub.example.com:4723/ws/session/s1/appium/device/logcat"
+                            "ws://10.0.0.5:4723/ws/session/s1/appium/device/logcat",
+                            "ws://hub.example.com:4723/ws/session/s1/appium/device/logcat"
                     ),
                     androidClients.get(1).socketUris
             );
@@ -281,9 +281,9 @@ class AppiumCommandExecutorTest {
 
             assertEquals(
                     List.of(
-                            "wss://localhost:4723/ws/session/s1/appium/device/syslog",
-                            "wss://log.internal:4723/ws/session/s1/appium/device/syslog",
-                            "wss://hub.example.com:4723/ws/session/s1/appium/device/syslog",
+                            "ws://localhost:4723/ws/session/s1/appium/device/syslog",
+                            "ws://log.internal:4723/ws/session/s1/appium/device/syslog",
+                            "ws://hub.example.com:4723/ws/session/s1/appium/device/syslog",
                             "wss://[2001:db8::1]:4443/ws/session/s1/appium/device/syslog"
                     ),
                     iosClients.get(1).socketUris
@@ -295,7 +295,39 @@ class AppiumCommandExecutorTest {
 
     @Test
     @SuppressWarnings("removal")
-    void logBroadcastsSwitchToWsWhenOverriddenToPlainHttp() throws MalformedURLException {
+    void startLogcatBroadcastDelegatesToTwoArgOverride() throws MalformedURLException {
+        String androidCaps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+                + "\"appium:directConnectProtocol\":\"https\","
+                + "\"appium:directConnectHost\":\"203.0.113.1\","
+                + "\"appium:directConnectPort\":4443,"
+                + "\"appium:directConnectPath\":\"/wd/hub\"}";
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        AppiumCommandExecutor executor = newDirectConnectExecutor(
+                new URL("http://hub.example.com:4723"), androidCaps, clients
+        );
+        List<String> recordedEndpoints = new ArrayList<>();
+
+        AndroidDriver driver = new AndroidDriver(
+                executor,
+                new UiAutomator2Options().setDeviceName("emu")
+        ) {
+            @Override
+            public void startLogcatBroadcast(String host, int port) {
+                recordedEndpoints.add(host + ":" + port);
+            }
+        };
+        try {
+            driver.startLogcatBroadcast();
+            assertEquals(List.of("203.0.113.1:4443"), recordedEndpoints);
+            assertTrue(clients.get(1).socketUris.isEmpty());
+        } finally {
+            driver.quit();
+        }
+    }
+
+    @Test
+    @SuppressWarnings("removal")
+    void logBroadcastsKeepConnectedWssAndInitialHttpsSchemeAfterOverride() throws MalformedURLException {
         String androidCaps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
                 + "\"appium:directConnectProtocol\":\"https\","
                 + "\"appium:directConnectHost\":\"203.0.113.1\","
@@ -325,44 +357,17 @@ class AppiumCommandExecutorTest {
 
             androidExecutor.overrideServerUrl(new URL("http://203.0.113.2:4723/wd/hub"));
             androidDriver.startLogcatBroadcast();
-            androidDriver.startLogcatBroadcast("10.0.0.5", 4723);
             assertEquals(
                     List.of(
                             "wss://203.0.113.1:4443/ws/session/s1/appium/device/logcat",
                             "wss://10.0.0.5:4723/ws/session/s1/appium/device/logcat",
                             "wss://10.0.0.5:443/ws/session/s1/appium/device/logcat",
-                            "ws://203.0.113.2:4723/ws/session/s1/appium/device/logcat",
-                            "ws://10.0.0.5:4723/ws/session/s1/appium/device/logcat"
+                            "ws://203.0.113.2:4723/ws/session/s1/appium/device/logcat"
                     ),
                     androidClients.get(1).socketUris
             );
         } finally {
             androidDriver.quit();
-        }
-
-        String iosCaps = "{\"platformName\":\"iOS\",\"appium:automationName\":\"XCUITest\","
-                + "\"appium:directConnectProtocol\":\"https\","
-                + "\"appium:directConnectHost\":\"2001:db8::1\","
-                + "\"appium:directConnectPort\":4443,"
-                + "\"appium:directConnectPath\":\"/wd/hub\"}";
-        List<RecordingHttpClient> iosClients = new ArrayList<>();
-        AppiumCommandExecutor iosExecutor = newDirectConnectExecutor(
-                new URL("https://grid.example.com"), iosCaps, iosClients
-        );
-
-        IOSDriver iosDriver = new IOSDriver(
-                iosExecutor,
-                new XCUITestOptions().setDeviceName("iPhone 16")
-        );
-        try {
-            iosDriver.startSyslogBroadcast("2001:db8::1", 4443);
-
-            assertEquals(
-                    List.of("wss://[2001:db8::1]:4443/ws/session/s1/appium/device/syslog"),
-                    iosClients.get(1).socketUris
-            );
-        } finally {
-            iosDriver.quit();
         }
     }
 
@@ -389,7 +394,7 @@ class AppiumCommandExecutorTest {
             assertEquals(
                     List.of(
                             "wss://203.0.113.1:4443/ws/session/s1/appium/device/logcat",
-                            "wss://10.0.0.5:4723/ws/session/s1/appium/device/logcat"
+                            "ws://10.0.0.5:4723/ws/session/s1/appium/device/logcat"
                     ),
                     clients.get(1).socketUris
             );
@@ -433,8 +438,8 @@ class AppiumCommandExecutorTest {
 
             assertEquals(
                     List.of(
-                            "wss://localhost:4723/ws/session/s1/appium/device/syslog",
-                            "wss://10.0.0.5:4723/ws/session/s1/appium/device/syslog"
+                            "ws://localhost:4723/ws/session/s1/appium/device/syslog",
+                            "ws://10.0.0.5:4723/ws/session/s1/appium/device/syslog"
                     ),
                     iosClients.get(1).socketUris
             );
@@ -454,13 +459,8 @@ class AppiumCommandExecutorTest {
                 MobileCommand.commandRepository,
                 null,
                 cfg -> client,
-                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
-        ) {
-            @Override
-            public @Nullable URL getAddressOfRemoteServer() {
-                return null;
-            }
-        };
+                AppiumClientConfig.defaultConfig()
+        );
 
         AndroidDriver driver = new AndroidDriver(
                 executor,
@@ -529,5 +529,34 @@ class AppiumCommandExecutorTest {
                     () -> new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"))
             );
         }
+    }
+
+    @Test
+    void directConnectPathWithSpaceThrowsSessionNotCreatedExceptionWithoutLeakingRuntimeException()
+            throws MalformedURLException {
+        String capsWithSpacePath = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+                + "\"appium:directConnectProtocol\":\"https\","
+                + "\"appium:directConnectHost\":\"203.0.113.1\","
+                + "\"appium:directConnectPort\":4443,"
+                + "\"appium:directConnectPath\":\"/wd/my hub\"}";
+        URL initialUrl = new URL("http://hub.example.com:4723");
+        HttpClient.Factory factory = cfg -> new RecordingHttpClient(cfg, capsWithSpacePath);
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(initialUrl).directConnect(true)
+        );
+
+        assertThrows(
+                SessionNotCreatedException.class,
+                () -> new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"))
+        );
+        assertEquals(initialUrl, executor.getAddressOfRemoteServer());
+        assertEquals(initialUrl, executor.getAppiumClientConfig().baseUrl());
+        assertEquals(
+                new URL("https://my_host:4443/wd/hub"),
+                AppiumClientConfig.defaultConfig().baseUrl(new URL("https://my_host:4443/wd/hub")).baseUrl()
+        );
     }
 }

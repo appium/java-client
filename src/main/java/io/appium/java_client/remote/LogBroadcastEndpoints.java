@@ -14,13 +14,11 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal;
+package io.appium.java_client.remote;
 
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AppiumRemoteWebDriver;
-import io.appium.java_client.remote.SessionId;
+import io.appium.java_client.internal.Strings;
 import io.appium.java_client.ws.StringWebSocketClient;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -48,40 +46,26 @@ public final class LogBroadcastEndpoints {
     }
 
     /**
-     * Starts server-side log streaming and connects the WebSocket client to the currently connected
-     * Appium server endpoint using its host, port, and scheme.
+     * Returns the current Appium server URL for {@code driver}, throwing if it is unset.
      *
-     * @param driver the driver executing {@code mobile: startLogsBroadcast}
-     * @param clientSupplier supplier for the target WebSocket client, invoked after starting server streaming
-     * @param deviceLogType the log endpoint suffix (such as {@code logcat} or {@code syslog})
+     * @param driver the driver whose command executor holds the server address
+     * @return the current Appium server URL
      */
     @Deprecated(since = "11.1.0", forRemoval = true)
-    public static void startBroadcast(
-            ExecutesMethod driver,
-            Supplier<StringWebSocketClient> clientSupplier,
-            String deviceLogType
-    ) {
-        var remoteWebDriver = (AppiumRemoteWebDriver) driver;
-        var executor = (AppiumCommandExecutor) remoteWebDriver.getCommandExecutor();
-        URL serverUrl = executor.getAddressOfRemoteServer();
+    public static URL requireServerUrl(ExecutesMethod driver) {
+        AppiumRemoteWebDriver remoteWebDriver = (AppiumRemoteWebDriver) driver;
+        URL serverUrl = ((AppiumCommandExecutor) remoteWebDriver.getCommandExecutor()).getAddressOfRemoteServer();
         if (serverUrl == null) {
             throw new IllegalArgumentException("The Appium server address is not set");
         }
-        startBroadcast(
-                remoteWebDriver,
-                driver,
-                clientSupplier,
-                serverUrl,
-                serverUrl.getHost(),
-                serverUrl.getPort(),
-                deviceLogType
-        );
+        return serverUrl;
     }
 
     /**
      * Starts server-side log streaming and connects the WebSocket client to the broadcast endpoint.
-     * The WebSocket scheme ({@code ws} or {@code wss}) is derived from the Appium server this driver
-     * is currently connected to, defaulting to {@code ws} if unset.
+     * Uses the currently connected server scheme when {@code host} and {@code port} match
+     * {@link AppiumCommandExecutor#getAddressOfRemoteServer()}, or the executor's initial server URL
+     * scheme otherwise (defaulting to {@code ws} if unset).
      *
      * @param driver the driver executing {@code mobile: startLogsBroadcast}
      * @param clientSupplier supplier for the target WebSocket client, invoked after starting server streaming
@@ -99,28 +83,12 @@ public final class LogBroadcastEndpoints {
     ) {
         var remoteWebDriver = (AppiumRemoteWebDriver) driver;
         var executor = (AppiumCommandExecutor) remoteWebDriver.getCommandExecutor();
-        startBroadcast(
-                remoteWebDriver,
-                driver,
-                clientSupplier,
-                executor.getAddressOfRemoteServer(),
-                host,
-                port,
-                deviceLogType
-        );
-    }
-
-    private static void startBroadcast(
-            AppiumRemoteWebDriver remoteWebDriver,
-            ExecutesMethod driver,
-            Supplier<StringWebSocketClient> clientSupplier,
-            @Nullable URL serverUrl,
-            String host,
-            int port,
-            String deviceLogType
-    ) {
+        URL connectedServerUrl = executor.getAddressOfRemoteServer();
+        URL schemeSource = matchesConnectedServer(connectedServerUrl, host, port)
+                ? connectedServerUrl
+                : executor.getInitialServerUrl();
         URI endpoint = buildBroadcastUri(
-                serverUrl,
+                schemeSource,
                 host,
                 port,
                 remoteWebDriver.getSessionId(),
@@ -130,17 +98,19 @@ public final class LogBroadcastEndpoints {
         clientSupplier.get().connect(endpoint);
     }
 
-    /**
-     * Builds a device log broadcast WebSocket URI using {@code wss} when {@code serverUrl} uses
-     * {@code https} or {@code wss}, or {@code ws} otherwise.
-     *
-     * @param serverUrl the server URL used to choose the WebSocket scheme, or {@code null} if unknown
-     * @param host the target WebSocket host (bare IPv6 literals are bracketed automatically)
-     * @param port the target WebSocket port, or a negative value to omit the port
-     * @param sessionId the active session identifier
-     * @param deviceLogType the log endpoint suffix (such as {@code logcat} or {@code syslog})
-     * @return the WebSocket endpoint URI
-     */
+    private static boolean matchesConnectedServer(
+            @Nullable URL connectedServerUrl,
+            @Nullable String host,
+            int port
+    ) {
+        if (connectedServerUrl == null || host == null || host.isBlank()) {
+            return false;
+        }
+        int normalizedPort = port < 0 ? -1 : port;
+        return Strings.formatHost(host).equalsIgnoreCase(connectedServerUrl.getHost())
+                && normalizedPort == connectedServerUrl.getPort();
+    }
+
     @Deprecated(since = "11.1.0", forRemoval = true)
     static URI buildBroadcastUri(
             @Nullable URL serverUrl,

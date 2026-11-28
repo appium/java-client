@@ -18,7 +18,7 @@ package io.appium.java_client.ios;
 
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.internal.LogBroadcastEndpoints;
+import io.appium.java_client.remote.LogBroadcastEndpoints;
 import io.appium.java_client.ws.StringWebSocketClient;
 
 import java.util.function.Consumer;
@@ -58,8 +58,8 @@ public interface ListensToSyslogMessages extends ExecutesMethod {
     /**
      * Start syslog messages broadcast via web socket.
      * This method assumes that Appium server is assigned to the default port (4723).
-     * The scheme follows the Appium server this driver is connected to,
-     * defaulting to {@code ws} if unset.
+     * The scheme follows the connected server when targeting its host and port,
+     * otherwise the initial Appium server URL configured on the executor (defaulting to {@code ws}).
      *
      * @param host the name of the host where Appium server is running
      */
@@ -70,8 +70,8 @@ public interface ListensToSyslogMessages extends ExecutesMethod {
 
     /**
      * Start syslog messages broadcast via web socket.
-     * The scheme follows the Appium server this driver is connected to,
-     * defaulting to {@code ws} if unset.
+     * The scheme follows the connected server when targeting its host and port,
+     * otherwise the initial Appium server URL configured on the executor (defaulting to {@code ws}).
      *
      * @param host the name of the host where Appium server is running
      * @param port the port of the host where Appium server is running.

@@ -36,6 +36,7 @@ import org.openqa.selenium.WebDriverException;
 import java.io.Closeable;
 import java.net.ConnectException;
 import java.net.MalformedURLException;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Collections;
 import java.util.HashMap;
@@ -58,6 +59,8 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
     @Getter
     private final Factory httpClientFactory;
     private final Object clientStateLock = new Object();
+    @Deprecated(since = "11.1.0", forRemoval = true)
+    private final @Nullable URL initialServerUrl;
     private volatile ClientState clientState;
     private @Nullable CommandCodec commandCodec;
     private @Nullable ResponseCodec responseCodec;
@@ -97,6 +100,7 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             effectiveConfig = effectiveConfig.baseUrl(service.getUrl());
         }
         URL initialUrl = effectiveConfig.baseUrl();
+        this.initialServerUrl = initialUrl;
         this.httpClientFactory = ofNullable(httpClientFactory).orElseGet(Factory::createDefault);
         this.clientState = new ClientState(
                 effectiveConfig,
@@ -221,6 +225,12 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
         return clientState.remoteServer;
     }
 
+    @Nullable
+    @Deprecated(since = "11.1.0", forRemoval = true)
+    URL getInitialServerUrl() {
+        return initialServerUrl;
+    }
+
     /**
      * Returns the codec used to encode commands.
      *
@@ -342,7 +352,17 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             throw new SessionNotCreatedException(e.getMessage());
         }
 
-        overrideServerUrl(newUrl);
+        try {
+            overrideServerUrl(newUrl);
+        } catch (RuntimeException e) {
+            if (e.getCause() instanceof URISyntaxException) {
+                throw new SessionNotCreatedException(
+                        String.format("The remote server returned an invalid direct connect URL: %s", newUrl),
+                        e.getCause()
+                );
+            }
+            throw e;
+        }
     }
 
     @Override

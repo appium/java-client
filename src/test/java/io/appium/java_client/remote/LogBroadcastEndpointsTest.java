@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal;
+package io.appium.java_client.remote;
 
-import io.appium.java_client.remote.SessionId;
 import org.junit.jupiter.api.Test;
 
 import java.net.MalformedURLException;
