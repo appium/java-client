@@ -128,6 +128,18 @@ guide for the syntax.
 
 The same locators are available as `AppiumBy.androidPredicateString` and `AppiumBy.androidClassChain`.
 
+## Espresso's Text Query
+
+Available when using [AndroidBy](AndroidBy) and [AndroidFindBy](AndroidFindBy) with
+[appium-espresso-driver](https://github.com/appium/appium-espresso-driver). It finds the elements whose text is
+exactly equal to the given value.
+
+```java
+@AndroidFindBy(androidText = "Hello World")
+```
+
+The same locator is available as `AppiumBy.androidText`.
+
 ## Android's uiAutomator String (deprecated)
 
 **Deprecated:** Google is going to remove `UiSelector` and `UiScrollable` from the UiAutomator framework, so
@@ -188,20 +200,13 @@ private static final String ourListSelector = ".className(\"android.widget.ListV
 
 ```
 
-## Espresso's text and WinCore's UIAutomation locators
+## WinCore's UIAutomation Locator
 
-The Espresso `text` strategy is also available in the page factory as `@AndroidFindBy(androidText = "...")`
-and `@AndroidBy(androidText = "...")`. The WinCore strategy is only available via `AppiumBy`, since the
-client has no page factory annotations for Windows.
+Available only via `AppiumBy` when using [appium-wincore-driver](https://github.com/appium/appium-wincore-driver),
+since the client has no page factory annotations for Windows. The value is a UI Automation condition, see
+the [documentation](https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/).
 
 ```java
-// Espresso driver: elements whose text is exactly equal to the given value
-@AndroidFindBy(androidText = "Hello World")
-// or
-driver.findElement(AppiumBy.androidText("Hello World"));
-
-// WinCore driver: a UI Automation condition, see
-// https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/
 driver.findElement(AppiumBy.windowsUIAutomation(
         "new PropertyCondition(AutomationElement.NameProperty, 'OK')"));
 ```
