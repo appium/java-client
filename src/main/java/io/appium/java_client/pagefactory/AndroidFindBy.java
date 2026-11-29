@@ -107,6 +107,13 @@ public @interface AndroidFindBy {
     String androidViewMatcher() default "";
 
     /**
+     * It is the exact text of the element (Espresso driver only).
+     *
+     * @return the exact text of the element
+     */
+    String androidText() default "";
+
+    /**
      * It is a xpath to the target element.
      *
      * @return a xpath to the target element

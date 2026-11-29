@@ -102,6 +102,12 @@ enum Strategies {
                 .androidViewMatcher(getValue(annotation, this));
         }
     },
+    BY_ANDROID_TEXT("androidText") {
+        @Override By getBy(Annotation annotation) {
+            return AppiumBy
+                    .androidText(getValue(annotation, this));
+        }
+    },
     BY_ANDROID_CLASS_CHAIN("androidClassChain") {
         @Override By getBy(Annotation annotation) {
             return AppiumBy

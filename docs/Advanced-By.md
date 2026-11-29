@@ -190,10 +190,14 @@ private static final String ourListSelector = ".className(\"android.widget.ListV
 
 ## Espresso's text and WinCore's UIAutomation locators
 
-These strategies are only available via `AppiumBy` (there are no page factory annotations for them).
+The Espresso `text` strategy is also available in the page factory as `@AndroidFindBy(androidText = "...")`
+and `@AndroidBy(androidText = "...")`. The WinCore strategy is only available via `AppiumBy`, since the
+client has no page factory annotations for Windows.
 
 ```java
 // Espresso driver: elements whose text is exactly equal to the given value
+@AndroidFindBy(androidText = "Hello World")
+// or
 driver.findElement(AppiumBy.androidText("Hello World"));
 
 // WinCore driver: a UI Automation condition, see
