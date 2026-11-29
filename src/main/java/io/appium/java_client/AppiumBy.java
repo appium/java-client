@@ -163,6 +163,30 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
+     * This locator strategy is only available in Espresso Driver mode. It matches
+     * {@code TextView} elements whose text is exactly equal to the given value (Espresso {@code withText}).
+     *
+     * @param text is the exact text of the element
+     * @return an instance of {@link AppiumBy.ByAndroidText}
+     */
+    public static By androidText(final String text) {
+        return new ByAndroidText(text);
+    }
+
+    /**
+     * This locator strategy is only available in WinCore Driver mode. See
+     * <a href="https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/">
+     * the documentation</a> for more details.
+     *
+     * @param condition is a UI Automation condition expression, for example
+     *                  {@code new PropertyCondition(AutomationElement.NameProperty, 'OK')}
+     * @return an instance of {@link AppiumBy.ByWindowsUIAutomation}
+     */
+    public static By windowsUIAutomation(final String condition) {
+        return new ByWindowsUIAutomation(condition);
+    }
+
+    /**
      * For IOS it is the full name of the XCUI element and begins with XCUIElementType.
      * For Android it is the full name of the UIAutomator2 class (e.g.: android.widget.TextView)
      *
@@ -446,6 +470,34 @@ public abstract class AppiumBy extends By implements Remotable {
          */
         public ByAndroidViewTag(String tag) {
             super("-android viewtag", tag, "androidViewTag");
+        }
+    }
+
+    /**
+     * Locates elements by their exact text (Espresso driver only).
+     */
+    public static class ByAndroidText extends AppiumBy implements Serializable {
+        /**
+         * Creates a new instance for the given text.
+         *
+         * @param text the exact element text
+         */
+        protected ByAndroidText(String text) {
+            super("text", text, "androidText");
+        }
+    }
+
+    /**
+     * Locates elements by a UI Automation condition (WinCore driver only).
+     */
+    public static class ByWindowsUIAutomation extends AppiumBy implements Serializable {
+        /**
+         * Creates a new instance for the given condition.
+         *
+         * @param condition the UI Automation condition expression
+         */
+        protected ByWindowsUIAutomation(String condition) {
+            super("-windows uiautomation", condition, "windowsUIAutomation");
         }
     }
 

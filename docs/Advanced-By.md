@@ -187,3 +187,17 @@ private static final String ourListSelector = ".className(\"android.widget.ListV
 @AndroidFindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ").scrollIntoView(" + ourImageSelector + ")")
 
 ```
+
+## Espresso's text and WinCore's UIAutomation locators
+
+These strategies are only available via `AppiumBy` (there are no page factory annotations for them).
+
+```java
+// Espresso driver: elements whose text is exactly equal to the given value
+driver.findElement(AppiumBy.androidText("Hello World"));
+
+// WinCore driver: a UI Automation condition, see
+// https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/
+driver.findElement(AppiumBy.windowsUIAutomation(
+        "new PropertyCondition(AutomationElement.NameProperty, 'OK')"));
+```
