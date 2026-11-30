@@ -19,12 +19,12 @@ package io.appium.release;
 import java.util.List;
 import java.util.Optional;
 
-/** Derives the version bump from the commits: breaking -> major, feat -> minor, fix/perf -> patch. */
+/** Derives the version bump from the commits: breaking -> major, feat -> minor, fix/perf/refactor/chore -> patch. */
 final class BumpCalculator {
     private BumpCalculator() {
     }
 
-    /** Empty when no commit is worth a release (docs, refactor, dependency bumps, CI, ...). */
+    /** Empty when no commit is worth a release (docs, dependency bumps, CI, tests, ...). */
     static Optional<Version.Bump> calculate(List<ConventionalCommit> commits) {
         Version.Bump result = null;
         for (ConventionalCommit commit : commits) {
@@ -45,6 +45,8 @@ final class BumpCalculator {
                 return Version.Bump.MINOR;
             case "fix":
             case "perf":
+            case "refactor":
+            case "chore":
                 return Version.Bump.PATCH;
             default:
                 return null;

@@ -46,6 +46,7 @@ final class ChangelogRenderer {
         sections.put("DEPRECATION", new ArrayList<>());
         sections.put("BUG FIX", new ArrayList<>());
         sections.put("REFACTOR", new ArrayList<>());
+        sections.put("CHORE", new ArrayList<>());
         sections.put("DOCUMENTATION", new ArrayList<>());
 
         for (ConventionalCommit commit : commits) {
@@ -94,6 +95,8 @@ final class ChangelogRenderer {
                 return "BUG FIX";
             case "refactor":
                 return "REFACTOR";
+            case "chore":
+                return "CHORE";
             case "docs":
                 return "DOCUMENTATION";
             default:

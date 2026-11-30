@@ -13,9 +13,10 @@ when the TC or the reviewers change.
 1. Run the workflow with `dry_run` enabled (the default). It prints the next version and the release
    notes in the job summary and changes nothing. The version is calculated from the
    [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
-   `feat` bumps the minor version, `fix` and `perf` bump the patch version, `feat!`/`fix!` or a
-   `BREAKING CHANGE:` footer bump the major version. Other commits (`docs`, `refactor`, dependency
-   bumps, `ci`, ...) are listed in the notes, but a release is not created for them alone.
+   `feat` bumps the minor version, `fix`, `perf`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
+   `BREAKING CHANGE:` footer bump the major version. `docs` commits are listed in the notes, and dependency
+   bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
+   `build` commits) alone.
 1. Run the workflow again with `dry_run` disabled. It then:
    1. updates `appiumClient.version` in [gradle.properties](../gradle.properties) and adds the notes to the
       [Changelog](../CHANGELOG.md),

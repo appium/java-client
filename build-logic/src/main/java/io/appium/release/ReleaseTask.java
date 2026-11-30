@@ -82,7 +82,7 @@ public abstract class ReleaseTask extends DefaultTask {
         Files.createDirectories(outDir);
         Files.deleteIfExists(outDir.resolve("version.txt"));
         if (result.isEmpty()) {
-            getLogger().lifecycle("Nothing to release: no feat, fix, perf or breaking commits since the last tag.");
+            getLogger().lifecycle("Nothing to release: no feat, fix, perf, refactor, chore or breaking commits since the last tag.");
             return;
         }
         Release.Result r = result.get();

@@ -35,13 +35,15 @@ class BumpCalculatorTest {
     @Test
     void highestBumpWins() {
         assertEquals(Optional.of(Version.Bump.PATCH), bump("fix: a", "docs: b"));
+        assertEquals(Optional.of(Version.Bump.PATCH), bump("refactor: a"));
+        assertEquals(Optional.of(Version.Bump.PATCH), bump("docs: a", "chore: b"));
         assertEquals(Optional.of(Version.Bump.MINOR), bump("fix: a", "feat: b"));
         assertEquals(Optional.of(Version.Bump.MAJOR), bump("feat: a", "refactor!: b"));
     }
 
     @Test
     void nonReleasableCommitsDoNotRelease() {
-        assertEquals(Optional.empty(), bump("docs: a", "build(deps): Bump x from 1 to 2", "ci: b", "refactor: c"));
+        assertEquals(Optional.empty(), bump("docs: a", "build(deps): Bump x from 1 to 2", "ci: b", "test: c", "build: d"));
         assertEquals(Optional.empty(), bump());
     }
 

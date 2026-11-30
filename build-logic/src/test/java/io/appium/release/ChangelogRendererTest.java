@@ -36,6 +36,7 @@ class ChangelogRendererTest {
                 c("refactor: split a class (#2474)", ""),
                 c("docs: update guide (#2479)", ""),
                 c("ci: tune workflow (#2480)", ""),
+                c("chore: tidy the repository (#2481)", ""),
                 c("feat!: remove the old API (#2461)", "BREAKING CHANGE: A is removed\nBREAKING CHANGE: B is moved")));
         assertEquals("_11.2.0_\n"
                 + "- **[BREAKING CHANGE]**\n"
@@ -48,6 +49,8 @@ class ChangelogRendererTest {
                 + "  - Faster lookup [#2473](https://github.com/appium/java-client/pull/2473)\n"
                 + "- **[REFACTOR]**\n"
                 + "  - Split a class [#2474](https://github.com/appium/java-client/pull/2474)\n"
+                + "- **[CHORE]**\n"
+                + "  - Tidy the repository [#2481](https://github.com/appium/java-client/pull/2481)\n"
                 + "- **[DOCUMENTATION]**\n"
                 + "  - Update guide [#2479](https://github.com/appium/java-client/pull/2479)\n", entry);
     }
