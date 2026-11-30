@@ -5,21 +5,61 @@ Its target auditory is project maintainers.
 
 ## Release Steps
 
-1. Update the [Changelog](../CHANGELOG.md) for the given version based on previous commits.
-1. Bump the `appiumClient.version` number in [gradle.properties](../gradle.properties).
-1. Create a pull request to approve the changelog and version bump.
-1. Merge the pull request after it is approved.
-1. Create and push a new repository tag. The tag name should look like
-   `v<major_number>.<minor_number>.<patch_number>`.
-1. Create a new [Release](https://github.com/appium/java-client/releases/new) in GitHub.
-   Paste the above changelist into the release notes. Make sure the name of the new release
-   matches to the name of the above tag.
-1. Open [Maven Central Repository](https://central.sonatype.com/) in your browser.
-1. Log in to the `Maven Central Repository` using the credentials stored in 1Password. If you need access to the team's 1Password vault, contact the Appium maintainers.
-1. Navigate to the `Publish` section.
-1. Under `Deployments`, you will see the latest deployment being published. Note: Sometimes the status may remain in the `publishing` state for an extended period, but it will eventually complete.
-1. After the new release is published, it becomes available in
+The release is one run of the [Release](../.github/workflows/release.yml) workflow
+(Actions > Release > Run workflow, branch `master`).
+
+1. Run the workflow with `dry_run` enabled (the default). It prints the next version and the release
+   notes in the job summary and changes nothing. The version is calculated from the
+   [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
+   `feat` bumps the minor version, `fix` and `perf` bump the patch version, `feat!`/`fix!` or a
+   `BREAKING CHANGE:` footer bump the major version. Other commits (`docs`, `refactor`, dependency
+   bumps, `ci`, ...) are listed in the notes, but a release is not created for them alone.
+1. Run the workflow again with `dry_run` disabled. It then:
+   1. updates `appiumClient.version` in [gradle.properties](../gradle.properties) and adds the notes to the
+      [Changelog](../CHANGELOG.md),
+   1. commits `chore: release <version>` and pushes it to `master` together with the `v<version>` tag,
+   1. publishes the artifacts to Maven Central,
+   1. creates the GitHub release with the same notes.
+1. Open [Maven Central Repository](https://central.sonatype.com/) and log in using the credentials stored in
+   1Password (contact the Appium maintainers for access). Under `Publish` > `Deployments` the new deployment
+   goes through the `publishing` state, which sometimes takes a while but eventually completes.
+1. After the release is published, it becomes available in
    [Maven Central](https://repo1.maven.org/maven2/io/appium/java-client/)
    within 30 minutes. Once artifacts are in Maven Central, it normally
    takes 1-2 hours before they appear in
    [search results](https://central.sonatype.com/artifact/io.appium/java-client).
+
+### Options and notes
+
+- `version`: release this exact version instead of the calculated one, e.g. `12.0.0` for the first release of a
+  new major. It must be greater than the current version.
+- The notes are generated from the PR titles, so they must follow the Conventional Commits format (checked by
+  the `Conventional Commits` PR check). Edit the generated entry in `CHANGELOG.md` in a follow-up PR if a
+  manual correction is needed.
+- The workflow refuses to run unless the version in `gradle.properties` equals the highest `v*` tag reachable
+  from `master`, and the working tree is clean. If it complains, tag the previous release first.
+- The release is built and tested (`./gradlew clean build`) before anything is pushed. If `master` moved
+  since the run started, the push fails as a whole (commit and tag together); just run the workflow again.
+- `revert:` commits are not understood: a reverted `feat` stays in the notes. Fix the entry in `CHANGELOG.md`
+  (or pass `version`) when that happens. Commits that are not Conventional Commits are ignored.
+- `deprecate ...` titles get their own `DEPRECATION` section whatever the commit type, so use that wording.
+- To preview locally: `./gradlew release --preview` (the same checks, nothing is changed).
+
+### If a run fails
+
+- Before the push (including a failed build or a rejected push): nothing was published and no tag exists
+  remotely, run the workflow again.
+- After the push but before the artifacts are published: run the
+  [Publish package](../.github/workflows/publish.yml) workflow with the `v<version>` tag, then create the
+  GitHub release (`gh release create v<version> --notes-file ...` or the web UI; the notes are in
+  `CHANGELOG.md`). Do not run the Release workflow again, the version is already released.
+- If only the GitHub release step failed: create the release from the tag by hand.
+
+### Manual release (fallback)
+
+1. Update the [Changelog](../CHANGELOG.md) for the given version based on previous commits.
+1. Bump the `appiumClient.version` number in [gradle.properties](../gradle.properties).
+1. Create a pull request to approve the changelog and version bump and merge it.
+1. Create and push the `v<major>.<minor>.<patch>` tag.
+1. Create a [Release](https://github.com/appium/java-client/releases/new) in GitHub with the changelog in the
+   notes and the name of the tag. Creating it by hand triggers the `Publish package` workflow.

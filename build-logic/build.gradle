@@ -1,0 +1,29 @@
+plugins {
+    id 'java-gradle-plugin'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+gradlePlugin {
+    plugins {
+        release {
+            id = 'io.appium.release'
+            implementationClass = 'io.appium.release.ReleasePlugin'
+        }
+    }
+}
+
+testing {
+    suites {
+        test {
+            useJUnitJupiter('5.14.4')
+        }
+    }
+}
