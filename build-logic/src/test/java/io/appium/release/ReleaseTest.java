@@ -74,7 +74,7 @@ class ReleaseTest {
         commit("fix: a (#2)", "src/a.txt");
         commit("feat: add b (#3)", "src/b.txt");
 
-        Release.Result r = new Release(config(List.of())).run(false, null).orElseThrow();
+        Release.Result r = new Release(config(List.of())).run(false).orElseThrow();
 
         assertEquals("11.1.0", r.version);
         assertEquals("v11.1.0", r.tag);
@@ -91,7 +91,7 @@ class ReleaseTest {
     @Test
     void previewChangesNothing() throws Exception {
         commit("fix: a (#2)", "src/a.txt");
-        Release.Result r = new Release(config(List.of())).run(true, null).orElseThrow();
+        Release.Result r = new Release(config(List.of())).run(true).orElseThrow();
         assertEquals("11.0.1", r.version);
         assertFalse(r.applied);
         assertTrue(Files.readString(dir.resolve("gradle.properties")).contains("11.0.0"));
@@ -101,22 +101,20 @@ class ReleaseTest {
     @Test
     void nothingToReleaseForDocsOnly() throws Exception {
         commit("docs: a (#2)", "docs/a.md");
-        assertEquals(Optional.empty(), new Release(config(List.of())).run(false, null));
+        assertEquals(Optional.empty(), new Release(config(List.of())).run(false));
     }
 
     @Test
-    void versionOverrideReleasesEvenWithoutReleasableCommits() throws Exception {
+    void breakingCommitReleasesTheNextMajor() throws Exception {
         commit("feat!: big change (#9)", "src/a.txt");
-        Release.Result r = new Release(config(List.of())).run(false, "12.0.0").orElseThrow();
-        assertEquals("v12.0.0", r.tag);
-        assertThrows(IllegalArgumentException.class, () -> new Release(config(List.of())).run(false, "11.9.0"));
+        assertEquals("v12.0.0", new Release(config(List.of())).run(false).orElseThrow().tag);
     }
 
     @Test
     void onlyCommitsOfTheUnitPathsCount() throws Exception {
         commit("feat: other module (#2)", "other/a.txt");
         commit("fix: bridge (#3)", "selenium-bridge/a.txt");
-        Release.Result r = new Release(config(List.of("selenium-bridge"))).run(true, null).orElseThrow();
+        Release.Result r = new Release(config(List.of("selenium-bridge"))).run(true).orElseThrow();
         assertEquals("11.0.1", r.version);
     }
 
@@ -127,7 +125,7 @@ class ReleaseTest {
         git("tag", "v11.5.0");
         git("checkout", "-q", "master");
         commit("fix: a (#2)", "src/a.txt");
-        assertEquals("11.0.1", new Release(config(List.of())).run(true, null).orElseThrow().version);
+        assertEquals("11.0.1", new Release(config(List.of())).run(true).orElseThrow().version);
     }
 
     @Test
@@ -135,7 +133,7 @@ class ReleaseTest {
         commit("fix: a (#2)", "src/a.txt");
         Files.writeString(dir.resolve("stray.txt"), "x");
         git("add", "stray.txt");
-        assertThrows(IllegalStateException.class, () -> new Release(config(List.of())).run(false, null));
+        assertThrows(IllegalStateException.class, () -> new Release(config(List.of())).run(false));
         assertEquals("", git("tag", "--list", "v11.0.1").trim());
     }
 
@@ -145,7 +143,7 @@ class ReleaseTest {
         Files.writeString(dir.resolve("gradle.properties"), "appiumClient.version=11.1.0\n");
         git("commit", "-qam", "chore: bump");
         IllegalStateException e = assertThrows(IllegalStateException.class,
-                () -> new Release(config(List.of())).run(false, null));
+                () -> new Release(config(List.of())).run(false));
         assertTrue(e.getMessage().contains("Tag the previous release first"), e.getMessage());
     }
 }

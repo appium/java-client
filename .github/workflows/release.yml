@@ -8,11 +8,6 @@ on:
         required: true
         type: boolean
         default: true
-      version:
-        description: 'Release this version instead of the one calculated from the commits (e.g. 12.0.0)'
-        required: false
-        type: string
-        default: ''
 
 permissions:
   contents: write
@@ -22,7 +17,11 @@ concurrency:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/master'
+    # Appium TC members (GOVERNANCE.md in appium/appium) and the java-client reviewers (CODEOWNERS);
+    # keep in sync with them
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      contains(fromJSON('["jlipps", "mykola-mokhnach", "eglitise", "KazuCocoa", "SrinivasanTarget", "saikrishna321", "valfirst"]'), github.actor)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -48,11 +47,9 @@ jobs:
       - name: Prepare the release
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          VERSION: ${{ inputs.version }}
         run: |
           args=()
           if [ "$DRY_RUN" = "true" ]; then args+=(--preview); fi
-          if [ -n "$VERSION" ]; then args+=("--release-version=$VERSION"); fi
           ./gradlew release "${args[@]}"
 
       - name: Read the result

@@ -21,7 +21,6 @@ import org.gradle.api.GradleException;
 import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
-import org.gradle.api.tasks.Optional;
 import org.gradle.api.tasks.UntrackedTask;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.api.tasks.options.Option;
@@ -39,7 +38,6 @@ import java.util.List;
 @UntrackedTask(because = "Changes the git repository")
 public abstract class ReleaseTask extends DefaultTask {
     private boolean preview;
-    private String releaseVersion;
 
     @Option(option = "preview", description = "Print the next version and notes without changing anything")
     public void setPreview(boolean preview) {
@@ -49,17 +47,6 @@ public abstract class ReleaseTask extends DefaultTask {
     @Input
     public boolean isPreview() {
         return preview;
-    }
-
-    @Option(option = "release-version", description = "Release this version instead of the calculated one")
-    public void setReleaseVersion(String releaseVersion) {
-        this.releaseVersion = releaseVersion;
-    }
-
-    @Input
-    @Optional
-    public String getReleaseVersion() {
-        return releaseVersion;
     }
 
     @Input
@@ -87,7 +74,7 @@ public abstract class ReleaseTask extends DefaultTask {
                 getRepoUrl().get(), getPaths().getOrElse(List.of()));
         java.util.Optional<Release.Result> result;
         try {
-            result = new Release(config).run(preview, releaseVersion);
+            result = new Release(config).run(preview);
         } catch (IllegalStateException | IllegalArgumentException e) {
             throw new GradleException(e.getMessage(), e);
         }

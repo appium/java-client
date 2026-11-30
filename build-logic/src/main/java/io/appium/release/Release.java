@@ -52,10 +52,9 @@ final class Release {
 
     /**
      * @param preview         compute only, change nothing
-     * @param versionOverride explicit version instead of the calculated one (e.g. the first release of a major)
      * @return empty when there is nothing to release
      */
-    Optional<Result> run(boolean preview, String versionOverride) {
+    Optional<Result> run(boolean preview) {
         Version current = Version.parse(readVersion());
         String lastTag = git.lastReleaseTag(config.tagPrefix)
                 .orElseThrow(() -> new IllegalStateException("No '" + config.tagPrefix + "x.y.z' tag found"));
@@ -69,19 +68,11 @@ final class Release {
             throw new IllegalStateException("The working tree has uncommitted changes");
         }
         List<ConventionalCommit> commits = git.commitsSince(lastTag, config.paths);
-        Version next;
-        if (versionOverride != null && !versionOverride.isBlank()) {
-            next = Version.parse(versionOverride);
-            if (next.compareTo(current) <= 0) {
-                throw new IllegalArgumentException("The version " + next + " must be greater than " + current);
-            }
-        } else {
-            Optional<Version.Bump> bump = BumpCalculator.calculate(commits);
-            if (bump.isEmpty()) {
-                return Optional.empty();
-            }
-            next = current.bump(bump.get());
+        Optional<Version.Bump> bump = BumpCalculator.calculate(commits);
+        if (bump.isEmpty()) {
+            return Optional.empty();
         }
+        Version next = current.bump(bump.get());
         String tag = config.tagPrefix + next;
         if (git.hasTag(tag)) {
             throw new IllegalStateException("The tag " + tag + " already exists");

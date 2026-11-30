@@ -6,7 +6,9 @@ Its target auditory is project maintainers.
 ## Release Steps
 
 The release is one run of the [Release](../.github/workflows/release.yml) workflow
-(Actions > Release > Run workflow, branch `master`).
+(Actions > Release > Run workflow, branch `master`). Only Appium TC members and the java-client reviewers
+(see `CODEOWNERS`) can run it; for anyone else the job is skipped. The list is in the workflow file, update it
+when the TC or the reviewers change.
 
 1. Run the workflow with `dry_run` enabled (the default). It prints the next version and the release
    notes in the job summary and changes nothing. The version is calculated from the
@@ -31,8 +33,6 @@ The release is one run of the [Release](../.github/workflows/release.yml) workfl
 
 ### Options and notes
 
-- `version`: release this exact version instead of the calculated one, e.g. `12.0.0` for the first release of a
-  new major. It must be greater than the current version.
 - The notes are generated from the PR titles, so they must follow the Conventional Commits format (checked by
   the `Conventional Commits` PR check). Edit the generated entry in `CHANGELOG.md` in a follow-up PR if a
   manual correction is needed.
@@ -41,9 +41,10 @@ The release is one run of the [Release](../.github/workflows/release.yml) workfl
 - The release is built and tested (`./gradlew clean build`) before anything is pushed. If `master` moved
   since the run started, the push fails as a whole (commit and tag together); just run the workflow again.
 - `revert:` commits are not understood: a reverted `feat` stays in the notes. Fix the entry in `CHANGELOG.md`
-  (or pass `version`) when that happens. Commits that are not Conventional Commits are ignored.
+  in a follow-up PR when that happens. Commits that are not Conventional Commits are ignored.
 - `deprecate ...` titles get their own `DEPRECATION` section whatever the commit type, so use that wording.
 - To preview locally: `./gradlew release --preview` (the same checks, nothing is changed).
+- The first release of a new major needs a breaking commit (`feat!:` or a `BREAKING CHANGE:` footer).
 
 ### If a run fails
 
