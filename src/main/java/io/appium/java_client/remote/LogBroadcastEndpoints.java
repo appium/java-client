@@ -106,9 +106,13 @@ public final class LogBroadcastEndpoints {
         if (connectedServerUrl == null || host == null || host.isBlank()) {
             return false;
         }
-        int normalizedPort = port < 0 ? -1 : port;
         return Strings.formatHost(host).equalsIgnoreCase(connectedServerUrl.getHost())
-                && normalizedPort == connectedServerUrl.getPort();
+                && effectivePort(port, connectedServerUrl)
+                        == effectivePort(connectedServerUrl.getPort(), connectedServerUrl);
+    }
+
+    private static int effectivePort(int port, URL url) {
+        return port < 0 ? url.getDefaultPort() : port;
     }
 
     @Deprecated(since = "11.1.0", forRemoval = true)

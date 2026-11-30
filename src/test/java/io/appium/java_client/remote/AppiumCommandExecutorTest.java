@@ -559,4 +559,49 @@ class AppiumCommandExecutorTest {
                 AppiumClientConfig.defaultConfig().baseUrl(new URL("https://my_host:4443/wd/hub")).baseUrl()
         );
     }
+
+    @Test
+    @SuppressWarnings("removal")
+    void logBroadcastMatchesEffectiveDefaultPortAcrossExplicitAndOmittedPorts() throws MalformedURLException {
+        String caps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+                + "\"appium:directConnectProtocol\":\"https\","
+                + "\"appium:directConnectHost\":\"203.0.113.1\","
+                + "\"appium:directConnectPort\":443,"
+                + "\"appium:directConnectPath\":\"/wd/hub\"}";
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        AppiumCommandExecutor executor = newDirectConnectExecutor(
+                new URL("http://hub.example.com:4723"),
+                caps,
+                clients
+        );
+
+        AndroidDriver driver = new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+        try {
+            driver.startLogcatBroadcast("203.0.113.1", 443);
+            driver.startLogcatBroadcast("203.0.113.1", -1);
+            driver.startLogcatBroadcast("203.0.113.1", 8443);
+            assertEquals(
+                    List.of(
+                            "wss://203.0.113.1:443/ws/session/s1/appium/device/logcat",
+                            "wss://203.0.113.1/ws/session/s1/appium/device/logcat",
+                            "ws://203.0.113.1:8443/ws/session/s1/appium/device/logcat"
+                    ),
+                    clients.get(1).socketUris
+            );
+
+            executor.overrideServerUrl(new URL("https://203.0.113.1/wd/hub"));
+            driver.startLogcatBroadcast("203.0.113.1", 443);
+            assertEquals(
+                    List.of(
+                            "wss://203.0.113.1:443/ws/session/s1/appium/device/logcat",
+                            "wss://203.0.113.1/ws/session/s1/appium/device/logcat",
+                            "ws://203.0.113.1:8443/ws/session/s1/appium/device/logcat",
+                            "wss://203.0.113.1:443/ws/session/s1/appium/device/logcat"
+                    ),
+                    clients.get(1).socketUris
+            );
+        } finally {
+            driver.quit();
+        }
+    }
 }
