@@ -62,6 +62,11 @@ class ReleaseTest {
     @BeforeEach
     void init() throws Exception {
         git("init", "-q", "-b", "master");
+        // the CI runners have no global git identity, and a local one may sign commits
+        git("config", "user.name", "test");
+        git("config", "user.email", "test@example.com");
+        git("config", "commit.gpgsign", "false");
+        git("config", "tag.gpgsign", "false");
         Files.writeString(dir.resolve("gradle.properties"), "org.gradle.daemon=true\n\n# bump\nappiumClient.version=11.0.0\n");
         Files.writeString(dir.resolve("CHANGELOG.md"), "# Changelog\n\nintro\n\n_11.0.0_\n- **[BUG FIX]**\n  - Old [#1](u)\n");
         git("add", ".");
