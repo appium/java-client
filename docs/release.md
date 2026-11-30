@@ -13,7 +13,7 @@ when the TC or the reviewers change.
 1. Run the workflow with `dry_run` enabled (the default). It prints the next version and the release
    notes in the job summary and changes nothing. The version is calculated from the
    [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
-   `feat` bumps the minor version, `fix`, `perf`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
+   `feat` bumps the minor version, `fix`, `perf`, `revert`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
    `BREAKING CHANGE:` footer bump the major version. `docs` commits are listed in the notes, and dependency
    bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
    `build` commits) alone.
@@ -41,8 +41,9 @@ when the TC or the reviewers change.
   from `master`, and the working tree is clean. If it complains, tag the previous release first.
 - The release is built and tested (`./gradlew clean build`) before anything is pushed. If `master` moved
   since the run started, the push fails as a whole (commit and tag together); just run the workflow again.
-- `revert:` commits are not understood: a reverted `feat` stays in the notes. Fix the entry in `CHANGELOG.md`
-  in a follow-up PR when that happens. Commits that are not Conventional Commits are ignored.
+- `revert:` commits (and the default `Revert "..."` messages of `git revert` and GitHub) release a patch and are listed under `REVERT`, but the reverted `feat` or `fix` stays in
+  the notes of the earlier release; they are not removed automatically. Commits that are not Conventional
+  Commits are ignored.
 - `deprecate ...` titles get their own `DEPRECATION` section whatever the commit type, so use that wording.
 - To preview locally: `./gradlew release --preview` (the same checks, nothing is changed).
 - The first release of a new major needs a breaking commit (`feat!:` or a `BREAKING CHANGE:` footer).

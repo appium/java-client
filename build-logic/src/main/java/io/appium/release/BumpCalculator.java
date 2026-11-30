@@ -19,7 +19,7 @@ package io.appium.release;
 import java.util.List;
 import java.util.Optional;
 
-/** Derives the version bump from the commits: breaking -> major, feat -> minor, fix/perf/refactor/chore -> patch. */
+/** Derives the version bump from the commits: breaking -> major, feat -> minor, fix/perf/revert/refactor/chore -> patch. */
 final class BumpCalculator {
     private BumpCalculator() {
     }
@@ -45,6 +45,7 @@ final class BumpCalculator {
                 return Version.Bump.MINOR;
             case "fix":
             case "perf":
+            case "revert":
             case "refactor":
             case "chore":
                 return Version.Bump.PATCH;

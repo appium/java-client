@@ -45,6 +45,7 @@ final class ChangelogRenderer {
         sections.put("ENHANCEMENTS", new ArrayList<>());
         sections.put("DEPRECATION", new ArrayList<>());
         sections.put("BUG FIX", new ArrayList<>());
+        sections.put("REVERT", new ArrayList<>());
         sections.put("REFACTOR", new ArrayList<>());
         sections.put("CHORE", new ArrayList<>());
         sections.put("DOCUMENTATION", new ArrayList<>());
@@ -93,6 +94,8 @@ final class ChangelogRenderer {
             case "fix":
             case "perf":
                 return "BUG FIX";
+            case "revert":
+                return "REVERT";
             case "refactor":
                 return "REFACTOR";
             case "chore":

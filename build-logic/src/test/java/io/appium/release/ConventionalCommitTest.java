@@ -56,6 +56,16 @@ class ConventionalCommitTest {
     }
 
     @Test
+    void gitRevertMessagesAreReverts() {
+        ConventionalCommit c = ConventionalCommit.parse("Revert \"feat: add b (#4)\" (#5)", "").orElseThrow();
+        assertEquals("revert", c.type());
+        assertEquals("feat: add b", c.subject());
+        assertEquals(5, c.pullRequest());
+        assertFalse(c.breaking());
+        assertNull(ConventionalCommit.parse("Revert \"fix: x\"", "").orElseThrow().pullRequest());
+    }
+
+    @Test
     void withoutPullRequestNumber() {
         assertNull(ConventionalCommit.parse("docs: typo", "").orElseThrow().pullRequest());
     }

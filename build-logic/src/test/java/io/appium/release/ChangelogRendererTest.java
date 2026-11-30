@@ -33,6 +33,7 @@ class ChangelogRendererTest {
                 c("feat: add the text locator (#2512)", ""),
                 c("fix(page): look up once (#2472)", ""),
                 c("perf: faster lookup (#2473)", ""),
+                c("revert: add b (#2475)", ""),
                 c("refactor: split a class (#2474)", ""),
                 c("docs: update guide (#2479)", ""),
                 c("ci: tune workflow (#2480)", ""),
@@ -47,6 +48,8 @@ class ChangelogRendererTest {
                 + "- **[BUG FIX]**\n"
                 + "  - Look up once [#2472](https://github.com/appium/java-client/pull/2472)\n"
                 + "  - Faster lookup [#2473](https://github.com/appium/java-client/pull/2473)\n"
+                + "- **[REVERT]**\n"
+                + "  - Add b [#2475](https://github.com/appium/java-client/pull/2475)\n"
                 + "- **[REFACTOR]**\n"
                 + "  - Split a class [#2474](https://github.com/appium/java-client/pull/2474)\n"
                 + "- **[CHORE]**\n"

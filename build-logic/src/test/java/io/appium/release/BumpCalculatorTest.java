@@ -36,6 +36,7 @@ class BumpCalculatorTest {
     void highestBumpWins() {
         assertEquals(Optional.of(Version.Bump.PATCH), bump("fix: a", "docs: b"));
         assertEquals(Optional.of(Version.Bump.PATCH), bump("refactor: a"));
+        assertEquals(Optional.of(Version.Bump.PATCH), bump("revert: feat: add b (#4)", "docs: c"));
         assertEquals(Optional.of(Version.Bump.PATCH), bump("docs: a", "chore: b"));
         assertEquals(Optional.of(Version.Bump.MINOR), bump("fix: a", "feat: b"));
         assertEquals(Optional.of(Version.Bump.MAJOR), bump("feat: a", "refactor!: b"));

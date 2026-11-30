@@ -26,6 +26,8 @@ import java.util.regex.Pattern;
 /** A commit whose subject follows the Conventional Commits format, e.g. {@code feat(scope)!: title (#12)}. */
 final class ConventionalCommit {
     private static final Pattern HEADER = Pattern.compile("^(\\w+)(?:\\(([^)]*)\\))?(!)?:\\s*(.+)$");
+    // The default message of git revert and of the GitHub revert button
+    private static final Pattern GIT_REVERT = Pattern.compile("^Revert\\s+\"(.+)\"(?:\\s+\\(#(\\d+)\\))?$");
     private static final Pattern PR_SUFFIX = Pattern.compile("\\s*\\(#(\\d+)\\)\\s*$");
     private static final Set<String> FOOTER_TYPES = Set.of("feat", "fix", "perf", "refactor");
     private static final Pattern BREAKING_FOOTER = Pattern.compile("(?m)^BREAKING[ -]CHANGE:[ \\t]*([^\\r\\n]+)");
@@ -49,6 +51,12 @@ final class ConventionalCommit {
 
     /** Returns empty for commits that are not conventional (they are ignored by the release). */
     static Optional<ConventionalCommit> parse(String subjectLine, String body) {
+        Matcher gitRevert = GIT_REVERT.matcher(subjectLine.trim());
+        if (gitRevert.matches()) {
+            String reverted = PR_SUFFIX.matcher(gitRevert.group(1)).replaceFirst("");
+            Integer pr = gitRevert.group(2) == null ? null : Integer.valueOf(gitRevert.group(2));
+            return Optional.of(new ConventionalCommit("revert", null, false, reverted, pr, new ArrayList<>()));
+        }
         Matcher header = HEADER.matcher(subjectLine.trim());
         if (!header.matches()) {
             return Optional.empty();
