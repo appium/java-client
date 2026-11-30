@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+_11.1.0_
+- **[ENHANCEMENTS]**
+  - Add the Wincore driver and options [#2475](https://github.com/appium/java-client/pull/2475)
+  - Add the Android class chain and predicate string locators and deprecate `UiSelector` [#2508](https://github.com/appium/java-client/pull/2508)
+  - Add missing Android, UiAutomator2 and Espresso capabilities to the options [#2503](https://github.com/appium/java-client/pull/2503)
+  - Deprecate obsolete server flags removed in Appium 4 and add the missing ones [#2483](https://github.com/appium/java-client/pull/2483)
+  - Deprecate the logs broadcasting listeners [#2504](https://github.com/appium/java-client/pull/2504)
+  - Support decorating `By` and `AppiumBy` fields in page objects [#2492](https://github.com/appium/java-client/pull/2492)
+  - Allow `@OverrideWidget` fields declared as interfaces [#2486](https://github.com/appium/java-client/pull/2486)
+  - Allow configuring the default `LocatorGroupStrategy` for page objects [#2480](https://github.com/appium/java-client/pull/2480)
+  - Allow the `@WithTimeout` annotation on page object and widget classes [#2481](https://github.com/appium/java-client/pull/2481)
+- **[BUG FIX]**
+  - Propagate the HTTP version and sync the quit state in `selenium-bridge` [#2510](https://github.com/appium/java-client/pull/2510)
+  - Respect `wsTimeout` when opening a WebSocket in `JdkHttpClient` [#2507](https://github.com/appium/java-client/pull/2507)
+  - Default the logcat broadcast to the connected Appium server [#2484](https://github.com/appium/java-client/pull/2484)
+  - Support Selenium `WebDriverDecorator` across `AppiumFieldDecorator` elements and widgets [#2498](https://github.com/appium/java-client/pull/2498)
+  - Try later `ALL_POSSIBLE` widget roots when a nested lookup misses [#2493](https://github.com/appium/java-client/pull/2493)
+  - Support wildcard and type-variable list generics in page factory decorators [#2494](https://github.com/appium/java-client/pull/2494)
+  - Look up a missing page object element once per wait attempt [#2472](https://github.com/appium/java-client/pull/2472)
+  - Align the options with the current driver capabilities [#2474](https://github.com/appium/java-client/pull/2474)
+- **[DOCUMENTATION]**
+  - Update the driver links to the docs sites [#2479](https://github.com/appium/java-client/pull/2479)
+- **[DEPENDENCY CHANGE]**
+  - Bump net.bytebuddy:byte-buddy from `1.18.14` to `1.18.17` [#2478](https://github.com/appium/java-client/pull/2478), [#2488](https://github.com/appium/java-client/pull/2488), [#2496](https://github.com/appium/java-client/pull/2496)
+  - Bump com.google.code.gson:gson from `2.14.0` to `2.15.0` [#2487](https://github.com/appium/java-client/pull/2487)
+
 _11.0.0_
 - **[BREAKING CHANGE]**
   - The client depends on `selenium-api` only. Bump minimum Selenium version from `4.42.0` to `4.50.0`. `selenium-support`, `selenium-remote-driver`, `selenium-http`, `selenium-json` and `selenium-os` are not dependencies anymore, declare them yourself if you use them [#2462](https://github.com/appium/java-client/pull/2462), [#2459](https://github.com/appium/java-client/pull/2459), [#2456](https://github.com/appium/java-client/pull/2456), [#2457](https://github.com/appium/java-client/pull/2457)
