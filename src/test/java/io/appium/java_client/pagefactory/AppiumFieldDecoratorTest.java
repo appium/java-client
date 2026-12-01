@@ -50,7 +50,9 @@ import static io.appium.java_client.remote.options.SupportsAutomationNameOption.
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumFieldDecoratorTest {
@@ -501,5 +503,69 @@ class AppiumFieldDecoratorTest {
         assertInstanceOf(SampleWidget.class, rawGenericPage.singleTypeVarWidget);
         assertNotNull(rawGenericPage.typeVarWidgets);
         assertInstanceOf(SampleWidget.class, ((List<?>) rawGenericPage.typeVarWidgets).get(0));
+    }
+
+    public static class FoundElementWidget extends SampleWidget {
+        protected FoundElementWidget(FoundElement element) {
+            super(element);
+        }
+    }
+
+    public interface SampleWidgetContract {
+        Widget getSelfReference();
+    }
+
+    public static class ContractSampleWidget extends SampleWidget implements SampleWidgetContract {
+        protected ContractSampleWidget(WebElement element) {
+            super(element);
+        }
+    }
+
+    @SuppressWarnings("unused")
+    private static class WidgetListCachePage {
+        @CacheLookup
+        @FindBy(css = ".cached-widgets")
+        List<SampleWidget> cachedWidgets;
+
+        @FindBy(css = ".uncached-widgets")
+        List<SampleWidget> uncachedWidgets;
+
+        @CacheLookup
+        @FindBy(css = ".narrow-overridden-widgets")
+        @OverrideWidget(html = FoundElementWidget.class)
+        List<SampleWidget> narrowOverriddenWidgets;
+
+        @CacheLookup
+        @FindBy(css = ".cached-interface-widgets")
+        @OverrideWidget(html = ContractSampleWidget.class)
+        List<SampleWidgetContract> cachedInterfaceWidgets;
+    }
+
+    @Test
+    void cachesLookupWidgetListsAndResolvesOverrideConstructorParameters() {
+        RecordingDriver recorder = new RecordingDriver();
+        WidgetListCachePage page = new WidgetListCachePage();
+        PageFactory.initElements(new AppiumFieldDecorator(recorder.driver, Duration.ofMillis(100)), page);
+
+        SampleWidget firstCached = page.cachedWidgets.get(0);
+        SampleWidget secondCached = page.cachedWidgets.get(0);
+        assertSame(firstCached, secondCached);
+        assertEquals(2, page.cachedWidgets.size());
+        assertEquals(1, recorder.locators.size());
+
+        SampleWidget firstUncached = page.uncachedWidgets.get(0);
+        SampleWidget secondUncached = page.uncachedWidgets.get(0);
+        assertNotSame(firstUncached, secondUncached);
+        assertEquals(3, recorder.locators.size());
+
+        SampleWidget firstOverridden = page.narrowOverriddenWidgets.get(0);
+        assertInstanceOf(FoundElementWidget.class, firstOverridden.getSelfReference());
+        assertSame(firstOverridden, page.narrowOverriddenWidgets.get(0));
+        assertEquals(4, recorder.locators.size());
+
+        SampleWidgetContract firstContract = page.cachedInterfaceWidgets.get(0);
+        assertInstanceOf(ContractSampleWidget.class, firstContract.getSelfReference());
+        assertSame(firstContract, page.cachedInterfaceWidgets.get(0));
+        assertEquals(5, recorder.locators.size());
     }
 }
