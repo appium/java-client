@@ -30,7 +30,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 
 /**
  * The base class of the locator strategies supported by Appium.
@@ -50,7 +49,20 @@ public abstract class AppiumBy extends By implements Remotable {
      * @param locatorName the name of the factory method, used in the string representation
      */
     protected AppiumBy(String selector, String locatorString, String locatorName) {
-        Preconditions.checkArgument(!isNullOrEmpty(locatorString), "Must supply a not empty locator value.");
+        this(selector, locatorString, locatorName, false);
+    }
+
+    /**
+     * Creates a new locator.
+     *
+     * @param selector the name of the locator strategy
+     * @param locatorString the locator value
+     * @param locatorName the name of the factory method, used in the string representation
+     * @param allowEmpty whether an empty locator value is valid for this strategy
+     */
+    protected AppiumBy(String selector, String locatorString, String locatorName, boolean allowEmpty) {
+        Preconditions.checkArgument(locatorString != null && (allowEmpty || !locatorString.isEmpty()),
+                "Must supply a not empty locator value.");
         this.remoteParameters = new Parameters(selector, locatorString);
         this.locatorName = locatorName;
     }
@@ -163,10 +175,11 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
-     * This locator strategy is only available in Espresso Driver mode. It matches
-     * {@code TextView} elements whose text is exactly equal to the given value (Espresso {@code withText}).
+     * This locator strategy is only available in Espresso Driver mode. It matches elements whose text is
+     * exactly equal to the given value: {@code TextView} elements (Espresso {@code withText}) and
+     * Compose semantics nodes ({@code hasText}). An empty string is allowed.
      *
-     * @param text is the exact text of the element
+     * @param text is the exact text of the element, may be empty
      * @return an instance of {@link AppiumBy.ByAndroidText}
      */
     public static By androidText(final String text) {
@@ -474,7 +487,7 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
-     * Locates elements by their exact text (Espresso driver only).
+     * Locates elements by their exact text, which may be empty (Espresso driver only).
      */
     public static class ByAndroidText extends AppiumBy implements Serializable {
         /**
@@ -483,7 +496,7 @@ public abstract class AppiumBy extends By implements Remotable {
          * @param text the exact element text
          */
         protected ByAndroidText(String text) {
-            super("text", text, "androidText");
+            super("text", text, "androidText", true);
         }
     }
 

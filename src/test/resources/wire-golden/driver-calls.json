@@ -1138,6 +1138,85 @@
       }
     ]
   },
+  "findElement AppiumBy.androidText: ": {
+    "result": "element:el1",
+    "requests": [
+      {
+        "method": "POST",
+        "uri": "/wd/hub/session/s1/element",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
+        },
+        "body": {
+          "using": "text",
+          "value": ""
+        },
+        "client": "https://appium.example.com:4723"
+      }
+    ]
+  },
+  "findElements AppiumBy.androidText: ": {
+    "result": [
+      "element:el1",
+      "element:el2"
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "uri": "/wd/hub/session/s1/elements",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
+        },
+        "body": {
+          "using": "text",
+          "value": ""
+        },
+        "client": "https://appium.example.com:4723"
+      }
+    ]
+  },
+  "findChildElement AppiumBy.androidText: ": {
+    "result": "element:el2",
+    "requests": [
+      {
+        "method": "POST",
+        "uri": "/wd/hub/session/s1/element/el1/element",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
+        },
+        "body": {
+          "id": "el1",
+          "using": "text",
+          "value": ""
+        },
+        "client": "https://appium.example.com:4723"
+      }
+    ]
+  },
+  "findChildElements AppiumBy.androidText: ": {
+    "result": [
+      "element:el2"
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "uri": "/wd/hub/session/s1/element/el1/elements",
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
+        },
+        "body": {
+          "id": "el1",
+          "using": "text",
+          "value": ""
+        },
+        "client": "https://appium.example.com:4723"
+      }
+    ]
+  },
   "findElement AppiumBy.windowsUIAutomation: new PropertyCondition(AutomationElement.NameProperty, 'OK')": {
     "result": "element:el1",
     "requests": [
