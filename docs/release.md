@@ -14,7 +14,7 @@ when the TC or the reviewers change.
    notes in the job summary and changes nothing. The version is calculated from the
    [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
    `feat` bumps the minor version, `fix`, `perf`, `revert`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
-   `BREAKING CHANGE:` footer bump the major version. `docs` commits are listed in the notes, and dependency
+   `BREAKING CHANGE:` footer (any commit type, in the last paragraph(s) of the body) bump the major version. `docs` commits are listed in the notes, and dependency
    bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
    `build` commits) alone.
 1. Run the workflow again with `dry_run` disabled. It then:
@@ -52,11 +52,16 @@ when the TC or the reviewers change.
 
 - Before the push (including a failed build or a rejected push): nothing was published and no tag exists
   remotely, run the workflow again.
-- After the push but before the artifacts are published: run the
-  [Publish package](../.github/workflows/publish.yml) workflow with the `v<version>` tag, then create the
-  GitHub release (`gh release create v<version> --notes-file ...` or the web UI; the notes are in
-  `CHANGELOG.md`). Do not run the Release workflow again, the version is already released.
-- If only the GitHub release step failed: create the release from the tag by hand.
+- After the push, when the artifacts were not published (the publishing step failed or never started): create the
+  GitHub release for the `v<version>` tag by hand (web UI, or `gh release create v<version> --notes-file ...`, the
+  notes are in `CHANGELOG.md`). That alone starts the
+  [Publish package](../.github/workflows/publish.yml) workflow (`release: created`); do not also run it manually and
+  do not run the Release workflow again, the version is already tagged.
+- If Maven Central already accepted the deployment and only the GitHub release step failed: create the release
+  from the tag by hand as above. Publish package checks Maven Central first and skips itself when the version is
+  there (artifacts show up within about 30 minutes; a run started earlier tries to deploy and Central rejects the
+  duplicate, which is harmless). To re-publish a version that is not on Central yet, start Publish package manually
+  with the tag, without creating a release.
 
 ### Manual release (fallback)
 

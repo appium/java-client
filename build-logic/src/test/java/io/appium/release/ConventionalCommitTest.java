@@ -48,9 +48,27 @@ class ConventionalCommitTest {
     }
 
     @Test
-    void breakingFootersAreOnlyReadForCodeChangingTypes() {
+    void breakingFooterCountsForEveryType() {
+        ConventionalCommit c = ConventionalCommit.parse("build: require Java 17 (#1)",
+                "Raises the baseline.\n\nBREAKING CHANGE: drop Java 11 support").orElseThrow();
+        assertTrue(c.breaking());
+        assertEquals(java.util.List.of("drop Java 11 support"), c.breakingNotes());
+    }
+
+    @Test
+    void breakingFooterMayBeFollowedByOtherTrailers() {
+        ConventionalCommit c = ConventionalCommit.parse("fix: x (#1)",
+                "Text\n\nBREAKING CHANGE: A is removed\n\nCo-authored-by: Someone <a@b.c>").orElseThrow();
+        assertEquals(java.util.List.of("A is removed"), c.breakingNotes());
+    }
+
+    @Test
+    void breakingExamplesOutsideTheFooterAreIgnored() {
         assertFalse(ConventionalCommit.parse("docs: quote the convention (#1)",
-                "BREAKING CHANGE: example in the docs").orElseThrow().breaking());
+                "Use it like this:\n\nBREAKING CHANGE: example in the docs\n\nThat is all.").orElseThrow().breaking());
+        assertFalse(ConventionalCommit.parse("fix: x (#1)",
+                "BREAKING CHANGE: quoted at the start\nbut the text goes on and on\n\nMore description.")
+                .orElseThrow().breaking());
         assertEquals(java.util.List.of("next line"), ConventionalCommit.parse("fix: x (#1)",
                 "BREAKING CHANGE: next line\nmore").orElseThrow().breakingNotes());
     }

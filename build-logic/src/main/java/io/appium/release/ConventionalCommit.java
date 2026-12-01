@@ -19,7 +19,6 @@ package io.appium.release;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -29,8 +28,11 @@ final class ConventionalCommit {
     // The default message of git revert and of the GitHub revert button
     private static final Pattern GIT_REVERT = Pattern.compile("^Revert\\s+\"(.+)\"(?:\\s+\\(#(\\d+)\\))?$");
     private static final Pattern PR_SUFFIX = Pattern.compile("\\s*\\(#(\\d+)\\)\\s*$");
-    private static final Set<String> FOOTER_TYPES = Set.of("feat", "fix", "perf", "refactor");
-    private static final Pattern BREAKING_FOOTER = Pattern.compile("(?m)^BREAKING[ -]CHANGE:[ \\t]*([^\\r\\n]+)");
+    private static final Pattern PARAGRAPH_BREAK = Pattern.compile("(?:\\r?\\n[ \\t]*){2,}");
+    // A footer line: a token (BREAKING CHANGE or hyphenated word) followed by ": " or " #"
+    private static final Pattern FOOTER_LINE = Pattern.compile(
+            "^(?:BREAKING[ -]CHANGE|[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*)(?::[ \\t]|[ \\t]#)\\S.*$");
+    private static final Pattern BREAKING_LINE = Pattern.compile("^BREAKING[ -]CHANGE:[ \\t]*(\\S.*)$");
 
     private final String type;
     private final String scope;
@@ -68,18 +70,33 @@ final class ConventionalCommit {
             pr = Integer.valueOf(prMatcher.group(1));
             title = title.substring(0, prMatcher.start()).trim();
         }
-        List<String> notes = new ArrayList<>();
         String type = header.group(1).toLowerCase(java.util.Locale.ROOT);
-        // Squash merge bodies hold the PR description, so footers only count for code-changing types
-        if (FOOTER_TYPES.contains(type)) {
-            Matcher footer = BREAKING_FOOTER.matcher(body == null ? "" : body);
-            while (footer.find()) {
-                notes.add(footer.group(1).trim());
-            }
-        }
+        List<String> notes = breakingNotes(body);
         boolean breaking = header.group(3) != null || !notes.isEmpty();
         return Optional.of(new ConventionalCommit(
                 type, header.group(2), breaking, title, pr, notes));
+    }
+
+    /** Notes of the {@code BREAKING CHANGE:} footers; examples elsewhere in the body (PR description) are ignored. */
+    private static List<String> breakingNotes(String body) {
+        List<String> notes = new ArrayList<>();
+        if (body == null || body.isBlank()) {
+            return notes;
+        }
+        String[] paragraphs = PARAGRAPH_BREAK.split(body.strip());
+        int first = paragraphs.length;
+        while (first > 0 && FOOTER_LINE.matcher(paragraphs[first - 1].split("\\R", 2)[0]).matches()) {
+            first--;
+        }
+        for (int i = first; i < paragraphs.length; i++) {
+            for (String line : paragraphs[i].split("\\R")) {
+                Matcher m = BREAKING_LINE.matcher(line.strip());
+                if (m.matches()) {
+                    notes.add(m.group(1).trim());
+                }
+            }
+        }
+        return notes;
     }
 
     String type() {

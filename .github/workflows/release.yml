@@ -56,6 +56,9 @@ jobs:
         id: result
         run: |
           if [ -f build/release/version.txt ]; then
+            # Outside the workspace: `gradlew clean` deletes build/
+            cp build/release/notes.md "$RUNNER_TEMP/release-notes.md"
+            echo "notes=$RUNNER_TEMP/release-notes.md" >> "$GITHUB_OUTPUT"
             echo "version=$(cat build/release/version.txt)" >> "$GITHUB_OUTPUT"
             { echo "## Release v$(cat build/release/version.txt)"; cat build/release/notes.md; } >> "$GITHUB_STEP_SUMMARY"
           else
@@ -91,4 +94,4 @@ jobs:
         run: |
           gh release create "v${{ steps.result.outputs.version }}" \
             --title "v${{ steps.result.outputs.version }}" \
-            --notes-file build/release/notes.md --verify-tag
+            --notes-file "${{ steps.result.outputs.notes }}" --verify-tag
