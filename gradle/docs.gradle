@@ -57,3 +57,18 @@ tasks.register('docsDeploy', Exec) {
         commandLine uvRun(cmd)  // uv puts the environment's bin (zensical, mike) on the PATH
     }
 }
+
+// ./gradlew docsSetDefault [-PdocsDefault=latest] [-PdocsPush=false] [-PdocsBranch=docs-site]
+// Makes the site root redirect to a version or alias; needed once after the first deploy.
+tasks.register('docsSetDefault', Exec) {
+    group = 'documentation'
+    description = 'Redirects the site root to a docs version or alias (-PdocsDefault, default: latest) with mike.'
+    doFirst {
+        def cmd = ['mike', 'set-default', '--branch', docsBranch]
+        if (findProperty('docsPush') != 'false') {
+            cmd << '--push'
+        }
+        cmd << (findProperty('docsDefault') ?: 'latest').toString()
+        commandLine uvRun(cmd)
+    }
+}
