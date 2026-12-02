@@ -5,7 +5,7 @@ Its target auditory is project maintainers.
 
 ## Release Steps
 
-The release is one run of the [Release](../.github/workflows/release.yml) workflow
+The release is one run of the [Release](https://github.com/appium/java-client/blob/master/.github/workflows/release.yml) workflow
 (Actions > Release > Run workflow, branch `master`). Only Appium TC members and the java-client reviewers
 (see `CODEOWNERS`) can run it; for anyone else the job is skipped. The list is in the workflow file, update it
 when the TC or the reviewers change.
@@ -18,8 +18,8 @@ when the TC or the reviewers change.
    bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
    `build` commits) alone.
 1. Run the workflow again with `dry_run` disabled. It then:
-   1. updates `appiumClient.version` in [gradle.properties](../gradle.properties) and adds the notes to the
-      [Changelog](../CHANGELOG.md),
+   1. updates `appiumClient.version` in [gradle.properties](https://github.com/appium/java-client/blob/master/gradle.properties) and adds the notes to the
+      [Changelog](https://github.com/appium/java-client/blob/master/CHANGELOG.md),
    1. commits `chore: release <version>` and pushes it to `master` together with the `v<version>` tag,
    1. publishes the artifacts to Maven Central,
    1. creates the GitHub release with the same notes.
@@ -55,7 +55,7 @@ when the TC or the reviewers change.
 - After the push, when the artifacts were not published (the publishing step failed or never started): create the
   GitHub release for the `v<version>` tag by hand (web UI, or `gh release create v<version> --notes-file ...`, the
   notes are in `CHANGELOG.md`). That alone starts the
-  [Publish package](../.github/workflows/publish.yml) workflow (`release: published`, so saving a draft is not enough, publish it); do not also run it manually and
+  [Publish package](https://github.com/appium/java-client/blob/master/.github/workflows/publish.yml) workflow (`release: published`, so saving a draft is not enough, publish it); do not also run it manually and
   do not run the Release workflow again, the version is already tagged.
 - If Maven Central already accepted the deployment and only the GitHub release step failed: wait until both
   `https://repo1.maven.org/maven2/io/appium/java-client/<version>/java-client-<version>.pom` and
@@ -68,8 +68,8 @@ when the TC or the reviewers change.
 
 ### Manual release (fallback)
 
-1. Update the [Changelog](../CHANGELOG.md) for the given version based on previous commits.
-1. Bump the `appiumClient.version` number in [gradle.properties](../gradle.properties).
+1. Update the [Changelog](https://github.com/appium/java-client/blob/master/CHANGELOG.md) for the given version based on previous commits.
+1. Bump the `appiumClient.version` number in [gradle.properties](https://github.com/appium/java-client/blob/master/gradle.properties).
 1. Create a pull request to approve the changelog and version bump and merge it.
 1. Create and push the `v<major>.<minor>.<patch>` tag.
 1. Create a [Release](https://github.com/appium/java-client/releases/new) in GitHub with the changelog in the

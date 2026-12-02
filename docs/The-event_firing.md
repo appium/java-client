@@ -153,7 +153,7 @@ This proxy is not tied to WebDriver descendants and could be used to any classes
 **public** constructors. It also allows to intercept exceptions thrown by **public** class methods and/or
 change/replace the original methods behavior. It is important to know that callbacks are **not** invoked 
 for methods derived from the standard `Object` class, like `toString` or `equals`. 
-Check [unit tests](../src/test/java/io/appium/java_client/proxy/ProxyHelpersTest.java) for more examples.
+Check [unit tests](https://github.com/appium/java-client/blob/master/src/test/java/io/appium/java_client/proxy/ProxyHelpersTest.java) for more examples.
 
 #### ElementAwareWebDriverListener
 

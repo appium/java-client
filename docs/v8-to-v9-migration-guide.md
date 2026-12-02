@@ -11,29 +11,29 @@ with Java compilers below this version.
 ## The minimum supported Selenium version is set to 4.14.1
 
 - Selenium versions below 4.14.1 won't work with Appium java client 9+.
-Check the [Compatibility Matrix](../README.md#compatibility-matrix) for more
+Check the [Compatibility Matrix](https://github.com/appium/java-client#compatibility-matrix) for more
 details about versions compatibility.
 
 ## Removed previously deprecated items
 
 - `MobileBy` class has been removed. Use 
-[AppiumBy](../src/main/java/io/appium/java_client/AppiumBy.java) instead
+[AppiumBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/AppiumBy.java) instead
 - `launchApp`, `resetApp` and `closeApp` methods along with their
 `SupportsLegacyAppManagement` container. 
 Use [the corresponding extension methods](https://github.com/appium/appium/issues/15807) instead.
 - `WindowsBy` class and related location strategies.
 - `ByAll` class has been removed in favour of the same class from Selenium lib.
 - `AndroidMobileCapabilityType` interface. Use 
-[UIAutomator2 driver options](../src/main/java/io/appium/java_client/android/options/UiAutomator2Options.java) 
-or [Espresso driver options](../src/main/java/io/appium/java_client/android/options/EspressoOptions.java) instead.
+[UIAutomator2 driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/options/UiAutomator2Options.java) 
+or [Espresso driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/options/EspressoOptions.java) instead.
 - `IOSMobileCapabilityType` interface. Use 
-[XCUITest driver options](../src/main/java/io/appium/java_client/ios/options/XCUITestOptions.java) instead.
+[XCUITest driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/ios/options/XCUITestOptions.java) instead.
 - `MobileCapabilityType` interface. Use 
-[driver options](../src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
+[driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
 - `MobileOptions` class. Use
-[driver options](../src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
+[driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
 - `YouiEngineCapabilityType` interface. Use
-[driver options](../src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
+[driver options](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/remote/options/BaseOptions.java) instead.
 - Several misspelled methods. Use properly spelled alternatives instead.
 - `startActivity` method from AndroidDriver. Use 
 [mobile: startActivity](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/#mobile-startactivity) 

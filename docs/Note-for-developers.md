@@ -40,3 +40,16 @@ It is needed to go to the directory where `java_client` is located. You can do i
 `gradle check`. If everything is ok then all checks should be passed. Otherwise you can open reports at `JAVA_CLIENT_DIRECTORY/build/reports`
 
 **The adding of new tests is required when new feature is added or some bug is fixed.**
+
+# Documentation
+
+The documentation site is built with [Zensical](https://zensical.org) from the `docs` folder and the `mkdocs.yml`
+config (Zensical reads the MkDocs format). Versions are published with the Zensical-compatible `mike` fork. Only
+[uv](https://docs.astral.sh/uv/) and git are required; uv installs the tools pinned in `docs/requirements.txt` into its
+cache (and fetches Python if needed), so there is no virtual environment to manage.
+
+- `./gradlew docsServe` serves the site with live reload at <http://127.0.0.1:8000>.
+- `./gradlew docsCheck` builds the site in strict mode; broken links, anchors and pages missing from the `nav` fail it.
+  Pull requests that touch the docs run this check.
+- Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/path/to/uv` if `uv` is not on the PATH.
+- Link to sources and other repository files with absolute `https://github.com/appium/java-client/blob/master/...` URLs.

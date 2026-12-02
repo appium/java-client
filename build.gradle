@@ -112,6 +112,7 @@ tasks.withType(JacocoReport).configureEach {
 jacocoTestReport.dependsOn test
 
 apply plugin: 'checkstyle'
+apply from: 'gradle/docs.gradle'
 
 checkstyle {
     toolVersion = '10.23.1'
