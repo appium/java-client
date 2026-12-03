@@ -260,6 +260,7 @@ public class OptionsBuildingTest {
         var mergedSafari = macSafari.merge(new ImmutableCapabilities("browserVersion", "17"));
         assertEquals(Platform.MAC, mergedSafari.getPlatformName());
         assertEquals(Platform.MAC, new SafariOptions(Map.of("platformName", "Mac")).getPlatformName());
+        assertEquals(Platform.IOS, new SafariOptions(Map.of("platformName", "")).getPlatformName());
         assertEquals(Platform.IOS, new SafariOptions(Map.of("platformName", "  ")).getPlatformName());
 
         var tvOpts = new XCUITestOptions().setPlatformName(MobilePlatform.TVOS);
@@ -268,6 +269,8 @@ public class OptionsBuildingTest {
         assertEquals(MobilePlatform.TVOS, mergedTv.getCapability("platformName"));
         var copiedTv = new XCUITestOptions(Map.of("platformName", MobilePlatform.TVOS));
         assertEquals(MobilePlatform.TVOS, copiedTv.getCapability("platformName"));
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "")).getPlatformName());
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", Platform.ANY)).getPlatformName());
         assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "  ")).getPlatformName());
         assertEquals(Platform.IOS, new XCUITestOptions(Map.of("appium:udid", "tv-1")).getPlatformName());
     }

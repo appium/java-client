@@ -16,6 +16,7 @@
 
 package io.appium.java_client.ios.options;
 
+import io.appium.java_client.internal.CapabilityHelpers;
 import io.appium.java_client.ios.options.app.SupportsAppInstallStrategyOption;
 import io.appium.java_client.ios.options.app.SupportsAppPushTimeoutOption;
 import io.appium.java_client.ios.options.app.SupportsAppTimeZoneOption;
@@ -117,7 +118,6 @@ import io.appium.java_client.ios.options.webview.SupportsWebviewAtomWaitTimeoutO
 import io.appium.java_client.ios.options.webview.SupportsWebviewConnectRetriesOption;
 import io.appium.java_client.ios.options.webview.SupportsWebviewConnectTimeoutOption;
 import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.CapabilityType;
 import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
@@ -292,8 +292,7 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     }
 
     private void setCommonOptions() {
-        Object platformName = getCapability(CapabilityType.PLATFORM_NAME);
-        if (platformName == null || String.valueOf(platformName).isBlank()) {
+        if (!CapabilityHelpers.hasPlatformName(this)) {
             setPlatformName(MobilePlatform.IOS);
         }
         setAutomationName(AutomationName.IOS_XCUI_TEST);

@@ -18,6 +18,7 @@ package io.appium.java_client.internal;
 
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.Platform;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -25,6 +26,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+
+import static io.appium.java_client.remote.CapabilityType.PLATFORM_NAME;
 
 /**
  * Helpers for reading and converting capability values.
@@ -66,6 +69,21 @@ public class CapabilityHelpers {
             }
         }
         return null;
+    }
+
+    /**
+     * Checks whether the given capabilities contain a non-empty {@code platformName}.
+     * Treats {@code null}, blank strings, and {@link Platform#ANY} (produced by
+     * Selenium for empty-string values) as unset.
+     *
+     * @param caps the capabilities to inspect
+     * @return {@code true} if an explicit platform name is present
+     */
+    public static boolean hasPlatformName(Capabilities caps) {
+        Object platformName = caps.getCapability(PLATFORM_NAME);
+        return platformName != null
+                && platformName != Platform.ANY
+                && !String.valueOf(platformName).isBlank();
     }
 
     /**
