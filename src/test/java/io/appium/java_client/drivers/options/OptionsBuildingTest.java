@@ -37,16 +37,20 @@ import io.appium.java_client.windows.options.PowerShellData;
 import io.appium.java_client.windows.options.WindowsOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Platform;
+import org.openqa.selenium.Proxy;
 
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
+import static io.appium.java_client.remote.options.SupportsProxyOption.PROXY_OPTION;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("ConstantConditions")
@@ -249,5 +253,40 @@ public class OptionsBuildingTest {
         assertEquals("/wonderful/log/path", options.getLogPath().orElse(null));
         assertFalse(options.isUseSystemExecutable().isPresent());
         assertTrue(options.isVerbose().orElse(null));
+    }
+
+    @Test
+    public void canRoundTripProxyOptions() {
+        assertTrue(new SafariOptions().getProxy().isEmpty());
+
+        Proxy httpProxy = new Proxy()
+                .setHttpProxy("127.0.0.1:8080")
+                .setSslProxy("127.0.0.1:8443")
+                .setNoProxy("localhost, 127.0.0.1");
+        assertEquals(Optional.of(httpProxy), new SafariOptions().setProxy(httpProxy).getProxy());
+
+        Proxy socksProxy = new Proxy().setSocksProxy("127.0.0.1:1080").setSocksVersion(5);
+        assertEquals(Optional.of(socksProxy), new GeckoOptions().setProxy(socksProxy).getProxy());
+
+        Proxy pacProxy = new Proxy().setProxyAutoconfigUrl("http://example.com/proxy.pac");
+        assertEquals(Optional.of(pacProxy), new SafariOptions().setProxy(pacProxy).getProxy());
+    }
+
+    @Test
+    public void canReadDirectProxyAndJsonStringCapabilities() {
+        Proxy direct = new Proxy().setHttpProxy("127.0.0.1:8080");
+        SafariOptions options = new SafariOptions();
+        options.setCapability(PROXY_OPTION, direct);
+        assertSame(direct, options.getProxy().orElseThrow());
+
+        options.setCapability(
+                PROXY_OPTION,
+                "{\"proxyType\":\"manual\",\"socksProxy\":\"127.0.0.1:1080\",\"socksVersion\":5}"
+        );
+        Proxy expected = new Proxy().setSocksProxy("127.0.0.1:1080").setSocksVersion(5);
+        assertEquals(Optional.of(expected), options.getProxy());
+
+        options.setCapability(PROXY_OPTION, "null");
+        assertTrue(options.getProxy().isEmpty());
     }
 }

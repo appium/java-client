@@ -50,10 +50,18 @@ public interface SupportsProxyOption<T extends BaseOptions<T>> extends
      *
      * @return Proxy config.
      */
+    @SuppressWarnings("unchecked")
     default Optional<Proxy> getProxy() {
         return Optional.ofNullable(getCapability(PROXY_OPTION))
-                .map(String::valueOf)
-                .map(v -> new Gson().fromJson(v, Map.class))
-                .map(Proxy::new);
+                .map(v -> {
+                    if (v instanceof Proxy) {
+                        return (Proxy) v;
+                    }
+                    if (v instanceof Map<?, ?>) {
+                        return new Proxy((Map<String, ?>) v);
+                    }
+                    Map<String, ?> map = new Gson().fromJson(String.valueOf(v), Map.class);
+                    return map == null ? null : new Proxy(map);
+                });
     }
 }
