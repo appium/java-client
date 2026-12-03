@@ -50,7 +50,7 @@ import static io.appium.java_client.remote.options.SupportsProxyOption.PROXY_OPT
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("ConstantConditions")
@@ -277,7 +277,11 @@ public class OptionsBuildingTest {
         Proxy direct = new Proxy().setHttpProxy("127.0.0.1:8080");
         SafariOptions options = new SafariOptions();
         options.setCapability(PROXY_OPTION, direct);
-        assertSame(direct, options.getProxy().orElseThrow());
+        Proxy read = options.getProxy().orElseThrow();
+        assertEquals(direct, read);
+        assertNotSame(direct, read);
+        read.setHttpProxy("127.0.0.1:9999");
+        assertEquals("127.0.0.1:8080", options.getProxy().orElseThrow().getHttpProxy());
 
         options.setCapability(
                 PROXY_OPTION,

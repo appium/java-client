@@ -55,7 +55,7 @@ public interface SupportsProxyOption<T extends BaseOptions<T>> extends
         return Optional.ofNullable(getCapability(PROXY_OPTION))
                 .map(v -> {
                     if (v instanceof Proxy) {
-                        return (Proxy) v;
+                        return new Proxy(((Proxy) v).toJson());
                     }
                     if (v instanceof Map<?, ?>) {
                         return new Proxy((Map<String, ?>) v);
