@@ -65,12 +65,22 @@ class ConventionalCommitTest {
     @Test
     void breakingExamplesOutsideTheFooterAreIgnored() {
         assertFalse(ConventionalCommit.parse("docs: quote the convention (#1)",
-                "Use it like this:\n\nBREAKING CHANGE: example in the docs\n\nThat is all.").orElseThrow().breaking());
-        assertFalse(ConventionalCommit.parse("fix: x (#1)",
-                "BREAKING CHANGE: quoted at the start\nbut the text goes on and on\n\nMore description.")
+                "BREAKING CHANGE: example in the docs\n\nThat is all.\n\nSigned-off-by: A <a@b.c>\n\nMore text.")
                 .orElseThrow().breaking());
         assertEquals(java.util.List.of("next line"), ConventionalCommit.parse("fix: x (#1)",
                 "BREAKING CHANGE: next line\nmore").orElseThrow().breakingNotes());
+    }
+
+    @Test
+    void breakingFooterMayHaveContinuationParagraphs() {
+        ConventionalCommit c = ConventionalCommit.parse("fix: x (#1)",
+                "BREAKING CHANGE: remove the legacy driver\n\nUse NewDriver instead.").orElseThrow();
+        assertTrue(c.breaking());
+        assertEquals(java.util.List.of("remove the legacy driver"), c.breakingNotes());
+        ConventionalCommit withTrailer = ConventionalCommit.parse("fix: x (#1)",
+                "Text\n\nBREAKING CHANGE: remove it\n\nMigrate like this.\n\nCo-authored-by: A <a@b.c>")
+                .orElseThrow();
+        assertEquals(java.util.List.of("remove it"), withTrailer.breakingNotes());
     }
 
     @Test

@@ -77,7 +77,11 @@ final class ConventionalCommit {
                 type, header.group(2), breaking, title, pr, notes));
     }
 
-    /** Notes of the {@code BREAKING CHANGE:} footers; examples elsewhere in the body (PR description) are ignored. */
+    /**
+     * Notes of the {@code BREAKING CHANGE:} footers. The footer block is the trailing run of trailer paragraphs;
+     * paragraphs after a {@code BREAKING CHANGE:} trailer belong to its value. Anything before the block
+     * is ignored.
+     */
     private static List<String> breakingNotes(String body) {
         List<String> notes = new ArrayList<>();
         if (body == null || body.isBlank()) {
@@ -85,11 +89,24 @@ final class ConventionalCommit {
         }
         String[] paragraphs = PARAGRAPH_BREAK.split(body.strip());
         int first = paragraphs.length;
-        while (first > 0 && FOOTER_LINE.matcher(paragraphs[first - 1].split("\\R", 2)[0]).matches()) {
-            first--;
+        int i = paragraphs.length - 1;
+        while (i >= 0) {
+            if (isTrailer(paragraphs[i])) {
+                first = i--;
+                continue;
+            }
+            int start = i;
+            while (start >= 0 && !isTrailer(paragraphs[start])) {
+                start--;
+            }
+            if (start < 0 || !isBreakingTrailer(paragraphs[start])) {
+                break;
+            }
+            first = start;
+            i = start - 1;
         }
-        for (int i = first; i < paragraphs.length; i++) {
-            for (String line : paragraphs[i].split("\\R")) {
+        for (int p = first; p < paragraphs.length; p++) {
+            for (String line : paragraphs[p].split("\\R")) {
                 Matcher m = BREAKING_LINE.matcher(line.strip());
                 if (m.matches()) {
                     notes.add(m.group(1).trim());
@@ -97,6 +114,14 @@ final class ConventionalCommit {
             }
         }
         return notes;
+    }
+
+    private static boolean isTrailer(String paragraph) {
+        return FOOTER_LINE.matcher(paragraph.split("\\R", 2)[0]).matches();
+    }
+
+    private static boolean isBreakingTrailer(String paragraph) {
+        return BREAKING_LINE.matcher(paragraph.split("\\R", 2)[0].strip()).matches();
     }
 
     String type() {

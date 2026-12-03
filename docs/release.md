@@ -14,7 +14,7 @@ when the TC or the reviewers change.
    notes in the job summary and changes nothing. The version is calculated from the
    [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
    `feat` bumps the minor version, `fix`, `perf`, `revert`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
-   `BREAKING CHANGE:` footer (any commit type, in the last paragraph(s) of the body) bump the major version. `docs` commits are listed in the notes, and dependency
+   `BREAKING CHANGE:` footer (any commit type, in the last paragraph(s) of the body, the value may continue in the following paragraphs) bump the major version. `docs` commits are listed in the notes, and dependency
    bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
    `build` commits) alone.
 1. Run the workflow again with `dry_run` disabled. It then:
@@ -55,13 +55,16 @@ when the TC or the reviewers change.
 - After the push, when the artifacts were not published (the publishing step failed or never started): create the
   GitHub release for the `v<version>` tag by hand (web UI, or `gh release create v<version> --notes-file ...`, the
   notes are in `CHANGELOG.md`). That alone starts the
-  [Publish package](../.github/workflows/publish.yml) workflow (`release: created`); do not also run it manually and
+  [Publish package](../.github/workflows/publish.yml) workflow (`release: published`, so saving a draft is not enough, publish it); do not also run it manually and
   do not run the Release workflow again, the version is already tagged.
-- If Maven Central already accepted the deployment and only the GitHub release step failed: create the release
-  from the tag by hand as above. Publish package checks Maven Central first and skips itself when the version is
-  there (artifacts show up within about 30 minutes; a run started earlier tries to deploy and Central rejects the
-  duplicate, which is harmless). To re-publish a version that is not on Central yet, start Publish package manually
-  with the tag, without creating a release.
+- If Maven Central already accepted the deployment and only the GitHub release step failed: wait until both
+  `https://repo1.maven.org/maven2/io/appium/java-client/<version>/java-client-<version>.pom` and
+  `https://repo1.maven.org/maven2/io/appium/java-client-selenium-bridge/<version>/java-client-selenium-bridge-<version>.pom`
+  open (up to about 30 minutes), then create the release from the tag by hand as above. Publish package checks
+  Maven Central first and skips itself when the version is there. It fails, instead of deploying, if Central
+  cannot be queried; run it again then. If you create the release before the POMs appear, the run tries to deploy
+  the version again. To re-publish a version that is not on Central yet, start Publish package manually with the
+  tag, without creating a release.
 
 ### Manual release (fallback)
 

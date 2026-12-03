@@ -1,7 +1,7 @@
 name: Publish package to the Maven Central Repository
 on:
   release:
-    types: [created]
+    types: [published]
   workflow_dispatch:
     branches: [master]
     inputs:
@@ -23,8 +23,20 @@ jobs:
         run: |
           version="${TAG#v}"
           base="https://repo1.maven.org/maven2/io/appium"
-          if curl -fsI "$base/java-client/$version/java-client-$version.pom" > /dev/null \
-            && curl -fsI "$base/java-client-selenium-bridge/$version/java-client-selenium-bridge-$version.pom" > /dev/null; then
+          # Prints the HTTP status; transient errors (timeouts, 429, 5xx) are retried
+          status() {
+            curl -sI -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 10 --retry-all-errors "$1" || true
+          }
+          core=$(status "$base/java-client/$version/java-client-$version.pom")
+          bridge=$(status "$base/java-client-selenium-bridge/$version/java-client-selenium-bridge-$version.pom")
+          for code in "$core" "$bridge"; do
+            if [ "$code" != "200" ] && [ "$code" != "404" ]; then
+              # Deploying on an unknown state could upload an already published version again
+              echo "::error::Cannot tell whether $version is on Maven Central (HTTP $core / $bridge), run the workflow again"
+              exit 1
+            fi
+          done
+          if [ "$core" = "200" ] && [ "$bridge" = "200" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
             echo "$version is already on Maven Central, nothing to publish" >> "$GITHUB_STEP_SUMMARY"
           fi
