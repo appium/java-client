@@ -30,12 +30,14 @@ import io.appium.java_client.ios.options.simulator.Permissions;
 import io.appium.java_client.mac.options.AppleScriptData;
 import io.appium.java_client.mac.options.Mac2Options;
 import io.appium.java_client.remote.AutomationName;
+import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.safari.options.SafariOptions;
 import io.appium.java_client.safari.options.WebrtcData;
 import io.appium.java_client.wincore.options.WincoreOptions;
 import io.appium.java_client.windows.options.PowerShellData;
 import io.appium.java_client.windows.options.WindowsOptions;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.Platform;
 
 import java.net.MalformedURLException;
@@ -249,5 +251,24 @@ public class OptionsBuildingTest {
         assertEquals("/wonderful/log/path", options.getLogPath().orElse(null));
         assertFalse(options.isUseSystemExecutable().isPresent());
         assertTrue(options.isVerbose().orElse(null));
+    }
+
+    @Test
+    public void preservesCustomPlatformNameOnCopyCloneAndMerge() {
+        var macSafari = new SafariOptions().setPlatformName(Platform.MAC.toString());
+        assertEquals(macSafari, macSafari.clone());
+        var mergedSafari = macSafari.merge(new ImmutableCapabilities("browserVersion", "17"));
+        assertEquals(Platform.MAC, mergedSafari.getPlatformName());
+        assertEquals(Platform.MAC, new SafariOptions(Map.of("platformName", "Mac")).getPlatformName());
+        assertEquals(Platform.IOS, new SafariOptions(Map.of("platformName", "  ")).getPlatformName());
+
+        var tvOpts = new XCUITestOptions().setPlatformName(MobilePlatform.TVOS);
+        assertEquals(tvOpts, tvOpts.clone());
+        var mergedTv = tvOpts.merge(new ImmutableCapabilities("appium:udid", "tv-1"));
+        assertEquals(MobilePlatform.TVOS, mergedTv.getCapability("platformName"));
+        var copiedTv = new XCUITestOptions(Map.of("platformName", MobilePlatform.TVOS));
+        assertEquals(MobilePlatform.TVOS, copiedTv.getCapability("platformName"));
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "  ")).getPlatformName());
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("appium:udid", "tv-1")).getPlatformName());
     }
 }

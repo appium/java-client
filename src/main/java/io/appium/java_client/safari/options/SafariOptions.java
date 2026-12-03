@@ -17,6 +17,7 @@
 package io.appium.java_client.safari.options;
 
 import io.appium.java_client.remote.AutomationName;
+import io.appium.java_client.remote.CapabilityType;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAcceptInsecureCertsOption;
 import io.appium.java_client.remote.options.SupportsBrowserNameOption;
@@ -79,7 +80,10 @@ public class SafariOptions extends BaseOptions<SafariOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(Platform.IOS.toString());
+        Object platformName = getCapability(CapabilityType.PLATFORM_NAME);
+        if (platformName == null || String.valueOf(platformName).isBlank()) {
+            setPlatformName(Platform.IOS.toString());
+        }
         setAutomationName(AutomationName.SAFARI);
     }
 }

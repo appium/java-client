@@ -117,6 +117,7 @@ import io.appium.java_client.ios.options.webview.SupportsWebviewAtomWaitTimeoutO
 import io.appium.java_client.ios.options.webview.SupportsWebviewConnectRetriesOption;
 import io.appium.java_client.ios.options.webview.SupportsWebviewConnectTimeoutOption;
 import io.appium.java_client.remote.AutomationName;
+import io.appium.java_client.remote.CapabilityType;
 import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
@@ -291,7 +292,10 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.IOS);
+        Object platformName = getCapability(CapabilityType.PLATFORM_NAME);
+        if (platformName == null || String.valueOf(platformName).isBlank()) {
+            setPlatformName(MobilePlatform.IOS);
+        }
         setAutomationName(AutomationName.IOS_XCUI_TEST);
     }
 }

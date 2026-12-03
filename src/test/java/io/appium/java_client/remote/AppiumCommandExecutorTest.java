@@ -11,6 +11,7 @@ import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.Message;
 import io.appium.java_client.http.WebSocket;
+import io.appium.java_client.internal.json.WireJson;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -18,6 +19,8 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.SessionNotCreatedException;
 
 import java.io.File;
@@ -30,6 +33,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,6 +56,7 @@ class AppiumCommandExecutorTest {
         private final AtomicBoolean closed = new AtomicBoolean(false);
         private final String sessionCapabilitiesJson;
         private final List<String> socketUris = new ArrayList<>();
+        private final List<String> sessionRequestBodies = new ArrayList<>();
 
         RecordingHttpClient(ClientConfig config, String sessionCapabilitiesJson) {
             this.config = config;
@@ -60,6 +65,9 @@ class AppiumCommandExecutorTest {
 
         @Override
         public HttpResponse execute(HttpRequest request) {
+            if ("/session".equals(request.getUri())) {
+                sessionRequestBodies.add(Contents.string(request));
+            }
             String body = "/session".equals(request.getUri())
                     ? "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":" + sessionCapabilitiesJson + "}}"
                     : "{\"value\":null}";
@@ -600,6 +608,38 @@ class AppiumCommandExecutorTest {
                     ),
                     clients.get(1).socketUris
             );
+        } finally {
+            driver.quit();
+        }
+    }
+
+    @Test
+    void iosDriverPreservesCustomPlatformName() throws MalformedURLException {
+        var tvOpts = new XCUITestOptions().setPlatformName(MobilePlatform.TVOS);
+        assertEquals(MobilePlatform.TVOS, sentPlatformName(tvOpts));
+        var tvCaps = new ImmutableCapabilities("platformName", MobilePlatform.TVOS);
+        assertEquals(MobilePlatform.TVOS, sentPlatformName(tvCaps));
+        var blankCaps = new ImmutableCapabilities("platformName", "  ");
+        assertEquals("IOS", sentPlatformName(blankCaps));
+        var missingCaps = new ImmutableCapabilities("appium:automationName", AutomationName.IOS_XCUI_TEST);
+        assertEquals("IOS", sentPlatformName(missingCaps));
+    }
+
+    @SuppressWarnings("unchecked")
+    private String sentPlatformName(Capabilities caps) throws MalformedURLException {
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            var client = new RecordingHttpClient(cfg, "{\"platformName\":\"tvOS\"}");
+            clients.add(client);
+            return client;
+        };
+        var cfg = AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL));
+        var executor = new AppiumCommandExecutor(MobileCommand.commandRepository, null, factory, cfg);
+        IOSDriver driver = new IOSDriver(executor, caps);
+        try {
+            var payload = (Map<String, Object>) WireJson.fromJson(clients.get(0).sessionRequestBodies.get(0));
+            var sentCaps = (Map<String, Object>) payload.get("capabilities");
+            return (String) ((List<Map<String, Object>>) sentCaps.get("firstMatch")).get(0).get("platformName");
         } finally {
             driver.quit();
         }
