@@ -14,28 +14,27 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.imagecomparison;
+package io.appium.java_client.plugins.images.comparison;
 
 /**
- * Feature detectors available for the features matching.
+ * Image comparison modes supported by the server.
  */
-public enum FeatureDetector {
-    /** The AKAZE detector. */
-    AKAZE,
-    /** The AGAST detector. */
-    AGAST,
-    /** The BRISK detector. */
-    BRISK,
-    /** The FAST detector. */
-    FAST,
-    /** The GFTT detector. */
-    GFTT,
-    /** The KAZE detector. */
-    KAZE,
-    /** The MSER detector. */
-    MSER,
-    /** The SIFT detector. */
-    SIFT,
-    /** The ORB detector. */
-    ORB
+public enum ComparisonMode {
+    /** Matches features of the images. */
+    MATCH_FEATURES("matchFeatures"),
+    /** Calculates the similarity score of the images. */
+    GET_SIMILARITY("getSimilarity"),
+    /** Finds the occurrence of a partial image in the full one. */
+    MATCH_TEMPLATE("matchTemplate");
+
+    private final String name;
+
+    ComparisonMode(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

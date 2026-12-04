@@ -233,23 +233,6 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
-     * This locator strategy is available only if OpenCV libraries and
-     * Node.js bindings are installed on the server machine.
-     *
-     * @param b64Template base64-encoded template image string. Supported image formats are the same
-     *                    as for OpenCV library.
-     * @return an instance of {@link ByImage}
-     * @see <a href="https://github.com/appium/appium/blob/master/docs/en/writing-running-appium/image-comparison.md">
-     *     The documentation on Image Comparison Features</a>
-     * @see <a href="https://github.com/appium/appium-base-driver/blob/master/lib/basedriver/device-settings.js">
-     *     The settings available for lookup fine-tuning</a>
-     * @since Appium 1.8.2
-     */
-    public static By image(final String b64Template) {
-        return new ByImage(b64Template);
-    }
-
-    /**
      * This locator strategy is available in XCUITest Driver mode.
      *
      * @param iOSClassChainString is a valid class chain locator string.
@@ -548,20 +531,6 @@ public abstract class AppiumBy extends By implements Remotable {
          */
         protected ByCustom(String selector) {
             super("-custom", selector, "custom");
-        }
-    }
-
-    /**
-     * Locates elements by an image template.
-     */
-    public static class ByImage extends AppiumBy implements Serializable {
-        /**
-         * Creates a new instance for the given template.
-         *
-         * @param b64Template the base64-encoded template image
-         */
-        protected ByImage(String b64Template) {
-            super("-image", b64Template, "image");
         }
     }
 

@@ -16,14 +16,15 @@
 
 package io.appium.java_client.ios;
 
-import io.appium.java_client.imagecomparison.FeatureDetector;
-import io.appium.java_client.imagecomparison.FeaturesMatchingOptions;
-import io.appium.java_client.imagecomparison.FeaturesMatchingResult;
-import io.appium.java_client.imagecomparison.MatchingFunction;
-import io.appium.java_client.imagecomparison.OccurrenceMatchingOptions;
-import io.appium.java_client.imagecomparison.OccurrenceMatchingResult;
-import io.appium.java_client.imagecomparison.SimilarityMatchingOptions;
-import io.appium.java_client.imagecomparison.SimilarityMatchingResult;
+import io.appium.java_client.plugins.images.ImagesPlugin;
+import io.appium.java_client.plugins.images.comparison.FeatureDetector;
+import io.appium.java_client.plugins.images.comparison.FeaturesMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.FeaturesMatchingResult;
+import io.appium.java_client.plugins.images.comparison.MatchingFunction;
+import io.appium.java_client.plugins.images.comparison.OccurrenceMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.OccurrenceMatchingResult;
+import io.appium.java_client.plugins.images.comparison.SimilarityMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.SimilarityMatchingResult;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.OutputType;
 
@@ -40,7 +41,7 @@ public class ImagesComparisonTest extends AppIOSTest {
     @Test
     public void verifyFeaturesMatching() {
         byte[] screenshot = Base64.getEncoder().encode(driver.getScreenshotAs(OutputType.BYTES));
-        FeaturesMatchingResult result = driver
+        FeaturesMatchingResult result = new ImagesPlugin<>(driver)
                 .matchImagesFeatures(screenshot, screenshot, new FeaturesMatchingOptions()
                         .withDetectorName(FeatureDetector.ORB)
                         .withGoodMatchesFactor(40)
@@ -58,7 +59,7 @@ public class ImagesComparisonTest extends AppIOSTest {
     @Test
     public void verifyOccurrencesSearch() {
         byte[] screenshot = Base64.getEncoder().encode(driver.getScreenshotAs(OutputType.BYTES));
-        OccurrenceMatchingResult result = driver
+        OccurrenceMatchingResult result = new ImagesPlugin<>(driver)
                 .findImageOccurrence(screenshot, screenshot, new OccurrenceMatchingOptions()
                         .withEnabledVisualization());
         assertThat(result.getVisualization().length, is(greaterThan(0)));
@@ -68,7 +69,7 @@ public class ImagesComparisonTest extends AppIOSTest {
     @Test
     public void verifySimilarityCalculation() {
         byte[] screenshot = Base64.getEncoder().encode(driver.getScreenshotAs(OutputType.BYTES));
-        SimilarityMatchingResult result = driver
+        SimilarityMatchingResult result = new ImagesPlugin<>(driver)
                 .getImagesSimilarity(screenshot, screenshot, new SimilarityMatchingOptions()
                         .withEnabledVisualization());
         assertThat(result.getVisualization().length, is(greaterThan(0)));

@@ -89,14 +89,6 @@
     "headers": {},
     "body": null
   },
-  "compareImages": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/compare_images",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "deleteAllCookies": {
     "method": "DELETE",
     "uri": "/session/test-session/cookie",

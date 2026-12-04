@@ -29,6 +29,8 @@ public enum ImagesSetting implements Setting {
     IMAGE_ELEMENT_TAP_STRATEGY("imageElementTapStrategy"),
     /** The minimum similarity score of an image match. */
     IMAGE_MATCH_THRESHOLD("imageMatchThreshold"),
+    /** The OpenCV template matching method, e.g. TM_CCOEFF_NORMED (the default). */
+    IMAGE_MATCH_METHOD("imageMatchMethod"),
     /** Whether to fix the dimensions of the screenshot used for the image lookup. */
     FIX_IMAGE_FIND_SCREENSHOT_DIMENSIONS("fixImageFindScreenshotDims"),
     /** Whether to fix the size of the image template used for the image lookup. */

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.imagecomparison;
+package io.appium.java_client.plugins.images.comparison;
 
 import org.openqa.selenium.Point;
 import org.openqa.selenium.Rectangle;
