@@ -19,6 +19,7 @@ package io.appium.java_client.plugins.storage;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import io.appium.java_client.AppiumClientConfig;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpHeader;
@@ -88,9 +89,30 @@ public class StorageClient {
      * @param clientConfig the client config, which base URL is the address of the Appium server
      */
     public StorageClient(AppiumClientConfig clientConfig) {
-        this.httpClient = HttpClient.Factory.createDefault().createClient(clientConfig);
+        this(clientConfig, HttpClient.Factory.createDefault());
+    }
+
+    /**
+     * Creates a client of the storage plugin.
+     *
+     * @param clientConfig the client config, which base URL is the address of the Appium server
+     * @param httpClientFactory the factory that creates the HTTP client
+     */
+    public StorageClient(AppiumClientConfig clientConfig, HttpClient.Factory httpClientFactory) {
+        this.httpClient = httpClientFactory.createClient(clientConfig);
         this.baseUrl = clientConfig.baseUrl();
         this.routeRoots = buildRouteRoots(baseUrl);
+    }
+
+    /**
+     * Creates a client of the storage plugin that talks to the server of the given driver in the same way:
+     * the same address, HTTP client config (e.g. authentication headers or proxy) and HTTP client factory.
+     * The plugin does not need the session, so the client stays usable after the driver is quit.
+     *
+     * @param driver the driver; with direct connect enabled the direct connect address is used
+     */
+    public StorageClient(AppiumDriver driver) {
+        this(driver.getAppiumClientConfig(), driver.getHttpClientFactory());
     }
 
     /**
