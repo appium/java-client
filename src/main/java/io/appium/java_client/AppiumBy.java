@@ -204,19 +204,19 @@ public abstract class AppiumBy extends By implements Remotable {
      * @param value the locator value; must not be empty
      * @return an instance of {@link ByStrategy}
      */
-    public static By by(final String strategy, final String value) {
-        return by(strategy, value, strategy);
+    public static By of(final String strategy, final String value) {
+        return of(strategy, value, strategy);
     }
 
     /**
-     * Same as {@link #by(String, String)}, but with a custom name used in the string representation of the locator.
+     * Same as {@link #of(String, String)}, but with a custom name used in the string representation of the locator.
      *
      * @param strategy the name of the locator strategy as the server knows it, e.g. {@code -image}
      * @param value the locator value; must not be empty
      * @param locatorName the name of the factory method, used in the string representation
      * @return an instance of {@link ByStrategy}
      */
-    public static By by(final String strategy, final String value, final String locatorName) {
+    public static By of(final String strategy, final String value, final String locatorName) {
         return new ByStrategy(strategy, value, locatorName);
     }
 
@@ -517,7 +517,7 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
-     * Locates elements by a strategy given by its server-side name, see {@link AppiumBy#by(String, String)}.
+     * Locates elements by a strategy given by its server-side name, see {@link AppiumBy#of(String, String)}.
      */
     public static class ByStrategy extends AppiumBy implements Serializable {
         /**

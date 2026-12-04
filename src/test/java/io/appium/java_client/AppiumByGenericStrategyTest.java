@@ -28,7 +28,7 @@ class AppiumByGenericStrategyTest {
 
     @Test
     void carriesStrategyAndValueToTheServer() {
-        By by = AppiumBy.by("-my strategy", "value");
+        By by = AppiumBy.of("-my strategy", "value");
 
         assertTrue(by instanceof By.Remotable);
         By.Remotable.Parameters parameters = ((By.Remotable) by).getRemoteParameters();
@@ -38,26 +38,26 @@ class AppiumByGenericStrategyTest {
 
     @Test
     void usesTheStrategyAsDefaultNameInToString() {
-        assertEquals("AppiumBy.-my strategy: value", AppiumBy.by("-my strategy", "value").toString());
+        assertEquals("AppiumBy.-my strategy: value", AppiumBy.of("-my strategy", "value").toString());
     }
 
     @Test
     void usesTheGivenNameInToString() {
-        assertEquals("AppiumBy.custom: value", AppiumBy.by("-my strategy", "value", "custom").toString());
+        assertEquals("AppiumBy.custom: value", AppiumBy.of("-my strategy", "value", "custom").toString());
     }
 
     @Test
     void comparesByStrategyAndValue() {
-        assertEquals(AppiumBy.by("-a", "v"), AppiumBy.by("-a", "v"));
-        assertNotEquals(AppiumBy.by("-a", "v"), AppiumBy.by("-b", "v"));
-        assertNotEquals(AppiumBy.by("-a", "v"), AppiumBy.by("-a", "w"));
+        assertEquals(AppiumBy.of("-a", "v"), AppiumBy.of("-a", "v"));
+        assertNotEquals(AppiumBy.of("-a", "v"), AppiumBy.of("-b", "v"));
+        assertNotEquals(AppiumBy.of("-a", "v"), AppiumBy.of("-a", "w"));
     }
 
     @Test
     void rejectsEmptyStrategyAndValue() {
-        assertThrows(IllegalArgumentException.class, () -> AppiumBy.by("", "v"));
-        assertThrows(IllegalArgumentException.class, () -> AppiumBy.by(null, "v"));
-        assertThrows(IllegalArgumentException.class, () -> AppiumBy.by("-a", ""));
-        assertThrows(IllegalArgumentException.class, () -> AppiumBy.by("-a", null));
+        assertThrows(IllegalArgumentException.class, () -> AppiumBy.of("", "v"));
+        assertThrows(IllegalArgumentException.class, () -> AppiumBy.of(null, "v"));
+        assertThrows(IllegalArgumentException.class, () -> AppiumBy.of("-a", ""));
+        assertThrows(IllegalArgumentException.class, () -> AppiumBy.of("-a", null));
     }
 }
