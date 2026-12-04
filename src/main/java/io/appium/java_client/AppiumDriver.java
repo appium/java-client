@@ -56,6 +56,7 @@ import static java.util.Collections.singleton;
  */
 public class AppiumDriver extends AppiumRemoteWebDriver implements
         ExecutesMethod,
+        CanAddCommands,
         ComparesImages,
         ExecutesDriverScript,
         LogsEvents,
@@ -267,6 +268,11 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
                         Arrays.toString(HttpMethod.values())));
         }
         ((AppiumCommandExecutor) getCommandExecutor()).defineCommand(methodName, commandInfo);
+    }
+
+    @Override
+    public void addCommands(Map<String, AppiumCommandInfo> commands, CommandClashPolicy policy) {
+        ((AppiumCommandExecutor) getCommandExecutor()).addCommands(commands, policy);
     }
 
     @Override
