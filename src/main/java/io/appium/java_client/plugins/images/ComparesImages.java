@@ -14,15 +14,17 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.plugins.images;
 
-import io.appium.java_client.imagecomparison.ComparisonMode;
-import io.appium.java_client.imagecomparison.FeaturesMatchingOptions;
-import io.appium.java_client.imagecomparison.FeaturesMatchingResult;
-import io.appium.java_client.imagecomparison.OccurrenceMatchingOptions;
-import io.appium.java_client.imagecomparison.OccurrenceMatchingResult;
-import io.appium.java_client.imagecomparison.SimilarityMatchingOptions;
-import io.appium.java_client.imagecomparison.SimilarityMatchingResult;
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
+import io.appium.java_client.plugins.images.comparison.ComparisonMode;
+import io.appium.java_client.plugins.images.comparison.FeaturesMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.FeaturesMatchingResult;
+import io.appium.java_client.plugins.images.comparison.OccurrenceMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.OccurrenceMatchingResult;
+import io.appium.java_client.plugins.images.comparison.SimilarityMatchingOptions;
+import io.appium.java_client.plugins.images.comparison.SimilarityMatchingResult;
 import org.jspecify.annotations.Nullable;
 
 import java.io.File;
@@ -31,7 +33,7 @@ import java.nio.file.Files;
 import java.util.Base64;
 import java.util.Map;
 
-import static io.appium.java_client.MobileCommand.compareImagesCommand;
+import static io.appium.java_client.plugins.images.ImagesCommands.compareImagesCommand;
 
 /**
  * The interface for the drivers that can compare images and find image occurrences.

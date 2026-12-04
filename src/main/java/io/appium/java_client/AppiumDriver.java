@@ -57,7 +57,6 @@ import static java.util.Collections.singleton;
 public class AppiumDriver extends AppiumRemoteWebDriver implements
         ExecutesMethod,
         CanAddCommands,
-        ComparesImages,
         ExecutesDriverScript,
         LogsEvents,
         HasBrowserCheck,

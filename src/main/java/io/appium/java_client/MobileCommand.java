@@ -17,17 +17,11 @@
 package io.appium.java_client;
 
 import io.appium.java_client.http.HttpMethod;
-import io.appium.java_client.imagecomparison.BaseComparisonOptions;
-import io.appium.java_client.imagecomparison.ComparisonMode;
 import io.appium.java_client.screenrecording.BaseStartScreenRecordingOptions;
 import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
-import org.jspecify.annotations.Nullable;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * The repository of the Appium commands that are not defined by the W3C protocol.
@@ -71,8 +65,6 @@ public class MobileCommand {
     protected static final String GET_SETTINGS;
     /** The command that changes the Appium settings. */
     protected static final String SET_SETTINGS;
-    /** The command that compares images. */
-    protected static final String COMPARE_IMAGES;
     /** The command that executes a driver script on the server side. */
     protected static final String EXECUTE_DRIVER_SCRIPT;
     /** The command that executes a Chrome DevTools Protocol command. */
@@ -116,7 +108,6 @@ public class MobileCommand {
 
         GET_SETTINGS = "getSettings";
         SET_SETTINGS = "setSettings";
-        COMPARE_IMAGES = "compareImages";
         EXECUTE_DRIVER_SCRIPT = "executeDriverScript";
         EXECUTE_GOOGLE_CDP_COMMAND = "executeCdp";
 
@@ -138,7 +129,6 @@ public class MobileCommand {
                 postC("/session/:sessionId/appium/log_event"));
 
         //Android
-        commandRepository.put(COMPARE_IMAGES, postC("/session/:sessionId/appium/compare_images"));
         commandRepository.put(EXECUTE_DRIVER_SCRIPT, postC("/session/:sessionId/appium/execute_driver"));
         commandRepository.put(EXECUTE_GOOGLE_CDP_COMMAND, postC("/session/:sessionId/goog/cdp/execute"));
 
@@ -238,26 +228,6 @@ public class MobileCommand {
      */
     public static Map.Entry<String, Map<String, ?>> stopRecordingScreenCommand(BaseStopScreenRecordingOptions opts) {
         return Map.entry(STOP_RECORDING_SCREEN, Map.of("options", opts.build()));
-    }
-
-    /**
-     * Forms a {@link Map} of parameters for images comparison.
-     *
-     * @param mode one of possible comparison modes
-     * @param img1Data base64-encoded data of the first image
-     * @param img2Data base64-encoded data of the second image
-     * @param options comparison options
-     * @return key-value pairs
-     */
-    public static Map.Entry<String, Map<String, ?>> compareImagesCommand(ComparisonMode mode,
-                                                                         byte[] img1Data, byte[] img2Data,
-                                                                         @Nullable BaseComparisonOptions options) {
-        var args = new HashMap<String, Object>();
-        args.put("mode", mode.toString());
-        args.put("firstImage", new String(img1Data, StandardCharsets.UTF_8));
-        args.put("secondImage", new String(img2Data, StandardCharsets.UTF_8));
-        Optional.ofNullable(options).ifPresent(opts -> args.put("options", options.build()));
-        return Map.entry(COMPARE_IMAGES, Collections.unmodifiableMap(args));
     }
 
 }

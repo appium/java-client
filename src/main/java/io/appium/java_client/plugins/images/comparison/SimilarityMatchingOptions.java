@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.imagecomparison;
+package io.appium.java_client.plugins.images.comparison;
 
 /**
  * Options of the images similarity calculation.

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.plugins.images;
 
 import lombok.AccessLevel;
 import lombok.Getter;
