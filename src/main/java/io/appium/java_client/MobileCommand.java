@@ -41,8 +41,12 @@ public class MobileCommand {
     public MobileCommand() {
     }
 
-    /** The command that gets the session details. */
-    @Deprecated
+    /**
+     * The command that gets the session details.
+     *
+     * @deprecated The route is deprecated in the base driver of Appium 3 and removed in Appium 4.
+     */
+    @Deprecated(forRemoval = true)
     protected static final String GET_SESSION;
     /** The command that logs a custom event on the server. */
     protected static final String LOG_EVENT;
@@ -71,9 +75,6 @@ public class MobileCommand {
     protected static final String COMPARE_IMAGES;
     /** The command that executes a driver script on the server side. */
     protected static final String EXECUTE_DRIVER_SCRIPT;
-    /** The command that gets all the sessions. */
-    @Deprecated
-    protected static final String GET_ALLSESSION;
     /** The command that executes a Chrome DevTools Protocol command. */
     protected static final String EXECUTE_GOOGLE_CDP_COMMAND;
 
@@ -117,16 +118,16 @@ public class MobileCommand {
         SET_SETTINGS = "setSettings";
         COMPARE_IMAGES = "compareImages";
         EXECUTE_DRIVER_SCRIPT = "executeDriverScript";
-        GET_ALLSESSION = "getAllSessions";
         EXECUTE_GOOGLE_CDP_COMMAND = "executeCdp";
 
         commandRepository = new HashMap<>();
+        // TODO(Appium 5): remove getSession together with its constant, Appium 4 has no such route
+        commandRepository.put(GET_SESSION, getC("/session/:sessionId/"));
         commandRepository.put(PULL_FILE, postC("/session/:sessionId/appium/device/pull_file"));
         commandRepository.put(PULL_FOLDER, postC("/session/:sessionId/appium/device/pull_folder"));
         commandRepository.put(PUSH_FILE, postC("/session/:sessionId/appium/device/push_file"));
         commandRepository.put(GET_SETTINGS, getC("/session/:sessionId/appium/settings"));
         commandRepository.put(SET_SETTINGS, postC("/session/:sessionId/appium/settings"));
-        commandRepository.put(GET_SESSION, getC("/session/:sessionId/"));
         commandRepository.put(START_RECORDING_SCREEN,
                 postC("/session/:sessionId/appium/start_recording_screen"));
         commandRepository.put(STOP_RECORDING_SCREEN,
@@ -139,9 +140,11 @@ public class MobileCommand {
         //Android
         commandRepository.put(COMPARE_IMAGES, postC("/session/:sessionId/appium/compare_images"));
         commandRepository.put(EXECUTE_DRIVER_SCRIPT, postC("/session/:sessionId/appium/execute_driver"));
-        commandRepository.put(GET_ALLSESSION, getC("/sessions"));
         commandRepository.put(EXECUTE_GOOGLE_CDP_COMMAND, postC("/session/:sessionId/goog/cdp/execute"));
 
+        // TODO(Appium 5): the orientation, rotation and context routes below are deprecated in the base driver.
+        // Use /session/:sessionId/appium/device/orientation|rotation and /appium/context(s) once Appium 3.0-3.6
+        // is no longer supported (the replacements exist since Appium 3.7.0).
         commandRepository.put(GET_SCREEN_ORIENTATION, getC("/session/:sessionId/orientation"));
         commandRepository.put(SET_SCREEN_ORIENTATION, postC("/session/:sessionId/orientation"));
         commandRepository.put(GET_SCREEN_ROTATION, getC("/session/:sessionId/rotation"));
@@ -151,6 +154,8 @@ public class MobileCommand {
         commandRepository.put(GET_CURRENT_CONTEXT_HANDLE, getC("/session/:sessionId/context"));
         commandRepository.put(SWITCH_TO_CONTEXT, postC("/session/:sessionId/context"));
 
+        // TODO(Appium 5): the base driver no longer has /location; the drivers still serve it but mark it deprecated.
+        // Replace it with the driver commands (mobile: setGeolocation, mobile: setSimulatedLocation).
         commandRepository.put(GET_LOCATION, getC("/session/:sessionId/location"));
         commandRepository.put(SET_LOCATION, postC("/session/:sessionId/location"));
     }

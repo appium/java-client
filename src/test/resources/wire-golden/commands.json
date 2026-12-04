@@ -253,14 +253,6 @@
     },
     "body": null
   },
-  "getAllSessions": {
-    "method": "GET",
-    "uri": "/sessions",
-    "headers": {
-      "cache-control": "no-cache"
-    },
-    "body": null
-  },
   "getAvailableLogTypes": {
     "method": "GET",
     "uri": "/session/test-session/se/log/types",
