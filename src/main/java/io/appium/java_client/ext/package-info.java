@@ -15,7 +15,7 @@
  */
 
 /**
- * Documented helpers for driver and plugin clients: capability value conversion
- * and W3C error decoding. Unlike {@code internal}, these types are part of the public API.
+ * Documented helpers for driver and plugin clients (capability value conversion). Unlike {@code internal},
+ * these types are part of the public API.
  */
 package io.appium.java_client.ext;

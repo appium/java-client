@@ -20,7 +20,6 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.ext.ErrorCodec;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpHeader;
@@ -305,7 +304,12 @@ public class StorageClient {
                 if (Boolean.TRUE.equals(value.get("success"))) {
                     return Optional.empty();
                 }
-                return Optional.of(ErrorCodec.decode(record));
+                // The server reports a W3C error body; the error code is kept in the message
+                var message = String.valueOf(value.get("message"));
+                var code = value.get("error");
+                return Optional.of(new WebDriverException(
+                        code == null || "unknown error".equals(code)
+                                ? message : String.format("%s (error code: \"%s\")", message, code)));
             } catch (Exception e) {
                 return Optional.of(new WebDriverException(payload, e));
             }
