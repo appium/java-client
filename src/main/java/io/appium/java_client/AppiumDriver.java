@@ -16,7 +16,6 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.internal.SessionHelpers;
@@ -29,6 +28,7 @@ import io.appium.java_client.remote.ErrorHandler;
 import io.appium.java_client.remote.ExecuteMethod;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.jspecify.annotations.Nullable;
@@ -44,10 +44,10 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.APPIUM_PREFIX;
 import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static io.appium.java_client.remote.CapabilityType.BROWSER_NAME;
 import static io.appium.java_client.remote.CapabilityType.PLATFORM_NAME;
+import static io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers.APPIUM_PREFIX;
 import static io.appium.java_client.remote.options.SupportsAutomationNameOption.AUTOMATION_NAME_OPTION;
 import static java.util.Collections.singleton;
 

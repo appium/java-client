@@ -16,15 +16,15 @@
 
 package io.appium.java_client.ios.options.wda;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
+import static io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code appLaunchStateTimeoutSec} capability.

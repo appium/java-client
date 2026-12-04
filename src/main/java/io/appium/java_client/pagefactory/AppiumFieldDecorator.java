@@ -17,12 +17,12 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.CapabilityType;
+import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;
