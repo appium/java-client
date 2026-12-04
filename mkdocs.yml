@@ -28,7 +28,7 @@ nav:
       - v9 to v10: v9-to-v10-migration-guide.md
       - v8 to v9: v8-to-v9-migration-guide.md
       - v7 to v8: v7-to-v8-migration-guide.md
-  - API reference: api/index.html
+  - API: api/index.html
   - Contributing:
       - Development notes: Note-for-developers.md
       - Reporting an issue: How-to-report-an-issue.md
