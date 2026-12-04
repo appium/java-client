@@ -65,8 +65,6 @@ public class MobileCommand {
     protected static final String GET_SETTINGS;
     /** The command that changes the Appium settings. */
     protected static final String SET_SETTINGS;
-    /** The command that executes a driver script on the server side. */
-    protected static final String EXECUTE_DRIVER_SCRIPT;
     /** The command that executes a Chrome DevTools Protocol command. */
     protected static final String EXECUTE_GOOGLE_CDP_COMMAND;
 
@@ -108,7 +106,6 @@ public class MobileCommand {
 
         GET_SETTINGS = "getSettings";
         SET_SETTINGS = "setSettings";
-        EXECUTE_DRIVER_SCRIPT = "executeDriverScript";
         EXECUTE_GOOGLE_CDP_COMMAND = "executeCdp";
 
         commandRepository = new HashMap<>();
@@ -129,7 +126,6 @@ public class MobileCommand {
                 postC("/session/:sessionId/appium/log_event"));
 
         //Android
-        commandRepository.put(EXECUTE_DRIVER_SCRIPT, postC("/session/:sessionId/appium/execute_driver"));
         commandRepository.put(EXECUTE_GOOGLE_CDP_COMMAND, postC("/session/:sessionId/goog/cdp/execute"));
 
         // TODO(Appium 5): the orientation, rotation and context routes below are deprecated in the base driver.
