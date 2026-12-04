@@ -19,6 +19,7 @@ package io.appium.java_client.plugins.executedriver;
 import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.remote.Response;
 import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.WebDriverException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,7 +28,10 @@ import static io.appium.java_client.plugins.executedriver.ExecuteDriverCommands.
 import static java.util.Objects.requireNonNull;
 
 /**
- * The interface for the drivers that can execute driver scripts on the server side.
+ * The interface for the drivers that can execute driver scripts on the server side. It needs the
+ * <a href="https://github.com/appium/appium/tree/master/packages/execute-driver-plugin">execute-driver plugin</a>
+ * enabled on the server and the insecure feature allowed, e.g.
+ * {@code appium --use-plugins=execute-driver --allow-insecure=<driver>:execute_driver_script}.
  */
 public interface ExecutesDriverScript extends ExecutesMethod {
 
@@ -36,9 +40,8 @@ public interface ExecutesDriverScript extends ExecutesMethod {
      * This allows multiple web driver commands to be executed within one request
      * and may significantly speed up the automation script performance in
      * distributed client-server environments with high latency.
-     * Read http://appium.io/docs/en/commands/session/execute-driver for more details.
+     * Read the documentation of the execute-driver plugin for more details.
      *
-     * @since Appium 1.14
      * @param script the web driver script to execute (it should
      *               be a valid webdriverio code snippet by default
      *               unless another option is provided)
@@ -53,16 +56,23 @@ public interface ExecutesDriverScript extends ExecutesMethod {
             data.putAll(options.build());
         }
         Response response = execute(EXECUTE_DRIVER_SCRIPT, data);
+        Object value = response.getValue();
+        if (!(value instanceof Map)) {
+            throw new WebDriverException(String.format(
+                    "Unexpected response of the execute driver script command: %s. Is the execute-driver plugin "
+                            + "enabled and the 'execute_driver_script' insecure feature allowed on the server?",
+                    value));
+        }
         //noinspection unchecked
-        Map<String, Object> value = (Map<String, Object>) response.getValue();
+        Map<String, Object> result = (Map<String, Object>) value;
+        Object logs = result.get("logs");
         //noinspection unchecked
-        return new ScriptValue(value.get("result"), (Map<String, Object>) value.get("logs"));
+        return new ScriptValue(result.get("result"), logs instanceof Map ? (Map<String, Object>) logs : Map.of());
     }
 
     /**
      * Run a set of scripts in scope of the current session with default options.
      *
-     * @since Appium 1.14
      * @param script the web driver script to execute (it should
      *               be a valid webdriverio code snippet)
      * @return The script result

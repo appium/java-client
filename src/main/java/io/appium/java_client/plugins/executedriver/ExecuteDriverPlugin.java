@@ -34,7 +34,8 @@ import static java.util.Objects.requireNonNull;
  * ScriptValue value = scripts.executeDriverScript("return await driver.status();");
  * </pre>
  *
- * <p>The plugin must be enabled on the server. Several plugins can wrap the same driver independently.
+ * <p>The plugin must be enabled on the server and the {@code execute_driver_script} insecure feature allowed,
+ * see {@link ExecutesDriverScript}. Several plugins can wrap the same driver independently.
  *
  * @param <D> the driver type
  */

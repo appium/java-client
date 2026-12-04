@@ -27,6 +27,7 @@ import io.appium.java_client.remote.Command;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.SessionId;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebDriverException;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -36,10 +37,11 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ExecuteDriverPluginTest {
 
-    private static final class FakeDriver implements ExecutesMethod, CanAddCommands {
+    private static class FakeDriver implements ExecutesMethod, CanAddCommands {
         private final Map<String, AppiumCommandInfo> commands = new HashMap<>();
         private final List<String> calls = new ArrayList<>();
         private final List<Map<String, ?>> parameters = new ArrayList<>();
@@ -124,7 +126,41 @@ class ExecuteDriverPluginTest {
     void registersTheSameCommandTwiceWithoutAClash() {
         FakeDriver driver = new FakeDriver();
         new ExecuteDriverPlugin<>(driver);
+        AppiumCommandInfo registered = driver.commands.get("executeDriverScript");
 
         new ExecuteDriverPlugin<>(driver);
+
+        assertEquals(1, driver.commands.size());
+        assertSame(registered, driver.commands.get("executeDriverScript"));
+    }
+
+    @Test
+    void failsWithAHintWhenTheResponseIsNotAMap() {
+        FakeDriver driver = new FakeDriver() {
+            @Override
+            public Response execute(String driverCommand, Map<String, ?> params) {
+                return new Response();
+            }
+        };
+
+        WebDriverException e = assertThrows(WebDriverException.class,
+                () -> new ExecuteDriverPlugin<>(driver).executeDriverScript("return 1;"));
+        assertTrue(e.getMessage().contains("execute_driver_script"), e.getMessage());
+    }
+
+    @Test
+    void usesEmptyLogsWhenTheServerSendsNone() {
+        FakeDriver driver = new FakeDriver() {
+            @Override
+            public Response execute(String driverCommand, Map<String, ?> params) {
+                Response response = new Response();
+                response.setValue(Map.of("result", 1));
+                return response;
+            }
+        };
+
+        ScriptValue value = new ExecuteDriverPlugin<>(driver).executeDriverScript("return 1;");
+        assertEquals(1, value.getResult());
+        assertEquals(Map.of(), value.getLogs());
     }
 }
