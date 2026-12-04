@@ -18,10 +18,7 @@ package io.appium.java_client.service.local;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import io.appium.java_client.android.options.context.SupportsChromedriverExecutableOption;
-import io.appium.java_client.android.options.signing.SupportsKeystoreOptions;
 import io.appium.java_client.internal.process.ExecutableFinder;
-import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import io.appium.java_client.service.local.flags.ServerArgument;
 import lombok.SneakyThrows;
@@ -93,11 +90,6 @@ public final class AppiumServiceBuilder {
     private static final Function<File, String> NODE_JS_NOT_EXIST_ERROR = fullPath ->
             String.format("The main NodeJS executable does not exist at '%s'", fullPath.getAbsolutePath());
 
-    private static final List<String> PATH_CAPABILITIES = List.of(
-            SupportsChromedriverExecutableOption.CHROMEDRIVER_EXECUTABLE_OPTION,
-            SupportsKeystoreOptions.KEYSTORE_PATH_OPTION,
-            SupportsAppOption.APP_OPTION
-    );
 
     /**
      * Creates a builder using the default port and the current process environment.
@@ -303,7 +295,7 @@ public final class AppiumServiceBuilder {
         this.appiumJS = findMainScript();
     }
 
-    private String capabilitiesToQuotedCmdlineArg() {
+    String capabilitiesToQuotedCmdlineArg() {
         if (capabilities == null) {
             return "{}";
         }
@@ -319,12 +311,8 @@ public final class AppiumServiceBuilder {
             }
 
             if (value instanceof String) {
-                String valueString = (String) value;
-                if (PATH_CAPABILITIES.contains(entry.getKey())) {
-                    value = "\\\"" + valueString.replace("\\", "/") + "\\\"";
-                } else {
-                    value = "\\\"" + valueString + "\\\"";
-                }
+                // A raw backslash breaks the JSON, so Windows paths are written with forward slashes
+                value = "\\\"" + ((String) value).replace("\\", "/") + "\\\"";
             } else {
                 value = String.valueOf(value);
             }

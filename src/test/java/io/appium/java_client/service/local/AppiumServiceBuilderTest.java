@@ -18,6 +18,7 @@ package io.appium.java_client.service.local;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.openqa.selenium.MutableCapabilities;
 
 import java.io.File;
 import java.io.IOException;
@@ -103,5 +104,25 @@ class AppiumServiceBuilderTest {
                 .build();
 
         assertFalse(service.isRunning());
+    }
+
+    @Test
+    void quotesTheCapabilitiesAndNormalizesWindowsPaths() throws IOException {
+        var caps = new MutableCapabilities(Map.of(
+                "appium:app", "rel\\b.apk",
+                "appium:keystorePath", "C:\\keys\\a.jks",
+                "appium:chromedriverExecutable", "..\\bin\\chromedriver.exe",
+                "appium:derivedDataPath", "\\\\server\\share",
+                "appium:name", "C:name",
+                "appium:retries", 3));
+        var arg = newBuilder().withCapabilities(caps, true).capabilitiesToQuotedCmdlineArg();
+
+        assertTrue(arg.contains("\\\"appium:app\\\": \\\"rel/b.apk\\\""), arg);
+        assertTrue(arg.contains("\\\"appium:keystorePath\\\": \\\"C:/keys/a.jks\\\""), arg);
+        assertTrue(arg.contains("\\\"appium:chromedriverExecutable\\\": \\\"../bin/chromedriver.exe\\\""), arg);
+        assertTrue(arg.contains("\\\"appium:derivedDataPath\\\": \\\"//server/share\\\""), arg);
+        // no backslashes: kept as is
+        assertTrue(arg.contains("\\\"appium:name\\\": \\\"C:name\\\""), arg);
+        assertTrue(arg.contains("\\\"appium:retries\\\": 3"), arg);
     }
 }
