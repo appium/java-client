@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code wdaStartupRetries} capability.
@@ -54,6 +54,6 @@ public interface SupportsWdaStartupRetriesOption<T extends BaseOptions<T>> exten
      * @return Retries count.
      */
     default Optional<Integer> getWdaStartupRetries() {
-        return Optional.ofNullable(toInteger(getCapability(WDA_STARTUP_RETRIES_OPTION)));
+        return new CapabilityReader(this).getInteger(WDA_STARTUP_RETRIES_OPTION);
     }
 }

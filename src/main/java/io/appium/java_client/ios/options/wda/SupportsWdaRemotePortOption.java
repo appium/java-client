@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code wdaRemotePort} capability.
@@ -54,6 +54,6 @@ public interface SupportsWdaRemotePortOption<T extends BaseOptions<T>> extends
      * @return The port number.
      */
     default Optional<Integer> getWdaRemotePort() {
-        return Optional.ofNullable(toInteger(getCapability(WDA_REMOTE_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(WDA_REMOTE_PORT_OPTION);
     }
 }

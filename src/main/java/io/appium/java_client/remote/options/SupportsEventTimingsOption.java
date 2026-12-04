@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code eventTimings} capability: whether Appium event timings are reported.
@@ -61,6 +60,6 @@ public interface SupportsEventTimingsOption<T extends BaseOptions<T>> extends
      * @return true if the app reports event timings.
      */
     default Optional<Boolean> doesEventTimings() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(EVENT_TIMINGS_OPTION)));
+        return new CapabilityReader(this).getBoolean(EVENT_TIMINGS_OPTION);
     }
 }

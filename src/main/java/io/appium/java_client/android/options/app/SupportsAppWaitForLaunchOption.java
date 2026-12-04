@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code appWaitForLaunch} capability.
@@ -55,6 +55,6 @@ public interface SupportsAppWaitForLaunchOption<T extends BaseOptions<T>> extend
      * @return True if the driver should block or false otherwise.
      */
     default Optional<Boolean> doesAppWaitForLaunch() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(APP_WAIT_FOR_LAUNCH_OPTION)));
+        return new CapabilityReader(this).getBoolean(APP_WAIT_FOR_LAUNCH_OPTION);
     }
 }

@@ -50,6 +50,8 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
         SupportsBrowserNameOption<T>,
         SupportsPlatformVersionOption<T>,
         SupportsWebSocketUrlOption<T> {
+    /** The vendor prefix of Appium-specific capability names. */
+    public static final String APPIUM_PREFIX = "appium:";
 
     /**
      * Creates new instance with no preset capabilities.
@@ -150,7 +152,7 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
     public Object getCapability(String capabilityName) {
         Object value = super.getCapability(capabilityName);
         return value == null
-            ? super.getCapability(OptionHelpers.APPIUM_PREFIX + capabilityName)
+            ? super.getCapability(APPIUM_PREFIX + capabilityName)
             : value;
     }
 
@@ -161,6 +163,6 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
      * @return The preformatted W3C-compatible capability name.
      */
     public static String toW3cName(String capName) {
-        return W3CCapabilityKeys.INSTANCE.test(capName) ? capName : OptionHelpers.APPIUM_PREFIX + capName;
+        return W3CCapabilityKeys.INSTANCE.test(capName) ? capName : APPIUM_PREFIX + capName;
     }
 }

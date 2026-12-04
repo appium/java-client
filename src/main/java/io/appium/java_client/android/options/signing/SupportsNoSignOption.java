@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.signing;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code noSign} capability.
@@ -66,6 +66,6 @@ public interface SupportsNoSignOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesNoSign() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(NO_SIGN_OPTION)));
+        return new CapabilityReader(this).getBoolean(NO_SIGN_OPTION);
     }
 }

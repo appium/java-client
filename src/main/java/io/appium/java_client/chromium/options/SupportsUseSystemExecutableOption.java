@@ -18,11 +18,11 @@ package io.appium.java_client.chromium.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code useSystemExecutable} capability: whether the Chrome driver executable found on the system
@@ -55,6 +55,6 @@ public interface SupportsUseSystemExecutableOption<T extends BaseOptions<T>> ext
      * @return use system executable flag.
      */
     default Optional<Boolean> isUseSystemExecutable() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(USE_SYSTEM_EXECUTABLE)));
+        return new CapabilityReader(this).getBoolean(USE_SYSTEM_EXECUTABLE);
     }
 }

@@ -17,7 +17,7 @@
 package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseMapOptionData;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 
 import java.util.Map;
 import java.util.Optional;
@@ -59,7 +59,6 @@ public class ActivityOptions extends BaseMapOptionData<ActivityOptions> {
      * @return Display identifier.
      */
     public Optional<Integer> getLaunchDisplayId() {
-        Optional<Object> result = getOptionValue("launchDisplayId");
-        return result.map(OptionHelpers::toInteger);
+        return new CapabilityReader(toMap()).getInteger("launchDisplayId");
     }
 }

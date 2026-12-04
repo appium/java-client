@@ -18,11 +18,11 @@ package io.appium.java_client.safari.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code safari:automaticProfiling} capability: whether the Web Inspector timeline profiling is
@@ -65,6 +65,6 @@ public interface SupportsSafariAutomaticProfilingOption<T extends BaseOptions<T>
      * @return true or false.
      */
     default Optional<Boolean> doesSafariAutomaticProfiling() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SAFARI_AUTOMATIC_PROFILING_OPTION)));
+        return new CapabilityReader(this).getBoolean(SAFARI_AUTOMATIC_PROFILING_OPTION);
     }
 }

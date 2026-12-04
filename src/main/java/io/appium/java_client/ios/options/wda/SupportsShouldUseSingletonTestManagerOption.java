@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code shouldUseSingletonTestManager} capability.
@@ -62,6 +62,6 @@ public interface SupportsShouldUseSingletonTestManagerOption<T extends BaseOptio
      * @return True or false.
      */
     default Optional<Boolean> doesUseSingletonTestManager() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SHOULD_USE_SINGLETON_TEST_MANAGER_OPTION)));
+        return new CapabilityReader(this).getBoolean(SHOULD_USE_SINGLETON_TEST_MANAGER_OPTION);
     }
 }

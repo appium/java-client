@@ -18,11 +18,11 @@ package io.appium.java_client.mac.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Support for the {@code systemPort} capability: the port the driver server listens on.
@@ -53,6 +53,6 @@ public interface SupportsSystemPortOption<T extends BaseOptions<T>> extends
      * @return System port value.
      */
     default Optional<Integer> getSystemPort() {
-        return Optional.ofNullable(toInteger(getCapability(SYSTEM_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(SYSTEM_PORT_OPTION);
     }
 }

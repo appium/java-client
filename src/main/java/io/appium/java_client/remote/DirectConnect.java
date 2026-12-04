@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import static io.appium.java_client.remote.options.OptionHelpers.APPIUM_PREFIX;
+import static io.appium.java_client.remote.options.BaseOptions.APPIUM_PREFIX;
 
 /** The direct connect settings that the server returns in the new session response. */
 public class DirectConnect {

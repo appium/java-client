@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code screenshotQuality} capability.
@@ -56,6 +56,6 @@ public interface SupportsScreenshotQualityOption<T extends BaseOptions<T>> exten
      * @return The screenshot quality value.
      */
     default Optional<Integer> getScreenshotQuality() {
-        return Optional.ofNullable(toInteger(getCapability(SCREENSHOT_QUALITY_OPTION)));
+        return new CapabilityReader(this).getInteger(SCREENSHOT_QUALITY_OPTION);
     }
 }

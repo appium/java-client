@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code enableAsyncExecuteFromHttps} capability.
@@ -62,6 +62,6 @@ public interface SupportsEnableAsyncExecuteFromHttpsOption<T extends BaseOptions
      * @return True or false.
      */
     default Optional<Boolean> doesEnableAsyncExecuteFromHttps() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ENABLE_ASYNC_EXECUTE_FROM_HTTPS_OPTION)));
+        return new CapabilityReader(this).getBoolean(ENABLE_ASYNC_EXECUTE_FROM_HTTPS_OPTION);
     }
 }

@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code isHeadless} capability: whether the device or browser is started in headless mode.
@@ -62,6 +61,6 @@ public interface SupportsIsHeadlessOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> isHeadless() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(IS_HEADLESS_OPTION)));
+        return new CapabilityReader(this).getBoolean(IS_HEADLESS_OPTION);
     }
 }

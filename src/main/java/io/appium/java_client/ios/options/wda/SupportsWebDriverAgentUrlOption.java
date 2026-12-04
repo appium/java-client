@@ -18,7 +18,7 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.net.URL;
@@ -64,7 +64,6 @@ public interface SupportsWebDriverAgentUrlOption<T extends BaseOptions<T>> exten
      * @return The URL where WDA is listening.
      */
     default Optional<URL> getWebDriverAgentUrl() {
-        return Optional.ofNullable(getCapability(WEB_DRIVER_AGENT_URL_OPTION))
-                .map(OptionHelpers::toUrl);
+        return new CapabilityReader(this).getUrl(WEB_DRIVER_AGENT_URL_OPTION);
     }
 }

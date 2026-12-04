@@ -2,11 +2,11 @@ package io.appium.java_client.flutter.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * The interface for the options that set the Flutter server port.
@@ -35,6 +35,6 @@ public interface SupportsFlutterSystemPortOption<T extends BaseOptions<T>> exten
      * @return Port number
      */
     default Optional<Integer> getFlutterSystemPort() {
-        return Optional.ofNullable(toInteger(getCapability(FLUTTER_SYSTEM_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(FLUTTER_SYSTEM_PORT_OPTION);
     }
 }

@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code includeSafariInWebviews} capability.
@@ -65,6 +65,6 @@ public interface SupportsIncludeSafariInWebviewsOption<T extends BaseOptions<T>>
      * @return True or false.
      */
     default Optional<Boolean> doesIncludeSafariInWebviews() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(INCLUDE_SAFARI_IN_WEBVIEWS_OPTION)));
+        return new CapabilityReader(this).getBoolean(INCLUDE_SAFARI_IN_WEBVIEWS_OPTION);
     }
 }

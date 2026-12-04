@@ -18,11 +18,11 @@ package io.appium.java_client.safari.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code safari:automaticInspection} capability: whether Web Inspector is opened automatically.
@@ -64,6 +64,6 @@ public interface SupportsSafariAutomaticInspectionOption<T extends BaseOptions<T
      * @return true or false.
      */
     default Optional<Boolean> doesSafariAutomaticInspection() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SAFARI_AUTOMATIC_INSPECTION_OPTION)));
+        return new CapabilityReader(this).getBoolean(SAFARI_AUTOMATIC_INSPECTION_OPTION);
     }
 }

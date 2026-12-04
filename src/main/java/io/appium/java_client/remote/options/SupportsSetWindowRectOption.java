@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code setWindowRect} capability: whether the window resize and reposition commands are supported.
@@ -52,6 +51,6 @@ public interface SupportsSetWindowRectOption<T extends BaseOptions<T>> extends
      * @return true or false.
      */
     default Optional<Boolean> doesSetWindowRect() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SET_WINDOW_RECT_OPTION)));
+        return new CapabilityReader(this).getBoolean(SET_WINDOW_RECT_OPTION);
     }
 }

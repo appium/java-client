@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.server;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code skipServerInstallation} capability.
@@ -72,8 +72,6 @@ public interface SupportsSkipServerInstallationOption<T extends BaseOptions<T>> 
      * @return True or false.
      */
     default Optional<Boolean> doesSkipServerInstallation() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(SKIP_SERVER_INSTALLATION_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(SKIP_SERVER_INSTALLATION_OPTION);
     }
 }

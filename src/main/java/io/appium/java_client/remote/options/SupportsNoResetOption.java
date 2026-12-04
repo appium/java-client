@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code noReset} capability: whether the application state is preserved between sessions.
@@ -59,6 +58,6 @@ public interface SupportsNoResetOption<T extends BaseOptions<T>> extends
      * @return true if the app does not do a reset.
      */
     default Optional<Boolean> doesNoReset() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(NO_RESET_OPTION)));
+        return new CapabilityReader(this).getBoolean(NO_RESET_OPTION);
     }
 }

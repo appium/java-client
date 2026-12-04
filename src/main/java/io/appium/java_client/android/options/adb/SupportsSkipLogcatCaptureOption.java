@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.adb;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code skipLogcatCapture} capability.
@@ -62,6 +62,6 @@ public interface SupportsSkipLogcatCaptureOption<T extends BaseOptions<T>> exten
      * @return True or false.
      */
     default Optional<Boolean> doesSkipLogcatCapture() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SKIP_LOGCAT_CAPTURE_OPTION)));
+        return new CapabilityReader(this).getBoolean(SKIP_LOGCAT_CAPTURE_OPTION);
     }
 }

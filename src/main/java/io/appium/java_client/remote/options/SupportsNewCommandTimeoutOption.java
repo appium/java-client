@@ -21,7 +21,6 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toDuration;
 
 /**
  * Support for the {@code newCommandTimeout} capability: the idle timeout after which the session is terminated.
@@ -51,8 +50,6 @@ public interface SupportsNewCommandTimeoutOption<T extends BaseOptions<T>> exten
      * @return allowed time before seeing a new command.
      */
     default Optional<Duration> getNewCommandTimeout() {
-        return Optional.ofNullable(
-                toDuration(getCapability(NEW_COMMAND_TIMEOUT_OPTION), Duration::ofSeconds)
-        );
+        return new CapabilityReader(this).getDuration(NEW_COMMAND_TIMEOUT_OPTION, Duration::ofSeconds);
     }
 }

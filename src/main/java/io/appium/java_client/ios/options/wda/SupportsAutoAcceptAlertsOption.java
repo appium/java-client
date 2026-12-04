@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code autoAcceptAlerts} capability.
@@ -62,6 +62,6 @@ public interface SupportsAutoAcceptAlertsOption<T extends BaseOptions<T>> extend
      * @return True or false.
      */
     default Optional<Boolean> doesAutoAcceptAlerts() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(AUTO_ACCEPT_ALERTS_OPTION)));
+        return new CapabilityReader(this).getBoolean(AUTO_ACCEPT_ALERTS_OPTION);
     }
 }

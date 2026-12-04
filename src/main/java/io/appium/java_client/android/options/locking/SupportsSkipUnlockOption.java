@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.locking;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code skipUnlock} capability.
@@ -65,6 +65,6 @@ public interface SupportsSkipUnlockOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesSkipUnlock() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SKIP_UNLOCK_OPTION)));
+        return new CapabilityReader(this).getBoolean(SKIP_UNLOCK_OPTION);
     }
 }

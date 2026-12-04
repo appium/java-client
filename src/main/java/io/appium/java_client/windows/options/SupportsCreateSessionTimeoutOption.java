@@ -18,12 +18,12 @@ package io.appium.java_client.windows.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toDuration;
 
 /**
  * Support for the {@code createSessionTimeout} capability: the timeout for creating a session.
@@ -60,8 +60,6 @@ public interface SupportsCreateSessionTimeoutOption<T extends BaseOptions<T>> ex
      * @return The timeout value.
      */
     default Optional<Duration> getCreateSessionTimeout() {
-        return Optional.ofNullable(
-                toDuration(getCapability(CREATE_SESSION_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(CREATE_SESSION_TIMEOUT_OPTION);
     }
 }

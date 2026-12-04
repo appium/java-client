@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code clearSystemFiles} capability: whether temporary files created by the driver are deleted.
@@ -59,6 +58,6 @@ public interface SupportsClearSystemFilesOption<T extends BaseOptions<T>> extend
      * @return true if the app deletes generated files at the end of a session.
      */
     default Optional<Boolean> doesClearSystemFiles() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(CLEAR_SYSTEM_FILES_OPTION)));
+        return new CapabilityReader(this).getBoolean(CLEAR_SYSTEM_FILES_OPTION);
     }
 }

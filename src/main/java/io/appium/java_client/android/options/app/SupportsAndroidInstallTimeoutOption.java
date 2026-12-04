@@ -18,7 +18,7 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -53,8 +53,6 @@ public interface SupportsAndroidInstallTimeoutOption<T extends BaseOptions<T>> e
      * @return Timeout value.
      */
     default Optional<Duration> getAndroidInstallTimeout() {
-        return Optional.ofNullable(
-                OptionHelpers.toDuration(getCapability(ANDROID_INSTALL_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(ANDROID_INSTALL_TIMEOUT_OPTION);
     }
 }

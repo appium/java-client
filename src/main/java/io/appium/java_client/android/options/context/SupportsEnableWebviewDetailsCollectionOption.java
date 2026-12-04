@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code enableWebviewDetailsCollection} capability.
@@ -63,8 +63,6 @@ public interface SupportsEnableWebviewDetailsCollectionOption<T extends BaseOpti
      * @return True or false.
      */
     default Optional<Boolean> doesEnableWebviewDetailsCollection() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(ENABLE_WEBVIEW_DETAILS_COLLECTION_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(ENABLE_WEBVIEW_DETAILS_COLLECTION_OPTION);
     }
 }

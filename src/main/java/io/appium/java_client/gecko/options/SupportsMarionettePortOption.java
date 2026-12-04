@@ -18,11 +18,11 @@ package io.appium.java_client.gecko.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Support for the {@code marionettePort} capability: the Marionette port Geckodriver connects to.
@@ -55,6 +55,6 @@ public interface SupportsMarionettePortOption<T extends BaseOptions<T>> extends
      * @return Marionette port value.
      */
     default Optional<Integer> getMarionettePort() {
-        return Optional.ofNullable(toInteger(getCapability(MARIONETTE_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(MARIONETTE_PORT_OPTION);
     }
 }

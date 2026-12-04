@@ -18,11 +18,11 @@ package io.appium.java_client.safari.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code safari:useSimulator} capability: whether Safari is started in a simulator.
@@ -64,6 +64,6 @@ public interface SupportsSafariUseSimulatorOption<T extends BaseOptions<T>> exte
      * @return true or false.
      */
     default Optional<Boolean> doesSafariUseSimulator() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SAFARI_USE_SIMULATOR_OPTION)));
+        return new CapabilityReader(this).getBoolean(SAFARI_USE_SIMULATOR_OPTION);
     }
 }

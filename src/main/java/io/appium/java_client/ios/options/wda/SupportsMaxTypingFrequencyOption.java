@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code maxTypingFrequency} capability.
@@ -54,6 +54,6 @@ public interface SupportsMaxTypingFrequencyOption<T extends BaseOptions<T>> exte
      * @return The number of keystrokes per minute.
      */
     default Optional<Integer> getMaxTypingFrequency() {
-        return Optional.ofNullable(toInteger(getCapability(MAX_TYPING_FREQUENCY_OPTION)));
+        return new CapabilityReader(this).getInteger(MAX_TYPING_FREQUENCY_OPTION);
     }
 }

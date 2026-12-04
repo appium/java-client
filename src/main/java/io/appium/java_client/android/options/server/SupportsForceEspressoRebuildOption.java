@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.server;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code forceEspressoRebuild} capability.
@@ -64,8 +64,6 @@ public interface SupportsForceEspressoRebuildOption<T extends BaseOptions<T>> ex
      * @return True or false.
      */
     default Optional<Boolean> doesForceEspressoRebuild() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(FORCE_ESPRESSO_REBUILD_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(FORCE_ESPRESSO_REBUILD_OPTION);
     }
 }

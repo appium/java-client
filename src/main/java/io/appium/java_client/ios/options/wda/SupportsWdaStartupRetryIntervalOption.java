@@ -18,7 +18,7 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -53,8 +53,6 @@ public interface SupportsWdaStartupRetryIntervalOption<T extends BaseOptions<T>>
      * @return Interval value.
      */
     default Optional<Duration> getWdaStartupRetryInterval() {
-        return Optional.ofNullable(
-                OptionHelpers.toDuration(getCapability(WDA_STARTUP_RETRY_INTERVAL_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(WDA_STARTUP_RETRY_INTERVAL_OPTION);
     }
 }

@@ -17,7 +17,7 @@
 package io.appium.java_client.android.options.server;
 
 import io.appium.java_client.remote.options.BaseMapOptionData;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 
 import java.util.HashMap;
 import java.util.List;
@@ -60,6 +60,11 @@ public class EspressoBuildConfig extends BaseMapOptionData<EspressoBuildConfig> 
             assignOptionValue(TOOLS_VERSION, toolsVersions);
         }
         return this;
+    }
+
+    private Optional<CapabilityReader> toolsVersionsReader() {
+        Optional<Map<String, Object>> toolsVersionsOptional = getOptionValue(TOOLS_VERSION);
+        return toolsVersionsOptional.map(CapabilityReader::new);
     }
 
     private <R> Optional<R> getToolsVersionsFieldValue(String name) {
@@ -242,8 +247,7 @@ public class EspressoBuildConfig extends BaseMapOptionData<EspressoBuildConfig> 
      * @return Minimum Android SDK version.
      */
     public Optional<Integer> getMinSdkVersion() {
-        Optional<Object> result = getToolsVersionsFieldValue("minSdk");
-        return result.map(OptionHelpers::toInteger);
+        return toolsVersionsReader().flatMap(r -> r.getInteger("minSdk"));
     }
 
     /**
@@ -263,8 +267,7 @@ public class EspressoBuildConfig extends BaseMapOptionData<EspressoBuildConfig> 
      * @return Target Android SDK version.
      */
     public Optional<Integer> getTargetSdkVersion() {
-        Optional<Object> result = getToolsVersionsFieldValue("targetSdk");
-        return result.map(OptionHelpers::toInteger);
+        return toolsVersionsReader().flatMap(r -> r.getInteger("targetSdk"));
     }
 
     /**

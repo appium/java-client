@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.adb;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code allowDelayAdb} capability.
@@ -53,6 +53,6 @@ public interface SupportsAllowDelayAdbOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesAllowDelayAdb() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ALLOW_DELAY_ADB_OPTION)));
+        return new CapabilityReader(this).getBoolean(ALLOW_DELAY_ADB_OPTION);
     }
 }

@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code acceptInsecureCerts} capability: whether insecure TLS certificates are accepted.
@@ -62,6 +61,6 @@ public interface SupportsAcceptInsecureCertsOption<T extends BaseOptions<T>> ext
      * @return true or false.
      */
     default Optional<Boolean> doesAcceptInsecureCerts() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ACCEPT_INSECURE_CERTS_OPTION)));
+        return new CapabilityReader(this).getBoolean(ACCEPT_INSECURE_CERTS_OPTION);
     }
 }

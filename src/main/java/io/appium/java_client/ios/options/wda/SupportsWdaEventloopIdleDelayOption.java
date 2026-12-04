@@ -18,13 +18,12 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
-import io.appium.java_client.remote.options.OptionHelpers;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code wdaEventloopIdleDelay} capability.
@@ -60,8 +59,7 @@ public interface SupportsWdaEventloopIdleDelayOption<T extends BaseOptions<T>> e
      * @return Idle duration.
      */
     default Optional<Duration> getWdaEventloopIdleDelay() {
-        return Optional.ofNullable(getCapability(WDA_EVENTLOOP_IDLE_DELAY_OPTION))
-                .map(OptionHelpers::toDouble)
-                .map(d -> toDuration((long) (d * 1000.0)));
+        return new CapabilityReader(this).getDouble(WDA_EVENTLOOP_IDLE_DELAY_OPTION)
+                .map(d -> Duration.ofMillis((long) (d * 1000.0)));
     }
 }

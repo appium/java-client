@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code safariLogAllCommunication} capability.
@@ -63,6 +63,6 @@ public interface SupportsSafariLogAllCommunicationOption<T extends BaseOptions<T
      * @return True or false.
      */
     default Optional<Boolean> doesSafariLogAllCommunication() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SAFARI_LOG_ALL_COMMUNICATION_OPTION)));
+        return new CapabilityReader(this).getBoolean(SAFARI_LOG_ALL_COMMUNICATION_OPTION);
     }
 }

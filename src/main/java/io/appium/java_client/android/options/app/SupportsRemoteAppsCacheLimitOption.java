@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code remoteAppsCacheLimit} capability.
@@ -56,6 +56,6 @@ public interface SupportsRemoteAppsCacheLimitOption<T extends BaseOptions<T>> ex
      * @return The maximum amount of cached apps.
      */
     default Optional<Integer> getRemoteAppsCacheLimit() {
-        return Optional.ofNullable(toInteger(getCapability(REMOTE_APPS_CACHE_LIMIT_OPTION)));
+        return new CapabilityReader(this).getInteger(REMOTE_APPS_CACHE_LIMIT_OPTION);
     }
 }

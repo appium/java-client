@@ -18,11 +18,11 @@ package io.appium.java_client.mac.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code showServerLogs} capability: whether the WebDriverAgentMac server logs are shown in the
@@ -63,6 +63,6 @@ public interface SupportsShowServerLogsOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesShowServerLogs() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SHOW_SERVER_LOGS_OPTION)));
+        return new CapabilityReader(this).getBoolean(SHOW_SERVER_LOGS_OPTION);
     }
 }

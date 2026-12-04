@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code allowTestPackages} capability.
@@ -64,6 +64,6 @@ public interface SupportsAllowTestPackagesOption<T extends BaseOptions<T>> exten
      * @return True or false.
      */
     default Optional<Boolean> doesAllowTestPackages() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ALLOW_TEST_PACKAGES_OPTION)));
+        return new CapabilityReader(this).getBoolean(ALLOW_TEST_PACKAGES_OPTION);
     }
 }

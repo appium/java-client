@@ -18,11 +18,11 @@ package io.appium.java_client.mac.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code skipAppKill} capability: whether the application is left running after the session ends.
@@ -64,6 +64,6 @@ public interface SupportsSkipAppKillOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesSkipAppKill() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SKIP_APP_KILL_OPTION)));
+        return new CapabilityReader(this).getBoolean(SKIP_APP_KILL_OPTION);
     }
 }

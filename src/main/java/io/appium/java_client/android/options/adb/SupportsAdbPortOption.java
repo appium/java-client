@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.adb;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code adbPort} capability.
@@ -52,6 +52,6 @@ public interface SupportsAdbPortOption<T extends BaseOptions<T>> extends
      * @return Adb port value
      */
     default Optional<Integer> getAdbPort() {
-        return Optional.ofNullable(toInteger(getCapability(ADB_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(ADB_PORT_OPTION);
     }
 }

@@ -18,11 +18,11 @@ package io.appium.java_client.android.options.mjpeg;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code mjpegServerPort} capability.
@@ -55,6 +55,6 @@ public interface SupportsMjpegServerPortOption<T extends BaseOptions<T>> extends
      * @return Port number.
      */
     default Optional<Integer> getMjpegServerPort() {
-        return Optional.ofNullable(toInteger(getCapability(MJPEG_SERVER_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(MJPEG_SERVER_PORT_OPTION);
     }
 }

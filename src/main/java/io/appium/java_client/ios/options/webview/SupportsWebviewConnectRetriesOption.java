@@ -18,11 +18,11 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code webviewConnectRetries} capability.
@@ -54,6 +54,6 @@ public interface SupportsWebviewConnectRetriesOption<T extends BaseOptions<T>> e
      * @return Max retries count.
      */
     default Optional<Integer> getWebviewConnectRetries() {
-        return Optional.ofNullable(toInteger(getCapability(WEBVIEW_CONNECT_RETRIES_OPTION)));
+        return new CapabilityReader(this).getInteger(WEBVIEW_CONNECT_RETRIES_OPTION);
     }
 }
