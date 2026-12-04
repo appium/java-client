@@ -20,7 +20,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toSafeBoolean;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code setWindowRect} capability: whether the window resize and reposition commands are supported.

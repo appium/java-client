@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toInteger;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toInteger;
 
 /**
  * Support for the {@code marionettePort} capability: the Marionette port Geckodriver connects to.

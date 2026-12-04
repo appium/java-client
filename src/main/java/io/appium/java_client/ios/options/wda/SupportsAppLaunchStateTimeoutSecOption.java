@@ -17,14 +17,14 @@
 package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.Helpers;
+import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toDuration;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code appLaunchStateTimeoutSec} capability.
@@ -57,7 +57,7 @@ public interface SupportsAppLaunchStateTimeoutSecOption<T extends BaseOptions<T>
      */
     default Optional<Duration> getAppLaunchStateTimeoutSec() {
         return Optional.ofNullable(getCapability(APP_LAUNCH_STATE_TIMEOUT_SEC_OPTION))
-                .map(Helpers::toDouble)
+                .map(OptionHelpers::toDouble)
                 .map(d -> toDuration(Math.round(d * 1000.0)));
     }
 }

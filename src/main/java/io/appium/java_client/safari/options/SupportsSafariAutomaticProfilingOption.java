@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toSafeBoolean;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code safari:automaticProfiling} capability: whether the Web Inspector timeline profiling is

@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.Helpers;
+import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -69,6 +69,6 @@ public interface SupportsWdaBaseUrlOption<T extends BaseOptions<T>> extends
      */
     default Optional<URL> getWdaBaseUrl() {
         return Optional.ofNullable(getCapability(WDA_BASE_URL_OPTION))
-                .map(Helpers::toUrl);
+                .map(OptionHelpers::toUrl);
     }
 }

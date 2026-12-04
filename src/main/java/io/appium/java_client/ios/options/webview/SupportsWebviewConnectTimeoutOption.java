@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.Helpers;
+import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -54,7 +54,7 @@ public interface SupportsWebviewConnectTimeoutOption<T extends BaseOptions<T>> e
      */
     default Optional<Duration> getWebviewConnectTimeout() {
         return Optional.ofNullable(
-                Helpers.toDuration(getCapability(WEBVIEW_CONNECT_TIMEOUT_OPTION))
+                OptionHelpers.toDuration(getCapability(WEBVIEW_CONNECT_TIMEOUT_OPTION))
         );
     }
 }

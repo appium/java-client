@@ -6,7 +6,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toInteger;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toInteger;
 
 /**
  * The interface for the options that set the Flutter server port.

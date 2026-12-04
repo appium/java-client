@@ -2,7 +2,7 @@ package io.appium.java_client;
 
 import io.appium.java_client.remote.CapabilityType;
 import io.appium.java_client.remote.SupportsContextSwitching;
-import io.appium.java_client.remote.options.BaseOptions.Helpers;
+import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import org.openqa.selenium.HasCapabilities;
 import org.openqa.selenium.WebDriverException;
 
@@ -23,7 +23,7 @@ public interface HasBrowserCheck extends ExecutesMethod, HasCapabilities {
      * @return true or false.
      */
     default boolean isBrowser() {
-        String browserName = Helpers.getCapability(getCapabilities(),
+        String browserName = OptionHelpers.getCapability(getCapabilities(),
                 CapabilityType.BROWSER_NAME, String.class);
         if (!isNullOrEmpty(browserName)) {
             try {

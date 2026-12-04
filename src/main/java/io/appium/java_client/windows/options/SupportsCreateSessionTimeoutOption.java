@@ -23,7 +23,7 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.Helpers.toDuration;
+import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toDuration;
 
 /**
  * Support for the {@code createSessionTimeout} capability: the timeout for creating a session.

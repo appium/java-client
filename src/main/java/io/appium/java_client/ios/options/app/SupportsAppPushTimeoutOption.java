@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.Helpers;
+import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -54,7 +54,7 @@ public interface SupportsAppPushTimeoutOption<T extends BaseOptions<T>> extends
      */
     default Optional<Duration> getAppPushTimeout() {
         return Optional.ofNullable(
-                Helpers.toDuration(getCapability(APP_PUSH_TIMEOUT_OPTION))
+                OptionHelpers.toDuration(getCapability(APP_PUSH_TIMEOUT_OPTION))
         );
     }
 }
