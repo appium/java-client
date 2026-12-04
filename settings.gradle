@@ -1,3 +1,7 @@
+pluginManagement {
+    includeBuild 'build-logic'
+}
+
 rootProject.name = 'java-client'
 
 include 'selenium-bridge'
