@@ -165,7 +165,6 @@ io/appium/java_client/remote/MobilePlatform.java: WINDOWS x1
 io/appium/java_client/remote/MobilePlatform.java: Windows x1
 io/appium/java_client/remote/MobilePlatform.java: iOS x1
 io/appium/java_client/service/local/AppiumServiceBuilder.java: WINDOWS x1
-io/appium/java_client/service/local/AppiumServiceBuilder.java: android x2
 io/appium/java_client/service/local/AppiumServiceBuilder.java: autoQuoteCapabilitiesOnWindows x5
 io/appium/java_client/service/local/flags/AndroidServerFlag.java: AndroidServerFlag x2
 io/appium/java_client/service/local/flags/IOSServerFlag.java: IOSServerFlag x2

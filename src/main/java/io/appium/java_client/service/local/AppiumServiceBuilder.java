@@ -18,9 +18,8 @@ package io.appium.java_client.service.local;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import io.appium.java_client.android.options.context.SupportsChromedriverExecutableOption;
-import io.appium.java_client.android.options.signing.SupportsKeystoreOptions;
 import io.appium.java_client.internal.process.ExecutableFinder;
+import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import io.appium.java_client.service.local.flags.ServerArgument;
@@ -45,6 +44,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 import static io.appium.java_client.internal.Preconditions.checkArgument;
 import static io.appium.java_client.internal.Strings.isNullOrEmpty;
@@ -93,11 +93,10 @@ public final class AppiumServiceBuilder {
     private static final Function<File, String> NODE_JS_NOT_EXIST_ERROR = fullPath ->
             String.format("The main NodeJS executable does not exist at '%s'", fullPath.getAbsolutePath());
 
-    private static final List<String> PATH_CAPABILITIES = List.of(
-            SupportsChromedriverExecutableOption.CHROMEDRIVER_EXECUTABLE_OPTION,
-            SupportsKeystoreOptions.KEYSTORE_PATH_OPTION,
-            SupportsAppOption.APP_OPTION
-    );
+    private static final Set<String> APP_CAPABILITIES = Set.of(
+            SupportsAppOption.APP_OPTION, BaseOptions.APPIUM_PREFIX + SupportsAppOption.APP_OPTION);
+    // C:\dir, C:/dir or \\server\share
+    private static final Pattern DRIVE_OR_UNC_PATH = Pattern.compile("^(?:[A-Za-z]:[\\\\/]|\\\\\\\\)");
 
     /**
      * Creates a builder using the default port and the current process environment.
@@ -303,7 +302,7 @@ public final class AppiumServiceBuilder {
         this.appiumJS = findMainScript();
     }
 
-    private String capabilitiesToQuotedCmdlineArg() {
+    String capabilitiesToQuotedCmdlineArg() {
         if (capabilities == null) {
             return "{}";
         }
@@ -320,7 +319,8 @@ public final class AppiumServiceBuilder {
 
             if (value instanceof String) {
                 String valueString = (String) value;
-                if (PATH_CAPABILITIES.contains(entry.getKey())) {
+                if (APP_CAPABILITIES.contains(entry.getKey())
+                        || DRIVE_OR_UNC_PATH.matcher(valueString).find()) {
                     value = "\\\"" + valueString.replace("\\", "/") + "\\\"";
                 } else {
                     value = "\\\"" + valueString + "\\\"";
