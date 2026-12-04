@@ -6,6 +6,7 @@ on:
     - master
     paths:
     - 'docs/**'
+    - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
     - '.github/workflows/docs.yml'
@@ -15,6 +16,7 @@ on:
     - master
     paths:
     - 'docs/**'
+    - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
     - '.github/workflows/docs.yml'

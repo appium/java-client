@@ -53,3 +53,23 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
   Pull requests that touch the docs run this check.
 - Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/path/to/uv` if `uv` is not on the PATH.
 - Link to sources and other repository files with absolute `https://github.com/appium/java-client/blob/master/...` URLs.
+
+## Code samples
+
+Multi-line Java examples are compiled, so that an API change breaks the build instead of the docs:
+
+1. Put the example in a class under `docs-snippets/src/main/java/io/appium/java_client/docs/` and wrap the lines
+   to show in section markers: `// --8<-- [start:name]` and `// --8<-- [end:name]` (the markers and the indentation
+   are removed in the page).
+1. Include it in a page: a `java` fence containing the single line `--8<-- "MyClass.java:name"`.
+1. `./gradlew docsCheck` compiles the samples and fails for a new multi-line `java` block that is not an include.
+   The pages that still have inline blocks are listed in `gradle/docs-legacy-inline-code.txt`; remove a page from
+   the list when you rewrite it, and do not add new ones.
+
+## API reference
+
+`./gradlew docsApi` generates the merged Javadoc of the published modules into `docs/api` (not committed); the site
+build and `docsServe` run it first, so every docs version contains the Javadoc of its own code. Link to it with a
+relative URL, for example ``[`AppiumDriver`](api/io/appium/java_client/AppiumDriver.html)``. `docsCheck` fails if
+such a link points to a page that does not exist. A new published module has to be added to `apiModules` in
+`gradle/docs.gradle`.
