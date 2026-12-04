@@ -20,7 +20,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import static io.appium.java_client.internal.Preconditions.checkArgument;
 import static java.util.Optional.ofNullable;
 
 /**
@@ -70,7 +69,9 @@ public class FeaturesMatchingOptions extends BaseComparisonOptions<FeaturesMatch
      * @return self instance for chaining.
      */
     public FeaturesMatchingOptions withGoodMatchesFactor(int factor) {
-        checkArgument(factor > 1);
+        if (factor <= 1) {
+            throw new IllegalArgumentException("The good matches factor must be greater than 1");
+        }
         this.goodMatchesFactor = factor;
         return this;
     }

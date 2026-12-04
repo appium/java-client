@@ -3,8 +3,6 @@ package io.appium.java_client.android;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import static io.appium.java_client.internal.Preconditions.checkArgument;
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 
 /**
  * This is a simple POJO class to support the {@link StartsActivity}.
@@ -29,10 +27,12 @@ public class Activity {
      * @param appActivity The value for the app activity.
      */
     public Activity(String appPackage, String appActivity) {
-        checkArgument(!isNullOrEmpty(appPackage),
-            "App package should be defined as not empty or null string");
-        checkArgument(!isNullOrEmpty(appActivity),
-            "App activity should be defined as not empty or null string");
+        if (appPackage == null || appPackage.isEmpty()) {
+            throw new IllegalArgumentException("App package should be defined as not empty or null string");
+        }
+        if (appActivity == null || appActivity.isEmpty()) {
+            throw new IllegalArgumentException("App activity should be defined as not empty or null string");
+        }
         this.appPackage = appPackage;
         this.appActivity = appActivity;
         this.stopApp = true;

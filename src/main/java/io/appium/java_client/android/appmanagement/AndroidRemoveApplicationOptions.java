@@ -23,7 +23,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import static io.appium.java_client.internal.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 import static java.util.Optional.ofNullable;
 
@@ -47,8 +46,9 @@ public class AndroidRemoveApplicationOptions extends
      * @return self instance for chaining.
      */
     public AndroidRemoveApplicationOptions withTimeout(Duration timeout) {
-        checkArgument(!requireNonNull(timeout).isNegative(),
-                "The timeout value cannot be negative");
+        if (requireNonNull(timeout).isNegative()) {
+            throw new IllegalArgumentException("The timeout value cannot be negative");
+        }
         this.timeout = timeout;
         return this;
     }
