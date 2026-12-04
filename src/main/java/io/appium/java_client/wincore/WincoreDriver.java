@@ -43,8 +43,7 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * WincoreDriver is an officially supported Appium driver created to automate Windows apps.
- * It is the successor of the Windows driver, which is deprecated and not supported since Appium 4,
- * see {@link io.appium.java_client.windows.WindowsDriver}.
+ * It is the successor of the Windows driver, which is deprecated and not supported since Appium 4.
  * Read https://github.com/appium/appium-wincore-driver for more details.
  */
 public class WincoreDriver extends AppiumDriver implements

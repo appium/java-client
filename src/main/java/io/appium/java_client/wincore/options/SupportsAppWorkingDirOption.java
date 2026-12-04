@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.windows.options;
+package io.appium.java_client.wincore.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
@@ -23,44 +23,35 @@ import org.openqa.selenium.Capabilities;
 import java.util.Optional;
 
 /**
- * Support for the {@code appArguments} capability: the command line arguments for the application under test.
+ * Support for the {@code appWorkingDir} capability: the working directory of the application under test.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsAppArgumentsOption<T extends BaseOptions<T>> extends
+public interface SupportsAppWorkingDirOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code appArguments} capability.
+     * Name of the {@code appWorkingDir} capability.
      */
-    String APP_ARGUMENTS_OPTION = "appArguments";
+    String APP_WORKING_DIR_OPTION = "appWorkingDir";
 
     /**
-     * Application arguments string.
+     * Full path to the folder, which is going to be set as the working
+     * dir for the application under test. This is only applicable for classic apps.
      *
-     * @param args E.g. "/?"
+     * @param path Existing folder path on the server file system.
      * @return self instance for chaining.
      */
-    default T setAppArguments(String args) {
-        return amend(APP_ARGUMENTS_OPTION, args);
+    default T setAppWorkingDir(String path) {
+        return amend(APP_WORKING_DIR_OPTION, path);
     }
 
     /**
-     * Get application arguments.
+     * Get the full path to the folder, which is going to be set as the working
+     * dir for the application under test.
      *
-     * @return Application arguments.
-     * @deprecated Misnamed getter, use {@link #getAppArguments()} instead.
+     * @return Folder path on the server file system.
      */
-    @Deprecated
-    default Optional<String> setAppArguments() {
-        return getAppArguments();
-    }
-
-    /**
-     * Get application arguments.
-     *
-     * @return Application arguments.
-     */
-    default Optional<String> getAppArguments() {
-        return Optional.ofNullable((String) getCapability(APP_ARGUMENTS_OPTION));
+    default Optional<String> getAppWorkingDir() {
+        return Optional.ofNullable((String) getCapability(APP_WORKING_DIR_OPTION));
     }
 }

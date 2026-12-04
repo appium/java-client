@@ -2,8 +2,3 @@
 # core -> driver and driver -> other driver edges are removed in Phase 1; this file must end empty.
 io.appium.java_client.service.local.AppiumServiceBuilder -> io.appium.java_client.android.options.context.SupportsChromedriverExecutableOption [core -> android]
 io.appium.java_client.service.local.AppiumServiceBuilder -> io.appium.java_client.android.options.signing.SupportsKeystoreOptions [core -> android]
-io.appium.java_client.wincore.options.WincoreOptions -> io.appium.java_client.android.options.context.SupportsWebviewDevtoolsPortOption [wincore -> android]
-io.appium.java_client.wincore.options.WincoreOptions -> io.appium.java_client.windows.options.PowerShellData [wincore -> windows]
-io.appium.java_client.wincore.options.WincoreOptions -> io.appium.java_client.windows.options.SupportsAppArgumentsOption [wincore -> windows]
-io.appium.java_client.wincore.options.WincoreOptions -> io.appium.java_client.windows.options.SupportsAppTopLevelWindowOption [wincore -> windows]
-io.appium.java_client.wincore.options.WincoreOptions -> io.appium.java_client.windows.options.SupportsAppWorkingDirOption [wincore -> windows]
