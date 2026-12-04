@@ -39,6 +39,10 @@ jobs:
           if [ "$core" = "200" ] && [ "$bridge" = "200" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
             echo "$version is already on Maven Central, nothing to publish" >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$core" != "$bridge" ]; then
+            # One artifact is visible, the other is not (yet): uploading again would resend the visible one
+            echo "::error::$version is only partly on Maven Central (java-client $core, selenium-bridge $bridge), run the workflow again later"
+            exit 1
           fi
 
       - name: Set up Java

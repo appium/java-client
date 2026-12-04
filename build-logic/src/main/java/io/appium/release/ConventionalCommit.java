@@ -120,8 +120,15 @@ final class ConventionalCommit {
         return FOOTER_LINE.matcher(paragraph.split("\\R", 2)[0]).matches();
     }
 
+    /** Continuation paragraphs belong to the last trailer of the paragraph before them. */
     private static boolean isBreakingTrailer(String paragraph) {
-        return BREAKING_LINE.matcher(paragraph.split("\\R", 2)[0].strip()).matches();
+        String last = "";
+        for (String line : paragraph.split("\\R")) {
+            if (FOOTER_LINE.matcher(line.strip()).matches()) {
+                last = line.strip();
+            }
+        }
+        return BREAKING_LINE.matcher(last).matches();
     }
 
     String type() {

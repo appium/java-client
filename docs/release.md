@@ -62,7 +62,7 @@ when the TC or the reviewers change.
   `https://repo1.maven.org/maven2/io/appium/java-client-selenium-bridge/<version>/java-client-selenium-bridge-<version>.pom`
   open (up to about 30 minutes), then create the release from the tag by hand as above. Publish package checks
   Maven Central first and skips itself when the version is there. It fails, instead of deploying, if Central
-  cannot be queried; run it again then. If you create the release before the POMs appear, the run tries to deploy
+  cannot be queried or shows only one of the two POMs; run it again later. If you create the release before the POMs appear, the run tries to deploy
   the version again. To re-publish a version that is not on Central yet, start Publish package manually with the
   tag, without creating a release.
 

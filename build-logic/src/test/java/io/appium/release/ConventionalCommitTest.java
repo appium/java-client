@@ -81,6 +81,12 @@ class ConventionalCommitTest {
                 "Text\n\nBREAKING CHANGE: remove it\n\nMigrate like this.\n\nCo-authored-by: A <a@b.c>")
                 .orElseThrow();
         assertEquals(java.util.List.of("remove it"), withTrailer.breakingNotes());
+        ConventionalCommit secondTrailer = ConventionalCommit.parse("fix: x (#1)",
+                "Refs: #42\nBREAKING CHANGE: remove the legacy driver\n\nUse NewDriver instead.").orElseThrow();
+        assertTrue(secondTrailer.breaking());
+        assertEquals(java.util.List.of("remove the legacy driver"), secondTrailer.breakingNotes());
+        assertFalse(ConventionalCommit.parse("fix: x (#1)",
+                "BREAKING CHANGE: quoted\nRefs: #42\n\nSome prose.").orElseThrow().breaking());
     }
 
     @Test
