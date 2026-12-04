@@ -14,23 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal.webdriver;
-
-import java.util.Map;
-
 /**
- * Thrown if the server response cannot be interpreted as a W3C response.
+ * Documented helpers for driver and plugin clients: capability value conversion, wire JSON
+ * and W3C error decoding. Unlike {@code internal}, these types are part of the public API.
  */
-public class InvalidResponseException extends IllegalArgumentException {
-    private static final String W3C_ERRORS_URL = "https://www.w3.org/TR/webdriver2/#errors";
-
-    /**
-     * Creates an exception.
-     *
-     * @param message  the detail message
-     * @param response the response that cannot be interpreted
-     */
-    public InvalidResponseException(String message, Map<String, Object> response) {
-        super(String.format("%s: %s%nSee %s", message, response, W3C_ERRORS_URL));
-    }
-}
+package io.appium.java_client.ext;

@@ -30,7 +30,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static io.appium.java_client.internal.CapabilityHelpers.APPIUM_PREFIX;
+import static io.appium.java_client.ext.CapabilityHelpers.APPIUM_PREFIX;
 import static java.util.Collections.unmodifiableMap;
 
 /**

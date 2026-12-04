@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal.json;
+package io.appium.java_client.ext;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;

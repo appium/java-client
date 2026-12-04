@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.ext.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code safari:useSimulator} capability: whether Safari is started in a simulator.

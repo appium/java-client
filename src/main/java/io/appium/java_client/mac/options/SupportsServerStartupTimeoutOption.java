@@ -23,7 +23,7 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.toDuration;
+import static io.appium.java_client.ext.CapabilityHelpers.toDuration;
 
 /**
  * Support for the {@code serverStartupTimeout} capability: the timeout for building and starting WebDriverAgentMac.

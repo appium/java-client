@@ -17,9 +17,9 @@
 package io.appium.java_client.remote;
 
 import com.google.gson.reflect.TypeToken;
+import io.appium.java_client.ext.ErrorCodec;
+import io.appium.java_client.ext.WireJson;
 import io.appium.java_client.http.HttpResponse;
-import io.appium.java_client.internal.json.WireJson;
-import io.appium.java_client.internal.webdriver.ErrorCodec;
 import org.openqa.selenium.UnhandledAlertException;
 
 import java.lang.reflect.Type;

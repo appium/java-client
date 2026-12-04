@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal;
+package io.appium.java_client.ext;
 
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;

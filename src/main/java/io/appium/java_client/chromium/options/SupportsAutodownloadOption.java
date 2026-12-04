@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.ext.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code autodownloadEnabled} capability: whether Chrome drivers are downloaded automatically.

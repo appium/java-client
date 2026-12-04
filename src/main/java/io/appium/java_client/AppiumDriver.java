@@ -16,9 +16,9 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.ext.CapabilityHelpers;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
-import io.appium.java_client.internal.CapabilityHelpers;
 import io.appium.java_client.internal.SessionHelpers;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.remote.AppiumRemoteWebDriver;
@@ -44,7 +44,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.APPIUM_PREFIX;
+import static io.appium.java_client.ext.CapabilityHelpers.APPIUM_PREFIX;
 import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static io.appium.java_client.remote.CapabilityType.BROWSER_NAME;
 import static io.appium.java_client.remote.CapabilityType.PLATFORM_NAME;

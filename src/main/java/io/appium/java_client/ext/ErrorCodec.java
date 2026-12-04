@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.internal.webdriver;
+package io.appium.java_client.ext;
 
 import io.appium.java_client.remote.ScreenshotException;
 import org.openqa.selenium.DetachedShadowRootException;

@@ -20,6 +20,7 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.ext.ErrorCodec;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpHeader;
@@ -27,7 +28,6 @@ import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
-import io.appium.java_client.internal.webdriver.ErrorCodec;
 import io.appium.java_client.remote.AppiumW3CHttpResponseCodec;
 import org.openqa.selenium.WebDriverException;
 
