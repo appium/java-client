@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code fullReset} capability: whether a full reset is performed before the session.
   *

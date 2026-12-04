@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code autoWebview} capability: whether the session switches to the first available web view
  * automatically.

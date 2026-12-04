@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code printPageSourceOnFindFailure} capability: whether the page source is logged if an element
  * lookup fails.

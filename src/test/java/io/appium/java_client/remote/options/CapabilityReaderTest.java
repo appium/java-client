@@ -18,6 +18,7 @@
 package io.appium.java_client.remote.options;
 
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.MutableCapabilities;
 
@@ -92,10 +93,27 @@ class CapabilityReaderTest {
     }
 
     @Test
-    void readsPlainMaps() {
-        var reader = new CapabilityReader(Map.of("launchDisplayId", "2"));
+    void readsPlainMapsByTheExactNames() {
+        var reader = new CapabilityReader(Map.of("launchDisplayId", "2", "appium:foo", 1));
         assertEquals(2, reader.getInteger("launchDisplayId").orElseThrow());
         assertTrue(reader.getInteger("other").isEmpty());
+        // no appium: fallback for plain maps
+        assertTrue(reader.getInteger("foo").isEmpty());
+        assertEquals(1, reader.getInteger("appium:foo").orElseThrow());
+    }
+
+    @Test
+    void acceptsPrefixedNamesInTypedGetters() {
+        var reader = reader("appium:flag", "true", "appium:n", 5);
+        assertTrue(reader.getBoolean("appium:flag").orElseThrow());
+        assertTrue(reader.getBoolean("flag").orElseThrow());
+        assertEquals(5, reader.getInteger("appium:n").orElseThrow());
+    }
+
+    @Test
+    void rejectsNullSources() {
+        assertThrows(NullPointerException.class, () -> new CapabilityReader((Capabilities) null));
+        assertThrows(NullPointerException.class, () -> new CapabilityReader((Map<String, ?>) null));
     }
 
     @Test

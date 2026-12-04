@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code chromedriverPort} capability: the port the Chrome driver listens on.
   *

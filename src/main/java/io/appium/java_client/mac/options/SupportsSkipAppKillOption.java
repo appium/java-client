@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code skipAppKill} capability: whether the application is left running after the session ends.
   *

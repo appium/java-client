@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code clearSystemFiles} capability: whether temporary files created by the driver are deleted.
   *

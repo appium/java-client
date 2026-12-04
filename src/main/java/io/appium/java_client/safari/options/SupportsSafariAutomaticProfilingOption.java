@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code safari:automaticProfiling} capability: whether the Web Inspector timeline profiling is
  * started automatically.

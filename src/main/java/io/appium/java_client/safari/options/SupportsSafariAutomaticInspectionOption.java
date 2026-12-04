@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code safari:automaticInspection} capability: whether Web Inspector is opened automatically.
   *

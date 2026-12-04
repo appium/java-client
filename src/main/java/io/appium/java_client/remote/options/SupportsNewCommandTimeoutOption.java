@@ -21,7 +21,6 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-
 /**
  * Support for the {@code newCommandTimeout} capability: the idle timeout after which the session is terminated.
   *

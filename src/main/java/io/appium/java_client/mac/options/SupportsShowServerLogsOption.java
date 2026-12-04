@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code showServerLogs} capability: whether the WebDriverAgentMac server logs are shown in the
  * driver log.

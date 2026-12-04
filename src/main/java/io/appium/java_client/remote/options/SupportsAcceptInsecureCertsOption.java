@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code acceptInsecureCerts} capability: whether insecure TLS certificates are accepted.
   *

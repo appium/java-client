@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code useSystemExecutable} capability: whether the Chrome driver executable found on the system
  * is used.

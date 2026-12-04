@@ -24,7 +24,6 @@ import org.openqa.selenium.internal.Either;
 import java.time.Duration;
 import java.util.Optional;
 
-
 /**
  * Provides getters and setters for the {@code commandTimeouts} capability.
  *

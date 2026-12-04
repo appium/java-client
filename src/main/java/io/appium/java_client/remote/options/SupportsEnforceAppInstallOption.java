@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code enforceAppInstall} capability: whether the application is reinstalled even if already present.
   *

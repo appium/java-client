@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code enablePerformanceLogging} capability: whether performance logging is enabled.
   *

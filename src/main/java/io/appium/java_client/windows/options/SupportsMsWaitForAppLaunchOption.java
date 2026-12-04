@@ -24,7 +24,6 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-
 /**
  * Support for the {@code ms:waitForAppLaunch} capability: the time to wait for the application to launch.
  *

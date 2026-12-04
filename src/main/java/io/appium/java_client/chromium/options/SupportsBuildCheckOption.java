@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code disableBuildCheck} capability: whether the Chrome driver and browser version compatibility
  * check is disabled.

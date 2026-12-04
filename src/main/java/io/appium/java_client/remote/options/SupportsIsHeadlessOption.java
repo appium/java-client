@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code isHeadless} capability: whether the device or browser is started in headless mode.
   *

@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code marionettePort} capability: the Marionette port Geckodriver connects to.
   *

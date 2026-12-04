@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code ms:experimental-webdriver} capability: whether experimental driver features are enabled.
  *

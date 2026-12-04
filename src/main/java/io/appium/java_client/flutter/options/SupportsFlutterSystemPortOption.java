@@ -7,7 +7,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * The interface for the options that set the Flutter server port.
  *

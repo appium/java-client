@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code skipLogCapture} capability: whether the driver skips capturing device logs.
  * Only the XCUITest driver defines it; Android drivers use {@code skipLogcatCapture}.

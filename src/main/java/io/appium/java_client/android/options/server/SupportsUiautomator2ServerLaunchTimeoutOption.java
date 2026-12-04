@@ -24,7 +24,6 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-
 /**
  * Provides getters and setters for the {@code uiautomator2ServerLaunchTimeout} capability.
  *

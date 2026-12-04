@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-
 package io.appium.java_client.remote.options;
 
 import org.openqa.selenium.Capabilities;
@@ -29,10 +28,12 @@ import java.util.function.Function;
 
 /**
  * Reads typed capability values from a {@link Capabilities} instance. Both the plain and the
- * {@code appium:}-prefixed capability names are looked up, the plain one first.
+ * {@code appium:}-prefixed capability names are looked up, the plain one first. Plain maps
+ * (option data objects) are read by the exact names.
  */
 public final class CapabilityReader {
     private final Function<String, Object> source;
+    private final boolean prefixFallback;
 
     /**
      * Creates a reader for the given capabilities.
@@ -41,15 +42,18 @@ public final class CapabilityReader {
      */
     public CapabilityReader(Capabilities capabilities) {
         this.source = Objects.requireNonNull(capabilities)::getCapability;
+        this.prefixFallback = true;
     }
 
     /**
      * Creates a reader for the given values, e.g. the content of an option data object.
+     * The names are looked up as they are, without the {@code appium:} fallback.
      *
      * @param values the values by their names.
      */
     public CapabilityReader(Map<String, ?> values) {
         this.source = Objects.requireNonNull(values)::get;
+        this.prefixFallback = false;
     }
 
     /**
@@ -174,8 +178,8 @@ public final class CapabilityReader {
         return Optional.empty();
     }
 
-    private static String[] names(String name) {
-        return name.startsWith(BaseOptions.APPIUM_PREFIX)
+    private String[] names(String name) {
+        return !prefixFallback || name.startsWith(BaseOptions.APPIUM_PREFIX)
                 ? new String[]{name} : new String[]{name, BaseOptions.APPIUM_PREFIX + name};
     }
 }

@@ -23,7 +23,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code autodownloadEnabled} capability: whether Chrome drivers are downloaded automatically.
   *

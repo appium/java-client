@@ -20,7 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-
 /**
  * Support for the {@code setWindowRect} capability: whether the window resize and reposition commands are supported.
   *

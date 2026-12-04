@@ -24,7 +24,6 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-
 /**
  * Support for the {@code serverStartupTimeout} capability: the timeout for building and starting WebDriverAgentMac.
   *
