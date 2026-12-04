@@ -28,6 +28,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -42,7 +43,7 @@ class ModuleDependencyGuardrailTest {
             + "core -> driver and driver -> other driver edges are removed in Phase 1; this file must end empty.";
 
     private static final Pattern IMPORT = Pattern.compile(
-            "^import\\s+(static\\s+)?(io\\.appium\\.java_client\\.[\\w.]+);");
+            "^import\\s+(?:static\\s+)?(io\\.appium\\.java_client\\.[\\w.]+);");
 
     @Test
     void dependenciesFollowTheModuleLayout() throws IOException {
@@ -71,25 +72,40 @@ class ModuleDependencyGuardrailTest {
         Set<String> result = new TreeSet<>();
         try (Stream<Path> files = Files.walk(root)) {
             for (Path file : (Iterable<Path>) files.filter(x -> x.toString().endsWith(".java"))::iterator) {
-                String name = root.relativize(file).toString().replace('/', '.').replaceAll("\\.java$", "");
+                String name = qualifiedName(root.relativize(file));
                 String from = Packages.owner(name);
                 for (String line : Files.readAllLines(file)) {
                     Matcher matcher = IMPORT.matcher(line);
                     if (!matcher.find()) {
                         continue;
                     }
-                    String target = matcher.group(2);
+                    String target = topLevelName(matcher.group(1));
                     String to = Packages.owner(target);
                     if (isViolation(from, to)) {
-                        // static imports name a member after the class
-                        String type = matcher.group(1) == null
-                                ? target : target.substring(0, target.lastIndexOf('.'));
-                        result.add(String.format("%s -> %s [%s -> %s]", name, type, from, to));
+                        result.add(String.format("%s -> %s [%s -> %s]", name, target, from, to));
                     }
                 }
             }
         }
         return result;
+    }
+
+    private static String qualifiedName(Path relativeSource) {
+        StringJoiner name = new StringJoiner(".");
+        relativeSource.forEach(x -> name.add(x.toString()));
+        return name.toString().replaceAll("\\.java$", "");
+    }
+
+    /** Cuts a nested type or a static member off an imported name: the first capitalised segment ends it. */
+    private static String topLevelName(String imported) {
+        StringJoiner name = new StringJoiner(".");
+        for (String segment : imported.split("\\.")) {
+            name.add(segment);
+            if (Character.isUpperCase(segment.charAt(0))) {
+                break;
+            }
+        }
+        return name.toString();
     }
 
     private static boolean isViolation(String from, String to) {

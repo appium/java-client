@@ -1,175 +1,175 @@
-# Known platform-vocabulary hits in core sources: <file>: <identifier>.
+# Known platform-vocabulary hits in core sources: <file>: <identifier> x<occurrences>.
 # Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.
-io/appium/java_client/AppiumBy.java: ByAndroidClassChain
-io/appium/java_client/AppiumBy.java: ByAndroidDataMatcher
-io/appium/java_client/AppiumBy.java: ByAndroidPredicateString
-io/appium/java_client/AppiumBy.java: ByAndroidUIAutomator
-io/appium/java_client/AppiumBy.java: ByAndroidViewMatcher
-io/appium/java_client/AppiumBy.java: ByAndroidViewTag
-io/appium/java_client/AppiumBy.java: ByFlutterAncestor
-io/appium/java_client/AppiumBy.java: ByFlutterDescendant
-io/appium/java_client/AppiumBy.java: ByFlutterKey
-io/appium/java_client/AppiumBy.java: ByFlutterSemanticsLabel
-io/appium/java_client/AppiumBy.java: ByFlutterText
-io/appium/java_client/AppiumBy.java: ByFlutterTextContaining
-io/appium/java_client/AppiumBy.java: ByFlutterType
-io/appium/java_client/AppiumBy.java: FlutterBy
-io/appium/java_client/AppiumBy.java: FlutterByHierarchy
-io/appium/java_client/AppiumBy.java: android
-io/appium/java_client/AppiumBy.java: androidClassChain
-io/appium/java_client/AppiumBy.java: androidClassChainString
-io/appium/java_client/AppiumBy.java: androidDataMatcher
-io/appium/java_client/AppiumBy.java: androidPredicateString
-io/appium/java_client/AppiumBy.java: androidUIAutomator
-io/appium/java_client/AppiumBy.java: androidViewMatcher
-io/appium/java_client/AppiumBy.java: androidViewTag
-io/appium/java_client/AppiumBy.java: flutter
-io/appium/java_client/AppiumBy.java: flutterAncestor
-io/appium/java_client/AppiumBy.java: flutterDescendant
-io/appium/java_client/AppiumBy.java: flutterKey
-io/appium/java_client/AppiumBy.java: flutterSemanticsLabel
-io/appium/java_client/AppiumBy.java: flutterText
-io/appium/java_client/AppiumBy.java: flutterTextContaining
-io/appium/java_client/AppiumBy.java: flutterType
-io/appium/java_client/AppiumBy.java: iOSClassChain
-io/appium/java_client/AppiumBy.java: iOSClassChainString
-io/appium/java_client/AppiumBy.java: iOSNsPredicate
-io/appium/java_client/AppiumBy.java: iOSNsPredicateString
-io/appium/java_client/AppiumBy.java: ios
-io/appium/java_client/AppiumBy.java: parseFlutterLocator
-io/appium/java_client/AppiumBy.java: uiautomator
-io/appium/java_client/AppiumBy.java: uiautomatorText
-io/appium/java_client/internal/process/ExecutableFinder.java: IS_WINDOWS
-io/appium/java_client/pagefactory/AndroidBy.java: AndroidBy
-io/appium/java_client/pagefactory/AndroidBy.java: androidClassChain
-io/appium/java_client/pagefactory/AndroidBy.java: androidPredicate
-io/appium/java_client/pagefactory/AndroidBy.java: uiAutomator
-io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidBy
-io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidFindAll
-io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidFindByAllSet
-io/appium/java_client/pagefactory/AndroidFindBy.java: AndroidFindBy
-io/appium/java_client/pagefactory/AndroidFindBy.java: AndroidFindBySet
-io/appium/java_client/pagefactory/AndroidFindBy.java: androidClassChain
-io/appium/java_client/pagefactory/AndroidFindBy.java: androidDataMatcher
-io/appium/java_client/pagefactory/AndroidFindBy.java: androidPredicate
-io/appium/java_client/pagefactory/AndroidFindBy.java: androidViewMatcher
-io/appium/java_client/pagefactory/AndroidFindBy.java: uiAutomator
-io/appium/java_client/pagefactory/AndroidFindByAllSet.java: AndroidFindAll
-io/appium/java_client/pagefactory/AndroidFindByAllSet.java: AndroidFindByAllSet
-io/appium/java_client/pagefactory/AndroidFindByChainSet.java: AndroidFindByChainSet
-io/appium/java_client/pagefactory/AndroidFindByChainSet.java: AndroidFindBys
-io/appium/java_client/pagefactory/AndroidFindBySet.java: AndroidFindBy
-io/appium/java_client/pagefactory/AndroidFindBySet.java: AndroidFindBySet
-io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidBy
-io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidFindByChainSet
-io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidFindBys
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindAll
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindBy
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindBys
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: androidAutomation
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITAutomation
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindAll
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindBy
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindBys
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isAndroid
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isIOS
-io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isIOSXcuit
-io/appium/java_client/pagefactory/HowToUseLocators.java: androidAutomation
-io/appium/java_client/pagefactory/HowToUseLocators.java: iOSXCUITAutomation
-io/appium/java_client/pagefactory/OverrideWidget.java: androidUIAutomator
-io/appium/java_client/pagefactory/OverrideWidget.java: iOSXCUITAutomation
-io/appium/java_client/pagefactory/OverrideWidget.java: windowsAutomation
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: ANDROID
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: ANDROID_UI_AUTOMATOR
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: IOS
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: IOS_XCUIT_AUTOMATION
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: WINDOWS
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: WINDOWS_AUTOMATION
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: androidUIAutomator
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: iOSXCUITAutomation
-io/appium/java_client/pagefactory/OverrideWidgetReader.java: windowsAutomation
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: ANDROID
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: IOS
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: IOS_XCUI_TEST
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: WINDOWS
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isAndroid
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isIOS
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isIOSXcuit
-io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isWindows
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: AndroidBy
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: AndroidFindBy
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: BYUIAUTOMATOR
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: BY_ANDROID_CLASS_CHAIN
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: BY_ANDROID_PREDICATE
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidClassChain
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidDataMatcher
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidPredicate
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidPredicateString
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidUIAutomator
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidViewMatcher
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSClassChain
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSNsPredicate
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSNsPredicateString
-io/appium/java_client/pagefactory/bys/builder/Strategies.java: uiAutomator
-io/appium/java_client/pagefactory/iOSBy.java: iOSBy
-io/appium/java_client/pagefactory/iOSBy.java: uiAutomator
-io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSClassChain
-io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSNsPredicate
-io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSXCUITBy
-io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITBy
-io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITFindAll
-io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITFindByAllSet
-io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSClassChain
-io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSNsPredicate
-io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSXCUITFindBy
-io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSXCUITFindBySet
-io/appium/java_client/pagefactory/iOSXCUITFindByAllSet.java: iOSXCUITFindAll
-io/appium/java_client/pagefactory/iOSXCUITFindByAllSet.java: iOSXCUITFindByAllSet
-io/appium/java_client/pagefactory/iOSXCUITFindByChainSet.java: iOSXCUITFindByChainSet
-io/appium/java_client/pagefactory/iOSXCUITFindByChainSet.java: iOSXCUITFindBys
-io/appium/java_client/pagefactory/iOSXCUITFindBySet.java: iOSXCUITFindBy
-io/appium/java_client/pagefactory/iOSXCUITFindBySet.java: iOSXCUITFindBySet
-io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITBy
-io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITFindByChainSet
-io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITFindBys
-io/appium/java_client/remote/AutomationName.java: ANDROID_UIAUTOMATOR2
-io/appium/java_client/remote/AutomationName.java: CHROMIUM
-io/appium/java_client/remote/AutomationName.java: Chromium
-io/appium/java_client/remote/AutomationName.java: ESPRESSO
-io/appium/java_client/remote/AutomationName.java: Espresso
-io/appium/java_client/remote/AutomationName.java: FLUTTER_INTEGRATION
-io/appium/java_client/remote/AutomationName.java: FlutterIntegration
-io/appium/java_client/remote/AutomationName.java: GECKO
-io/appium/java_client/remote/AutomationName.java: Gecko
-io/appium/java_client/remote/AutomationName.java: IOS_XCUI_TEST
-io/appium/java_client/remote/AutomationName.java: MAC2
-io/appium/java_client/remote/AutomationName.java: Mac2
-io/appium/java_client/remote/AutomationName.java: SAFARI
-io/appium/java_client/remote/AutomationName.java: Safari
-io/appium/java_client/remote/AutomationName.java: UIAutomator2
-io/appium/java_client/remote/AutomationName.java: WINCORE
-io/appium/java_client/remote/AutomationName.java: WINDOWS
-io/appium/java_client/remote/AutomationName.java: Wincore
-io/appium/java_client/remote/AutomationName.java: Windows
-io/appium/java_client/remote/AutomationName.java: XCuiTest
-io/appium/java_client/remote/MobileBrowserType.java: ANDROID
-io/appium/java_client/remote/MobileBrowserType.java: Android
-io/appium/java_client/remote/MobileBrowserType.java: CHROMIUM
-io/appium/java_client/remote/MobileBrowserType.java: Chromium
-io/appium/java_client/remote/MobileBrowserType.java: SAFARI
-io/appium/java_client/remote/MobileBrowserType.java: Safari
-io/appium/java_client/remote/MobilePlatform.java: ANDROID
-io/appium/java_client/remote/MobilePlatform.java: Android
-io/appium/java_client/remote/MobilePlatform.java: IOS
-io/appium/java_client/remote/MobilePlatform.java: WINDOWS
-io/appium/java_client/remote/MobilePlatform.java: Windows
-io/appium/java_client/remote/MobilePlatform.java: iOS
-io/appium/java_client/service/local/AppiumServiceBuilder.java: WINDOWS
-io/appium/java_client/service/local/AppiumServiceBuilder.java: android
-io/appium/java_client/service/local/AppiumServiceBuilder.java: autoQuoteCapabilitiesOnWindows
-io/appium/java_client/service/local/flags/AndroidServerFlag.java: AndroidServerFlag
-io/appium/java_client/service/local/flags/IOSServerFlag.java: IOSServerFlag
-io/appium/java_client/service/local/flags/IOSServerFlag.java: SAFARI
-io/appium/java_client/service/local/flags/IOSServerFlag.java: safari
-io/appium/java_client/service/local/flags/XCUITestServerFlag.java: XCUITestServerFlag
-io/appium/java_client/service/local/flags/XCUITestServerFlag.java: xcuitest
+io/appium/java_client/AppiumBy.java: ByAndroidClassChain x3
+io/appium/java_client/AppiumBy.java: ByAndroidDataMatcher x3
+io/appium/java_client/AppiumBy.java: ByAndroidPredicateString x3
+io/appium/java_client/AppiumBy.java: ByAndroidUIAutomator x6
+io/appium/java_client/AppiumBy.java: ByAndroidViewMatcher x3
+io/appium/java_client/AppiumBy.java: ByAndroidViewTag x3
+io/appium/java_client/AppiumBy.java: ByFlutterAncestor x3
+io/appium/java_client/AppiumBy.java: ByFlutterDescendant x3
+io/appium/java_client/AppiumBy.java: ByFlutterKey x3
+io/appium/java_client/AppiumBy.java: ByFlutterSemanticsLabel x3
+io/appium/java_client/AppiumBy.java: ByFlutterText x3
+io/appium/java_client/AppiumBy.java: ByFlutterTextContaining x3
+io/appium/java_client/AppiumBy.java: ByFlutterType x3
+io/appium/java_client/AppiumBy.java: FlutterBy x34
+io/appium/java_client/AppiumBy.java: FlutterByHierarchy x4
+io/appium/java_client/AppiumBy.java: android x6
+io/appium/java_client/AppiumBy.java: androidClassChain x2
+io/appium/java_client/AppiumBy.java: androidClassChainString x2
+io/appium/java_client/AppiumBy.java: androidDataMatcher x2
+io/appium/java_client/AppiumBy.java: androidPredicateString x4
+io/appium/java_client/AppiumBy.java: androidUIAutomator x4
+io/appium/java_client/AppiumBy.java: androidViewMatcher x2
+io/appium/java_client/AppiumBy.java: androidViewTag x2
+io/appium/java_client/AppiumBy.java: flutter x7
+io/appium/java_client/AppiumBy.java: flutterAncestor x4
+io/appium/java_client/AppiumBy.java: flutterDescendant x4
+io/appium/java_client/AppiumBy.java: flutterKey x2
+io/appium/java_client/AppiumBy.java: flutterSemanticsLabel x2
+io/appium/java_client/AppiumBy.java: flutterText x2
+io/appium/java_client/AppiumBy.java: flutterTextContaining x2
+io/appium/java_client/AppiumBy.java: flutterType x2
+io/appium/java_client/AppiumBy.java: iOSClassChain x2
+io/appium/java_client/AppiumBy.java: iOSClassChainString x2
+io/appium/java_client/AppiumBy.java: iOSNsPredicate x1
+io/appium/java_client/AppiumBy.java: iOSNsPredicateString x3
+io/appium/java_client/AppiumBy.java: ios x2
+io/appium/java_client/AppiumBy.java: parseFlutterLocator x3
+io/appium/java_client/AppiumBy.java: uiautomator x1
+io/appium/java_client/AppiumBy.java: uiautomatorText x4
+io/appium/java_client/internal/process/ExecutableFinder.java: IS_WINDOWS x2
+io/appium/java_client/pagefactory/AndroidBy.java: AndroidBy x1
+io/appium/java_client/pagefactory/AndroidBy.java: androidClassChain x1
+io/appium/java_client/pagefactory/AndroidBy.java: androidPredicate x1
+io/appium/java_client/pagefactory/AndroidBy.java: uiAutomator x1
+io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidBy x1
+io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidFindAll x1
+io/appium/java_client/pagefactory/AndroidFindAll.java: AndroidFindByAllSet x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: AndroidFindBy x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: AndroidFindBySet x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: androidClassChain x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: androidDataMatcher x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: androidPredicate x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: androidViewMatcher x1
+io/appium/java_client/pagefactory/AndroidFindBy.java: uiAutomator x1
+io/appium/java_client/pagefactory/AndroidFindByAllSet.java: AndroidFindAll x1
+io/appium/java_client/pagefactory/AndroidFindByAllSet.java: AndroidFindByAllSet x1
+io/appium/java_client/pagefactory/AndroidFindByChainSet.java: AndroidFindByChainSet x1
+io/appium/java_client/pagefactory/AndroidFindByChainSet.java: AndroidFindBys x1
+io/appium/java_client/pagefactory/AndroidFindBySet.java: AndroidFindBy x1
+io/appium/java_client/pagefactory/AndroidFindBySet.java: AndroidFindBySet x1
+io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidBy x1
+io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidFindByChainSet x1
+io/appium/java_client/pagefactory/AndroidFindBys.java: AndroidFindBys x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindAll x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindBy x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: AndroidFindBys x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: androidAutomation x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITAutomation x2
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindAll x2
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindBy x2
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: iOSXCUITFindBys x2
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isAndroid x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isIOS x1
+io/appium/java_client/pagefactory/DefaultElementByBuilder.java: isIOSXcuit x2
+io/appium/java_client/pagefactory/HowToUseLocators.java: androidAutomation x1
+io/appium/java_client/pagefactory/HowToUseLocators.java: iOSXCUITAutomation x2
+io/appium/java_client/pagefactory/OverrideWidget.java: androidUIAutomator x2
+io/appium/java_client/pagefactory/OverrideWidget.java: iOSXCUITAutomation x2
+io/appium/java_client/pagefactory/OverrideWidget.java: windowsAutomation x1
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: ANDROID x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: ANDROID_UI_AUTOMATOR x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: IOS x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: IOS_XCUIT_AUTOMATION x4
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: WINDOWS x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: WINDOWS_AUTOMATION x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: androidUIAutomator x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: iOSXCUITAutomation x2
+io/appium/java_client/pagefactory/OverrideWidgetReader.java: windowsAutomation x1
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: ANDROID x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: IOS x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: IOS_XCUI_TEST x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: WINDOWS x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isAndroid x1
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isIOS x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isIOSXcuit x2
+io/appium/java_client/pagefactory/bys/builder/AppiumByBuilder.java: isWindows x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: AndroidBy x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: AndroidFindBy x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: BYUIAUTOMATOR x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: BY_ANDROID_CLASS_CHAIN x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: BY_ANDROID_PREDICATE x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidClassChain x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidDataMatcher x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidPredicate x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidPredicateString x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidUIAutomator x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: androidViewMatcher x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSClassChain x2
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSNsPredicate x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: iOSNsPredicateString x1
+io/appium/java_client/pagefactory/bys/builder/Strategies.java: uiAutomator x1
+io/appium/java_client/pagefactory/iOSBy.java: iOSBy x1
+io/appium/java_client/pagefactory/iOSBy.java: uiAutomator x1
+io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSClassChain x1
+io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSNsPredicate x1
+io/appium/java_client/pagefactory/iOSXCUITBy.java: iOSXCUITBy x2
+io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITBy x2
+io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITFindAll x2
+io/appium/java_client/pagefactory/iOSXCUITFindAll.java: iOSXCUITFindByAllSet x2
+io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSClassChain x1
+io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSNsPredicate x1
+io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSXCUITFindBy x2
+io/appium/java_client/pagefactory/iOSXCUITFindBy.java: iOSXCUITFindBySet x2
+io/appium/java_client/pagefactory/iOSXCUITFindByAllSet.java: iOSXCUITFindAll x2
+io/appium/java_client/pagefactory/iOSXCUITFindByAllSet.java: iOSXCUITFindByAllSet x2
+io/appium/java_client/pagefactory/iOSXCUITFindByChainSet.java: iOSXCUITFindByChainSet x2
+io/appium/java_client/pagefactory/iOSXCUITFindByChainSet.java: iOSXCUITFindBys x2
+io/appium/java_client/pagefactory/iOSXCUITFindBySet.java: iOSXCUITFindBy x2
+io/appium/java_client/pagefactory/iOSXCUITFindBySet.java: iOSXCUITFindBySet x2
+io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITBy x2
+io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITFindByChainSet x2
+io/appium/java_client/pagefactory/iOSXCUITFindBys.java: iOSXCUITFindBys x2
+io/appium/java_client/remote/AutomationName.java: ANDROID_UIAUTOMATOR2 x2
+io/appium/java_client/remote/AutomationName.java: CHROMIUM x1
+io/appium/java_client/remote/AutomationName.java: Chromium x1
+io/appium/java_client/remote/AutomationName.java: ESPRESSO x1
+io/appium/java_client/remote/AutomationName.java: Espresso x1
+io/appium/java_client/remote/AutomationName.java: FLUTTER_INTEGRATION x1
+io/appium/java_client/remote/AutomationName.java: FlutterIntegration x1
+io/appium/java_client/remote/AutomationName.java: GECKO x1
+io/appium/java_client/remote/AutomationName.java: Gecko x1
+io/appium/java_client/remote/AutomationName.java: IOS_XCUI_TEST x1
+io/appium/java_client/remote/AutomationName.java: MAC2 x1
+io/appium/java_client/remote/AutomationName.java: Mac2 x1
+io/appium/java_client/remote/AutomationName.java: SAFARI x1
+io/appium/java_client/remote/AutomationName.java: Safari x1
+io/appium/java_client/remote/AutomationName.java: UIAutomator2 x1
+io/appium/java_client/remote/AutomationName.java: WINCORE x1
+io/appium/java_client/remote/AutomationName.java: WINDOWS x1
+io/appium/java_client/remote/AutomationName.java: Wincore x1
+io/appium/java_client/remote/AutomationName.java: Windows x1
+io/appium/java_client/remote/AutomationName.java: XCuiTest x1
+io/appium/java_client/remote/MobileBrowserType.java: ANDROID x1
+io/appium/java_client/remote/MobileBrowserType.java: Android x1
+io/appium/java_client/remote/MobileBrowserType.java: CHROMIUM x1
+io/appium/java_client/remote/MobileBrowserType.java: Chromium x1
+io/appium/java_client/remote/MobileBrowserType.java: SAFARI x1
+io/appium/java_client/remote/MobileBrowserType.java: Safari x1
+io/appium/java_client/remote/MobilePlatform.java: ANDROID x1
+io/appium/java_client/remote/MobilePlatform.java: Android x1
+io/appium/java_client/remote/MobilePlatform.java: IOS x1
+io/appium/java_client/remote/MobilePlatform.java: WINDOWS x1
+io/appium/java_client/remote/MobilePlatform.java: Windows x1
+io/appium/java_client/remote/MobilePlatform.java: iOS x1
+io/appium/java_client/service/local/AppiumServiceBuilder.java: WINDOWS x1
+io/appium/java_client/service/local/AppiumServiceBuilder.java: android x2
+io/appium/java_client/service/local/AppiumServiceBuilder.java: autoQuoteCapabilitiesOnWindows x5
+io/appium/java_client/service/local/flags/AndroidServerFlag.java: AndroidServerFlag x2
+io/appium/java_client/service/local/flags/IOSServerFlag.java: IOSServerFlag x2
+io/appium/java_client/service/local/flags/IOSServerFlag.java: SAFARI x1
+io/appium/java_client/service/local/flags/IOSServerFlag.java: safari x1
+io/appium/java_client/service/local/flags/XCUITestServerFlag.java: XCUITestServerFlag x2
+io/appium/java_client/service/local/flags/XCUITestServerFlag.java: xcuitest x1

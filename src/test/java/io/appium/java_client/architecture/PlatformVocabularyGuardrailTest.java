@@ -23,7 +23,9 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -35,7 +37,8 @@ import java.util.stream.Stream;
  */
 class PlatformVocabularyGuardrailTest {
     private static final Path MAIN = Paths.get("src", "main", "java");
-    private static final String HEADER = "Known platform-vocabulary hits in core sources: <file>: <identifier>.\n"
+    private static final String HEADER = "Known platform-vocabulary hits in core sources:"
+            + " <file>: <identifier> x<occurrences>.\n"
             + "Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.";
     // "ios" needs boundaries ("scenarios"): not after a letter (or camel-cased IOS), not before a lowercase one
     private static final Pattern VOCABULARY = Pattern.compile(
@@ -46,12 +49,14 @@ class PlatformVocabularyGuardrailTest {
 
     @Test
     void coreSourcesDoNotNameAPlatform() throws IOException {
-        Set<String> hits = new TreeSet<>();
+        Map<String, Integer> counts = new TreeMap<>();
         Path root = MAIN.resolve(Packages.ROOT.replace('.', '/'));
         try (Stream<Path> files = Files.walk(root)) {
             files.filter(x -> x.toString().endsWith(".java") && isCore(root.relativize(x)))
-                    .forEach(x -> collect(MAIN.relativize(x).toString().replace('\\', '/'), read(x), hits));
+                    .forEach(x -> collect(MAIN.relativize(x).toString().replace('\\', '/'), read(x), counts));
         }
+        Set<String> hits = new TreeSet<>();
+        counts.forEach((hit, count) -> hits.add(hit + " x" + count));
         Baseline.verify("platform-vocabulary-baseline.txt", HEADER, hits,
                 "Core must pass the test: could a driver for a platform that does not exist implement this unchanged?");
     }
@@ -68,12 +73,12 @@ class PlatformVocabularyGuardrailTest {
         }
     }
 
-    private static void collect(String file, String code, Set<String> hits) {
+    private static void collect(String file, String code, Map<String, Integer> counts) {
         Matcher matcher = VOCABULARY.matcher(code);
         while (matcher.find()) {
             Matcher word = WORD.matcher(code);
             if (word.find(Math.max(0, wordStart(code, matcher.start())))) {
-                hits.add(file + ": " + word.group());
+                counts.merge(file + ": " + word.group(), 1, Integer::sum);
             }
         }
     }

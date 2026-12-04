@@ -46,6 +46,8 @@ final class Baseline {
             write(file, header, actual);
             return;
         }
+        assertTrue(Files.exists(file), () -> String.format(
+                "%s not found (run from the project root; to create it use -D%s=true)", file, UPDATE_PROPERTY));
         Set<String> expected = read(file);
         Set<String> added = new TreeSet<>(actual);
         added.removeAll(expected);
