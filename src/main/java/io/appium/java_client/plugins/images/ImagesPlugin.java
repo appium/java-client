@@ -93,7 +93,7 @@ public class ImagesPlugin<D extends HasSettings & CanAddCommands> implements Com
      * @param value the value of the setting
      * @return this plugin client
      */
-    public final ImagesPlugin<D> setSetting(ImagesSetting setting, Object value) {
+    public ImagesPlugin<D> setSetting(ImagesSetting setting, Object value) {
         driver.setSetting(setting, value);
         return this;
     }
@@ -104,7 +104,7 @@ public class ImagesPlugin<D extends HasSettings & CanAddCommands> implements Com
      * @param options the options
      * @return this plugin client
      */
-    public final ImagesPlugin<D> setSettings(ImagesOptions options) {
+    public ImagesPlugin<D> setSettings(ImagesOptions options) {
         applySettings(requireNonNull(options, "Options"));
         return this;
     }
