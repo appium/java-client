@@ -16,9 +16,10 @@
 
 package io.appium.java_client.android;
 
-import io.appium.java_client.driverscripts.ScriptOptions;
-import io.appium.java_client.driverscripts.ScriptType;
-import io.appium.java_client.driverscripts.ScriptValue;
+import io.appium.java_client.plugins.executedriver.ExecuteDriverPlugin;
+import io.appium.java_client.plugins.executedriver.ScriptOptions;
+import io.appium.java_client.plugins.executedriver.ScriptType;
+import io.appium.java_client.plugins.executedriver.ScriptValue;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -39,7 +40,7 @@ public class ExecuteDriverScriptTest extends BaseAndroidTest {
                 "console.warn('warning message');",
                 "return status;")
         );
-        ScriptValue value = driver.executeDriverScript(script, new ScriptOptions()
+        ScriptValue value = new ExecuteDriverPlugin<>(driver).executeDriverScript(script, new ScriptOptions()
                 .withTimeout(5000)
                 .withScriptType(ScriptType.WEBDRIVERIO));
         //noinspection unchecked

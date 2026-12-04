@@ -133,14 +133,6 @@
     },
     "body": {}
   },
-  "executeDriverScript": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/execute_driver",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "executeScript": {
     "method": "POST",
     "uri": "/session/test-session/execute/sync",

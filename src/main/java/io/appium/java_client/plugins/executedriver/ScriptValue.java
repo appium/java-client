@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.driverscripts;
+package io.appium.java_client.plugins.executedriver;
 
 import lombok.AccessLevel;
 import lombok.Getter;

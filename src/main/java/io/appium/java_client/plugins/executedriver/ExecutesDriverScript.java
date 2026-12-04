@@ -14,17 +14,16 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.plugins.executedriver;
 
-import io.appium.java_client.driverscripts.ScriptOptions;
-import io.appium.java_client.driverscripts.ScriptValue;
+import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.remote.Response;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import static io.appium.java_client.MobileCommand.EXECUTE_DRIVER_SCRIPT;
+import static io.appium.java_client.plugins.executedriver.ExecuteDriverCommands.EXECUTE_DRIVER_SCRIPT;
 import static java.util.Objects.requireNonNull;
 
 /**
