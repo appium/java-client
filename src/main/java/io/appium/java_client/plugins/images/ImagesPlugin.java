@@ -49,8 +49,7 @@ public class ImagesPlugin<D extends HasSettings & CanAddCommands> implements Com
      * @throws IllegalArgumentException if the driver already knows a command of the plugin with another route
      */
     public ImagesPlugin(D driver) {
-        this.driver = requireNonNull(driver, "Driver");
-        driver.addCommands(ImagesCommands.COMMANDS, CommandClashPolicy.FAIL);
+        this.driver = register(driver);
     }
 
     /**
@@ -60,8 +59,22 @@ public class ImagesPlugin<D extends HasSettings & CanAddCommands> implements Com
      * @param options the image settings to set for the session
      */
     public ImagesPlugin(D driver, ImagesOptions options) {
-        this(driver);
-        setSettings(options);
+        requireNonNull(options, "Options");
+        this.driver = register(driver);
+        applySettings(options);
+    }
+
+    private static <T extends HasSettings & CanAddCommands> T register(T driver) {
+        requireNonNull(driver, "Driver");
+        driver.addCommands(ImagesCommands.COMMANDS, CommandClashPolicy.FAIL);
+        return driver;
+    }
+
+    private void applySettings(ImagesOptions options) {
+        Map<ImagesSetting, Object> settings = options.toSettings();
+        if (!settings.isEmpty()) {
+            driver.applySettings(settings);
+        }
     }
 
     /**
@@ -92,10 +105,7 @@ public class ImagesPlugin<D extends HasSettings & CanAddCommands> implements Com
      * @return this plugin client
      */
     public ImagesPlugin<D> setSettings(ImagesOptions options) {
-        Map<ImagesSetting, Object> settings = requireNonNull(options, "Options").toSettings();
-        if (!settings.isEmpty()) {
-            driver.applySettings(settings);
-        }
+        applySettings(requireNonNull(options, "Options"));
         return this;
     }
 

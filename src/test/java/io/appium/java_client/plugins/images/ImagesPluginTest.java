@@ -28,8 +28,15 @@ import io.appium.java_client.remote.Command;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.SessionId;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.openqa.selenium.By;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,10 +45,11 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ImagesPluginTest {
 
-    private static final class FakeDriver implements HasSettings, CanAddCommands {
+    private static class FakeDriver implements HasSettings, CanAddCommands {
         private final Map<String, AppiumCommandInfo> commands = new HashMap<>();
         private final List<String> calls = new ArrayList<>();
         private final List<Map<String, ?>> parameters = new ArrayList<>();
@@ -62,7 +70,12 @@ class ImagesPluginTest {
 
         @Override
         public void addCommands(Map<String, AppiumCommandInfo> toAdd, CommandClashPolicy policy) {
-            commands.putAll(toAdd);
+            toAdd.forEach((name, info) -> {
+                AppiumCommandInfo known = commands.putIfAbsent(name, info);
+                if (known != null && !known.equals(info) && policy == CommandClashPolicy.FAIL) {
+                    throw new IllegalArgumentException("clash: " + name);
+                }
+            });
         }
     }
 
@@ -143,10 +156,63 @@ class ImagesPluginTest {
     }
 
     @Test
+    void failsWhenTheDriverKnowsTheCommandWithAnotherRoute() {
+        FakeDriver driver = new FakeDriver();
+        driver.commands.put("compareImages", MobileCommand.postC("/session/:sessionId/other"));
+
+        assertThrows(IllegalArgumentException.class, () -> new ImagesPlugin<>(driver));
+    }
+
+    @Test
+    void registersNothingWhenTheOptionsAreMissing() {
+        FakeDriver driver = new FakeDriver();
+
+        assertThrows(NullPointerException.class, () -> new ImagesPlugin<>(driver, null));
+        assertTrue(driver.commands.isEmpty());
+    }
+
+    @Test
+    void registersTheSameCommandTwiceWithoutAClash() {
+        FakeDriver driver = new FakeDriver();
+        new ImagesPlugin<>(driver);
+
+        new ImagesPlugin<>(driver);
+        assertEquals(1, driver.commands.size());
+    }
+
+    @Test
+    void worksWithScreenshotState() {
+        FakeDriver driver = new FakeDriver();
+        BufferedImage image = new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB);
+
+        new ScreenshotState(new ImagesPlugin<>(driver), () -> image)
+                .remember()
+                .verifyNotChanged(Duration.ofSeconds(1), 0.5);
+
+        assertEquals(List.of("compareImages"), driver.calls);
+    }
+
+    @Test
+    void encodesTheTemplateFileOfTheLocator(@TempDir Path dir) throws IOException {
+        Path template = Files.write(dir.resolve("template.png"), "hello".getBytes(StandardCharsets.UTF_8));
+
+        By by = ImagesBy.image(template.toFile());
+        assertEquals("aGVsbG8=", ((By.Remotable) by).getRemoteParameters().value());
+    }
+
+    @Test
+    void failsForAMissingTemplateFile(@TempDir Path dir) {
+        assertThrows(IOException.class, () -> ImagesBy.image(dir.resolve("missing.png").toFile()));
+    }
+
+    @Test
     void validatesTheOptions() {
         assertThrows(IllegalArgumentException.class, () -> ImagesOptions.builder().matchThreshold(1.1));
         assertThrows(IllegalArgumentException.class, () -> ImagesOptions.builder().matchThreshold(-0.1));
         assertThrows(IllegalArgumentException.class, () -> ImagesOptions.builder().defaultTemplateScale(0));
+        assertThrows(IllegalArgumentException.class,
+                () -> ImagesOptions.builder().defaultTemplateScale(Double.POSITIVE_INFINITY));
+        assertThrows(IllegalArgumentException.class, () -> ImagesOptions.builder().matchThreshold(Double.NaN));
         assertThrows(IllegalArgumentException.class, () -> ImagesOptions.builder().matchMethod(""));
     }
 

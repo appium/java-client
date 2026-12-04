@@ -150,7 +150,7 @@ public final class ImagesOptions {
          * @return this builder
          */
         public Builder defaultTemplateScale(double scale) {
-            checkArgument(scale > 0, "The scale must be positive");
+            checkArgument(Double.isFinite(scale) && scale > 0, "The scale must be a finite positive number");
             settings.put(ImagesSetting.DEFAULT_IMAGE_TEMPLATE_SCALE, scale);
             return this;
         }
