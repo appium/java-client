@@ -20,8 +20,6 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
-import static io.appium.java_client.internal.Preconditions.checkArgument;
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -93,7 +91,9 @@ public final class ImagesOptions {
          * @return this builder
          */
         public Builder matchThreshold(double threshold) {
-            checkArgument(threshold >= 0 && threshold <= 1, "The threshold must be between 0 and 1");
+            if (!(threshold >= 0 && threshold <= 1)) {
+                throw new IllegalArgumentException("The threshold must be between 0 and 1");
+            }
             settings.put(ImagesSetting.IMAGE_MATCH_THRESHOLD, threshold);
             return this;
         }
@@ -105,7 +105,9 @@ public final class ImagesOptions {
          * @return this builder
          */
         public Builder matchMethod(String method) {
-            checkArgument(!isNullOrEmpty(method), "The match method must not be empty");
+            if (method == null || method.isEmpty()) {
+                throw new IllegalArgumentException("The match method must not be empty");
+            }
             settings.put(ImagesSetting.IMAGE_MATCH_METHOD, method);
             return this;
         }
@@ -150,7 +152,9 @@ public final class ImagesOptions {
          * @return this builder
          */
         public Builder defaultTemplateScale(double scale) {
-            checkArgument(Double.isFinite(scale) && scale > 0, "The scale must be a finite positive number");
+            if (!Double.isFinite(scale) || scale <= 0) {
+                throw new IllegalArgumentException("The scale must be a finite positive number");
+            }
             settings.put(ImagesSetting.DEFAULT_IMAGE_TEMPLATE_SCALE, scale);
             return this;
         }
