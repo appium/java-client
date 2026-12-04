@@ -3,7 +3,6 @@ package io.appium.java_client.android;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-
 /**
  * This is a simple POJO class to support the {@link StartsActivity}.
  */

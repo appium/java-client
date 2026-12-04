@@ -27,6 +27,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -41,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class InternalApiGuardrailTest {
     private static final String INTERNAL = Packages.ROOT + ".internal.";
     private static final String PLUGINS = Packages.ROOT + ".plugins.";
-    private static final Pattern IMPORT = Pattern.compile("^import\\s+(?:static\\s+)?([\\w.]+);");
+    private static final Pattern IMPORT = Pattern.compile("^import\\s+(?:static\\s+)?([\\w.]+(?:\\.\\*)?);");
 
     @Test
     void driversAndPluginsDoNotUseInternalPackages() throws IOException {
@@ -74,7 +75,9 @@ class InternalApiGuardrailTest {
         Set<String> result = new TreeSet<>();
         try (Stream<Path> files = Files.walk(root)) {
             for (Path file : (Iterable<Path>) files.filter(x -> x.toString().endsWith(".java"))::iterator) {
-                String name = root.relativize(file).toString().replace('/', '.').replaceAll("\\.java$", "");
+                StringJoiner joiner = new StringJoiner(".");
+                root.relativize(file).forEach(x -> joiner.add(x.toString()));
+                String name = joiner.toString().replaceAll("\\.java$", "");
                 if (!isModuleCode(name)) {
                     continue;
                 }
