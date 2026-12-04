@@ -2,9 +2,12 @@
 
 [![Maven Central Version](https://img.shields.io/maven-central/v/io.appium/java-client)](https://central.sonatype.com/artifact/io.appium/java-client)
 [![Javadocs](https://www.javadoc.io/badge/io.appium/java-client.svg)](https://www.javadoc.io/doc/io.appium/java-client)
+[![Docs](https://img.shields.io/badge/docs-appium.github.io%2Fjava--client-blue)](https://appium.github.io/java-client/)
 [![Appium Java Client CI](https://github.com/appium/java-client/actions/workflows/ci.yml/badge.svg)](https://github.com/appium/java-client/actions/workflows/ci.yml)
 
 This is the Java language bindings for writing Appium Tests that conform to [WebDriver Protocol](https://w3c.github.io/webdriver/)
+
+Documentation: <https://appium.github.io/java-client/>
 
 
 ## v10 to v11 Migration
