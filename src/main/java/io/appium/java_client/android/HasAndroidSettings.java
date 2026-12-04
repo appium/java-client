@@ -17,7 +17,6 @@
 package io.appium.java_client.android;
 
 import io.appium.java_client.HasSettings;
-import io.appium.java_client.Setting;
 
 import java.time.Duration;
 
@@ -34,7 +33,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings ignoreUnimportantViews(Boolean compress) {
-        return (HasAndroidSettings) setSetting(Setting.IGNORE_UNIMPORTANT_VIEWS, compress);
+        return (HasAndroidSettings) setSetting(AndroidSetting.IGNORE_UNIMPORTANT_VIEWS, compress);
     }
 
     /**
@@ -45,7 +44,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings configuratorSetWaitForIdleTimeout(Duration timeout) {
-        return (HasAndroidSettings) setSetting(Setting.WAIT_FOR_IDLE_TIMEOUT, timeout.toMillis());
+        return (HasAndroidSettings) setSetting(AndroidSetting.WAIT_FOR_IDLE_TIMEOUT, timeout.toMillis());
     }
 
     /**
@@ -56,7 +55,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings configuratorSetWaitForSelectorTimeout(Duration timeout) {
-        return (HasAndroidSettings) setSetting(Setting.WAIT_FOR_SELECTOR_TIMEOUT, timeout.toMillis());
+        return (HasAndroidSettings) setSetting(AndroidSetting.WAIT_FOR_SELECTOR_TIMEOUT, timeout.toMillis());
     }
 
     /**
@@ -67,7 +66,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings configuratorSetScrollAcknowledgmentTimeout(Duration timeout) {
-        return (HasAndroidSettings) setSetting(Setting.WAIT_SCROLL_ACKNOWLEDGMENT_TIMEOUT, timeout.toMillis());
+        return (HasAndroidSettings) setSetting(AndroidSetting.WAIT_SCROLL_ACKNOWLEDGMENT_TIMEOUT, timeout.toMillis());
     }
 
     /**
@@ -78,7 +77,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings configuratorSetKeyInjectionDelay(Duration delay) {
-        return (HasAndroidSettings) setSetting(Setting.KEY_INJECTION_DELAY, delay.toMillis());
+        return (HasAndroidSettings) setSetting(AndroidSetting.KEY_INJECTION_DELAY, delay.toMillis());
     }
 
     /**
@@ -89,7 +88,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings configuratorSetActionAcknowledgmentTimeout(Duration timeout) {
-        return (HasAndroidSettings) setSetting(Setting.WAIT_ACTION_ACKNOWLEDGMENT_TIMEOUT, timeout.toMillis());
+        return (HasAndroidSettings) setSetting(AndroidSetting.WAIT_ACTION_ACKNOWLEDGMENT_TIMEOUT, timeout.toMillis());
     }
 
     /**
@@ -106,7 +105,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings normalizeTagNames(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.NORMALIZE_TAG_NAMES, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.NORMALIZE_TAG_NAMES, enabled);
     }
 
     /**
@@ -118,7 +117,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings setShouldUseCompactResponses(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.SHOULD_USE_COMPACT_RESPONSES, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.SHOULD_USE_COMPACT_RESPONSES, enabled);
     }
 
     /**
@@ -129,7 +128,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings setElementResponseAttributes(String attrNames) {
-        return (HasAndroidSettings) setSetting(Setting.ELEMENT_RESPONSE_ATTRIBUTES, attrNames);
+        return (HasAndroidSettings) setSetting(AndroidSetting.ELEMENT_RESPONSE_ATTRIBUTES, attrNames);
     }
 
     /**
@@ -140,7 +139,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings allowInvisibleElements(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.ALLOW_INVISIBLE_ELEMENTS, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.ALLOW_INVISIBLE_ELEMENTS, enabled);
     }
 
     /**
@@ -153,7 +152,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings enableNotificationListener(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.ENABLE_NOTIFICATION_LISTENER, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.ENABLE_NOTIFICATION_LISTENER, enabled);
     }
 
     /**
@@ -164,7 +163,7 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings shutdownOnPowerDisconnect(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.SHUTDOWN_ON_POWER_DISCONNECT, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.SHUTDOWN_ON_POWER_DISCONNECT, enabled);
     }
 
     /**
@@ -177,6 +176,6 @@ public interface HasAndroidSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasAndroidSettings setTrackScrollEvents(boolean enabled) {
-        return (HasAndroidSettings) setSetting(Setting.TRACK_SCROLL_EVENTS, enabled);
+        return (HasAndroidSettings) setSetting(AndroidSetting.TRACK_SCROLL_EVENTS, enabled);
     }
 }

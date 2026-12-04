@@ -17,7 +17,6 @@
 package io.appium.java_client.ios;
 
 import io.appium.java_client.HasSettings;
-import io.appium.java_client.Setting;
 
 /**
  * The interface for the drivers that can change the iOS-specific Appium settings.
@@ -31,7 +30,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings nativeWebTap(Boolean enabled) {
-        return (HasIOSSettings) setSetting(Setting.NATIVE_WEB_TAP, enabled);
+        return (HasIOSSettings) setSetting(IOSSetting.NATIVE_WEB_TAP, enabled);
     }
 
     /**
@@ -43,7 +42,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setShouldUseCompactResponses(boolean enabled) {
-        return (HasIOSSettings) setSetting(Setting.SHOULD_USE_COMPACT_RESPONSES, enabled);
+        return (HasIOSSettings) setSetting(IOSSetting.SHOULD_USE_COMPACT_RESPONSES, enabled);
     }
 
     /**
@@ -54,7 +53,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setElementResponseAttributes(String attrNames) {
-        return (HasIOSSettings) setSetting(Setting.ELEMENT_RESPONSE_ATTRIBUTES, attrNames);
+        return (HasIOSSettings) setSetting(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES, attrNames);
     }
 
     /**
@@ -66,7 +65,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setMjpegServerScreenshotQuality(int quality) {
-        return (HasIOSSettings) setSetting(Setting.MJPEG_SERVER_SCREENSHOT_QUALITY, quality);
+        return (HasIOSSettings) setSetting(IOSSetting.MJPEG_SERVER_SCREENSHOT_QUALITY, quality);
     }
 
     /**
@@ -78,7 +77,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setMjpegServerFramerate(int framerate) {
-        return (HasIOSSettings) setSetting(Setting.MJPEG_SERVER_FRAMERATE, framerate);
+        return (HasIOSSettings) setSetting(IOSSetting.MJPEG_SERVER_FRAMERATE, framerate);
     }
 
     /**
@@ -90,7 +89,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setScreenshotQuality(int quality) {
-        return (HasIOSSettings) setSetting(Setting.SCREENSHOT_QUALITY, quality);
+        return (HasIOSSettings) setSetting(IOSSetting.SCREENSHOT_QUALITY, quality);
     }
 
     /**
@@ -101,7 +100,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setMjpegScalingFactor(int scale) {
-        return (HasIOSSettings) setSetting(Setting.MJPEG_SCALING_FACTOR, scale);
+        return (HasIOSSettings) setSetting(IOSSetting.MJPEG_SCALING_FACTOR, scale);
     }
 
     /**
@@ -111,7 +110,7 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setKeyboardAutocorrection(boolean enabled) {
-        return (HasIOSSettings) setSetting(Setting.KEYBOARD_AUTOCORRECTION, enabled);
+        return (HasIOSSettings) setSetting(IOSSetting.KEYBOARD_AUTOCORRECTION, enabled);
     }
 
     /**
@@ -121,6 +120,6 @@ public interface HasIOSSettings extends HasSettings {
      * @return self instance for chaining
      */
     default HasIOSSettings setKeyboardPrediction(boolean enabled) {
-        return (HasIOSSettings) setSetting(Setting.KEYBOARD_PREDICTION, enabled);
+        return (HasIOSSettings) setSetting(IOSSetting.KEYBOARD_PREDICTION, enabled);
     }
 }

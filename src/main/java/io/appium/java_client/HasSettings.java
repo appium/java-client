@@ -41,7 +41,7 @@ public interface HasSettings extends ExecutesMethod {
      * @return        Self instance for chaining.
      */
     default HasSettings setSetting(Setting setting, Object value) {
-        return setSetting(setting.toString(), value);
+        return setSetting(setting.getName(), value);
     }
 
     /**
@@ -61,13 +61,14 @@ public interface HasSettings extends ExecutesMethod {
     /**
      * Sets settings for this test session.
      *
-     * @param settings a map with settings, where key is the setting name you wish to set and value is the value of
+     * @param settings a map with settings, where key is the setting you wish to set and value is the value of
      *                 the setting.
+     * @param <S>      the enum implementing {@link Setting}, e.g. {@code AndroidSetting}
      * @return         Self instance for chaining.
      */
-    default HasSettings setSettings(EnumMap<Setting, Object> settings) {
+    default <S extends Enum<S> & Setting> HasSettings setSettings(EnumMap<S, Object> settings) {
         Map<String, Object> convertedSettings = settings.entrySet().stream()
-                .collect(Collectors.toMap(e -> e.getKey().toString(), Entry::getValue));
+                .collect(Collectors.toMap(e -> e.getKey().getName(), Entry::getValue));
         return setSettings(convertedSettings);
     }
 

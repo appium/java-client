@@ -17,7 +17,6 @@
 package io.appium.java_client.ios;
 
 
-import io.appium.java_client.Setting;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumMap;
@@ -30,60 +29,60 @@ public class SettingTest extends AppIOSTest {
 
     @Test public void testSetShouldUseCompactResponses() {
         assertEquals(true, driver.getSettings()
-            .get(Setting.SHOULD_USE_COMPACT_RESPONSES.toString()));
+            .get(IOSSetting.SHOULD_USE_COMPACT_RESPONSES.toString()));
         driver.setShouldUseCompactResponses(false);
         assertEquals(false, driver.getSettings()
-            .get(Setting.SHOULD_USE_COMPACT_RESPONSES.toString()));
+            .get(IOSSetting.SHOULD_USE_COMPACT_RESPONSES.toString()));
     }
 
     @Test public void testSetElementResponseAttributes() {
         assertEquals("", driver.getSettings()
-            .get(Setting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
+            .get(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
         driver.setElementResponseAttributes("type,label");
         assertEquals("type,label", driver.getSettings()
-            .get(Setting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
+            .get(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
     }
 
     @Test public void testSetMjpegServerScreenshotQuality() {
         assertEquals(25L, driver.getSettings()
-            .get(Setting.MJPEG_SERVER_SCREENSHOT_QUALITY.toString()));
+            .get(IOSSetting.MJPEG_SERVER_SCREENSHOT_QUALITY.toString()));
         driver.setMjpegServerScreenshotQuality(0);
         assertEquals(0L, driver.getSettings()
-            .get(Setting.MJPEG_SERVER_SCREENSHOT_QUALITY.toString()));
+            .get(IOSSetting.MJPEG_SERVER_SCREENSHOT_QUALITY.toString()));
     }
 
     @Test public void testSetMjpegServerFramerate() {
         assertEquals(10L, driver.getSettings()
-            .get(Setting.MJPEG_SERVER_FRAMERATE.toString()));
+            .get(IOSSetting.MJPEG_SERVER_FRAMERATE.toString()));
         driver.setMjpegServerFramerate(60);
         assertEquals(60L, driver.getSettings()
-            .get(Setting.MJPEG_SERVER_FRAMERATE.toString()));
+            .get(IOSSetting.MJPEG_SERVER_FRAMERATE.toString()));
     }
 
     @Test public void testSetScreenshotQuality() {
         assertEquals(3L, driver.getSettings()
-            .get(Setting.SCREENSHOT_QUALITY.toString()));
+            .get(IOSSetting.SCREENSHOT_QUALITY.toString()));
         driver.setScreenshotQuality(2);
         assertEquals(2L, driver.getSettings()
-            .get(Setting.SCREENSHOT_QUALITY.toString()));
+            .get(IOSSetting.SCREENSHOT_QUALITY.toString()));
     }
 
     @Test public void testSetMjpegScalingFactor() {
         driver.setMjpegScalingFactor(1);
         assertEquals(1L, driver.getSettings()
-            .get(Setting.MJPEG_SCALING_FACTOR.toString()));
+            .get(IOSSetting.MJPEG_SCALING_FACTOR.toString()));
     }
 
     @Test public void testSetKeyboardAutocorrection() {
         driver.setKeyboardAutocorrection(true);
         assertEquals(true, driver.getSettings()
-            .get(Setting.KEYBOARD_AUTOCORRECTION.toString()));
+            .get(IOSSetting.KEYBOARD_AUTOCORRECTION.toString()));
     }
 
     @Test public void testSetKeyboardPrediction() {
         driver.setKeyboardPrediction(true);
         assertEquals(true, driver.getSettings()
-            .get(Setting.KEYBOARD_PREDICTION.toString()));
+            .get(IOSSetting.KEYBOARD_PREDICTION.toString()));
     }
 
     @Test public void testSettingByString() {
@@ -98,20 +97,20 @@ public class SettingTest extends AppIOSTest {
     }
 
     @Test public void setMultipleSettings() {
-        EnumMap<Setting, Object> enumSettings = new EnumMap<>(Setting.class);
-        enumSettings.put(Setting.IGNORE_UNIMPORTANT_VIEWS, true);
-        enumSettings.put(Setting.ELEMENT_RESPONSE_ATTRIBUTES, "type,label");
+        EnumMap<IOSSetting, Object> enumSettings = new EnumMap<>(IOSSetting.class);
+        enumSettings.put(IOSSetting.KEYBOARD_PREDICTION, true);
+        enumSettings.put(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES, "type,label");
         driver.setSettings(enumSettings);
         Map<String, Object> actual = driver.getSettings();
-        assertEquals(true, actual.get(Setting.IGNORE_UNIMPORTANT_VIEWS.toString()));
-        assertEquals("type,label", actual.get(Setting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
+        assertEquals(true, actual.get(IOSSetting.KEYBOARD_PREDICTION.toString()));
+        assertEquals("type,label", actual.get(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
 
         Map<String, Object> mapSettings = new HashMap<>();
-        mapSettings.put(Setting.IGNORE_UNIMPORTANT_VIEWS.toString(), false);
-        mapSettings.put(Setting.ELEMENT_RESPONSE_ATTRIBUTES.toString(), "");
+        mapSettings.put(IOSSetting.KEYBOARD_PREDICTION.toString(), false);
+        mapSettings.put(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES.toString(), "");
         driver.setSettings(mapSettings);
         actual = driver.getSettings();
-        assertEquals(false, actual.get(Setting.IGNORE_UNIMPORTANT_VIEWS.toString()));
-        assertEquals("", actual.get(Setting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
+        assertEquals(false, actual.get(IOSSetting.KEYBOARD_PREDICTION.toString()));
+        assertEquals("", actual.get(IOSSetting.ELEMENT_RESPONSE_ATTRIBUTES.toString()));
     }
 }
