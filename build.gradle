@@ -247,8 +247,13 @@ testing {
         }
 
         test {
+            dependencies {
+                implementation 'com.tngtech.archunit:archunit:1.4.1'
+            }
             targets.configureEach {
                 testTask.configure {
+                    // -Darchitecture.updateBaseline=true regenerates the guardrail baselines
+                    systemProperty 'architecture.updateBaseline', System.getProperty('architecture.updateBaseline', 'false')
                     finalizedBy jacocoTestReport
                 }
             }
