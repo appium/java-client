@@ -17,12 +17,16 @@
 package io.appium.java_client;
 
 import io.appium.java_client.http.HttpMethod;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 
 /**
  * The HTTP method and the URL template of a command.
  */
 @Getter
+@EqualsAndHashCode
+@ToString
 public class AppiumCommandInfo {
     private final String url;
     private final HttpMethod method;

@@ -18,6 +18,8 @@ package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumCommandInfo;
+import io.appium.java_client.CanAddCommands;
+import io.appium.java_client.CommandClashPolicy;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpClient.Factory;
 import io.appium.java_client.http.HttpRequest;
@@ -32,6 +34,8 @@ import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.SessionNotCreatedException;
 import org.openqa.selenium.UnsupportedCommandException;
 import org.openqa.selenium.WebDriverException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Closeable;
 import java.net.ConnectException;
@@ -40,8 +44,10 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.requireNonNull;
 import static java.util.Optional.ofNullable;
@@ -51,10 +57,15 @@ import static java.util.Optional.ofNullable;
  * Adapted from Selenium's {@code HttpCommandExecutor} (Apache License 2.0).
  */
 @NullMarked
-public class AppiumCommandExecutor implements CommandExecutor, Closeable {
+public class AppiumCommandExecutor implements CommandExecutor, Closeable, CanAddCommands {
     private static final String JSON_UTF_8 = "application/json; charset=utf-8";
 
     private final Optional<AppiumDriverLocalService> serviceOptional;
+    private static final Logger LOGGER = LoggerFactory.getLogger(AppiumCommandExecutor.class);
+    // Only read, to tell the standard command names
+    private static final AppiumW3CHttpCommandCodec STANDARD_COMMANDS = new AppiumW3CHttpCommandCodec();
+
+    private final Object commandsLock = new Object();
     private final Map<String, AppiumCommandInfo> additionalCommands;
     @Getter
     private final Factory httpClientFactory;
@@ -203,7 +214,76 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
      * @return the unmodifiable map of the additional commands
      */
     public Map<String, AppiumCommandInfo> getAdditionalCommands() {
-        return Collections.unmodifiableMap(additionalCommands);
+        synchronized (commandsLock) {
+            return Collections.unmodifiableMap(new HashMap<>(additionalCommands));
+        }
+    }
+
+    /**
+     * Adds commands that are not part of the standard ones, e.g. the commands of a plugin. A command that is
+     * already known with the very same method and URL is ignored. The commands are also known to the sessions
+     * that are created later.
+     *
+     * @param commands the command names mapped to the HTTP method and the URL template of the command
+     * @param policy what to do with a command that is known already with a different method or URL
+     * @throws IllegalArgumentException if the policy is {@link CommandClashPolicy#FAIL} and a command clashes;
+     *                                  none of the commands is added then
+     */
+    @Override
+    public void addCommands(Map<String, AppiumCommandInfo> commands, CommandClashPolicy policy) {
+        requireNonNull(commands, "Commands");
+        requireNonNull(policy, "Clash policy");
+        commands.forEach((name, info) -> {
+            requireNonNull(name, "Command name");
+            requireNonNull(info, () -> String.format("The info of the command '%s'", name));
+        });
+        synchronized (commandsLock) {
+            Map<String, String> clashes = new LinkedHashMap<>();
+            Map<String, AppiumCommandInfo> toAdd = new LinkedHashMap<>();
+            commands.forEach((name, info) -> {
+                AppiumCommandInfo known = additionalCommands.get(name);
+                if (info.equals(known)) {
+                    return;
+                }
+                if (known != null) {
+                    clashes.put(name, String.format("%s (new: %s)", known, info));
+                } else if (STANDARD_COMMANDS.isSupported(name)) {
+                    clashes.put(name, String.format("a standard command (new: %s)", info));
+                } else {
+                    toAdd.put(name, info);
+                    return;
+                }
+                if (policy == CommandClashPolicy.REPLACE) {
+                    toAdd.put(name, info);
+                }
+            });
+            if (!clashes.isEmpty()) {
+                handleClashes(clashes, policy);
+            }
+            toAdd.forEach((name, info) -> {
+                additionalCommands.put(name, info);
+                if (commandCodec != null) {
+                    defineCommand(name, info);
+                }
+            });
+        }
+    }
+
+    private static void handleClashes(Map<String, String> clashes, CommandClashPolicy policy) {
+        String description = clashes.entrySet().stream()
+                .map(x -> String.format("'%s' is known as %s", x.getKey(), x.getValue()))
+                .collect(Collectors.joining("; "));
+        switch (policy) {
+            case FAIL:
+                throw new IllegalArgumentException("The commands clash: " + description);
+            case REPLACE:
+                LOGGER.info("Replacing the known commands: {}", description);
+                break;
+            case KEEP_EXISTING:
+            default:
+                LOGGER.warn("Keeping the known commands, ignoring the new ones: {}", description);
+                break;
+        }
     }
 
     /**
