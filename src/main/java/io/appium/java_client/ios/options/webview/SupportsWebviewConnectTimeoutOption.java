@@ -16,7 +16,7 @@
 
 package io.appium.java_client.ios.options.webview;
 
-import io.appium.java_client.ext.CapabilityHelpers;
+import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;

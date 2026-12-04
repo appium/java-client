@@ -20,7 +20,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.ext.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code enablePerformanceLogging} capability: whether performance logging is enabled.

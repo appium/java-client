@@ -18,4 +18,4 @@
  * Documented helpers for driver and plugin clients (capability value conversion). Unlike {@code internal},
  * these types are part of the public API.
  */
-package io.appium.java_client.ext;
+package io.appium.java_client.extension;

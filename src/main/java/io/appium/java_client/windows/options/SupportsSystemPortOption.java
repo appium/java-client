@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.ext.CapabilityHelpers.toInteger;
+import static io.appium.java_client.extension.CapabilityHelpers.toInteger;
 
 /**
  * Support for the {@code systemPort} capability: the port the driver server listens on.
