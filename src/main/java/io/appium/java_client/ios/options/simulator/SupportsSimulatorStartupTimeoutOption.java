@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.simulator;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
+import io.appium.java_client.remote.options.BaseOptions.Helpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -57,7 +57,7 @@ public interface SupportsSimulatorStartupTimeoutOption<T extends BaseOptions<T>>
      */
     default Optional<Duration> getSimulatorStartupTimeout() {
         return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(SIMULATOR_STARTUP_TIMEOUT_OPTION))
+                Helpers.toDuration(getCapability(SIMULATOR_STARTUP_TIMEOUT_OPTION))
         );
     }
 }

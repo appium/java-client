@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
+import io.appium.java_client.remote.options.BaseOptions.Helpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -54,7 +54,7 @@ public interface SupportsWdaConnectionTimeoutOption<T extends BaseOptions<T>> ex
      */
     default Optional<Duration> getWdaConnectionTimeout() {
         return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(WDA_CONNECTION_TIMEOUT_OPTION))
+                Helpers.toDuration(getCapability(WDA_CONNECTION_TIMEOUT_OPTION))
         );
     }
 }

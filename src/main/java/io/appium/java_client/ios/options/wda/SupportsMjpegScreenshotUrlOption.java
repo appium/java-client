@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
+import io.appium.java_client.remote.options.BaseOptions.Helpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -65,6 +65,6 @@ public interface SupportsMjpegScreenshotUrlOption<T extends BaseOptions<T>> exte
      */
     default Optional<URL> getMjpegScreenshotUrl() {
         return Optional.ofNullable(getCapability(MJPEG_SCREENSHOT_URL_OPTION))
-                .map(CapabilityHelpers::toUrl);
+                .map(Helpers::toUrl);
     }
 }

@@ -21,7 +21,7 @@ import org.openqa.selenium.Capabilities;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers.toDuration;
+import static io.appium.java_client.remote.options.BaseOptions.Helpers.toDuration;
 
 /**
  * Support for the {@code newCommandTimeout} capability: the idle timeout after which the session is terminated.

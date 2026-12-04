@@ -20,7 +20,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.remote.options.BaseOptions.Helpers.toSafeBoolean;
 
 /**
  * Support for the {@code skipLogCapture} capability: whether the driver skips capturing device logs.

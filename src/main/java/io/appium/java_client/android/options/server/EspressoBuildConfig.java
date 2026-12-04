@@ -17,7 +17,7 @@
 package io.appium.java_client.android.options.server;
 
 import io.appium.java_client.remote.options.BaseMapOptionData;
-import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
+import io.appium.java_client.remote.options.BaseOptions.Helpers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -243,7 +243,7 @@ public class EspressoBuildConfig extends BaseMapOptionData<EspressoBuildConfig> 
      */
     public Optional<Integer> getMinSdkVersion() {
         Optional<Object> result = getToolsVersionsFieldValue("minSdk");
-        return result.map(CapabilityHelpers::toInteger);
+        return result.map(Helpers::toInteger);
     }
 
     /**
@@ -264,7 +264,7 @@ public class EspressoBuildConfig extends BaseMapOptionData<EspressoBuildConfig> 
      */
     public Optional<Integer> getTargetSdkVersion() {
         Optional<Object> result = getToolsVersionsFieldValue("targetSdk");
-        return result.map(CapabilityHelpers::toInteger);
+        return result.map(Helpers::toInteger);
     }
 
     /**

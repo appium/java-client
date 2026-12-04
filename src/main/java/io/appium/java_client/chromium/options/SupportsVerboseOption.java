@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.remote.options.BaseOptions.Helpers.toSafeBoolean;
 
 /**
  * Support for the {@code verbose} capability: whether verbose driver logging is enabled.

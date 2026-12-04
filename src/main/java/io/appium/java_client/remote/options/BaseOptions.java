@@ -156,7 +156,7 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
     public Object getCapability(String capabilityName) {
         Object value = super.getCapability(capabilityName);
         return value == null
-            ? super.getCapability(CapabilityHelpers.APPIUM_PREFIX + capabilityName)
+            ? super.getCapability(Helpers.APPIUM_PREFIX + capabilityName)
             : value;
     }
 
@@ -167,17 +167,17 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
      * @return The preformatted W3C-compatible capability name.
      */
     public static String toW3cName(String capName) {
-        return W3CCapabilityKeys.INSTANCE.test(capName) ? capName : CapabilityHelpers.APPIUM_PREFIX + capName;
+        return W3CCapabilityKeys.INSTANCE.test(capName) ? capName : Helpers.APPIUM_PREFIX + capName;
     }
 
     /**
      * Helpers for reading and converting capability values, also used by the driver option mixins.
      */
-    public static final class CapabilityHelpers {
+    public static final class Helpers {
         /** The vendor prefix of Appium-specific capability names. */
         public static final String APPIUM_PREFIX = "appium:";
 
-        private CapabilityHelpers() {
+        private Helpers() {
         }
 
         /**

@@ -17,7 +17,7 @@
 package io.appium.java_client.mac.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.CapabilityHelpers;
+import io.appium.java_client.remote.options.BaseOptions.Helpers;
 import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
@@ -66,6 +66,6 @@ public interface SupportsWebDriverAgentMacUrlOption<T extends BaseOptions<T>> ex
      */
     default Optional<URL> getWebDriverAgentMacUrl() {
         return Optional.ofNullable(getCapability(WEB_DRIVER_AGENT_MAC_URL_OPTION))
-                .map(CapabilityHelpers::toUrl);
+                .map(Helpers::toUrl);
     }
 }
