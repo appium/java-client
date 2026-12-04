@@ -1,8 +1,8 @@
 package io.appium.java_client.flutter.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.OptionHelpers;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;

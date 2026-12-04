@@ -22,7 +22,7 @@ import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.CapabilityType;
-import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
+import io.appium.java_client.remote.options.OptionHelpers;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;

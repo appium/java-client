@@ -17,7 +17,7 @@
 package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseMapOptionData;
-import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
+import io.appium.java_client.remote.options.OptionHelpers;
 
 import java.util.Map;
 import java.util.Optional;

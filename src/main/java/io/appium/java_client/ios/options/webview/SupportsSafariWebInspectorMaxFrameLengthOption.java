@@ -22,7 +22,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toInteger;
+import static io.appium.java_client.remote.options.OptionHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code safariWebInspectorMaxFrameLength} capability.

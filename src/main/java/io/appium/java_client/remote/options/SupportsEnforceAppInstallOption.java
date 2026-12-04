@@ -20,7 +20,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toSafeBoolean;
+import static io.appium.java_client.remote.options.OptionHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code enforceAppInstall} capability: whether the application is reinstalled even if already present.

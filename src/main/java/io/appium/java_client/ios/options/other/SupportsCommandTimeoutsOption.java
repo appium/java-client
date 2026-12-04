@@ -24,7 +24,7 @@ import org.openqa.selenium.internal.Either;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toDuration;
+import static io.appium.java_client.remote.options.OptionHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code commandTimeouts} capability.

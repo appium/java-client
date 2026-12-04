@@ -17,7 +17,7 @@
 package io.appium.java_client.ios.options.other;
 
 import io.appium.java_client.remote.options.BaseMapOptionData;
-import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
+import io.appium.java_client.remote.options.OptionHelpers;
 
 import java.time.Duration;
 import java.util.Map;

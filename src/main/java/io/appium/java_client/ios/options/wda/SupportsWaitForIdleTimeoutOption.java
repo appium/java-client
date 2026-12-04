@@ -17,14 +17,14 @@
 package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.BaseOptions.OptionHelpers;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.OptionHelpers;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.remote.options.BaseOptions.OptionHelpers.toDuration;
+import static io.appium.java_client.remote.options.OptionHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code waitForIdleTimeout} capability.
