@@ -17,6 +17,9 @@ concurrency:
 
 jobs:
   release:
+    outputs:
+      version: ${{ steps.result.outputs.version }}
+      docs_version: ${{ steps.result.outputs.docs_version }}
     # Appium TC members (GOVERNANCE.md in appium/appium) and the java-client reviewers (CODEOWNERS);
     # keep in sync with them
     if: >-
@@ -60,6 +63,8 @@ jobs:
             cp build/release/notes.md "$RUNNER_TEMP/release-notes.md"
             echo "notes=$RUNNER_TEMP/release-notes.md" >> "$GITHUB_OUTPUT"
             echo "version=$(cat build/release/version.txt)" >> "$GITHUB_OUTPUT"
+            # <major>.<minor>: patch releases update the same docs version
+            echo "docs_version=$(cut -d. -f1,2 build/release/version.txt)" >> "$GITHUB_OUTPUT"
             { echo "## Release v$(cat build/release/version.txt)"; cat build/release/notes.md; } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Nothing to release" >> "$GITHUB_STEP_SUMMARY"
@@ -95,3 +100,16 @@ jobs:
           gh release create "v${{ steps.result.outputs.version }}" \
             --title "v${{ steps.result.outputs.version }}" \
             --notes-file "${{ steps.result.outputs.notes }}" --verify-tag
+
+  # Only after the tag is pushed and the artifacts are published (the job is skipped if `release` fails);
+  # a failed run can be repeated with "Re-run failed jobs"
+  docs:
+    needs: release
+    if: needs.release.outputs.version != '' && !inputs.dry_run
+    uses: ./.github/workflows/docs.yml
+    permissions:
+      contents: write
+    with:
+      version: ${{ needs.release.outputs.docs_version }}
+      alias: latest
+      ref: refs/tags/v${{ needs.release.outputs.version }}

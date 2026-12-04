@@ -22,7 +22,10 @@ when the TC or the reviewers change.
       [Changelog](https://github.com/appium/java-client/blob/master/CHANGELOG.md),
    1. commits `chore: release <version>` and pushes it to `master` together with the `v<version>` tag,
    1. publishes the artifacts to Maven Central,
-   1. creates the GitHub release with the same notes.
+   1. creates the GitHub release with the same notes,
+   1. publishes the documentation of the released `<major>.<minor>` version to the
+      [site](https://appium.github.io/java-client/) as `latest` (the [Docs](https://github.com/appium/java-client/blob/master/.github/workflows/docs.yml) workflow,
+      see [Development notes](Note-for-developers.md#documentation)).
 1. Open [Maven Central Repository](https://central.sonatype.com/) and log in using the credentials stored in
    1Password (contact the Appium maintainers for access). Under `Publish` > `Deployments` the new deployment
    goes through the `publishing` state, which sometimes takes a while but eventually completes.
@@ -65,6 +68,10 @@ when the TC or the reviewers change.
   cannot be queried or shows only one of the two POMs; run it again later. If you create the release before the POMs appear, the run tries to deploy
   the version again. To re-publish a version that is not on Central yet, start Publish package manually with the
   tag, without creating a release.
+
+- If only the `docs` job of the Release run failed, the release itself is complete: use "Re-run failed jobs" on the
+  run. Docs of a release are built from its `v<version>` tag. The `dev` version is published from `master` on
+  every change to `docs/**`, so it needs no release step.
 
 ### Manual release (fallback)
 
