@@ -6,7 +6,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * The interface for the options that enable the Flutter mock camera.

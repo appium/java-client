@@ -20,7 +20,7 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.internal.CapabilityHelpers.toSafeBoolean;
+import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code fullReset} capability: whether a full reset is performed before the session.
