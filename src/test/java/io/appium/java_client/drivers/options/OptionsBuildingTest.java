@@ -32,9 +32,8 @@ import io.appium.java_client.mac.options.Mac2Options;
 import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.safari.options.SafariOptions;
 import io.appium.java_client.safari.options.WebrtcData;
+import io.appium.java_client.wincore.options.PowerShellData;
 import io.appium.java_client.wincore.options.WincoreOptions;
-import io.appium.java_client.windows.options.PowerShellData;
-import io.appium.java_client.windows.options.WindowsOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Platform;
 
@@ -116,19 +115,6 @@ public class OptionsBuildingTest {
         assertEquals(2, options.getEspressoBuildConfig().orElse(null)
                 .left().getAdditionalAppDependencies().orElse(null).size());
         assertTrue(options.doesForceEspressoRebuild().orElse(false));
-    }
-
-    @Test
-    public void canBuildWindowsOptions() {
-        WindowsOptions options = new WindowsOptions();
-        assertEquals(Platform.WINDOWS, options.getPlatformName());
-        assertEquals(AutomationName.WINDOWS, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .setPrerun(new PowerShellData().withScript("yolo prescript"))
-                .setPostrun(new PowerShellData().withCommand("yolo command"));
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertEquals("yolo prescript", options.getPrerun().orElse(null).getScript().orElse(null));
-        assertEquals("yolo command", options.getPostrun().orElse(null).getCommand().orElse(null));
     }
 
     @Test

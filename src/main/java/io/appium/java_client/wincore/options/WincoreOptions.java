@@ -16,7 +16,6 @@
 
 package io.appium.java_client.wincore.options;
 
-import io.appium.java_client.android.options.context.SupportsWebviewDevtoolsPortOption;
 import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
@@ -24,10 +23,6 @@ import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.remote.options.SupportsDeviceNameOption;
 import io.appium.java_client.remote.options.SupportsPostrunOption;
 import io.appium.java_client.remote.options.SupportsPrerunOption;
-import io.appium.java_client.windows.options.PowerShellData;
-import io.appium.java_client.windows.options.SupportsAppArgumentsOption;
-import io.appium.java_client.windows.options.SupportsAppTopLevelWindowOption;
-import io.appium.java_client.windows.options.SupportsAppWorkingDirOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;
@@ -38,8 +33,7 @@ import java.util.Optional;
  * See <a href="https://github.com/appium/appium-wincore-driver#capabilities">https://github.com/appium/appium-wincore-driver#capabilities</a>
  * for more details.
  *
- * <p>The driver replaces appium-windows-driver, which is deprecated and not supported since Appium 4, see
- * {@link io.appium.java_client.windows.options.WindowsOptions}.</p>
+ * <p>The driver replaces appium-windows-driver, which is deprecated and not supported since Appium 4.</p>
  */
 public class WincoreOptions extends BaseOptions<WincoreOptions> implements
         SupportsAppOption<WincoreOptions>,

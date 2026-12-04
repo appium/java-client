@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.windows.options;
+package io.appium.java_client.wincore.options;
 
 import io.appium.java_client.remote.options.SystemScript;
 

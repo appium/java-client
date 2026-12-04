@@ -25,8 +25,6 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.wincore.WincoreDriver;
 import io.appium.java_client.wincore.WincoreStartScreenRecordingOptions;
 import io.appium.java_client.wincore.options.WincoreOptions;
-import io.appium.java_client.windows.WindowsDriver;
-import io.appium.java_client.windows.options.WindowsOptions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -127,34 +125,6 @@ class ExtensionCommandsOverHttpTest {
         assertEquals("POST /session/s1/execute/sync", lastRequest());
         assertEquals("mobile: powerAc", lastBody().get("script"));
         assertEquals(List.of(Map.of("state", "off")), lastBody().get("args"));
-    }
-
-    @Test
-    void windowsFilesAreTransferredWithTheDriverCommands() throws IOException {
-        var driver = new WindowsDriver(url(), new WindowsOptions());
-
-        assertArrayEquals("data".getBytes(StandardCharsets.UTF_8), driver.pullFile("C:\\a.txt"));
-        assertEquals("POST /session/s1/appium/device/pull_file", lastRequest());
-        assertEquals(Map.of("path", "C:\\a.txt"), lastBody());
-
-        assertArrayEquals("data".getBytes(StandardCharsets.UTF_8), driver.pullFolder("C:\\dir"));
-        assertEquals("POST /session/s1/appium/device/pull_folder", lastRequest());
-        assertEquals(Map.of("path", "C:\\dir"), lastBody());
-
-        driver.pushFile("C:\\b.txt", "ZGF0YQ==".getBytes(StandardCharsets.UTF_8));
-        assertEquals("POST /session/s1/appium/device/push_file", lastRequest());
-        assertEquals(Map.of("path", "C:\\b.txt", "data", "ZGF0YQ=="), lastBody());
-    }
-
-    @Test
-    void windowsAppIsLaunchedAndClosedWithTheDriverExtensions() throws IOException {
-        var driver = new WindowsDriver(url(), new WindowsOptions());
-
-        driver.closeApp();
-        assertEquals("windows: closeApp", lastBody().get("script"));
-
-        driver.launchApp();
-        assertEquals("windows: launchApp", lastBody().get("script"));
     }
 
     @Test
