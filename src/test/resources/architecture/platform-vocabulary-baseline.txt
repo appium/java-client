@@ -152,8 +152,6 @@ io/appium/java_client/remote/AutomationName.java: WINDOWS
 io/appium/java_client/remote/AutomationName.java: Wincore
 io/appium/java_client/remote/AutomationName.java: Windows
 io/appium/java_client/remote/AutomationName.java: XCuiTest
-io/appium/java_client/remote/DriverCommand.java: getCurrentWindowSize
-io/appium/java_client/remote/DriverCommand.java: setCurrentWindowSize
 io/appium/java_client/remote/MobileBrowserType.java: ANDROID
 io/appium/java_client/remote/MobileBrowserType.java: Android
 io/appium/java_client/remote/MobileBrowserType.java: CHROMIUM

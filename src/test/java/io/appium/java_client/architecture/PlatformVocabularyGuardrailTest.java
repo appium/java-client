@@ -39,7 +39,8 @@ class PlatformVocabularyGuardrailTest {
             + "Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.";
     // "ios" needs boundaries ("scenarios"): not after a letter (or camel-cased IOS), not before a lowercase one
     private static final Pattern VOCABULARY = Pattern.compile(
-            "(?i:android|uiautomator|espresso|flutter|windows|wincore|mac2|safari|gecko|chromium|xcuit)"
+            "(?i:android|uiautomator|espresso|flutter|wincore|mac2|safari|gecko|chromium|xcuit)"
+                    + "|(?:[Ww]indows|WINDOWS)(?![a-z])"
                     + "|(?:(?<![A-Za-z])[iI][oO][sS]|(?<=[a-z0-9_])IOS)(?![a-z])");
     private static final Pattern WORD = Pattern.compile("[A-Za-z0-9_$]+");
 
