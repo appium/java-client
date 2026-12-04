@@ -19,9 +19,8 @@ package io.appium.java_client;
 import io.appium.java_client.remote.Response;
 
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.stream.Collectors;
 
 import static io.appium.java_client.MobileCommand.getSettingsCommand;
 import static io.appium.java_client.MobileCommand.setSettingsCommand;
@@ -67,9 +66,7 @@ public interface HasSettings extends ExecutesMethod {
      * @return         Self instance for chaining.
      */
     default <S extends Enum<S> & Setting> HasSettings setSettings(EnumMap<S, Object> settings) {
-        Map<String, Object> convertedSettings = settings.entrySet().stream()
-                .collect(Collectors.toMap(e -> e.getKey().getName(), Entry::getValue));
-        return setSettings(convertedSettings);
+        return applySettings(settings);
     }
 
     /**
@@ -82,6 +79,25 @@ public interface HasSettings extends ExecutesMethod {
     default HasSettings setSettings(Map<String, Object> settings) {
         CommandExecutionHelper.execute(this, setSettingsCommand(settings));
         return this;
+    }
+
+    /**
+     * Sets settings of any owners for this test session in one request, e.g. the settings of a driver and of
+     * a plugin. Use {@link Setting#of(String)} for a setting that has no enum.
+     *
+     * @param settings a map with settings, where key is the setting you wish to set and value is the value of
+     *                 the setting. The keys may be implementations of different owners.
+     * @return         Self instance for chaining.
+     */
+    default HasSettings applySettings(Map<? extends Setting, ?> settings) {
+        Map<String, Object> convertedSettings = new LinkedHashMap<>();
+        settings.forEach((setting, value) -> {
+            if (convertedSettings.put(setting.getName(), value) != null) {
+                throw new IllegalArgumentException(
+                        String.format("The setting '%s' is given more than once", setting.getName()));
+            }
+        });
+        return setSettings(convertedSettings);
     }
 
     /**

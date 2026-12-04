@@ -32,4 +32,14 @@ public interface Setting {
      * @return the setting name
      */
     String getName();
+
+    /**
+     * Creates a setting for a name that has no enum, e.g. a setting of a third-party driver or plugin.
+     *
+     * @param name the name of the setting as the server knows it; must not be empty
+     * @return a setting with the given name
+     */
+    static Setting of(String name) {
+        return new NamedSetting(name);
+    }
 }
