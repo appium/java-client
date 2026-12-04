@@ -1,8 +1,8 @@
 package io.appium.java_client.flutter.options;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -35,8 +35,6 @@ public interface SupportsFlutterServerLaunchTimeoutOption<T extends BaseOptions<
      * @return Timeout value.
      */
     default Optional<Duration> getFlutterServerLaunchTimeout() {
-        return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(FLUTTER_SERVER_LAUNCH_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(FLUTTER_SERVER_LAUNCH_TIMEOUT_OPTION);
     }
 }

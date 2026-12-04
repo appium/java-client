@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code enablePerformanceLogging} capability: whether performance logging is enabled.
   *
@@ -61,6 +59,6 @@ public interface SupportsEnablePerformanceLoggingOption<T extends BaseOptions<T>
      * @return true if performance logging is enabled.
      */
     default Optional<Boolean> isEnablePerformanceLogging() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ENABLE_PERFORMANCE_LOGGING_OPTION)));
+        return new CapabilityReader(this).getBoolean(ENABLE_PERFORMANCE_LOGGING_OPTION);
     }
 }

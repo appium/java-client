@@ -18,12 +18,11 @@ package io.appium.java_client.wincore.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code ms:waitForAppLaunch} capability.
@@ -60,7 +59,7 @@ public interface SupportsWaitForAppLaunchOption<T extends BaseOptions<T>> extend
      * @return The timeout value.
      */
     default Optional<Duration> doesWaitForAppLaunch() {
-        return Optional.ofNullable(toDuration(getCapability(MS_WAIT_FOR_APP_LAUNCH_OPTION), raw ->
-                raw > 120 ? Duration.ofMillis(raw) : Duration.ofSeconds(raw)));
+        return new CapabilityReader(this).getDuration(MS_WAIT_FOR_APP_LAUNCH_OPTION, raw ->
+                raw > 120 ? Duration.ofMillis(raw) : Duration.ofSeconds(raw));
     }
 }

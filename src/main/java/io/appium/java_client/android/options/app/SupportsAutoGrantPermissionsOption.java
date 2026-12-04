@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code autoGrantPermissions} capability.
@@ -65,6 +64,6 @@ public interface SupportsAutoGrantPermissionsOption<T extends BaseOptions<T>> ex
      * @return True if the permissions should be granted.
      */
     default Optional<Boolean> doesAutoGrantPermissions() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(AUTO_GRANT_PERMISSIONS_OPTION)));
+        return new CapabilityReader(this).getBoolean(AUTO_GRANT_PERMISSIONS_OPTION);
     }
 }

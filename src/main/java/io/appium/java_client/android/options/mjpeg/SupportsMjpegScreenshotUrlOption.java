@@ -16,9 +16,9 @@
 
 package io.appium.java_client.android.options.mjpeg;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.net.URL;
@@ -66,7 +66,6 @@ public interface SupportsMjpegScreenshotUrlOption<T extends BaseOptions<T>> exte
      * @return URL value.
      */
     default Optional<URL> getMjpegScreenshotUrl() {
-        return Optional.ofNullable(getCapability(MJPEG_SCREENSHOT_URL_OPTION))
-                .map(CapabilityHelpers::toUrl);
+        return new CapabilityReader(this).getUrl(MJPEG_SCREENSHOT_URL_OPTION);
     }
 }

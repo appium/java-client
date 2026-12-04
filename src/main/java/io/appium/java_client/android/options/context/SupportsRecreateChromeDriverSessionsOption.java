@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code recreateChromeDriverSessions} capability.
@@ -65,6 +64,6 @@ public interface SupportsRecreateChromeDriverSessionsOption<T extends BaseOption
      * @return True or false.
      */
     default Optional<Boolean> doesRecreateChromeDriverSessions() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(RECREATE_CHROME_DRIVER_SESSIONS)));
+        return new CapabilityReader(this).getBoolean(RECREATE_CHROME_DRIVER_SESSIONS);
     }
 }

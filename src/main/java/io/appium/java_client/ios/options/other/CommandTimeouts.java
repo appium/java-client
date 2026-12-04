@@ -16,8 +16,8 @@
 
 package io.appium.java_client.ios.options.other;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseMapOptionData;
+import io.appium.java_client.remote.options.CapabilityReader;
 
 import java.time.Duration;
 import java.util.Map;
@@ -88,7 +88,6 @@ public class CommandTimeouts extends BaseMapOptionData<CommandTimeouts> {
      * @return Timeout value.
      */
     public Optional<Duration> getCommandTimeout(String commandName) {
-        Optional<Object> result = getOptionValue(commandName);
-        return result.map(CapabilityHelpers::toDuration);
+        return new CapabilityReader(toMap()).getDuration(commandName);
     }
 }

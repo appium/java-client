@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.other;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code enableAccessibilityEventsService} capability.
@@ -68,8 +67,6 @@ public interface SupportsEnableAccessibilityEventsServiceOption<T extends BaseOp
      * @return True or false.
      */
     default Optional<Boolean> doesEnableAccessibilityEventsService() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(ENABLE_ACCESSIBILITY_EVENTS_SERVICE_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(ENABLE_ACCESSIBILITY_EVENTS_SERVICE_OPTION);
     }
 }

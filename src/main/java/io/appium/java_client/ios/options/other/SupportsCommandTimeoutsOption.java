@@ -24,8 +24,6 @@ import org.openqa.selenium.internal.Either;
 import java.time.Duration;
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
-
 /**
  * Provides getters and setters for the {@code commandTimeouts} capability.
  *
@@ -72,7 +70,7 @@ public interface SupportsCommandTimeoutsOption<T extends BaseOptions<T>> extends
                 .map(String::valueOf)
                 .map(v -> v.trim().startsWith("{")
                         ? Either.left(new CommandTimeouts(v))
-                        : Either.right(toDuration(v))
+                        : Either.right(Duration.ofMillis(Long.parseLong(v)))
                 );
     }
 }

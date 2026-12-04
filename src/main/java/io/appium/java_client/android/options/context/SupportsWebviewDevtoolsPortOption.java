@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code webviewDevtoolsPort} capability.
@@ -54,6 +53,6 @@ public interface SupportsWebviewDevtoolsPortOption<T extends BaseOptions<T>> ext
      * @return Port number.
      */
     default Optional<Integer> getWebviewDevtoolsPort() {
-        return Optional.ofNullable(toInteger(getCapability(WEBVIEW_DEVTOOLS_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(WEBVIEW_DEVTOOLS_PORT_OPTION);
     }
 }

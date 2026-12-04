@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code extractChromeAndroidPackageFromContextName} capability.
@@ -65,8 +64,6 @@ public interface SupportsExtractChromeAndroidPackageFromContextNameOption
      * @return True or false.
      */
     default Optional<Boolean> doesExtractChromeAndroidPackageFromContextName() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(EXTRACT_CHROME_ANDROID_PACKAGE_FROM_CONTEXT_NAME_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(EXTRACT_CHROME_ANDROID_PACKAGE_FROM_CONTEXT_NAME_OPTION);
     }
 }

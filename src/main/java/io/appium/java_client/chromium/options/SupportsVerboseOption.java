@@ -18,11 +18,10 @@ package io.appium.java_client.chromium.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code verbose} capability: whether verbose driver logging is enabled.
@@ -53,6 +52,6 @@ public interface SupportsVerboseOption<T extends BaseOptions<T>> extends
      * @return verbose flag.
      */
     default Optional<Boolean> isVerbose() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(VERBOSE)));
+        return new CapabilityReader(this).getBoolean(VERBOSE);
     }
 }

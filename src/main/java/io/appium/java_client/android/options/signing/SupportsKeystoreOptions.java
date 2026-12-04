@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.signing;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the keystore signing capabilities.
@@ -72,7 +71,7 @@ public interface SupportsKeystoreOptions<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesUseKeystore() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(USE_KEYSTORE_OPTION)));
+        return new CapabilityReader(this).getBoolean(USE_KEYSTORE_OPTION);
     }
 
     /**

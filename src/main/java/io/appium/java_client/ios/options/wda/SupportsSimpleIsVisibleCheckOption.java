@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code simpleIsVisibleCheck} capability.
@@ -67,6 +66,6 @@ public interface SupportsSimpleIsVisibleCheckOption<T extends BaseOptions<T>> ex
      * @return True or false.
      */
     default Optional<Boolean> doesSimpleIsVisibleCheck() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SIMPLE_IS_VISIBLE_CHECK_OPTION)));
+        return new CapabilityReader(this).getBoolean(SIMPLE_IS_VISIBLE_CHECK_OPTION);
     }
 }

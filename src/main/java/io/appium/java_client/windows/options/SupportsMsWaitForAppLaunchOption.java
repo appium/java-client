@@ -18,12 +18,11 @@ package io.appium.java_client.windows.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
 
 /**
  * Support for the {@code ms:waitForAppLaunch} capability: the time to wait for the application to launch.
@@ -60,8 +59,6 @@ public interface SupportsMsWaitForAppLaunchOption<T extends BaseOptions<T>> exte
      * @return The timeout value.
      */
     default Optional<Duration> doesWaitForAppLaunch() {
-        return Optional.ofNullable(
-                toDuration(getCapability(MS_WAIT_FOR_APP_LAUNCH_OPTION), Duration::ofSeconds)
-        );
+        return new CapabilityReader(this).getDuration(MS_WAIT_FOR_APP_LAUNCH_OPTION, Duration::ofSeconds);
     }
 }

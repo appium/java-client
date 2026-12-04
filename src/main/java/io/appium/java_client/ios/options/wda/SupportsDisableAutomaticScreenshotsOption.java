@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.wda;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code disableAutomaticScreenshots} capability.
@@ -54,6 +53,6 @@ public interface SupportsDisableAutomaticScreenshotsOption<T extends BaseOptions
      * @return True or false.
      */
     default Optional<Boolean> doesDisableAutomaticScreenshots() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(DISABLE_AUTOMATIC_SCREENSHOTS_OPTION)));
+        return new CapabilityReader(this).getBoolean(DISABLE_AUTOMATIC_SCREENSHOTS_OPTION);
     }
 }

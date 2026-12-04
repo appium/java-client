@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.other;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code launchWithIDB} capability.
@@ -67,6 +66,6 @@ public interface SupportsLaunchWithIdbOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesLaunchWithIdb() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(LAUNCH_WITH_IDB_OPTION)));
+        return new CapabilityReader(this).getBoolean(LAUNCH_WITH_IDB_OPTION);
     }
 }

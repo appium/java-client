@@ -30,7 +30,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static io.appium.java_client.extension.CapabilityHelpers.APPIUM_PREFIX;
 import static java.util.Collections.unmodifiableMap;
 
 /**
@@ -51,6 +50,8 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
         SupportsBrowserNameOption<T>,
         SupportsPlatformVersionOption<T>,
         SupportsWebSocketUrlOption<T> {
+    /** The vendor prefix of Appium-specific capability names. */
+    public static final String APPIUM_PREFIX = "appium:";
 
     /**
      * Creates new instance with no preset capabilities.

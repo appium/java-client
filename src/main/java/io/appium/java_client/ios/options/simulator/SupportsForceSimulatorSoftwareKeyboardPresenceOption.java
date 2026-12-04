@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.simulator;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code forceSimulatorSoftwareKeyboardPresence} capability.
@@ -68,6 +67,6 @@ public interface SupportsForceSimulatorSoftwareKeyboardPresenceOption<T extends 
      * @return True or false.
      */
     default Optional<Boolean> doesForceSimulatorSoftwareKeyboardPresence() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(FORCE_SIMULATOR_SOFTWARE_KEYBOARD_PRESENCE_OPTION)));
+        return new CapabilityReader(this).getBoolean(FORCE_SIMULATOR_SOFTWARE_KEYBOARD_PRESENCE_OPTION);
     }
 }

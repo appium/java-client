@@ -18,12 +18,11 @@ package io.appium.java_client.mac.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
 
 /**
  * Support for the {@code serverStartupTimeout} capability: the timeout for building and starting WebDriverAgentMac.
@@ -55,8 +54,6 @@ public interface SupportsServerStartupTimeoutOption<T extends BaseOptions<T>> ex
      * @return The timeout value.
      */
     default Optional<Duration> getServerStartupTimeout() {
-        return Optional.ofNullable(
-                toDuration(getCapability(SERVER_STARTUP_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(SERVER_STARTUP_TIMEOUT_OPTION);
     }
 }

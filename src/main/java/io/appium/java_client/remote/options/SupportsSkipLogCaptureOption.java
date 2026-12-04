@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code skipLogCapture} capability: whether the driver skips capturing device logs.
  * Only the XCUITest driver defines it; Android drivers use {@code skipLogcatCapture}.
@@ -61,6 +59,6 @@ public interface SupportsSkipLogCaptureOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesSkipLogCapture() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(SKIP_LOG_CAPTURE_OPTION)));
+        return new CapabilityReader(this).getBoolean(SKIP_LOG_CAPTURE_OPTION);
     }
 }

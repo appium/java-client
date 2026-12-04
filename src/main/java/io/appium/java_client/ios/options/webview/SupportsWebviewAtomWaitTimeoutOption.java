@@ -16,9 +16,9 @@
 
 package io.appium.java_client.ios.options.webview;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -53,8 +53,6 @@ public interface SupportsWebviewAtomWaitTimeoutOption<T extends BaseOptions<T>> 
      * @return Atom wait timeout duration.
      */
     default Optional<Duration> getWebviewAtomWaitTimeout() {
-        return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(WEBVIEW_ATOM_WAIT_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(WEBVIEW_ATOM_WAIT_TIMEOUT_OPTION);
     }
 }

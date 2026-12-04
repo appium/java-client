@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code enforceAppInstall} capability: whether the application is reinstalled even if already present.
   *
@@ -63,6 +61,6 @@ public interface SupportsEnforceAppInstallOption<T extends BaseOptions<T>> exten
      * @return True or false.
      */
     default Optional<Boolean> doesEnforceAppInstall() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ENFORCE_APP_INSTALL_OPTION)));
+        return new CapabilityReader(this).getBoolean(ENFORCE_APP_INSTALL_OPTION);
     }
 }

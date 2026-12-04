@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.general;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code includeDeviceCapsToSessionInfo} capability.
@@ -57,6 +56,6 @@ public interface SupportsIncludeDeviceCapsToSessionInfoOption<T extends BaseOpti
      * @return True or false.
      */
     default Optional<Boolean> doesIncludeDeviceCapsToSessionInfo() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(INCLUDE_DEVICE_CAPS_TO_SESSION_INFO_OPTION)));
+        return new CapabilityReader(this).getBoolean(INCLUDE_DEVICE_CAPS_TO_SESSION_INFO_OPTION);
     }
 }

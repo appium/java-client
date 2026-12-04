@@ -18,11 +18,10 @@ package io.appium.java_client.wincore.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code perfMetrics} capability.
@@ -54,6 +53,6 @@ public interface SupportsPerfMetricsOption<T extends BaseOptions<T>> extends
      * @return The capability value.
      */
     default Optional<Boolean> isPerfMetrics() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(PERF_METRICS_OPTION)));
+        return new CapabilityReader(this).getBoolean(PERF_METRICS_OPTION);
     }
 }

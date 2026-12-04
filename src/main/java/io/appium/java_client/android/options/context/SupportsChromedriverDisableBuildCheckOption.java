@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code chromedriverDisableBuildCheck} capability.
@@ -65,6 +64,6 @@ public interface SupportsChromedriverDisableBuildCheckOption<T extends BaseOptio
      * @return True or false.
      */
     default Optional<Boolean> doesChromedriverDisableBuildCheck() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(CHROMEDRIVER_DISABLE_BUILD_CHECK_OPTION)));
+        return new CapabilityReader(this).getBoolean(CHROMEDRIVER_DISABLE_BUILD_CHECK_OPTION);
     }
 }

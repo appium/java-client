@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.app;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code dontStopAppOnReset} capability.
@@ -62,6 +61,6 @@ public interface SupportsDontStopAppOnResetOption<T extends BaseOptions<T>> exte
      * @return True or false.
      */
     default Optional<Boolean> doesDontStopAppOnReset() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(DONT_STOP_APP_ON_RESET_OPTION)));
+        return new CapabilityReader(this).getBoolean(DONT_STOP_APP_ON_RESET_OPTION);
     }
 }

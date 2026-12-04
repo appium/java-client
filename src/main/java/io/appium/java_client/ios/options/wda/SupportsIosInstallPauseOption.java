@@ -16,9 +16,9 @@
 
 package io.appium.java_client.ios.options.wda;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -53,8 +53,6 @@ public interface SupportsIosInstallPauseOption<T extends BaseOptions<T>> extends
      * @return Pause duration.
      */
     default Optional<Duration> getIosInstallPause() {
-        return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(IOS_INSTALL_PAUSE_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(IOS_INSTALL_PAUSE_OPTION);
     }
 }

@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code absoluteWebLocations} capability.
@@ -66,6 +65,6 @@ public interface SupportsAbsoluteWebLocationsOption<T extends BaseOptions<T>> ex
      * @return True or false.
      */
     default Optional<Boolean> doesAbsoluteWebLocations() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ABSOLUTE_WEB_LOCATIONS_OPTION)));
+        return new CapabilityReader(this).getBoolean(ABSOLUTE_WEB_LOCATIONS_OPTION);
     }
 }

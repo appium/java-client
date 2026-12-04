@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code chromedriverPort} capability.
@@ -53,6 +52,6 @@ public interface SupportsChromedriverPortOption<T extends BaseOptions<T>> extend
      * @return Port number.
      */
     default Optional<Integer> getChromedriverPort() {
-        return Optional.ofNullable(toInteger(getCapability(CHROMEDRIVER_PORT_OPTION)));
+        return new CapabilityReader(this).getInteger(CHROMEDRIVER_PORT_OPTION);
     }
 }

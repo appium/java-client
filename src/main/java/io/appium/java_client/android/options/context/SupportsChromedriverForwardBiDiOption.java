@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.context;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code chromedriverForwardBiDi} capability.
@@ -69,6 +68,6 @@ public interface SupportsChromedriverForwardBiDiOption<T extends BaseOptions<T>>
      * @return True or false.
      */
     default Optional<Boolean> doesChromedriverForwardBiDi() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(CHROMEDRIVER_FORWARD_BIDI_OPTION)));
+        return new CapabilityReader(this).getBoolean(CHROMEDRIVER_FORWARD_BIDI_OPTION);
     }
 }

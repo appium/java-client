@@ -18,11 +18,10 @@ package io.appium.java_client.android.options.other;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code userProfile} capability.
@@ -56,6 +55,6 @@ public interface SupportsUserProfileOption<T extends BaseOptions<T>> extends
      * @return User profile id.
      */
     default Optional<Integer> getUserProfile() {
-        return Optional.ofNullable(toInteger(getCapability(USER_PROFILE_OPTION)));
+        return new CapabilityReader(this).getInteger(USER_PROFILE_OPTION);
     }
 }

@@ -2,11 +2,10 @@ package io.appium.java_client.flutter.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * The interface for the options that enable the Flutter mock camera.
@@ -34,6 +33,6 @@ public interface SupportsFlutterEnableMockCamera<T extends BaseOptions<T>> exten
      * @return an {@code Optional<Boolean>} containing the current value of the capability,
      */
     default Optional<Boolean> doesFlutterEnableMockCamera() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(FLUTTER_ENABLE_MOCK_CAMERA_OPTION)));
+        return new CapabilityReader(this).getBoolean(FLUTTER_ENABLE_MOCK_CAMERA_OPTION);
     }
 }

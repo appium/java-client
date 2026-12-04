@@ -18,11 +18,10 @@ package io.appium.java_client.wincore.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code isolatedScriptExecution} capability.
@@ -53,6 +52,6 @@ public interface SupportsIsolatedScriptExecutionOption<T extends BaseOptions<T>>
      * @return The capability value.
      */
     default Optional<Boolean> isIsolatedScriptExecution() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(ISOLATED_SCRIPT_EXECUTION_OPTION)));
+        return new CapabilityReader(this).getBoolean(ISOLATED_SCRIPT_EXECUTION_OPTION);
     }
 }

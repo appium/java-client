@@ -16,15 +16,13 @@
 
 package io.appium.java_client.ios.options.wda;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toDuration;
 
 /**
  * Provides getters and setters for the {@code waitForIdleTimeout} capability.
@@ -59,8 +57,7 @@ public interface SupportsWaitForIdleTimeoutOption<T extends BaseOptions<T>> exte
      * @return Timeout value.
      */
     default Optional<Duration> getWaitForIdleTimeout() {
-        return Optional.ofNullable(getCapability(WAIT_FOR_IDLE_TIMEOUT_OPTION))
-                .map(CapabilityHelpers::toDouble)
-                .map(d -> toDuration((long) (d * 1000.0)));
+        return new CapabilityReader(this).getDouble(WAIT_FOR_IDLE_TIMEOUT_OPTION)
+                .map(d -> Duration.ofMillis((long) (d * 1000.0)));
     }
 }

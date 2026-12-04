@@ -1,8 +1,8 @@
 package io.appium.java_client.flutter.options;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -35,8 +35,6 @@ public interface SupportsFlutterElementWaitTimeoutOption<T extends BaseOptions<T
      * @return An {@link Optional} containing the duration of the Flutter element wait timeout, or empty if not set.
      */
     default Optional<Duration> getFlutterElementWaitTimeout() {
-        return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(FLUTTER_ELEMENT_WAIT_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(FLUTTER_ELEMENT_WAIT_TIMEOUT_OPTION);
     }
 }

@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.webview;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toInteger;
 
 /**
  * Provides getters and setters for the {@code safariWebInspectorMaxFrameLength} capability.
@@ -55,6 +54,6 @@ public interface SupportsSafariWebInspectorMaxFrameLengthOption<T extends BaseOp
      * @return Size in bytes.
      */
     default Optional<Integer> getSafariWebInspectorMaxFrameLength() {
-        return Optional.ofNullable(toInteger(getCapability(SAFARI_WEB_INSPECTOR_MAX_FRAME_LENGTH_OPTION)));
+        return new CapabilityReader(this).getInteger(SAFARI_WEB_INSPECTOR_MAX_FRAME_LENGTH_OPTION);
     }
 }

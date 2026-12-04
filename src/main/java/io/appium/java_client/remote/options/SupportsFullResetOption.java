@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code fullReset} capability: whether a full reset is performed before the session.
   *
@@ -59,6 +57,6 @@ public interface SupportsFullResetOption<T extends BaseOptions<T>> extends
      * @return true if the app does a full reset.
      */
     default Optional<Boolean> doesFullReset() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(FULL_RESET_OPTION)));
+        return new CapabilityReader(this).getBoolean(FULL_RESET_OPTION);
     }
 }

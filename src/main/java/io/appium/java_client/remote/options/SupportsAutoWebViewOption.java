@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code autoWebview} capability: whether the session switches to the first available web view
  * automatically.
@@ -60,6 +58,6 @@ public interface SupportsAutoWebViewOption<T extends BaseOptions<T>> extends
      * @return true if app moves directly into Webview context.
      */
     default Optional<Boolean> doesAutoWebview() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(AUTO_WEB_VIEW_OPTION)));
+        return new CapabilityReader(this).getBoolean(AUTO_WEB_VIEW_OPTION);
     }
 }

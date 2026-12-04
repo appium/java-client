@@ -18,11 +18,10 @@ package io.appium.java_client.windows.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Support for the {@code ms:experimental-webdriver} capability: whether experimental driver features are enabled.
@@ -66,6 +65,6 @@ public interface SupportsMsExperimentalWebDriverOption<T extends BaseOptions<T>>
      * @return True or false.
      */
     default Optional<Boolean> isExperimentalWebDriver() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(MS_EXPERIMENTAL_WEBDRIVER_OPTION)));
+        return new CapabilityReader(this).getBoolean(MS_EXPERIMENTAL_WEBDRIVER_OPTION);
     }
 }

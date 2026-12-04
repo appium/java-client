@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.simulator;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code autoFillPasswords} capability.
@@ -53,6 +52,6 @@ public interface SupportsAutoFillPasswordsOption<T extends BaseOptions<T>> exten
      * @return True or false.
      */
     default Optional<Boolean> doesAutoFillPasswords() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(AUTO_FILL_PASSWORDS_OPTION)));
+        return new CapabilityReader(this).getBoolean(AUTO_FILL_PASSWORDS_OPTION);
     }
 }

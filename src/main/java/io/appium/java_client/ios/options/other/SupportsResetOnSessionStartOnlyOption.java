@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.other;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code resetOnSessionStartOnly} capability.
@@ -55,6 +54,6 @@ public interface SupportsResetOnSessionStartOnlyOption<T extends BaseOptions<T>>
      * @return True or false.
      */
     default Optional<Boolean> doesResetOnSessionStartOnly() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(RESET_ON_SESSION_START_ONLY_OPTION)));
+        return new CapabilityReader(this).getBoolean(RESET_ON_SESSION_START_ONLY_OPTION);
     }
 }

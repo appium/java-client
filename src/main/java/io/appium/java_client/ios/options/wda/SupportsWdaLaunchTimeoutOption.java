@@ -16,9 +16,9 @@
 
 package io.appium.java_client.ios.options.wda;
 
-import io.appium.java_client.extension.CapabilityHelpers;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.time.Duration;
@@ -53,8 +53,6 @@ public interface SupportsWdaLaunchTimeoutOption<T extends BaseOptions<T>> extend
      * @return Timeout value.
      */
     default Optional<Duration> getWdaLaunchTimeout() {
-        return Optional.ofNullable(
-                CapabilityHelpers.toDuration(getCapability(WDA_LAUNCH_TIMEOUT_OPTION))
-        );
+        return new CapabilityReader(this).getDuration(WDA_LAUNCH_TIMEOUT_OPTION);
     }
 }

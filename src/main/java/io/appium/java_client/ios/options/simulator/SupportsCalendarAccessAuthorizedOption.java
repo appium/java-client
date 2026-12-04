@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.simulator;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code calendarAccessAuthorized} capability.
@@ -66,6 +65,6 @@ public interface SupportsCalendarAccessAuthorizedOption<T extends BaseOptions<T>
      * @return True or false.
      */
     default Optional<Boolean> doesCalendarAccessAuthorized() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(CALENDAR_ACCESS_AUTHORIZED_OPTION)));
+        return new CapabilityReader(this).getBoolean(CALENDAR_ACCESS_AUTHORIZED_OPTION);
     }
 }

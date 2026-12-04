@@ -20,8 +20,6 @@ import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
-
 /**
  * Support for the {@code printPageSourceOnFindFailure} capability: whether the page source is logged if an element
  * lookup fails.
@@ -60,8 +58,6 @@ public interface SupportsPrintPageSourceOnFindFailureOption<T extends BaseOption
      * @return true if app prints page source.
      */
     default Optional<Boolean> doesPrintPageSourceOnFindFailure() {
-        return Optional.ofNullable(
-                toSafeBoolean(getCapability(PRINT_PAGE_SOURCE_ON_FIND_FAILURE_OPTION))
-        );
+        return new CapabilityReader(this).getBoolean(PRINT_PAGE_SOURCE_ON_FIND_FAILURE_OPTION);
     }
 }

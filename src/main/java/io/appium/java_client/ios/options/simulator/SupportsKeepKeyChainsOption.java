@@ -18,11 +18,10 @@ package io.appium.java_client.ios.options.simulator;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
-
-import static io.appium.java_client.extension.CapabilityHelpers.toSafeBoolean;
 
 /**
  * Provides getters and setters for the {@code keepKeyChains} capability.
@@ -62,6 +61,6 @@ public interface SupportsKeepKeyChainsOption<T extends BaseOptions<T>> extends
      * @return True or false.
      */
     default Optional<Boolean> doesKeepKeyChains() {
-        return Optional.ofNullable(toSafeBoolean(getCapability(KEEP_KEY_CHAINS_OPTION)));
+        return new CapabilityReader(this).getBoolean(KEEP_KEY_CHAINS_OPTION);
     }
 }
