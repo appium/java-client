@@ -79,8 +79,8 @@ final class ConventionalCommit {
 
     /**
      * Notes of the {@code BREAKING CHANGE:} footers. The footer block is the trailing run of trailer paragraphs;
-     * paragraphs after a {@code BREAKING CHANGE:} trailer belong to its value. Anything before the block
-     * is ignored.
+     * prose paragraphs after it are continuations of a trailer value when a {@code BREAKING CHANGE:} trailer
+     * is in the same run. Anything before the block is ignored.
      */
     private static List<String> breakingNotes(String body) {
         List<String> notes = new ArrayList<>();
@@ -99,7 +99,7 @@ final class ConventionalCommit {
             while (start >= 0 && !isTrailer(paragraphs[start])) {
                 start--;
             }
-            if (start < 0 || !isBreakingTrailer(paragraphs[start])) {
+            if (start < 0 || !hasBreakingTrailer(paragraphs, start)) {
                 break;
             }
             first = start;
@@ -120,15 +120,16 @@ final class ConventionalCommit {
         return FOOTER_LINE.matcher(paragraph.split("\\R", 2)[0]).matches();
     }
 
-    /** Continuation paragraphs belong to the last trailer of the paragraph before them. */
-    private static boolean isBreakingTrailer(String paragraph) {
-        String last = "";
-        for (String line : paragraph.split("\\R")) {
-            if (FOOTER_LINE.matcher(line.strip()).matches()) {
-                last = line.strip();
+    /** Whether the run of trailer paragraphs that ends at {@code last} has a {@code BREAKING CHANGE:} line. */
+    private static boolean hasBreakingTrailer(String[] paragraphs, int last) {
+        for (int k = last; k >= 0 && isTrailer(paragraphs[k]); k--) {
+            for (String line : paragraphs[k].split("\\R")) {
+                if (BREAKING_LINE.matcher(line.strip()).matches()) {
+                    return true;
+                }
             }
         }
-        return BREAKING_LINE.matcher(last).matches();
+        return false;
     }
 
     String type() {

@@ -14,7 +14,7 @@ when the TC or the reviewers change.
    notes in the job summary and changes nothing. The version is calculated from the
    [conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag:
    `feat` bumps the minor version, `fix`, `perf`, `revert`, `refactor` and `chore` bump the patch version, `feat!`/`fix!` or a
-   `BREAKING CHANGE:` footer (any commit type, in the last paragraph(s) of the body, the value may continue in the following paragraphs) bump the major version. `docs` commits are listed in the notes, and dependency
+   `BREAKING CHANGE:` footer (any commit type, in the last paragraph(s) of the body, the value may continue in the following paragraphs, also after a later trailer) bump the major version. `docs` commits are listed in the notes, and dependency
    bumps are listed under `DEPENDENCY CHANGE`, but a release is not created for them (or for `ci`, `test` and
    `build` commits) alone.
 1. Run the workflow again with `dry_run` disabled. It then:

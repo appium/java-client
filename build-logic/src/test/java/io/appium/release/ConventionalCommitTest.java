@@ -85,8 +85,13 @@ class ConventionalCommitTest {
                 "Refs: #42\nBREAKING CHANGE: remove the legacy driver\n\nUse NewDriver instead.").orElseThrow();
         assertTrue(secondTrailer.breaking());
         assertEquals(java.util.List.of("remove the legacy driver"), secondTrailer.breakingNotes());
-        assertFalse(ConventionalCommit.parse("fix: x (#1)",
-                "BREAKING CHANGE: quoted\nRefs: #42\n\nSome prose.").orElseThrow().breaking());
+        ConventionalCommit laterTrailer = ConventionalCommit.parse("fix: x (#1)",
+                "BREAKING CHANGE: remove old()\nMigration: replace old() with current()\n\nRecompile callers.")
+                .orElseThrow();
+        assertTrue(laterTrailer.breaking());
+        assertEquals(java.util.List.of("remove old()"), laterTrailer.breakingNotes());
+        assertTrue(ConventionalCommit.parse("fix: x (#1)",
+                "BREAKING CHANGE: remove old()\n\nRefs: #42\n\nRecompile callers.").orElseThrow().breaking());
     }
 
     @Test
