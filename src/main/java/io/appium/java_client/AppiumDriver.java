@@ -226,6 +226,25 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
         return ((AppiumCommandExecutor) getCommandExecutor()).getAddressOfRemoteServer();
     }
 
+    /**
+     * Gets the HTTP client configuration of this driver, e.g. to create a client of an Appium plugin that
+     * talks to the same server in the same way.
+     *
+     * @return the HTTP client configuration; with direct connect enabled its base URL is the direct connect address
+     */
+    public AppiumClientConfig getAppiumClientConfig() {
+        return ((AppiumCommandExecutor) getCommandExecutor()).getAppiumClientConfig();
+    }
+
+    /**
+     * Gets the HTTP client factory of this driver.
+     *
+     * @return the factory that creates the HTTP clients of this driver
+     */
+    public HttpClient.Factory getHttpClientFactory() {
+        return ((AppiumCommandExecutor) getCommandExecutor()).getHttpClientFactory();
+    }
+
     @Override
     public ExecuteMethod getExecuteMethod() {
         return executeMethod;
