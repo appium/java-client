@@ -196,6 +196,31 @@ public abstract class AppiumBy extends By implements Remotable {
     }
 
     /**
+     * Creates a locator for any strategy supported by the server. This is the extension point for driver and
+     * plugin modules and for third-party drivers: they should wrap it in a named factory
+     * (for example {@code ImagesBy.image(...)}) instead of making their users write the strategy name by hand.
+     *
+     * @param strategy the name of the locator strategy as the server knows it, e.g. {@code -image}
+     * @param value the locator value; must not be empty
+     * @return an instance of {@link ByStrategy}
+     */
+    public static By by(final String strategy, final String value) {
+        return by(strategy, value, strategy);
+    }
+
+    /**
+     * Same as {@link #by(String, String)}, but with a custom name used in the string representation of the locator.
+     *
+     * @param strategy the name of the locator strategy as the server knows it, e.g. {@code -image}
+     * @param value the locator value; must not be empty
+     * @param locatorName the name of the factory method, used in the string representation
+     * @return an instance of {@link ByStrategy}
+     */
+    public static By by(final String strategy, final String value, final String locatorName) {
+        return new ByStrategy(strategy, value, locatorName);
+    }
+
+    /**
      * This type of locator requires the use of the 'customFindModules' capability and a
      * separately-installed element finding plugin.
      *
@@ -488,6 +513,27 @@ public abstract class AppiumBy extends By implements Remotable {
          */
         protected ByClassName(String selector) {
             super("class name", selector, "className");
+        }
+    }
+
+    /**
+     * Locates elements by a strategy given by its server-side name, see {@link AppiumBy#by(String, String)}.
+     */
+    public static class ByStrategy extends AppiumBy implements Serializable {
+        /**
+         * Creates a new instance for the given strategy.
+         *
+         * @param strategy the name of the locator strategy
+         * @param value the locator value
+         * @param locatorName the name of the factory method, used in the string representation
+         */
+        protected ByStrategy(String strategy, String value, String locatorName) {
+            super(requireStrategy(strategy), value, locatorName);
+        }
+
+        private static String requireStrategy(String strategy) {
+            Preconditions.checkArgument(!isNullOrEmpty(strategy), "Must supply a not empty locator strategy.");
+            return strategy;
         }
     }
 
