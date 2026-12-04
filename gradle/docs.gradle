@@ -1,0 +1,74 @@
+// Documentation site (Zensical + the Zensical-compatible mike fork), run through uv (https://docs.astral.sh/uv/).
+// uv builds a cached environment from docs/requirements.txt on demand and fetches Python if needed.
+// Not part of `build`/`check`. Optional: -PdocsPython=<version or path> (default: whatever uv picks).
+
+def uvExe = (findProperty('docsUv') ?: 'uv').toString()
+def docsPython = findProperty('docsPython')
+def docsBranch = (findProperty('docsBranch') ?: 'docs-site').toString()
+
+// uv run --no-project --with-requirements docs/requirements.txt [--python X] -- <command...>
+def uvRun = { List<String> command ->
+    def cmd = [uvExe, 'run', '--no-project', '--with-requirements', 'docs/requirements.txt']
+    if (docsPython) {
+        cmd += ['--python', docsPython.toString()]
+    }
+    cmd << '--'
+    cmd + command
+}
+
+tasks.register('docsServe', Exec) {
+    group = 'documentation'
+    description = 'Serves the docs with live reload at http://127.0.0.1:8000.'
+    commandLine uvRun(['zensical', 'serve', '-f', 'mkdocs.yml'])
+}
+
+tasks.register('docsBuild', Exec) {
+    group = 'documentation'
+    description = 'Builds the docs site into build/docs-site; broken links and nav entries fail the build.'
+    inputs.dir('docs')
+    inputs.file('mkdocs.yml')
+    outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
+    commandLine uvRun(['zensical', 'build', '--clean', '--strict', '-f', 'mkdocs.yml'])
+}
+
+tasks.register('docsCheck') {
+    group = 'documentation'
+    description = 'Validates the docs (strict build).'
+    dependsOn 'docsBuild'
+}
+
+// ./gradlew docsDeploy -PdocsVersion=dev [-PdocsAlias=latest] [-PdocsPush=false] [-PdocsBranch=docs-site]
+tasks.register('docsDeploy', Exec) {
+    group = 'documentation'
+    description = 'Publishes a docs version to the docs-site branch (-PdocsBranch) with mike.'
+    doFirst {
+        def version = findProperty('docsVersion')
+        if (!version) {
+            throw new GradleException('Specify the docs version: -PdocsVersion=<version> [-PdocsAlias=<alias>]')
+        }
+        def cmd = ['mike', 'deploy', '--branch', docsBranch, '--update-aliases']
+        if (findProperty('docsPush') != 'false') {
+            cmd << '--push'
+        }
+        cmd << version.toString()
+        if (findProperty('docsAlias')) {
+            cmd << findProperty('docsAlias').toString()
+        }
+        commandLine uvRun(cmd)  // uv puts the environment's bin (zensical, mike) on the PATH
+    }
+}
+
+// ./gradlew docsSetDefault [-PdocsDefault=latest] [-PdocsPush=false] [-PdocsBranch=docs-site]
+// Makes the site root redirect to a version or alias; needed once after the first deploy.
+tasks.register('docsSetDefault', Exec) {
+    group = 'documentation'
+    description = 'Redirects the site root to a docs version or alias (-PdocsDefault, default: latest) with mike.'
+    doFirst {
+        def cmd = ['mike', 'set-default', '--branch', docsBranch]
+        if (findProperty('docsPush') != 'false') {
+            cmd << '--push'
+        }
+        cmd << (findProperty('docsDefault') ?: 'latest').toString()
+        commandLine uvRun(cmd)
+    }
+}
