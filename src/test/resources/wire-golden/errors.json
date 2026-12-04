@@ -39,7 +39,7 @@
     "thrown": "none"
   },
   "emptyBody500": {
-    "thrown": "io.appium.java_client.ext.WireJson$WireJsonException",
+    "thrown": "io.appium.java_client.internal.json.WireJson$WireJsonException",
     "rawMessage": "Unable to parse an empty JSON document",
     "cause": null,
     "serverStackFrames": []

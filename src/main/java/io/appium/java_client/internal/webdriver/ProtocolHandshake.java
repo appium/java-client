@@ -17,13 +17,13 @@
 package io.appium.java_client.internal.webdriver;
 
 import com.google.gson.reflect.TypeToken;
-import io.appium.java_client.ext.WireJson;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpHandler;
 import io.appium.java_client.http.HttpHeader;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
+import io.appium.java_client.internal.json.WireJson;
 import io.appium.java_client.remote.Command;
 import io.appium.java_client.remote.ErrorCodes;
 import io.appium.java_client.remote.ErrorHandler;

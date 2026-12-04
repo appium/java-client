@@ -16,11 +16,11 @@
 
 package io.appium.java_client.remote;
 
-import io.appium.java_client.ext.WireJson;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpHeader;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
+import io.appium.java_client.internal.json.WireJson;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.UnsupportedCommandException;
 
