@@ -25,7 +25,7 @@ import java.io.Serializable;
  * The locator strategies of the Espresso driver. It extends {@link AppiumBy} only to inherit its
  * static factories, so one import is enough.
  */
-public abstract class EspressoLocators extends AppiumBy implements Serializable {
+public abstract class EspressoLocators extends AppiumBy {
     /**
      * Creates a new locator.
      *
@@ -75,7 +75,7 @@ public abstract class EspressoLocators extends AppiumBy implements Serializable 
     /**
      * Locates elements by an Espresso data matcher (Espresso driver only).
      */
-    public static class ByAndroidDataMatcher extends AppiumBy implements Serializable {
+    public static class ByAndroidDataMatcher extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
@@ -89,7 +89,7 @@ public abstract class EspressoLocators extends AppiumBy implements Serializable 
     /**
      * Locates elements by an Espresso view matcher (Espresso driver only).
      */
-    public static class ByAndroidViewMatcher extends AppiumBy implements Serializable {
+    public static class ByAndroidViewMatcher extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
@@ -103,7 +103,7 @@ public abstract class EspressoLocators extends AppiumBy implements Serializable 
     /**
      * Locates elements by an Android view tag (Espresso driver only).
      */
-    public static class ByAndroidViewTag extends AppiumBy implements Serializable {
+    public static class ByAndroidViewTag extends AppiumBy {
         /**
          * Creates a new instance for the given tag.
          *

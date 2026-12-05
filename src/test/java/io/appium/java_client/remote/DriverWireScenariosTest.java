@@ -240,7 +240,7 @@ class DriverWireScenariosTest {
                 By.xpath("//a[@b='c']"), By.linkText("l"), By.partialLinkText("p"), By.tagName("t"),
                 AppiumBy.accessibilityId("acc"), UiAutomator2Locators.androidUIAutomator("new UiSelector()"),
                 UiAutomator2Locators.androidClassChain("**/*[`text == 'a'`]"),
-                        UiAutomator2Locators.androidPredicateString("text == 'a'"),
+                UiAutomator2Locators.androidPredicateString("text == 'a'"),
                 XCUITestLocators.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
                 ImagesBy.image("aGVsbG8="), AppiumBy.className("cn")}) {
             SCENARIOS.put("findElement " + by, c -> c.driver.findElement(by));

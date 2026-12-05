@@ -25,7 +25,7 @@ import java.io.Serializable;
  * The locator strategies of the XCUITest driver. It extends {@link AppiumBy} only to inherit its
  * static factories, so one import is enough.
  */
-public abstract class XCUITestLocators extends AppiumBy implements Serializable {
+public abstract class XCUITestLocators extends AppiumBy {
     /**
      * Creates a new locator.
      *
@@ -62,7 +62,7 @@ public abstract class XCUITestLocators extends AppiumBy implements Serializable 
     /**
      * Locates elements by an iOS class chain (XCUITest driver only).
      */
-    public static class ByIosClassChain extends AppiumBy implements Serializable {
+    public static class ByIosClassChain extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
@@ -76,7 +76,7 @@ public abstract class XCUITestLocators extends AppiumBy implements Serializable 
     /**
      * Locates elements by an iOS NSPredicate string (XCUITest driver only).
      */
-    public static class ByIosNsPredicate extends AppiumBy implements Serializable {
+    public static class ByIosNsPredicate extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *

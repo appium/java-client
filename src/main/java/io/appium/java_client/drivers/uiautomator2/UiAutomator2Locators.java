@@ -25,7 +25,7 @@ import java.io.Serializable;
  * The locator strategies of the UiAutomator2 driver. It extends {@link AppiumBy} only to inherit its
  * static factories, so one import is enough.
  */
-public abstract class UiAutomator2Locators extends AppiumBy implements Serializable {
+public abstract class UiAutomator2Locators extends AppiumBy {
     /**
      * Creates a new locator.
      *
@@ -87,7 +87,7 @@ public abstract class UiAutomator2Locators extends AppiumBy implements Serializa
      *     framework. Use {@link ByAndroidPredicateString} or {@link ByAndroidClassChain} instead.
      */
     @Deprecated
-    public static class ByAndroidUIAutomator extends AppiumBy implements Serializable {
+    public static class ByAndroidUIAutomator extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
@@ -101,7 +101,7 @@ public abstract class UiAutomator2Locators extends AppiumBy implements Serializa
     /**
      * Locates elements by an Android class chain (UiAutomator2 driver only).
      */
-    public static class ByAndroidClassChain extends AppiumBy implements Serializable {
+    public static class ByAndroidClassChain extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
@@ -115,7 +115,7 @@ public abstract class UiAutomator2Locators extends AppiumBy implements Serializa
     /**
      * Locates elements by an Android predicate string (UiAutomator2 driver only).
      */
-    public static class ByAndroidPredicateString extends AppiumBy implements Serializable {
+    public static class ByAndroidPredicateString extends AppiumBy {
         /**
          * Creates a new instance for the given locator.
          *
