@@ -1996,6 +1996,8 @@ it is inside the range of the driver.</p>
 <li>Everything that was in <code>io.appium.java_client.gecko</code> in version 11 is here, in
   <code>io.appium.java_client.drivers.gecko</code>; see the <a href="../../v11-to-v12-migration-guide/">v11 to v12 migration guide</a>.</li>
 <li>The driver has no native locator annotations for page objects.</li>
+<li>The end-to-end test of the driver (<code>./gradlew e2eGeckoTest</code>) opens a page in headless Firefox; it needs Firefox and
+  <code>geckodriver</code> on the machine and <code>appium-geckodriver</code> installed in Appium.</li>
 </ul>
 
 
