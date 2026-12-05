@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.flutterintegration.commands;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -27,7 +27,7 @@ public class WaitParameter extends FlutterCommandParameter {
     }
 
     private WebElement element;
-    private AppiumBy.FlutterBy locator;
+    private FlutterBy locator;
     private Duration timeout;
 
     @Override

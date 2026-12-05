@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions;
 import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationTestDriver;
 import io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver;
@@ -34,7 +34,7 @@ class BaseFlutterTest {
 
     private static AppiumDriverLocalService service;
     protected static FlutterIntegrationTestDriver driver;
-    protected static final By LOGIN_BUTTON = AppiumBy.flutterText("Login");
+    protected static final By LOGIN_BUTTON = FlutterBy.flutterText("Login");
     private static String PREBUILT_WDA_PATH = System.getenv("PREBUILT_WDA_PATH");
 
     /**
@@ -108,7 +108,7 @@ class BaseFlutterTest {
 
     void openScreen(String screenTitle) {
         ScrollParameter scrollOptions = new ScrollParameter(
-                AppiumBy.flutterText(screenTitle), ScrollParameter.ScrollDirection.DOWN);
+                FlutterBy.flutterText(screenTitle), ScrollParameter.ScrollDirection.DOWN);
         WebElement element = driver.scrollTillVisible(scrollOptions);
         element.click();
     }

@@ -30,7 +30,7 @@ import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 
-import static io.appium.java_client.AppiumBy.androidUIAutomator;
+import static io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators.androidUIAutomator;
 
 public class FingerPrintTest {
     private static AppiumDriverLocalService service;

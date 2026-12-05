@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.espresso;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.internal.json.WireJson;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -39,6 +38,6 @@ public class AndroidViewMatcherTest extends BaseEspressoTest {
         ));
         final WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         assertNotNull(wait.until(ExpectedConditions
-            .presenceOfElementLocated(AppiumBy.androidViewMatcher(selector))));
+            .presenceOfElementLocated(EspressoLocators.androidViewMatcher(selector))));
     }
 }

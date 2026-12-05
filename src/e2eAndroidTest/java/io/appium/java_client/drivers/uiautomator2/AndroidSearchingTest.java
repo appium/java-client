@@ -40,13 +40,13 @@ public class AndroidSearchingTest extends BaseAndroidTest {
 
     @Test public void findByAndroidUIAutomatorTest() {
         assertNotEquals(driver
-                .findElement(AppiumBy
+                .findElement(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).getText(), null);
         assertNotEquals(driver
-                .findElements(AppiumBy
+                .findElements(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).size(), 0);
         assertNotEquals(driver
-                .findElements(AppiumBy
+                .findElements(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).size(), 1);
     }
 
@@ -59,7 +59,7 @@ public class AndroidSearchingTest extends BaseAndroidTest {
     @Test public void findScrollable() {
         driver.findElement(AppiumBy.accessibilityId("Views")).click();
         WebElement radioGroup = driver
-                .findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()"
+                .findElement(UiAutomator2Locators.androidUIAutomator("new UiScrollable(new UiSelector()"
                 + ".resourceId(\"android:id/list\")).scrollIntoView("
                 + "new UiSelector().text(\"Radio Group\"));"));
         assertNotNull(radioGroup.getLocation());

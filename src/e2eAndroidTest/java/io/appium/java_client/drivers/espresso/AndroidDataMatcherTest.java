@@ -43,6 +43,6 @@ public class AndroidDataMatcherTest extends BaseEspressoTest {
         ));
 
         assertNotNull(wait.until(ExpectedConditions
-            .presenceOfElementLocated(AppiumBy.androidDataMatcher(selector))));
+            .presenceOfElementLocated(EspressoLocators.androidDataMatcher(selector))));
     }
 }

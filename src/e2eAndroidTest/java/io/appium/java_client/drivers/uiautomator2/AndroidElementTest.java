@@ -43,13 +43,13 @@ public class AndroidElementTest extends BaseAndroidTest {
 
     @Test public void findByAndroidUIAutomatorTest() {
         assertNotEquals(driver.findElement(By.id("android:id/content"))
-            .findElement(AppiumBy
+            .findElement(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).getText(), null);
         assertNotEquals(driver.findElement(By.id("android:id/content"))
-            .findElements(AppiumBy
+            .findElements(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).size(), 0);
         assertNotEquals(driver.findElement(By.id("android:id/content"))
-            .findElements(AppiumBy
+            .findElements(UiAutomator2Locators
                 .androidUIAutomator("new UiSelector().clickable(true)")).size(), 1);
     }
 
@@ -58,7 +58,7 @@ public class AndroidElementTest extends BaseAndroidTest {
 
         startActivity(".view.Controls1");
         WebElement editElement = driver
-            .findElement(AppiumBy.androidUIAutomator("resourceId(\"io.appium.android.apis:id/edit\")"));
+            .findElement(UiAutomator2Locators.androidUIAutomator("resourceId(\"io.appium.android.apis:id/edit\")"));
         editElement.sendKeys(originalValue);
         assertEquals(originalValue, editElement.getText());
         String replacedValue = "replaced value";
@@ -70,7 +70,7 @@ public class AndroidElementTest extends BaseAndroidTest {
         driver.findElement(AppiumBy.accessibilityId("Views")).click();
         WebElement list = driver.findElement(By.id("android:id/list"));
         WebElement radioGroup = list
-                .findElement(AppiumBy
+                .findElement(UiAutomator2Locators
                         .androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView("
                         + "new UiSelector().text(\"Radio Group\"));"));
         assertNotNull(radioGroup.getLocation());
@@ -81,7 +81,7 @@ public class AndroidElementTest extends BaseAndroidTest {
 
         startActivity(".view.Controls1");
         WebElement editElement = driver
-            .findElement(AppiumBy.androidUIAutomator("resourceId(\"io.appium.android.apis:id/edit\")"));
+            .findElement(UiAutomator2Locators.androidUIAutomator("resourceId(\"io.appium.android.apis:id/edit\")"));
         editElement.sendKeys(value);
         assertEquals(value, editElement.getText());
     }

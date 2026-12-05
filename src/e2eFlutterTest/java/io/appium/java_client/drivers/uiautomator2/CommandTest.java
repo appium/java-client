@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import io.appium.java_client.drivers.flutterintegration.commands.DoubleClickParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.DragAndDropParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.LongPressParameter;
@@ -21,8 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommandTest extends BaseFlutterTest {
 
-    private static final AppiumBy.FlutterBy MESSAGE_FIELD = AppiumBy.flutterKey("message_field");
-    private static final AppiumBy.FlutterBy TOGGLE_BUTTON = AppiumBy.flutterKey("toggle_button");
+    private static final FlutterBy MESSAGE_FIELD = FlutterBy.flutterKey("message_field");
+    private static final FlutterBy TOGGLE_BUTTON = FlutterBy.flutterKey("toggle_button");
 
     @Test
     void testWaitCommand() {
@@ -53,15 +53,15 @@ class CommandTest extends BaseFlutterTest {
         loginButton.click();
         openScreen("Vertical Swiping");
 
-        WebElement firstElement = driver.scrollTillVisible(new ScrollParameter(AppiumBy.flutterText("Java")));
+        WebElement firstElement = driver.scrollTillVisible(new ScrollParameter(FlutterBy.flutterText("Java")));
         assertTrue(parseBoolean(firstElement.getAttribute("displayed")));
 
-        WebElement lastElement = driver.scrollTillVisible(new ScrollParameter(AppiumBy.flutterText("Protractor")));
+        WebElement lastElement = driver.scrollTillVisible(new ScrollParameter(FlutterBy.flutterText("Protractor")));
         assertTrue(parseBoolean(lastElement.getAttribute("displayed")));
         assertFalse(parseBoolean(firstElement.getAttribute("displayed")));
 
         firstElement = driver.scrollTillVisible(
-                new ScrollParameter(AppiumBy.flutterText("Java"),
+                new ScrollParameter(FlutterBy.flutterText("Java"),
                         ScrollParameter.ScrollDirection.UP)
         );
         assertTrue(parseBoolean(firstElement.getAttribute("displayed")));
@@ -74,9 +74,9 @@ class CommandTest extends BaseFlutterTest {
         loginButton.click();
         openScreen("Vertical Swiping");
 
-        ScrollParameter scrollParameter = new ScrollParameter(AppiumBy.flutterText("Playwright"));
+        ScrollParameter scrollParameter = new ScrollParameter(FlutterBy.flutterText("Playwright"));
         scrollParameter
-                .setScrollView(AppiumBy.flutterType("Scrollable"))
+                .setScrollView(FlutterBy.flutterType("Scrollable"))
                 .setMaxScrolls(30)
                 .setDelta(30)
                 // Drag duration currently works when the value is greater than 33 secs
@@ -93,12 +93,12 @@ class CommandTest extends BaseFlutterTest {
         openScreen("Double Tap");
 
         WebElement doubleTapButton = driver
-                .findElement(AppiumBy.flutterKey("double_tap_button"))
-                .findElement(AppiumBy.flutterText("Double Tap"));
+                .findElement(FlutterBy.flutterKey("double_tap_button"))
+                .findElement(FlutterBy.flutterText("Double Tap"));
         assertEquals("Double Tap", doubleTapButton.getText());
 
-        AppiumBy.FlutterBy okButton = AppiumBy.flutterText("Ok");
-        AppiumBy.FlutterBy successPopup = AppiumBy.flutterTextContaining("Successful");
+        FlutterBy okButton = FlutterBy.flutterText("Ok");
+        FlutterBy successPopup = FlutterBy.flutterTextContaining("Successful");
 
         driver.performDoubleClick(new DoubleClickParameter().setElement(doubleTapButton));
         assertEquals(driver.findElement(successPopup).getText(), "Double Tap Successful");
@@ -117,9 +117,9 @@ class CommandTest extends BaseFlutterTest {
         driver.findElement(BaseFlutterTest.LOGIN_BUTTON).click();
         openScreen("Long Press");
 
-        AppiumBy.FlutterBy successPopup = AppiumBy.flutterText("It was a long press");
+        FlutterBy successPopup = FlutterBy.flutterText("It was a long press");
         WebElement longPressButton = driver
-                .findElement(AppiumBy.flutterKey("long_press_button"));
+                .findElement(FlutterBy.flutterKey("long_press_button"));
 
         driver.performLongPress(new LongPressParameter().setElement(longPressButton));
         assertEquals(driver.findElement(successPopup).getText(), "It was a long press");
@@ -132,11 +132,11 @@ class CommandTest extends BaseFlutterTest {
         openScreen("Drag & Drop");
 
         driver.performDragAndDrop(new DragAndDropParameter(
-                driver.findElement(AppiumBy.flutterKey("drag_me")),
-                driver.findElement(AppiumBy.flutterKey("drop_zone"))
+                driver.findElement(FlutterBy.flutterKey("drag_me")),
+                driver.findElement(FlutterBy.flutterKey("drop_zone"))
         ));
-        assertTrue(driver.findElement(AppiumBy.flutterText("The box is dropped")).isDisplayed());
-        assertEquals(driver.findElement(AppiumBy.flutterText("The box is dropped")).getText(), "The box is dropped");
+        assertTrue(driver.findElement(FlutterBy.flutterText("The box is dropped")).isDisplayed());
+        assertEquals(driver.findElement(FlutterBy.flutterText("The box is dropped")).getText(), "The box is dropped");
 
     }
 
@@ -150,15 +150,15 @@ class CommandTest extends BaseFlutterTest {
         driver.injectMockImage(
                 TestUtils.resourcePathToAbsolutePath("second_qr.png").toFile());
 
-        driver.findElement(AppiumBy.flutterKey("capture_image")).click();
-        driver.findElement(AppiumBy.flutterText("PICK")).click();
-        assertTrue(driver.findElement(AppiumBy.flutterText("SecondInjectedImage")).isDisplayed());
+        driver.findElement(FlutterBy.flutterKey("capture_image")).click();
+        driver.findElement(FlutterBy.flutterText("PICK")).click();
+        assertTrue(driver.findElement(FlutterBy.flutterText("SecondInjectedImage")).isDisplayed());
 
         driver.activateInjectedImage(successQr);
 
-        driver.findElement(AppiumBy.flutterKey("capture_image")).click();
-        driver.findElement(AppiumBy.flutterText("PICK")).click();
-        assertTrue(driver.findElement(AppiumBy.flutterText("Success!")).isDisplayed());
+        driver.findElement(FlutterBy.flutterKey("capture_image")).click();
+        driver.findElement(FlutterBy.flutterText("PICK")).click();
+        assertTrue(driver.findElement(FlutterBy.flutterText("Success!")).isDisplayed());
     }
 
     @Test
@@ -167,9 +167,9 @@ class CommandTest extends BaseFlutterTest {
         loginButton.click();
         openScreen("Nested Scroll");
 
-        AppiumBy.FlutterBy ancestorBy = AppiumBy.flutterAncestor(
-                AppiumBy.flutterText("Child 2"),
-                AppiumBy.flutterKey("parent_card_4")
+        FlutterBy ancestorBy = FlutterBy.flutterAncestor(
+                FlutterBy.flutterText("Child 2"),
+                FlutterBy.flutterKey("parent_card_4")
         );
 
         assertEquals(0, driver.findElements(ancestorBy).size());
@@ -183,9 +183,9 @@ class CommandTest extends BaseFlutterTest {
         loginButton.click();
         openScreen("Nested Scroll");
 
-        AppiumBy.FlutterBy descendantBy = AppiumBy.flutterDescendant(
-                AppiumBy.flutterKey("parent_card_4"),
-                AppiumBy.flutterText("Child 2")
+        FlutterBy descendantBy = FlutterBy.flutterDescendant(
+                FlutterBy.flutterKey("parent_card_4"),
+                FlutterBy.flutterText("Child 2")
         );
 
         assertEquals(0, driver.findElements(descendantBy).size());
