@@ -50,7 +50,8 @@ class UiAutomator2PageFactoryTest {
         NativeLocators locators = UiAutomator2PageFactory.LOCATORS;
 
         assertEquals(List.of("androidClassChain", "androidPredicate", "uiAutomator"),
-                StreamSupport.stream(locators.strategyNames().spliterator(), false).sorted().collect(Collectors.toList()));
+                StreamSupport.stream(locators.strategyNames().spliterator(), false)
+                        .sorted().collect(Collectors.toList()));
         assertLocator(locators.strategy("androidClassChain").orElseThrow().apply("c"), "-android class chain", "c");
         assertLocator(locators.strategy("androidPredicate").orElseThrow().apply("p"),
                 "-android predicate string", "p");

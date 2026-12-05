@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.xcuitest.pagefactory;
 
-import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -50,7 +49,8 @@ class XCUITestPageFactoryTest {
         NativeLocators locators = XCUITestPageFactory.LOCATORS;
 
         assertEquals(List.of("iOSClassChain", "iOSNsPredicate"),
-                StreamSupport.stream(locators.strategyNames().spliterator(), false).sorted().collect(Collectors.toList()));
+                StreamSupport.stream(locators.strategyNames().spliterator(), false)
+                        .sorted().collect(Collectors.toList()));
         assertLocator(locators.strategy("iOSClassChain").orElseThrow().apply("c"), "-ios class chain", "c");
         assertLocator(locators.strategy("iOSNsPredicate").orElseThrow().apply("p"), "-ios predicate string", "p");
     }

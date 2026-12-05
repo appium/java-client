@@ -50,7 +50,8 @@ class EspressoPageFactoryTest {
         NativeLocators locators = EspressoPageFactory.LOCATORS;
 
         assertEquals(List.of("androidDataMatcher", "androidViewMatcher"),
-                StreamSupport.stream(locators.strategyNames().spliterator(), false).sorted().collect(Collectors.toList()));
+                StreamSupport.stream(locators.strategyNames().spliterator(), false)
+                        .sorted().collect(Collectors.toList()));
         assertLocator(locators.strategy("androidDataMatcher").orElseThrow().apply("d"), "-android datamatcher", "d");
         assertLocator(locators.strategy("androidViewMatcher").orElseThrow().apply("v"),
                 "-android viewmatcher", "v");
