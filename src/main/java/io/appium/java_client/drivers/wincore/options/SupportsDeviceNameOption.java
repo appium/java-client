@@ -14,40 +14,42 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.wincore.options;
 
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
 /**
- * Support for the {@code locale} capability: the locale used by the device or application.
+ * Support for the {@code deviceName} capability: the device name.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsLocaleOption<T extends BaseOptions<T>> extends
+public interface SupportsDeviceNameOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code locale} capability.
+     * Name of the {@code deviceName} capability.
      */
-    String LOCALE_OPTION = "locale";
+    String DEVICE_NAME_OPTION = "deviceName";
 
     /**
-     * Set locale abbreviation for use in session.
+     * Set the name of the device.
      *
-     * @param locale is the locale abbreviation.
+     * @param deviceName is the name of the device.
      * @return self instance for chaining.
      */
-    default T setLocale(String locale) {
-        return amend(LOCALE_OPTION, locale);
+    default T setDeviceName(String deviceName) {
+        return amend(DEVICE_NAME_OPTION, deviceName);
     }
 
     /**
-     * Get locale abbreviation for use in session.
+     * Get the name of the device.
      *
-     * @return String representing the locale abbreviation.
+     * @return String representing the name of the device.
      */
-    default Optional<String> getLocale() {
-        return Optional.ofNullable((String) getCapability(LOCALE_OPTION));
+    default Optional<String> getDeviceName() {
+        return Optional.ofNullable((String) getCapability(DEVICE_NAME_OPTION));
     }
 }

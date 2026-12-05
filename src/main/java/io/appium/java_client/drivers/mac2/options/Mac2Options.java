@@ -17,8 +17,6 @@
 package io.appium.java_client.drivers.mac2.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
-import io.appium.java_client.remote.options.SupportsPostrunOption;
-import io.appium.java_client.remote.options.SupportsPrerunOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;

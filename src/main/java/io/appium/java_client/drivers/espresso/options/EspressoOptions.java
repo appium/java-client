@@ -91,16 +91,6 @@ import io.appium.java_client.drivers.espresso.options.signing.SupportsKeystoreOp
 import io.appium.java_client.drivers.espresso.options.signing.SupportsNoSignOption;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
-import io.appium.java_client.remote.options.SupportsAutoWebViewOption;
-import io.appium.java_client.remote.options.SupportsDeviceNameOption;
-import io.appium.java_client.remote.options.SupportsEnforceAppInstallOption;
-import io.appium.java_client.remote.options.SupportsIsHeadlessOption;
-import io.appium.java_client.remote.options.SupportsLanguageOption;
-import io.appium.java_client.remote.options.SupportsLocaleOption;
-import io.appium.java_client.remote.options.SupportsOrientationOption;
-import io.appium.java_client.remote.options.SupportsOtherAppsOption;
-import io.appium.java_client.remote.options.SupportsSkipLogCaptureOption;
-import io.appium.java_client.remote.options.SupportsUdidOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;

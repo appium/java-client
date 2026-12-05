@@ -14,37 +14,42 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.xcuitest.options;
 
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
 /**
- * Support for the {@code postrun} capability: the script executed after the session is finished.
+ * Support for the {@code language} capability: the language used by the device or application.
   *
   * @param <T> the concrete options type, returned for chaining
-  * @param <S> the concrete options type, returned for chaining
  */
-public interface SupportsPostrunOption<T extends BaseOptions<T>, S extends SystemScript<?>>
-        extends Capabilities, CanSetCapability<T> {
+public interface SupportsLanguageOption<T extends BaseOptions<T>> extends
+        Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code postrun} capability.
+     * Name of the {@code language} capability.
      */
-    String POSTRUN_OPTION = "postrun";
+    String LANGUAGE_OPTION = "language";
 
     /**
-     * Sets the script to execute after the session.
+     * Set language abbreviation for use in session.
      *
-     * @param script The script data.
+     * @param language is the language abbreviation.
      * @return self instance for chaining.
      */
-    T setPostrun(S script);
+    default T setLanguage(String language) {
+        return amend(LANGUAGE_OPTION, language);
+    }
 
     /**
-     * Get the script to execute after the session.
+     * Get language abbreviation for use in session.
      *
-     * @return The script data.
+     * @return String representing the language abbreviation.
      */
-    Optional<S> getPostrun();
+    default Optional<String> getLanguage() {
+        return Optional.ofNullable((String) getCapability(LANGUAGE_OPTION));
+    }
 }

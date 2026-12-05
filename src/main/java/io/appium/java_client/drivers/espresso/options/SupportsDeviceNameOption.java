@@ -14,40 +14,42 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.espresso.options;
 
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
 /**
- * Support for the {@code language} capability: the language used by the device or application.
+ * Support for the {@code deviceName} capability: the device name.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsLanguageOption<T extends BaseOptions<T>> extends
+public interface SupportsDeviceNameOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code language} capability.
+     * Name of the {@code deviceName} capability.
      */
-    String LANGUAGE_OPTION = "language";
+    String DEVICE_NAME_OPTION = "deviceName";
 
     /**
-     * Set language abbreviation for use in session.
+     * Set the name of the device.
      *
-     * @param language is the language abbreviation.
+     * @param deviceName is the name of the device.
      * @return self instance for chaining.
      */
-    default T setLanguage(String language) {
-        return amend(LANGUAGE_OPTION, language);
+    default T setDeviceName(String deviceName) {
+        return amend(DEVICE_NAME_OPTION, deviceName);
     }
 
     /**
-     * Get language abbreviation for use in session.
+     * Get the name of the device.
      *
-     * @return String representing the language abbreviation.
+     * @return String representing the name of the device.
      */
-    default Optional<String> getLanguage() {
-        return Optional.ofNullable((String) getCapability(LANGUAGE_OPTION));
+    default Optional<String> getDeviceName() {
+        return Optional.ofNullable((String) getCapability(DEVICE_NAME_OPTION));
     }
 }
