@@ -151,6 +151,11 @@ jobs:
     runs-on: ${{ matrix.platform }}
 
     name: "e2e - ${{ matrix.platform }} ${{ matrix.e2e-tests }}"
+
+    # the runner of the Windows driver would default to PowerShell
+    defaults:
+      run:
+        shell: bash
     steps:
     - uses: actions/checkout@v7
 

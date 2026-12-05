@@ -79,7 +79,7 @@ the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json
 
 | Field | Meaning |
 |---|---|
-| `platform`, `e2e-tests` | The runner and the name of the job (`e2e - <platform> <e2e-tests>`) |
+| `platform`, `e2e-tests` | The runner (also `windows-latest`; the steps run in bash) and the name of the job (`e2e - <platform> <e2e-tests>`) |
 | `task` | The Gradle task of the suite |
 | `setup` | `android` (runs the task on an emulator), `ios` (Xcode, simulator, prebuilt WebDriverAgent), `safari` (enables the remote automation of desktop Safari), `mac2` (Xcode, the Accessibility permission of Xcode Helper) or `none` (the runner as it is, e.g. for the browser drivers) |
 | `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver |

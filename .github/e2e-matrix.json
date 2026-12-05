@@ -22,5 +22,7 @@
   { "platform": "macos-15", "e2e-tests": "safari", "task": "e2eSafariTest", "setup": "safari",
     "driver-name": "safari", "driver-package": "appium-safari-driver" },
   { "platform": "macos-15", "e2e-tests": "mac2", "task": "e2eMac2Test", "setup": "mac2",
-    "driver-name": "mac2", "driver-package": "appium-mac2-driver" }
+    "driver-name": "mac2", "driver-package": "appium-mac2-driver" },
+  { "platform": "windows-latest", "e2e-tests": "wincore", "task": "e2eWincoreTest", "setup": "none",
+    "driver-name": "wincore", "driver-package": "appium-wincore-driver" }
 ]
