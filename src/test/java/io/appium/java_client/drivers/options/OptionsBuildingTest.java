@@ -16,24 +16,23 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.chromium.options.ChromiumOptions;
-import io.appium.java_client.espresso.options.EspressoOptions;
-import io.appium.java_client.espresso.options.localization.AppLocale;
-import io.appium.java_client.espresso.options.server.EspressoBuildConfig;
-import io.appium.java_client.gecko.options.GeckoOptions;
-import io.appium.java_client.gecko.options.Verbosity;
-import io.appium.java_client.mac.options.AppleScriptData;
-import io.appium.java_client.mac.options.Mac2Options;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.safari.options.SafariOptions;
-import io.appium.java_client.safari.options.WebrtcData;
-import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.uiautomator2.options.signing.KeystoreConfig;
-import io.appium.java_client.wincore.options.PowerShellData;
-import io.appium.java_client.wincore.options.WincoreOptions;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
-import io.appium.java_client.xcuitest.options.other.CommandTimeouts;
-import io.appium.java_client.xcuitest.options.simulator.Permissions;
+import io.appium.java_client.drivers.chromium.options.ChromiumOptions;
+import io.appium.java_client.drivers.espresso.options.EspressoOptions;
+import io.appium.java_client.drivers.espresso.options.localization.AppLocale;
+import io.appium.java_client.drivers.espresso.options.server.EspressoBuildConfig;
+import io.appium.java_client.drivers.gecko.options.GeckoOptions;
+import io.appium.java_client.drivers.gecko.options.Verbosity;
+import io.appium.java_client.drivers.mac2.options.AppleScriptData;
+import io.appium.java_client.drivers.mac2.options.Mac2Options;
+import io.appium.java_client.drivers.safari.options.SafariOptions;
+import io.appium.java_client.drivers.safari.options.WebrtcData;
+import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.drivers.uiautomator2.options.signing.KeystoreConfig;
+import io.appium.java_client.drivers.wincore.options.PowerShellData;
+import io.appium.java_client.drivers.wincore.options.WincoreOptions;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.drivers.xcuitest.options.other.CommandTimeouts;
+import io.appium.java_client.drivers.xcuitest.options.simulator.Permissions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Platform;
 
@@ -54,7 +53,7 @@ public class OptionsBuildingTest {
     public void canBuildXcuiTestOptions() throws MalformedURLException {
         XCUITestOptions options = new XCUITestOptions();
         assertEquals(Platform.IOS, options.getPlatformName());
-        assertEquals(AutomationName.IOS_XCUI_TEST, options.getAutomationName().orElse(null));
+        assertEquals(XCUITestOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .noReset()
                 .setWdaBaseUrl("http://localhost:8000")
@@ -78,7 +77,7 @@ public class OptionsBuildingTest {
     public void canBuildUiAutomator2Options() throws MalformedURLException {
         UiAutomator2Options options = new UiAutomator2Options();
         assertEquals(Platform.ANDROID, options.getPlatformName());
-        assertEquals(AutomationName.ANDROID_UIAUTOMATOR2, options.getAutomationName().orElse(null));
+        assertEquals(UiAutomator2Options.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .noReset()
                 .setAdbExecTimeout(Duration.ofSeconds(3))
@@ -97,7 +96,7 @@ public class OptionsBuildingTest {
     public void canBuildEspressoOptions() {
         EspressoOptions options = new EspressoOptions();
         assertEquals(Platform.ANDROID, options.getPlatformName());
-        assertEquals(AutomationName.ESPRESSO, options.getAutomationName().orElse(null));
+        assertEquals(EspressoOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .forceEspressoRebuild()
                 .setAppLocale(new AppLocale()
@@ -121,7 +120,7 @@ public class OptionsBuildingTest {
     public void canBuildWincoreOptions() {
         WincoreOptions options = new WincoreOptions();
         assertEquals(Platform.WINDOWS, options.getPlatformName());
-        assertEquals(AutomationName.WINCORE, options.getAutomationName().orElse(null));
+        assertEquals(WincoreOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setShouldCloseApp(false)
                 .setDelayBeforeClick(Duration.ofMillis(150))
                 .setSmoothPointerMove("ease-in")
@@ -160,7 +159,7 @@ public class OptionsBuildingTest {
     public void canBuildMac2Options() {
         Mac2Options options = new Mac2Options();
         assertEquals(Platform.MAC, options.getPlatformName());
-        assertEquals(AutomationName.MAC2, options.getAutomationName().orElse(null));
+        assertEquals(Mac2Options.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .skipAppKill()
                 .setPrerun(new AppleScriptData().withScript("yolo prescript"))
@@ -177,7 +176,7 @@ public class OptionsBuildingTest {
         GeckoOptions options = new GeckoOptions();
         options.setPlatformName(Platform.MAC.toString());
         assertEquals(Platform.MAC, options.getPlatformName());
-        assertEquals(AutomationName.GECKO, options.getAutomationName().orElse(null));
+        assertEquals(GeckoOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .setVerbosity(Verbosity.TRACE)
                 .setMozFirefoxOptions(Map.of(
@@ -193,7 +192,7 @@ public class OptionsBuildingTest {
     public void canBuildSafariOptions() {
         SafariOptions options = new SafariOptions();
         assertEquals(Platform.IOS, options.getPlatformName());
-        assertEquals(AutomationName.SAFARI, options.getAutomationName().orElse(null));
+        assertEquals(SafariOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         options.setNewCommandTimeout(Duration.ofSeconds(10))
                 .safariUseSimulator()
                 .setWebkitWebrtc(new WebrtcData()
@@ -225,7 +224,7 @@ public class OptionsBuildingTest {
                 .setVerbose(true);
 
         // Then
-        assertEquals(AutomationName.CHROMIUM, options.getAutomationName().orElse(null));
+        assertEquals(ChromiumOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
         assertEquals("Chrome", options.getBrowserName());
         assertTrue(options.isAutodownloadEnabled().orElse(null));
         assertTrue(options.isBuildCheckDisabled().orElse(null));

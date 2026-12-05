@@ -1,5 +1,7 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractApp;
@@ -84,16 +86,14 @@ public class CombinedWidgetTest {
 
     public static class CombinedWidget extends DefaultStubWidget {
 
-        @OverrideWidget(html = DefaultFindByWidget.class,
-                androidUIAutomator = DefaultAndroidWidget.class,
-                iOSXCUITAutomation = DefaultIosXCUITWidget.class
-        )
+        @OverrideWidget(html = DefaultFindByWidget.class)
+        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
+        @XCUITestOverrideWidget(DefaultIosXCUITWidget.class)
         private DefaultStubWidget singleWidget;
 
-        @OverrideWidget(html = DefaultFindByWidget.class,
-                androidUIAutomator = DefaultAndroidWidget.class,
-                iOSXCUITAutomation = DefaultIosXCUITWidget.class
-        )
+        @OverrideWidget(html = DefaultFindByWidget.class)
+        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
+        @XCUITestOverrideWidget(DefaultIosXCUITWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
 
@@ -114,12 +114,12 @@ public class CombinedWidgetTest {
 
     public static class PartiallyCombinedWidget extends DefaultStubWidget {
 
-        @OverrideWidget(html = DefaultFindByWidget.class,
-                androidUIAutomator = DefaultAndroidWidget.class)
+        @OverrideWidget(html = DefaultFindByWidget.class)
+        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
         private DefaultStubWidget singleWidget;
 
-        @OverrideWidget(html = DefaultFindByWidget.class,
-                androidUIAutomator = DefaultAndroidWidget.class)
+        @OverrideWidget(html = DefaultFindByWidget.class)
+        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
 

@@ -14,15 +14,18 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.DefaultElementByBuilder;
-import io.appium.java_client.pagefactory.HowToUseLocators;
 import io.appium.java_client.pagefactory.LocatorGroupStrategy;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.bys.builder.ByChained;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.support.pagefactory.ByAll;
@@ -146,46 +149,47 @@ public class DefaultLocatorGroupStrategyTest {
     }
 
     public static class UnannotatedPage {
-        @AndroidFindBy(id = "submit")
-        @AndroidFindBy(id = "done")
-        @iOSXCUITFindBy(id = "submit")
-        @iOSXCUITFindBy(id = "done")
+        @UiAutomator2FindBy(id = "submit")
+        @UiAutomator2FindBy(id = "done")
+        @XCUITestFindBy(id = "submit")
+        @XCUITestFindBy(id = "done")
         private WebElement submitButton;
 
-        @HowToUseLocators(androidAutomation = CHAIN, iOSXCUITAutomation = CHAIN)
-        @AndroidFindBy(id = "parent")
-        @AndroidFindBy(id = "child")
-        @iOSXCUITFindBy(id = "parent")
-        @iOSXCUITFindBy(id = "child")
+        @UiAutomator2HowToUseLocators(CHAIN)
+        @XCUITestHowToUseLocators(CHAIN)
+        @UiAutomator2FindBy(id = "parent")
+        @UiAutomator2FindBy(id = "child")
+        @XCUITestFindBy(id = "parent")
+        @XCUITestFindBy(id = "child")
         private WebElement explicitChainElement;
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = "one")
-        @AndroidFindBy(id = "two")
-        @iOSXCUITFindBy(id = "one")
-        @iOSXCUITFindBy(id = "two")
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = "one")
+        @UiAutomator2FindBy(id = "two")
+        @XCUITestFindBy(id = "one")
+        @XCUITestFindBy(id = "two")
         private WebElement androidOnlyAllPossibleElement;
 
-        @AndroidFindBy(id = "root")
-        @iOSXCUITFindBy(id = "root")
+        @UiAutomator2FindBy(id = "root")
+        @XCUITestFindBy(id = "root")
         private SubWidget widget;
 
-        @AndroidFindBy(id = "itemRoot")
-        @iOSXCUITFindBy(id = "itemRoot")
+        @UiAutomator2FindBy(id = "itemRoot")
+        @XCUITestFindBy(id = "itemRoot")
         private List<SubWidget> widgets;
 
-        @AndroidFindBy(id = "annotatedWidget1")
-        @AndroidFindBy(id = "annotatedWidget2")
-        @iOSXCUITFindBy(id = "annotatedWidget1")
-        @iOSXCUITFindBy(id = "annotatedWidget2")
+        @UiAutomator2FindBy(id = "annotatedWidget1")
+        @UiAutomator2FindBy(id = "annotatedWidget2")
+        @XCUITestFindBy(id = "annotatedWidget1")
+        @XCUITestFindBy(id = "annotatedWidget2")
         private ClassAnnotatedWidget annotatedWidget;
     }
 
     public static class SubWidget extends Widget {
-        @AndroidFindBy(id = "inner1")
-        @AndroidFindBy(id = "inner2")
-        @iOSXCUITFindBy(id = "inner1")
-        @iOSXCUITFindBy(id = "inner2")
+        @UiAutomator2FindBy(id = "inner1")
+        @UiAutomator2FindBy(id = "inner2")
+        @XCUITestFindBy(id = "inner1")
+        @XCUITestFindBy(id = "inner2")
         private WebElement innerButton;
 
         protected SubWidget(WebElement element) {
@@ -197,12 +201,13 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    @HowToUseLocators(androidAutomation = CHAIN, iOSXCUITAutomation = CHAIN)
+    @UiAutomator2HowToUseLocators(CHAIN)
+    @XCUITestHowToUseLocators(CHAIN)
     public static class ClassAnnotatedWidget extends Widget {
-        @AndroidFindBy(id = "widgetInner1")
-        @AndroidFindBy(id = "widgetInner2")
-        @iOSXCUITFindBy(id = "widgetInner1")
-        @iOSXCUITFindBy(id = "widgetInner2")
+        @UiAutomator2FindBy(id = "widgetInner1")
+        @UiAutomator2FindBy(id = "widgetInner2")
+        @XCUITestFindBy(id = "widgetInner1")
+        @XCUITestFindBy(id = "widgetInner2")
         private WebElement innerElement;
 
         protected ClassAnnotatedWidget(WebElement element) {
@@ -214,61 +219,66 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSXCUITAutomation = ALL_POSSIBLE)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @XCUITestHowToUseLocators(ALL_POSSIBLE)
     public static class ClassAnnotatedPage {
-        @AndroidFindBy(id = "submit")
-        @AndroidFindBy(id = "done")
-        @iOSXCUITFindBy(id = "submit")
-        @iOSXCUITFindBy(id = "done")
+        @UiAutomator2FindBy(id = "submit")
+        @UiAutomator2FindBy(id = "done")
+        @XCUITestFindBy(id = "submit")
+        @XCUITestFindBy(id = "done")
         protected WebElement submitButton;
 
-        @HowToUseLocators(androidAutomation = CHAIN, iOSXCUITAutomation = CHAIN)
-        @AndroidFindBy(id = "parent")
-        @AndroidFindBy(id = "child")
-        @iOSXCUITFindBy(id = "parent")
-        @iOSXCUITFindBy(id = "child")
+        @UiAutomator2HowToUseLocators(CHAIN)
+        @XCUITestHowToUseLocators(CHAIN)
+        @UiAutomator2FindBy(id = "parent")
+        @UiAutomator2FindBy(id = "child")
+        @XCUITestFindBy(id = "parent")
+        @XCUITestFindBy(id = "child")
         protected WebElement explicitChainElement;
     }
 
     public static class InheritedClassAnnotatedPage extends ClassAnnotatedPage {
-        @AndroidFindBy(id = "cancel")
-        @AndroidFindBy(id = "close")
-        @iOSXCUITFindBy(id = "cancel")
-        @iOSXCUITFindBy(id = "close")
+        @UiAutomator2FindBy(id = "cancel")
+        @UiAutomator2FindBy(id = "close")
+        @XCUITestFindBy(id = "cancel")
+        @XCUITestFindBy(id = "close")
         private WebElement cancelButton;
     }
 
     public static class UnannotatedBasePage {
-        @AndroidFindBy(id = "base1")
-        @AndroidFindBy(id = "base2")
-        @iOSXCUITFindBy(id = "base1")
-        @iOSXCUITFindBy(id = "base2")
+        @UiAutomator2FindBy(id = "base1")
+        @UiAutomator2FindBy(id = "base2")
+        @XCUITestFindBy(id = "base1")
+        @XCUITestFindBy(id = "base2")
         protected WebElement baseElement;
     }
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSXCUITAutomation = ALL_POSSIBLE)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @XCUITestHowToUseLocators(ALL_POSSIBLE)
     public static class AnnotatedSubclassOfUnannotatedBasePage extends UnannotatedBasePage {
     }
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSXCUITAutomation = ALL_POSSIBLE)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @XCUITestHowToUseLocators(ALL_POSSIBLE)
     public interface AllPossibleLocatorsMarker {
     }
 
     public static class InterfaceAnnotatedPage implements AllPossibleLocatorsMarker {
-        @AndroidFindBy(id = "iface1")
-        @AndroidFindBy(id = "iface2")
-        @iOSXCUITFindBy(id = "iface1")
-        @iOSXCUITFindBy(id = "iface2")
+        @UiAutomator2FindBy(id = "iface1")
+        @UiAutomator2FindBy(id = "iface2")
+        @XCUITestFindBy(id = "iface1")
+        @XCUITestFindBy(id = "iface2")
         private WebElement interfaceElement;
     }
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSXCUITAutomation = ALL_POSSIBLE)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @XCUITestHowToUseLocators(ALL_POSSIBLE)
     public static class EnclosingAnnotatedContainer {
         public static class NestedPage {
-            @AndroidFindBy(id = "nested1")
-            @AndroidFindBy(id = "nested2")
-            @iOSXCUITFindBy(id = "nested1")
-            @iOSXCUITFindBy(id = "nested2")
+            @UiAutomator2FindBy(id = "nested1")
+            @UiAutomator2FindBy(id = "nested2")
+            @XCUITestFindBy(id = "nested1")
+            @XCUITestFindBy(id = "nested2")
             private WebElement nestedElement;
         }
     }
@@ -305,7 +315,7 @@ public class DefaultLocatorGroupStrategyTest {
         );
         assertThrows(
                 NullPointerException.class,
-                () -> new DefaultElementByBuilder("Android", "UiAutomator2", null)
+                () -> new DefaultElementByBuilder(UiAutomator2PageFactory.LOCATORS, null)
         );
     }
 
@@ -337,8 +347,8 @@ public class DefaultLocatorGroupStrategyTest {
                 ByChained.class,
                 lastRecordedBy(androidDriver, () -> androidPage.annotatedWidget.getInnerElement().isDisplayed())
         );
-        // Single-platform field annotation @HowToUseLocators(androidAutomation = ALL_POSSIBLE):
-        // Android uses ALL_POSSIBLE, while iOS uses the annotation's default (CHAIN)
+        // Single-platform field annotation @UiAutomator2HowToUseLocators(ALL_POSSIBLE):
+        // Android uses ALL_POSSIBLE, while iOS ignores it and uses the decorator's default
         assertInstanceOf(
                 ByAll.class,
                 lastRecordedBy(androidDriver, () -> androidPage.androidOnlyAllPossibleElement.isDisplayed())
@@ -370,9 +380,27 @@ public class DefaultLocatorGroupStrategyTest {
                 lastRecordedBy(iosDriver, () -> iosPage.annotatedWidget.getInnerElement().isDisplayed())
         );
         assertInstanceOf(
-                ByChained.class,
+                ByAll.class,
                 lastRecordedBy(iosDriver, () -> iosPage.androidOnlyAllPossibleElement.isDisplayed())
         );
+    }
+
+    @Test
+    public void explicitNativeLocatorsReachTheWidgetsOfADriverWithoutRegistration() {
+        RecordingAndroidDriver driver = new RecordingAndroidDriver() {
+            @Override
+            public NativeLocators nativeLocators() {
+                return NativeLocators.NONE;
+            }
+        };
+        UnannotatedPage page = new UnannotatedPage();
+        initElements(
+                new AppiumFieldDecorator(driver, Duration.ZERO, ALL_POSSIBLE, UiAutomator2PageFactory.LOCATORS),
+                page
+        );
+
+        assertInstanceOf(ByAll.class, lastRecordedBy(driver, () -> page.submitButton.isDisplayed()));
+        assertInstanceOf(ByAll.class, lastRecordedBy(driver, () -> page.widget.getInnerButton().isDisplayed()));
     }
 
     @Test

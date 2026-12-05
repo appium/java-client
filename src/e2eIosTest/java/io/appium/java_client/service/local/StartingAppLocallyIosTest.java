@@ -16,12 +16,10 @@
 
 package io.appium.java_client.service.local;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
+import io.appium.java_client.drivers.xcuitest.BaseXCUITestTest;
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
-import io.appium.java_client.xcuitest.BaseIOSTest;
-import io.appium.java_client.xcuitest.XCUITestDriver;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -43,18 +41,18 @@ class StartingAppLocallyIosTest {
     void startingIOSAppWithCapabilitiesOnlyTest() throws MalformedURLException {
         var appUrl = new URL(IOS_SIM_VODQA_RELEASE_URL);
         XCUITestOptions options = new XCUITestOptions()
-                .setPlatformVersion(BaseIOSTest.PLATFORM_VERSION)
-                .setDeviceName(BaseIOSTest.DEVICE_NAME)
+                .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
+                .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
                 .setApp(appUrl)
-                .setWdaLaunchTimeout(BaseIOSTest.WDA_LAUNCH_TIMEOUT);
+                .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
         XCUITestDriver driver = new XCUITestDriver(options);
         try {
             XCUITestOptions caps = new XCUITestOptions(driver.getCapabilities());
 
-            assertEquals(AutomationName.IOS_XCUI_TEST, caps.getAutomationName().orElse(null));
+            assertEquals(XCUITestOptions.AUTOMATION_NAME, caps.getAutomationName().orElse(null));
             assertEquals(Platform.IOS, caps.getPlatformName());
             assertNotNull(caps.getDeviceName().orElse(null));
-            assertEquals(BaseIOSTest.PLATFORM_VERSION, caps.getPlatformVersion().orElse(null));
+            assertEquals(BaseXCUITestTest.PLATFORM_VERSION, caps.getPlatformVersion().orElse(null));
             assertEquals(appUrl.toString(), caps.getApp().orElse(null));
         } finally {
             driver.quit();
@@ -65,20 +63,20 @@ class StartingAppLocallyIosTest {
     void startingIOSAppWithCapabilitiesAndServiceTest() throws MalformedURLException {
         var appUrl = new URL(IOS_SIM_VODQA_RELEASE_URL);
         XCUITestOptions options = new XCUITestOptions()
-                .setPlatformVersion(BaseIOSTest.PLATFORM_VERSION)
-                .setDeviceName(BaseIOSTest.DEVICE_NAME)
+                .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
+                .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
                 .setApp(appUrl)
-                .setWdaLaunchTimeout(BaseIOSTest.WDA_LAUNCH_TIMEOUT);
+                .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
 
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
                 .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
-                .withTimeout(BaseIOSTest.SERVER_START_TIMEOUT);
+                .withTimeout(BaseXCUITestTest.SERVER_START_TIMEOUT);
 
         XCUITestDriver driver = new XCUITestDriver(builder, options);
         try {
             Capabilities caps = driver.getCapabilities();
             assertTrue(Objects.requireNonNull(caps.getCapability(PLATFORM_NAME))
-                    .toString().equalsIgnoreCase(MobilePlatform.IOS));
+                    .toString().equalsIgnoreCase("iOS"));
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
         } finally {
             driver.quit();
@@ -89,16 +87,16 @@ class StartingAppLocallyIosTest {
     void startingIOSAppWithCapabilitiesAndFlagsOnServerSideTest() throws MalformedURLException {
         var appUrl = new URL(IOS_SIM_VODQA_RELEASE_URL);
         XCUITestOptions serverOptions = new XCUITestOptions()
-                .setPlatformVersion(BaseIOSTest.PLATFORM_VERSION)
-                .setDeviceName(BaseIOSTest.DEVICE_NAME)
-                .setWdaLaunchTimeout(BaseIOSTest.WDA_LAUNCH_TIMEOUT);
+                .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
+                .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
+                .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
 
         XCUITestOptions clientOptions = new XCUITestOptions()
                 .setApp(appUrl);
 
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
                 .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
-                .withTimeout(BaseIOSTest.SERVER_START_TIMEOUT)
+                .withTimeout(BaseXCUITestTest.SERVER_START_TIMEOUT)
                 .withCapabilities(serverOptions);
 
         XCUITestDriver driver = new XCUITestDriver(builder, clientOptions);

@@ -21,8 +21,6 @@ import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
 import io.appium.java_client.remote.AppiumWebElement;
-import io.appium.java_client.remote.CapabilityType;
-import io.appium.java_client.remote.options.CapabilityReader;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;
@@ -32,36 +30,36 @@ import io.appium.java_client.support.pagefactory.FieldDecorator;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
-import org.openqa.selenium.HasCapabilities;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.annotation.Annotation;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Stream;
 
-import static io.appium.java_client.internal.ElementHelpers.findInSearchContextChain;
 import static io.appium.java_client.internal.Preconditions.checkNotNull;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
-import static io.appium.java_client.remote.options.SupportsAutomationNameOption.AUTOMATION_NAME_OPTION;
 import static java.time.Duration.ofSeconds;
 import static java.util.Objects.requireNonNull;
 
 /**
  * Default decorator for use with PageFactory. Will decorate 1) all of the
- * WebElement fields, 2) List of WebElement that have
- * {@literal @AndroidFindBy}, {@literal @AndroidFindBys}, or
- * {@literal @iOSFindBy/@iOSFindBys} annotation with a proxy that locates the
+ * WebElement fields, 2) List of WebElement that have a locator annotation
+ * (the ones of the driver are registered in {@link NativeLocators}) with a proxy that locates the
  * elements using the passed in ElementLocatorFactory, and 3) non-static, non-final,
  * uninitialized {@link By} / {@link AppiumBy} fields annotated with Appium or Selenium
  * locator annotations (pre-initialized {@link By} fields are preserved when initialized via
@@ -74,6 +72,8 @@ import static java.util.Objects.requireNonNull;
 public class AppiumFieldDecorator implements FieldDecorator {
 
     private static final Logger LOG = LoggerFactory.getLogger(AppiumFieldDecorator.class);
+    // Distinct from NONE: the driver gave no registration at all
+    private static final NativeLocators UNREGISTERED = NativeLocators.builder().build();
 
     private static final List<Class<? extends WebElement>> AVAILABLE_ELEMENT_CLASSES = List.of(
             WebElement.class,
@@ -86,8 +86,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
     private final WeakReference<WebDriver> webDriverReference;
     private final ElementFieldDecorator defaultElementFieldDecorator;
     private final AppiumElementLocatorFactory widgetLocatorFactory;
-    private final String platform;
-    private final String automation;
+    private final NativeLocators nativeLocators;
     private final Duration duration;
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
 
@@ -111,24 +110,43 @@ public class AppiumFieldDecorator implements FieldDecorator {
      * Creates field decorator based on {@link SearchContext}, timeout {@code duration},
      * and a custom default {@link LocatorGroupStrategy}.
      *
-     * <p>Precedence order: field-level {@link HowToUseLocators} &gt; widget/page/declaring class
-     * {@link HowToUseLocators} (including superclasses, interfaces, and enclosing classes)
-     * &gt; {@code defaultLocatorGroupStrategy}. Note that when {@link HowToUseLocators} is present,
-     * both {@link HowToUseLocators#androidAutomation()} and {@link HowToUseLocators#iOSXCUITAutomation()}
-     * default to {@link LocatorGroupStrategy#CHAIN} for any platform attribute omitted in the annotation.
+     * <p>Precedence order: the group strategy annotation of the driver on a field &gt; on a widget, page
+     * or declaring class (including superclasses, interfaces, and enclosing classes)
+     * &gt; {@code defaultLocatorGroupStrategy}. The native locators are taken from the driver
+     * if it implements {@link HasNativeLocators}.
      *
      * @param context                     is an instance of {@link SearchContext}
      * @param duration                    is a desired duration of the waiting for an element presence.
-     * @param defaultLocatorGroupStrategy is the default strategy used when {@link HowToUseLocators} is not present.
+     * @param defaultLocatorGroupStrategy is the default strategy used when the group strategy annotation
+     *                                    is not present.
      */
     public AppiumFieldDecorator(
             SearchContext context,
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
+        this(context, duration, defaultLocatorGroupStrategy, resolveNativeLocators(context));
+    }
+
+    /**
+     * Creates field decorator based on {@link SearchContext}, timeout {@code duration},
+     * a custom default {@link LocatorGroupStrategy} and explicit native locators. Use it
+     * if the driver does not implement {@link HasNativeLocators}.
+     *
+     * @param context                     is an instance of {@link SearchContext}
+     * @param duration                    is a desired duration of the waiting for an element presence.
+     * @param defaultLocatorGroupStrategy is the default strategy used when the group strategy annotation
+     *                                    is not present.
+     * @param nativeLocators              is the page-factory registration of the driver.
+     */
+    public AppiumFieldDecorator(
+            SearchContext context,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            NativeLocators nativeLocators
+    ) {
         this.webDriverReference = requireWebDriverReference(context);
-        this.platform = readStringCapability(context, CapabilityType.PLATFORM_NAME);
-        this.automation = readStringCapability(context, AUTOMATION_NAME_OPTION);
+        this.nativeLocators = requireNonNull(nativeLocators, "Native locators must not be null");
         this.duration = duration;
         this.defaultLocatorGroupStrategy = requireNonNull(
                 defaultLocatorGroupStrategy,
@@ -139,12 +157,12 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 new AppiumElementLocatorFactory(
                         context,
                         duration,
-                        new DefaultElementByBuilder(platform, automation, this.defaultLocatorGroupStrategy)
+                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
                 ),
                 this.webDriverReference
         );
         widgetLocatorFactory = new AppiumElementLocatorFactory(
-                context, duration, new WidgetByBuilder(platform, automation, this.defaultLocatorGroupStrategy)
+                context, duration, new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
         );
     }
 
@@ -163,7 +181,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
      * and a custom default {@link LocatorGroupStrategy}.
      *
      * @param context                     is an instance of {@link SearchContext}
-     * @param defaultLocatorGroupStrategy is the default strategy used when {@link HowToUseLocators} is not present.
+     * @param defaultLocatorGroupStrategy is the default strategy used when the group strategy annotation
+     *                                    of the driver is not present.
      */
     public AppiumFieldDecorator(SearchContext context, LocatorGroupStrategy defaultLocatorGroupStrategy) {
         this(context, DEFAULT_WAITING_TIMEOUT, defaultLocatorGroupStrategy);
@@ -186,10 +205,18 @@ public class AppiumFieldDecorator implements FieldDecorator {
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
+        this(contextReference, duration, defaultLocatorGroupStrategy, null);
+    }
+
+    AppiumFieldDecorator(
+            WeakReference<SearchContext> contextReference,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators explicitNativeLocators
+    ) {
         var cr = contextReference.get();
         this.webDriverReference = requireWebDriverReference(cr);
-        this.platform = readStringCapability(cr, CapabilityType.PLATFORM_NAME);
-        this.automation = readStringCapability(cr, AUTOMATION_NAME_OPTION);
+        this.nativeLocators = explicitNativeLocators != null ? explicitNativeLocators : resolveNativeLocators(cr);
         this.duration = duration;
         this.defaultLocatorGroupStrategy = requireNonNull(
                 defaultLocatorGroupStrategy,
@@ -200,15 +227,39 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 new AppiumElementLocatorFactory(
                         contextReference,
                         duration,
-                        new DefaultElementByBuilder(platform, automation, this.defaultLocatorGroupStrategy)
+                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
                 ),
                 this.webDriverReference
         );
         widgetLocatorFactory = new AppiumElementLocatorFactory(
                 contextReference,
                 duration,
-                new WidgetByBuilder(platform, automation, this.defaultLocatorGroupStrategy)
+                new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
         );
+    }
+
+    private static NativeLocators resolveNativeLocators(@Nullable SearchContext searchContext) {
+        return unpackObjectFromSearchContext(searchContext, HasNativeLocators.class)
+                .map(HasNativeLocators::nativeLocators)
+                .orElse(UNREGISTERED);
+    }
+
+    static Optional<Class<? extends Annotation>> nativeAnnotationOf(Field field) {
+        return Arrays.stream(field.getAnnotations())
+                .<Class<? extends Annotation>>map(Annotation::annotationType)
+                .filter(x -> x.isAnnotationPresent(NativeLocator.class)
+                        || x.isAnnotationPresent(NativeWidgetOverride.class))
+                .findFirst();
+    }
+
+    private void warnIfNativeLocatorsAreIgnored(Field field) {
+        if (nativeLocators == UNREGISTERED) {
+            nativeAnnotationOf(field).ifPresent(type -> LOG.warn(
+                    "The field '{}.{}' has @{}, but the driver does not provide native locators "
+                            + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
+                            + "to the AppiumFieldDecorator.",
+                    field.getDeclaringClass().getName(), field.getName(), type.getSimpleName()));
+        }
     }
 
     @NonNull
@@ -225,21 +276,6 @@ public class AppiumFieldDecorator implements FieldDecorator {
                                 WebDriver.class.getName(), searchContext.getClass().getName()
                         )
                 ));
-    }
-
-    @Nullable
-    private static String readStringCapability(@Nullable SearchContext searchContext, String capName) {
-        return findInSearchContextChain(
-                searchContext,
-                HasCapabilities.class,
-                capsHolder -> extractStringCapability(capsHolder, capName)
-        ).orElse(null);
-    }
-
-    @Nullable
-    private static String extractStringCapability(HasCapabilities capsHolder, String capName) {
-        var caps = capsHolder.getCapabilities();
-        return caps == null ? null : new CapabilityReader(caps).get(capName, String.class).orElse(null);
     }
 
     private static final class ElementFieldDecorator extends DefaultFieldDecorator {
@@ -396,6 +432,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
         LocatorGroupStrategy previous = CURRENT_DEFAULT_STRATEGY.get();
         CURRENT_DEFAULT_STRATEGY.set(defaultLocatorGroupStrategy);
         try {
+            warnIfNativeLocatorsAreIgnored(field);
             Class<?> pageClass = PageFactory.getCurrentPageClass();
             List<Class<?>> fieldClasses = ElementFieldDecorator.resolveSingleFieldClasses(field, pageClass);
             List<Class<?>> listElementClasses = ElementFieldDecorator.resolveListClasses(field, pageClass);
@@ -428,7 +465,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
         }
 
         DefaultElementByBuilder builder = new DefaultElementByBuilder(
-                platform, automation, defaultLocatorGroupStrategy
+                nativeLocators, defaultLocatorGroupStrategy
         );
         builder.setAnnotated(field);
         builder.setDecorationContext(pageClass, null);
@@ -510,7 +547,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 : (Class<? extends Widget>) widgetType;
 
         CacheableLocator locator = widgetLocatorFactory.createLocator(field, pageClass, locatorType);
-        Map<ContentType, Constructor<? extends Widget>> map = OverrideWidgetReader.read(widgetType, field, platform);
+        Map<ContentType, Constructor<? extends Widget>> map =
+                OverrideWidgetReader.read(widgetType, field, nativeLocators);
 
         if (isAlist) {
             return getEnhancedProxy(
@@ -521,7 +559,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
                             map,
                             widgetType,
                             duration,
-                            defaultLocatorGroupStrategy
+                            defaultLocatorGroupStrategy,
+                            nativeLocators
                     )
             );
         }
@@ -532,7 +571,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 null,
                 map,
                 duration,
-                defaultLocatorGroupStrategy
+                defaultLocatorGroupStrategy,
+                nativeLocators
         );
         if (widgetType.isInterface()) {
             return getEnhancedInterfaceProxy(widgetType, interceptor);
@@ -551,7 +591,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
 
     /**
      * True when {@code type} is a widget contract rather than a {@link WebElement}.
-     * {@code @OverrideWidget} on an element field keeps the normal element proxy.
+     * A widget override annotation on an element field keeps the normal element proxy.
      *
      * @param type the field type, or the list element type
      * @param field the annotated field
@@ -560,7 +600,9 @@ public class AppiumFieldDecorator implements FieldDecorator {
     static boolean isOverriddenWidgetInterface(Class<?> type, Field field) {
         return type.isInterface()
                 && !WebElement.class.isAssignableFrom(type)
-                && field.isAnnotationPresent(OverrideWidget.class);
+                && (field.isAnnotationPresent(OverrideWidget.class)
+                || Stream.of(field.getAnnotations())
+                        .anyMatch(a -> a.annotationType().isAnnotationPresent(NativeWidgetOverride.class)));
     }
 
     private static WebElement proxyForAnElement(

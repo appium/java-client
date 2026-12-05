@@ -16,7 +16,7 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
@@ -55,7 +55,7 @@ public class MissingElementLookupTest {
         }
     }
 
-    @AndroidFindBy(accessibility = "Not Exists")
+    @UiAutomator2FindBy(accessibility = "Not Exists")
     private WebElement missingElement;
 
     @Test

@@ -57,12 +57,15 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
     private final Map<ContentType, Widget> cachedInstances = new HashMap<>();
     private final Duration duration;
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
+    @Nullable
+    private final NativeLocators nativeLocators;
     private WeakReference<WebElement> cachedElementReference;
     // Interface list proxies do not store the element. Hold it until the widget, which keeps it, exists.
     private WebElement elementUntilWidgetCreated;
 
     /**
-     * Creates a new interceptor.
+     * Creates a new interceptor. The native locators of the nested widgets are taken from the driver
+     * ({@link HasNativeLocators}).
      *
      * @param locator the locator of the widget element
      * @param driverReference the reference to the driver
@@ -95,7 +98,21 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
+        this(locator, driverReference, cachedElementReference, instantiationMap, duration,
+                defaultLocatorGroupStrategy, null);
+    }
+
+    WidgetInterceptor(
+            @Nullable CacheableLocator locator,
+            WeakReference<WebDriver> driverReference,
+            @Nullable WeakReference<WebElement> cachedElementReference,
+            Map<ContentType, Constructor<? extends Widget>> instantiationMap,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators nativeLocators
+    ) {
         super(locator, driverReference);
+        this.nativeLocators = nativeLocators;
         this.cachedElementReference = cachedElementReference;
         this.elementUntilWidgetCreated = cachedElementReference == null ? null : cachedElementReference.get();
         this.instantiationMap = instantiationMap;
@@ -125,7 +142,8 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
         Constructor<? extends Widget> constructor = instantiationMap.get(type);
         if (constructor == null) {
             throw new InstantiationException(String.format(
-                    "No concrete @OverrideWidget class is declared for %s. "
+                    "No concrete widget class is declared for %s by @OverrideWidget "
+                            + "or by the override annotation of the driver. "
                             + "A field typed as an interface needs a widget class for this content.",
                     type));
         }
@@ -146,7 +164,8 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
                 : root;
         Widget widget = instantiationMap.get(type).newInstance(widgetRoot);
         PageFactory.initElements(
-                new AppiumFieldDecorator(new WeakReference<>(widget), duration, defaultLocatorGroupStrategy),
+                new AppiumFieldDecorator(
+                        new WeakReference<>(widget), duration, defaultLocatorGroupStrategy, nativeLocators),
                 widget
         );
         cachedElementReference = new WeakReference<>(root);

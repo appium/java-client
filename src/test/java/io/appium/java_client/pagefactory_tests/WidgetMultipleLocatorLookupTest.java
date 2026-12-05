@@ -16,11 +16,13 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.pagefactory.AndroidBy;
-import io.appium.java_client.pagefactory.AndroidFindAll;
-import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2By;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindAll;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.pagefactory.HowToUseLocators;
 import io.appium.java_client.pagefactory.LocatorGroupStrategy;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.SearchingWidgetRoot;
@@ -109,7 +111,7 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     /**
-     * {@code @AndroidFindAll} is the other way to declare the same set of alternative locators.
+     * {@code @UiAutomator2FindAll} is the other way to declare the same set of alternative locators.
      */
     @Test
     public void nestedElementIsFoundUnderALaterAndroidFindAllWidget() {
@@ -520,9 +522,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class SampleWidget extends Widget {
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = ELEMENT_1)
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = ELEMENT_1)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected SampleWidget(WebElement element) {
@@ -549,7 +551,7 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class SingleWidget extends Widget {
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected SingleWidget(WebElement element) {
@@ -567,7 +569,7 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class SinglePage implements Readable {
-        @AndroidFindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_1)
         private SingleWidget widget;
 
         @Override
@@ -596,12 +598,12 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class InterfaceSamplePage implements Readable {
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
-        @OverrideWidget(androidUIAutomator = InterfaceSampleWidget.class,
-                iOSXCUITAutomation = InterfaceSampleWidget.class,
-                html = InterfaceSampleWidget.class)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
+        @OverrideWidget(html = InterfaceSampleWidget.class)
+        @UiAutomator2OverrideWidget(InterfaceSampleWidget.class)
+        @XCUITestOverrideWidget(InterfaceSampleWidget.class)
         private RootedWidget widget;
 
         @Override
@@ -612,9 +614,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class SamplePage implements Readable {
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private SampleWidget widget;
 
         @Override
@@ -666,9 +668,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class FindAllWidget extends Widget {
 
-        @AndroidFindAll({
-            @AndroidBy(id = ELEMENT_1),
-            @AndroidBy(id = ELEMENT_2)
+        @UiAutomator2FindAll({
+            @UiAutomator2By(id = ELEMENT_1),
+            @UiAutomator2By(id = ELEMENT_2)
         })
         private WebElement element;
 
@@ -688,9 +690,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class FindAllPage implements Readable {
 
-        @AndroidFindAll({
-            @AndroidBy(id = WIDGET_1),
-            @AndroidBy(id = WIDGET_2)
+        @UiAutomator2FindAll({
+            @UiAutomator2By(id = WIDGET_1),
+            @UiAutomator2By(id = WIDGET_2)
         })
         private FindAllWidget widget;
 
@@ -702,8 +704,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class ChainedPage implements Readable {
 
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private SampleWidget widget;
 
         @Override
@@ -714,8 +716,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class DefaultStrategyWidget extends Widget {
 
-        @AndroidFindBy(id = ELEMENT_1)
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2FindBy(id = ELEMENT_1)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected DefaultStrategyWidget(WebElement element) {
@@ -735,9 +737,9 @@ public class WidgetMultipleLocatorLookupTest {
     public static class OnceWidget extends Widget {
         static final AtomicInteger VISITS = new AtomicInteger();
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = ELEMENT_1)
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = ELEMENT_1)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected OnceWidget(WebElement element) {
@@ -766,9 +768,9 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class OncePage implements Readable {
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private OnceWidget widget;
 
         @Override
@@ -782,12 +784,12 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class TwoFieldWidget extends Widget {
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = ELEMENT_1)
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = ELEMENT_1)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
-        @AndroidFindBy(id = OTHER)
+        @UiAutomator2FindBy(id = OTHER)
         private WebElement other;
 
         protected TwoFieldWidget(WebElement element) {
@@ -815,9 +817,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class TwoFieldPage {
         @CacheLookup
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private TwoFieldWidget widget;
 
         public String readElement() {
@@ -836,9 +838,9 @@ public class WidgetMultipleLocatorLookupTest {
     public static class RevealingWidget extends Widget {
         private final SelectiveDriver driver;
 
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = ELEMENT_1)
-        @AndroidFindBy(id = ELEMENT_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = ELEMENT_1)
+        @UiAutomator2FindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected RevealingWidget(WebElement element) {
@@ -858,9 +860,9 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class RevealingPage implements Readable {
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private RevealingWidget widget;
 
         @Override
@@ -886,9 +888,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class ExplodingPage {
         @CacheLookup
-        @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private ExplodingWidget widget;
 
         public void explode() {
@@ -963,8 +965,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class DefaultStrategyPage implements Readable {
 
-        @AndroidFindBy(id = WIDGET_1)
-        @AndroidFindBy(id = WIDGET_2)
+        @UiAutomator2FindBy(id = WIDGET_1)
+        @UiAutomator2FindBy(id = WIDGET_2)
         private DefaultStrategyWidget widget;
 
         @Override

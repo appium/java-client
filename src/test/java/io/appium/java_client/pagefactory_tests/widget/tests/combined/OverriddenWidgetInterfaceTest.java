@@ -1,11 +1,13 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
-import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.WidgetInterceptor;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.proxy.HasMethodCallListeners;
 import io.appium.java_client.proxy.MethodCallListener;
@@ -169,41 +171,41 @@ class OverriddenWidgetInterfaceTest {
     }
 
     static class Page {
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
 
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private List<ActionWidget> widgets;
     }
 
     static class ClassLocatedPage {
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         private ActionWidget widget;
 
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         private List<ActionWidget> widgets;
     }
 
     static class IosOnlyPage {
-        @OverrideWidget(iOSXCUITAutomation = IosWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
     }
 
     static class MismatchedPage {
-        @OverrideWidget(androidUIAutomator = UnrelatedWidget.class,
-                iOSXCUITAutomation = IosWidget.class,
-                html = HtmlWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(UnrelatedWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
     }
@@ -213,24 +215,24 @@ class OverriddenWidgetInterfaceTest {
     }
 
     static class IdentityPage {
-        @OverrideWidget(html = IdentityHtmlWidget.class,
-                androidUIAutomator = IdentityAndroidWidget.class,
-                iOSXCUITAutomation = IdentityIosWidget.class)
+        @OverrideWidget(html = IdentityHtmlWidget.class)
+        @UiAutomator2OverrideWidget(IdentityAndroidWidget.class)
+        @XCUITestOverrideWidget(IdentityIosWidget.class)
         @FindBy(id = "widget")
         private List<IdentityContract> widgets;
     }
 
     static class NestedPage {
-        @OverrideWidget(html = NestedHtmlWidget.class,
-                androidUIAutomator = NestedAndroidWidget.class,
-                iOSXCUITAutomation = NestedIosWidget.class)
+        @OverrideWidget(html = NestedHtmlWidget.class)
+        @UiAutomator2OverrideWidget(NestedAndroidWidget.class)
+        @XCUITestOverrideWidget(NestedIosWidget.class)
         private NestedContract widget;
     }
 
     static class HiddenPage {
-        @OverrideWidget(html = HiddenWidget.class,
-                androidUIAutomator = HiddenWidget.class,
-                iOSXCUITAutomation = HiddenWidget.class)
+        @OverrideWidget(html = HiddenWidget.class)
+        @UiAutomator2OverrideWidget(HiddenWidget.class)
+        @XCUITestOverrideWidget(HiddenWidget.class)
         @FindBy(id = "widget")
         private PackagePrivateWidget widget;
     }
@@ -258,7 +260,7 @@ class OverriddenWidgetInterfaceTest {
         String labelText();
     }
 
-    @AndroidFindBy(uiAutomator = "android-root")
+    @UiAutomator2FindBy(uiAutomator = "android-root")
     public static class AndroidWidget extends Widget implements ActionWidget {
         protected AndroidWidget(WebElement element) {
             super(element);
@@ -275,7 +277,7 @@ class OverriddenWidgetInterfaceTest {
         }
     }
 
-    @iOSXCUITFindBy(iOSNsPredicate = "ios-root")
+    @XCUITestFindBy(iOSNsPredicate = "ios-root")
     public static class IosWidget extends Widget implements ActionWidget {
         protected IosWidget(WebElement element) {
             super(element);
@@ -352,7 +354,7 @@ class OverriddenWidgetInterfaceTest {
         }
     }
 
-    @AndroidFindBy(uiAutomator = "android-root")
+    @UiAutomator2FindBy(uiAutomator = "android-root")
     public static class NestedAndroidWidget extends Widget implements NestedContract {
         @FindBy(id = "label")
         private WebElement label;

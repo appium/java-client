@@ -16,10 +16,10 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.drivers.uiautomator2.AndroidSetting;
+import io.appium.java_client.drivers.xcuitest.XCUITestSetting;
 import io.appium.java_client.plugins.images.ImagesSetting;
 import io.appium.java_client.remote.Response;
-import io.appium.java_client.uiautomator2.AndroidSetting;
-import io.appium.java_client.xcuitest.XCUITestSetting;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumMap;

@@ -16,23 +16,23 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
-import io.appium.java_client.xcuitest.options.app.SupportsAppTimeZoneOption;
-import io.appium.java_client.xcuitest.options.app.SupportsInitialDeeplinkUrlOption;
-import io.appium.java_client.xcuitest.options.other.SupportsIosSyslogFileOption;
-import io.appium.java_client.xcuitest.options.simulator.SupportsAutoFillPasswordsOption;
-import io.appium.java_client.xcuitest.options.simulator.SupportsReduceTransparencyOption;
-import io.appium.java_client.xcuitest.options.simulator.SupportsSimulatorLogLevelOption;
-import io.appium.java_client.xcuitest.options.simulator.SupportsSkipSyncUiDialogTranslationOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsAppLaunchStateTimeoutSecOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsIosInstallPauseOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsMjpegScreenshotUrlOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsPrebuildWdaOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsUpdatedWdaBundleIdSuffixOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsWdaBindingIpOption;
-import io.appium.java_client.xcuitest.options.wda.SupportsWdaRemotePortOption;
-import io.appium.java_client.xcuitest.options.webview.SupportsIgnoredWebviewBundleIdsOption;
-import io.appium.java_client.xcuitest.options.webview.SupportsWebviewAtomWaitTimeoutOption;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.drivers.xcuitest.options.app.SupportsAppTimeZoneOption;
+import io.appium.java_client.drivers.xcuitest.options.app.SupportsInitialDeeplinkUrlOption;
+import io.appium.java_client.drivers.xcuitest.options.other.SupportsIosSyslogFileOption;
+import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsAutoFillPasswordsOption;
+import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsReduceTransparencyOption;
+import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSimulatorLogLevelOption;
+import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSkipSyncUiDialogTranslationOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsAppLaunchStateTimeoutSecOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsIosInstallPauseOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsMjpegScreenshotUrlOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsPrebuildWdaOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUpdatedWdaBundleIdSuffixOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWdaBindingIpOption;
+import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWdaRemotePortOption;
+import io.appium.java_client.drivers.xcuitest.options.webview.SupportsIgnoredWebviewBundleIdsOption;
+import io.appium.java_client.drivers.xcuitest.options.webview.SupportsWebviewAtomWaitTimeoutOption;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.ImmutableCapabilities;
 

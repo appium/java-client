@@ -1,10 +1,12 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
-import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.Widget;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.support.FindBy;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -42,15 +44,15 @@ class AbstractWidgetMethodTest {
     }
 
     static class Page {
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private AbstractActionWidget widget;
 
-        @OverrideWidget(html = HtmlWidget.class,
-                androidUIAutomator = AndroidWidget.class,
-                iOSXCUITAutomation = IosWidget.class)
+        @OverrideWidget(html = HtmlWidget.class)
+        @UiAutomator2OverrideWidget(AndroidWidget.class)
+        @XCUITestOverrideWidget(IosWidget.class)
         @FindBy(id = "widget")
         private List<AbstractActionWidget> widgets;
     }
@@ -63,7 +65,7 @@ class AbstractWidgetMethodTest {
         public abstract String platformAction();
     }
 
-    @AndroidFindBy(uiAutomator = "widget")
+    @UiAutomator2FindBy(uiAutomator = "widget")
     public static class AndroidWidget extends AbstractActionWidget {
         protected AndroidWidget(WebElement element) {
             super(element);
@@ -75,7 +77,7 @@ class AbstractWidgetMethodTest {
         }
     }
 
-    @iOSXCUITFindBy(iOSNsPredicate = "widget")
+    @XCUITestFindBy(iOSNsPredicate = "widget")
     public static class IosWidget extends AbstractActionWidget {
         protected IosWidget(WebElement element) {
             super(element);

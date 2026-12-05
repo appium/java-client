@@ -18,6 +18,9 @@ package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfAListOfElements;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfASingleElement;
@@ -85,7 +88,9 @@ class AppiumFieldDecoratorTest {
         private RecordingDriver(MutableCapabilities capabilities) {
             this.driver = (WebDriver) Proxy.newProxyInstance(
                     AppiumFieldDecoratorTest.class.getClassLoader(),
-                    new Class<?>[]{WebDriver.class, HasCapabilities.class, HasBrowserCheck.class},
+                    new Class<?>[]{
+                        WebDriver.class, HasCapabilities.class, HasBrowserCheck.class, HasNativeLocators.class
+                    },
                     (proxy, method, args) -> {
                         switch (method.getName()) {
                             case "findElement":
@@ -101,6 +106,10 @@ class AppiumFieldDecoratorTest {
                                 );
                             case "getCapabilities":
                                 return capabilities;
+                            case "nativeLocators":
+                                var platform = String.valueOf(capabilities.getCapability(CapabilityType.PLATFORM_NAME));
+                                return "android".equalsIgnoreCase(platform)
+                                        ? UiAutomator2PageFactory.LOCATORS : NativeLocators.NONE;
                             case "isBrowser":
                                 return capabilities.getCapability(CapabilityType.PLATFORM_NAME) == null;
                             default:
@@ -202,9 +211,9 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @HowToUseLocators(androidAutomation = LocatorGroupStrategy.ALL_POSSIBLE)
-    @AndroidFindBy(id = "android-w1")
-    @AndroidFindBy(id = "android-w2")
+    @UiAutomator2HowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
+    @UiAutomator2FindBy(id = "android-w1")
+    @UiAutomator2FindBy(id = "android-w2")
     public static class AllPossibleAndroidWidget extends Widget {
         protected AllPossibleAndroidWidget(WebElement element) {
             super(element);
@@ -219,11 +228,11 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @HowToUseLocators(androidAutomation = LocatorGroupStrategy.ALL_POSSIBLE)
+    @UiAutomator2HowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
     @WithTimeout(time = 75, chronoUnit = ChronoUnit.MILLIS)
     @FindBy(css = ".fancy-widget-root")
-    @AndroidFindBy(id = "fancy-a1")
-    @AndroidFindBy(id = "fancy-a2")
+    @UiAutomator2FindBy(id = "fancy-a1")
+    @UiAutomator2FindBy(id = "fancy-a2")
     public static class FancyWidget extends SampleWidget {
         protected FancyWidget(WebElement element) {
             super(element);
@@ -501,5 +510,22 @@ class AppiumFieldDecoratorTest {
         assertInstanceOf(SampleWidget.class, rawGenericPage.singleTypeVarWidget);
         assertNotNull(rawGenericPage.typeVarWidgets);
         assertInstanceOf(SampleWidget.class, ((List<?>) rawGenericPage.typeVarWidgets).get(0));
+    }
+
+    @SuppressWarnings("unused")
+    private static final class Annotated {
+        @UiAutomator2FindBy(id = "a")
+        WebElement native1;
+        @FindBy(id = "a")
+        WebElement common;
+        WebElement plain;
+    }
+
+    @Test
+    void nativeAnnotationOfFindsOnlyTheDriverAnnotations() throws NoSuchFieldException {
+        assertEquals(UiAutomator2FindBy.class,
+                AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("native1")).orElseThrow());
+        assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("common")).isEmpty());
+        assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("plain")).isEmpty());
     }
 }
