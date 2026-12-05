@@ -1,0 +1,64 @@
+name: Set up Appium
+description: >-
+  Installs the Appium server and the driver of an e2e job. The versions come from
+  .github/scripts/resolve-appium-versions.mjs: the beta server is used if it is newer than the stable one and the
+  driver supports it.
+
+inputs:
+  driver-name:
+    description: The name of the driver in Appium, for example xcuitest
+    required: true
+  driver-package:
+    description: The npm package of the driver, its peer range picks the version
+    required: true
+  stable:
+    description: "'true' forces the stable server (the Flutter tests)"
+    default: ''
+  extra-driver-package:
+    description: >-
+      The npm package of a second driver (installed from npm). The stable server is used, and if no version of the driver
+      supports it, `supported` is false
+    default: ''
+
+outputs:
+  supported:
+    description: "'false' when the extra driver does not support the server: the steps that depend on it are skipped"
+    value: ${{ steps.extra.outputs.supported || 'true' }}
+
+runs:
+  using: composite
+  steps:
+  - name: Install Node.js
+    uses: actions/setup-node@v7
+    with:
+      node-version: 'lts/*'
+
+  - name: Resolve Appium versions
+    id: versions
+    shell: bash
+    run: >-
+      node .github/scripts/resolve-appium-versions.mjs
+      ${{ inputs.stable == 'true' && '--stable' || '' }}
+      appium ${{ inputs.driver-package }}
+
+  - name: Resolve the version of the extra driver
+    id: extra
+    if: inputs.extra-driver-package != ''
+    shell: bash
+    run: >-
+      node .github/scripts/resolve-appium-versions.mjs --stable --skip-if-unsupported
+      appium ${{ inputs.extra-driver-package }}
+
+  - name: Install Appium
+    shell: bash
+    run: npm install --location=global appium@${{ steps.versions.outputs.server }}
+
+  - name: Install the ${{ inputs.driver-name }} driver
+    if: steps.extra.outputs.supported != 'false'
+    shell: bash
+    run: appium driver install ${{ inputs.driver-name }}@${{ steps.versions.outputs.driver }}
+
+  - name: Install ${{ inputs.extra-driver-package }}
+    if: inputs.extra-driver-package != '' && steps.extra.outputs.supported != 'false'
+    shell: bash
+    run: appium driver install ${{ inputs.extra-driver-package }}@${{ steps.extra.outputs.driver }} --source npm

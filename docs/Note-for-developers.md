@@ -59,7 +59,7 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
 - Tests of the module live in the module; `testImplementation project(':testkit')` gives a stub Appium server (`StubAppiumServer`) for
   tests that need HTTP, and `TestUtils` for the end-to-end tests. A module that has end-to-end tests defines its own
-  `e2e<Name>Test` suite; add an entry for it to `.github/e2e-matrix.json` and a run step to `ci.yml`.
+  `e2e<Name>Test` suite; add an entry for it to `.github/e2e-matrix.json` (see "End-to-end tests in CI").
 - The tests of core use no driver or plugin module: `io.appium.java_client.teststubs` has two stand-in families of
   page-factory annotations and locators (`StubAlpha*`, `StubBeta*`), and the wire tests use `AppiumDriver`. They name no
   platform, which the architecture guardrails check for the test sources too. What a
@@ -74,7 +74,20 @@ A pull request runs only the end-to-end jobs that its files can affect (the `cha
 suite is every project on its runtime classpath (`./gradlew e2eScopes` prints it to `build/e2e-scopes.json`), so a change
 of `drivers/uiautomator2` runs the Android job and the Flutter ones, a change of `drivers/mac2` none. A change of the
 core, of the build (`build.gradle`, `gradle`, `build-logic`, ...) or of `ci.yml` runs all of them; markdown and
-the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json`. The `build` matrix is never
+the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json`; an entry says all a job needs, and
+`ci.yml` has no step per driver:
+
+| Field | Meaning |
+|---|---|
+| `platform`, `e2e-tests` | The runner and the name of the job (`e2e - <platform> <e2e-tests>`) |
+| `task` | The Gradle task of the suite |
+| `setup` | `android` (runs the task on an emulator), `ios` (Xcode, simulator, prebuilt WebDriverAgent) or `none` (the runner as it is, e.g. for the browser drivers) |
+| `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version) |
+| `stable` | `true` forces the stable Appium server |
+| `extra-driver-package` | A second driver installed from npm (the Flutter driver); the job is skipped if no version supports the stable server |
+| `gradle-args` | Extra Gradle arguments, the shell expands the variables of the workflow |
+
+The steps are the composite actions in `.github/actions` (`setup-appium`, `android-emulator`, `ios-simulator`). The `build` matrix is never
 filtered. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
 also when none was needed.
 
