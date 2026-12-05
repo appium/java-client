@@ -38,5 +38,17 @@ public class ReleasePlugin implements Plugin<Project> {
             task.setDescription("Calculates the next versions from the commits, updates the changelogs, commits and tags");
             task.getExtension().set(ext);
         });
+
+        project.getTasks().register("apiCompatibility", ApiCompatibilityTask.class, task -> {
+            task.setGroup("verification");
+            task.setDescription("Fails when the API of a unit changed incompatibly since its last release without a breaking commit");
+            task.getExtension().set(ext);
+        });
+        // the reports of the modules (the japicmp task of each module that has a released version to compare with)
+        project.getGradle().projectsEvaluated(g -> project.getAllprojects().forEach(p -> {
+            if (p.getTasks().getNames().contains("japicmp")) {
+                project.getTasks().named("apiCompatibility").configure(task -> task.dependsOn(p.getTasks().named("japicmp")));
+            }
+        }));
     }
 }

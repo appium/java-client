@@ -56,4 +56,20 @@ final class ReleaseConfig {
         }
         return result;
     }
+
+    /** The units of the extension, the one of the root settings first. */
+    static List<ReleaseConfig> all(Path dir, ReleaseExtension ext) {
+        String repoUrl = ext.getRepoUrl().get();
+        List<ReleaseConfig> result = new java.util.ArrayList<>();
+        List<List<String>> unitPaths = new java.util.ArrayList<>();
+        ext.getUnits().forEach(u -> unitPaths.add(u.getPaths().getOrElse(List.of())));
+        // the changes of the other units are not changes of the root unit
+        result.add(new ReleaseConfig(dir, ext.getUnitName().get(), ext.getTagPrefix().get(),
+                ext.getVersionProperty().get(), ext.getPropertiesFile().get(), ext.getChangelogFile().get(), repoUrl,
+                withExclusions(ext.getPaths().getOrElse(List.of()), unitPaths)));
+        ext.getUnits().forEach(u -> result.add(new ReleaseConfig(dir, u.getName(), u.getTagPrefix().get(),
+                u.getVersionProperty().get(), u.getPropertiesFile().get(), u.getChangelogFile().get(), repoUrl,
+                u.getPaths().getOrElse(List.of()))));
+        return result;
+    }
 }

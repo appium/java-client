@@ -159,3 +159,52 @@ publishing {
         }
     }
 }
+
+// The API of a released module is compared with its last release (the last tag of its unit; none: nothing to compare);
+// `apiCompatibility` of the root project judges the reports. The test modules set `ext.apiCompatibility = false`.
+afterEvaluate {
+    if (ext.has('apiCompatibility') && !ext.apiCompatibility) {
+        return
+    }
+    def prefix = isLeaf ? "${project.name}-v" : 'v'
+    def baselineVersion = io.appium.release.ApiBaseline.lastVersion(rootProject.projectDir, prefix)
+    if (baselineVersion == null) {
+        return
+    }
+    def moduleName = publishing.publications.getByName('mavenJava').artifactId
+    def baseline = configurations.create('apiBaseline') {
+        canBeConsumed = false
+        transitive = false
+    }
+    // A group of its own: io.appium:<artifact> would resolve to this very build (the substitution to the sources)
+    repositories {
+        ivy {
+            name = 'ReleasedModules'
+            url = 'https://repo.maven.apache.org/maven2'
+            patternLayout {
+                artifact 'io/appium/[module]/[revision]/[module]-[revision].[ext]'
+            }
+            metadataSources {
+                artifact()
+            }
+            content {
+                includeGroup 'io.appium.released'
+            }
+        }
+    }
+    dependencies.add('apiBaseline', "io.appium.released:${moduleName}:${baselineVersion}@jar")
+    tasks.register('japicmp', me.champeau.gradle.japicmp.JapicmpTask) {
+        group = 'verification'
+        description = "Compares the API with ${moduleName} ${baselineVersion}"
+        oldClasspath.from(baseline)
+        newClasspath.from(tasks.named('jar'))
+        onlyModified = true
+        failOnModification = false
+        ignoreMissingClasses = true
+        // what is not public API: the internal packages and the types marked @Internal
+        packageExcludes = ['io.appium.java_client.internal*']
+        annotationExcludes = ['@io.appium.java_client.annotations.Internal']
+        txtOutputFile = layout.buildDirectory.file('reports/japicmp/japicmp.txt')
+        xmlOutputFile = layout.buildDirectory.file('reports/japicmp/japicmp.xml')
+    }
+}

@@ -6,6 +6,13 @@ plugins {
 
 repositories {
     mavenCentral()
+    // the japicmp plugin
+    gradlePluginPortal()
+}
+
+dependencies {
+    // applied by the io.appium.java-module convention plugin
+    implementation 'me.champeau.gradle:japicmp-gradle-plugin:0.4.6'
 }
 
 java {

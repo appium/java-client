@@ -4,7 +4,7 @@ plugins {
 
 // Test helpers of this repository: never released and not in the BOM
 tasks.withType(AbstractPublishToMaven).configureEach { enabled = false }
-
+ext.apiCompatibility = false
 description = 'Test helpers for the modules of Appium Java client: a stub Appium server'
 
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.testkit')
