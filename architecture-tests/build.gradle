@@ -8,7 +8,7 @@ description = 'Architecture guardrails'
 evaluationDependsOn(':')
 
 // Every module that is checked (add a driver or plugin module here when it is extracted)
-def checked = [':', ':selenium-bridge', ':mac2-driver', ':wincore-driver', ':safari-driver', ':gecko-driver', ':chromium-driver', ':flutter-integration-driver']
+def checked = [':', ':selenium-bridge', ':mac2-driver', ':wincore-driver', ':safari-driver', ':gecko-driver', ':chromium-driver', ':flutter-integration-driver', ':espresso-driver']
 
 testing {
     suites {
