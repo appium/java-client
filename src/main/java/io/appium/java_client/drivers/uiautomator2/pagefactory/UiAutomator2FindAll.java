@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.uiautomator2.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeLocator;
+
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -30,6 +32,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * It will then search for all elements that match any criteria. Note that elements
  * are not guaranteed to be in document order.
  */
+@NativeLocator
 @Retention(RUNTIME) @Target({FIELD, TYPE})
 @Repeatable(UiAutomator2FindByAllSet.class)
 public @interface UiAutomator2FindAll {

@@ -511,4 +511,21 @@ class AppiumFieldDecoratorTest {
         assertNotNull(rawGenericPage.typeVarWidgets);
         assertInstanceOf(SampleWidget.class, ((List<?>) rawGenericPage.typeVarWidgets).get(0));
     }
+
+    @SuppressWarnings("unused")
+    private static final class Annotated {
+        @UiAutomator2FindBy(id = "a")
+        WebElement native1;
+        @FindBy(id = "a")
+        WebElement common;
+        WebElement plain;
+    }
+
+    @Test
+    void nativeAnnotationOfFindsOnlyTheDriverAnnotations() throws NoSuchFieldException {
+        assertEquals(UiAutomator2FindBy.class,
+                AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("native1")).orElseThrow());
+        assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("common")).isEmpty());
+        assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("plain")).isEmpty());
+    }
 }

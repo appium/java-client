@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.espresso.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeLocator;
+
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -28,6 +30,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * Used to mark a field on a Page Object to indicate that lookup should use
  * a series of {@link io.appium.java_client.drivers.espresso.pagefactory.EspressoBy} tags.
  */
+@NativeLocator
 @Retention(RUNTIME) @Target({FIELD, TYPE})
 @Repeatable(EspressoFindByChainSet.class)
 public @interface EspressoFindBys {

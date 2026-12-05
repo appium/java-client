@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.xcuitest.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeLocator;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -26,6 +28,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 /**
  * Container of repeatable {@link XCUITestFindBy} annotations.
  */
+@NativeLocator
 @Retention(RUNTIME) @Target({FIELD, TYPE})
 public @interface XCUITestFindBySet {
     /**

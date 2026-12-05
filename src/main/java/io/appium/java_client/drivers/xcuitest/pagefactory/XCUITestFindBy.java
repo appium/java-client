@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.xcuitest.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeLocator;
+
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -25,6 +27,7 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /** Marks a field or a type to be located by iOS XCUITest-specific locators. */
+@NativeLocator
 @Retention(RUNTIME) @Target({FIELD, TYPE})
 @Repeatable(XCUITestFindBySet.class)
 public @interface XCUITestFindBy {

@@ -20,6 +20,8 @@ import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.drivers.chromium.options.ChromiumOptions;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
@@ -36,7 +38,7 @@ import java.net.URL;
  * <p>Read <a href='https://appium.github.io/appium-chromium-driver'>appium-chromium-driver</a>
  * for more details on how to configure and use it.</p>
  */
-public class ChromiumDriver extends AppiumDriver {
+public class ChromiumDriver extends AppiumDriver implements HasNativeLocators {
     private static final String AUTOMATION_NAME = ChromiumOptions.AUTOMATION_NAME;
 
     /**
@@ -173,5 +175,10 @@ public class ChromiumDriver extends AppiumDriver {
      */
     public ChromiumDriver(Capabilities capabilities) {
         super(ensureAutomationName(capabilities, AUTOMATION_NAME));
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return NativeLocators.NONE;
     }
 }

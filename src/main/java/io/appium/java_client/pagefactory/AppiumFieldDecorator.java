@@ -17,7 +17,6 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
@@ -37,14 +36,17 @@ import org.openqa.selenium.WebElement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.annotation.Annotation;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 import static io.appium.java_client.internal.Preconditions.checkNotNull;
@@ -70,6 +72,8 @@ import static java.util.Objects.requireNonNull;
 public class AppiumFieldDecorator implements FieldDecorator {
 
     private static final Logger LOG = LoggerFactory.getLogger(AppiumFieldDecorator.class);
+    // Distinct from NONE: the driver gave no registration at all
+    private static final NativeLocators UNREGISTERED = NativeLocators.builder().build();
 
     private static final List<Class<? extends WebElement>> AVAILABLE_ELEMENT_CLASSES = List.of(
             WebElement.class,
@@ -237,14 +241,25 @@ public class AppiumFieldDecorator implements FieldDecorator {
     private static NativeLocators resolveNativeLocators(@Nullable SearchContext searchContext) {
         return unpackObjectFromSearchContext(searchContext, HasNativeLocators.class)
                 .map(HasNativeLocators::nativeLocators)
-                .orElseGet(() -> {
-                    if (unpackObjectFromSearchContext(searchContext, AppiumDriver.class).isPresent()) {
-                        LOG.warn("The driver does not provide native locators (HasNativeLocators), so the locator "
-                                + "annotations of the drivers are ignored. Use a driver class or pass NativeLocators "
-                                + "to the AppiumFieldDecorator.");
-                    }
-                    return NativeLocators.NONE;
-                });
+                .orElse(UNREGISTERED);
+    }
+
+    static Optional<Class<? extends Annotation>> nativeAnnotationOf(Field field) {
+        return Arrays.stream(field.getAnnotations())
+                .<Class<? extends Annotation>>map(Annotation::annotationType)
+                .filter(x -> x.isAnnotationPresent(NativeLocator.class)
+                        || x.isAnnotationPresent(NativeWidgetOverride.class))
+                .findFirst();
+    }
+
+    private void warnIfNativeLocatorsAreIgnored(Field field) {
+        if (nativeLocators == UNREGISTERED) {
+            nativeAnnotationOf(field).ifPresent(type -> LOG.warn(
+                    "The field '{}.{}' has @{}, but the driver does not provide native locators "
+                            + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
+                            + "to the AppiumFieldDecorator.",
+                    field.getDeclaringClass().getName(), field.getName(), type.getSimpleName()));
+        }
     }
 
     @NonNull
@@ -417,6 +432,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
         LocatorGroupStrategy previous = CURRENT_DEFAULT_STRATEGY.get();
         CURRENT_DEFAULT_STRATEGY.set(defaultLocatorGroupStrategy);
         try {
+            warnIfNativeLocatorsAreIgnored(field);
             Class<?> pageClass = PageFactory.getCurrentPageClass();
             List<Class<?>> fieldClasses = ElementFieldDecorator.resolveSingleFieldClasses(field, pageClass);
             List<Class<?>> listElementClasses = ElementFieldDecorator.resolveListClasses(field, pageClass);

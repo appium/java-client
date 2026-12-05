@@ -20,6 +20,8 @@ import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.drivers.mac2.options.Mac2Options;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -39,7 +41,8 @@ import java.net.URL;
  * @since Appium 1.20.0
  */
 public class Mac2Driver extends AppiumDriver implements
-        CanRecordScreen {
+        CanRecordScreen,
+        HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.MAC.name();
     private static final String AUTOMATION_NAME = Mac2Options.AUTOMATION_NAME;
 
@@ -181,5 +184,10 @@ public class Mac2Driver extends AppiumDriver implements
      */
     public Mac2Driver(Capabilities capabilities) {
         super(ensurePlatformAndAutomationNames(capabilities, PLATFORM_NAME, AUTOMATION_NAME));
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return NativeLocators.NONE;
     }
 }

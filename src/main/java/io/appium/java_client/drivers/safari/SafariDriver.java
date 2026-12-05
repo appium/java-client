@@ -20,6 +20,8 @@ import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.drivers.safari.options.SafariOptions;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
@@ -37,7 +39,7 @@ import java.net.URL;
  *
  * @since Appium 1.20.0
  */
-public class SafariDriver extends AppiumDriver {
+public class SafariDriver extends AppiumDriver implements HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.IOS.toString();
     private static final String AUTOMATION_NAME = SafariOptions.AUTOMATION_NAME;
 
@@ -180,5 +182,10 @@ public class SafariDriver extends AppiumDriver {
      */
     public SafariDriver(Capabilities capabilities) {
         super(ensurePlatformAndAutomationNames(capabilities, PLATFORM_NAME, AUTOMATION_NAME));
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return NativeLocators.NONE;
     }
 }

@@ -285,7 +285,7 @@ List<RemoteWebElement> someElements;
 
 # Appium Java client is integrated with Selenium PageFactory by AppiumFieldDecorator. 
 
-The native locator annotations (`@UiAutomator2FindBy`, `@XCUITestFindBy`, ...), the widget override and `LocatorGroupStrategy` annotations belong to the driver. `AppiumFieldDecorator` takes them from the driver that implements `HasNativeLocators` (`UiAutomator2Driver`, `EspressoDriver`, `XCUITestDriver` and `WincoreDriver` do; each has its own annotation family, for example `@EspressoFindBy`). A custom driver returns its own `NativeLocators` (annotations and locator strategies), or you pass them explicitly: `new AppiumFieldDecorator(context, duration, strategy, nativeLocators)`.
+The native locator annotations (`@UiAutomator2FindBy`, `@XCUITestFindBy`, ...), the widget override and `LocatorGroupStrategy` annotations belong to the driver. `AppiumFieldDecorator` takes them from the driver that implements `HasNativeLocators` (`UiAutomator2Driver`, `EspressoDriver`, `XCUITestDriver` and `WincoreDriver` do; each has its own annotation family, for example `@EspressoFindBy`). A custom driver returns its own `NativeLocators` (annotations and locator strategies), or you pass them explicitly: `new AppiumFieldDecorator(context, duration, strategy, nativeLocators)`. Drivers without native annotations (`SafariDriver`, `GeckoDriver`, `ChromiumDriver`, `Mac2Driver`) register none, so their page objects may carry other drivers' annotations silently. For a context that does not implement `HasNativeLocators` (a plain `AppiumDriver` or `RemoteWebDriver`), a warning names every field whose driver annotation is ignored.
 
 
 Object fields are populated as below: 

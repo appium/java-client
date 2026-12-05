@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.uiautomator2.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeLocator;
+
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -32,6 +34,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * this allows users to quickly and easily create PageObjects.
  * using UiAutomator2 UI selectors, accessibility, id, name, class name, tag and xpath
  */
+@NativeLocator
 @Retention(RUNTIME) @Target({FIELD, TYPE})
 @Repeatable(UiAutomator2FindBySet.class)
 public @interface UiAutomator2FindBy {
