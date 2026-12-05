@@ -10,6 +10,14 @@ This is the Java language bindings for writing Appium Tests that conform to [Web
 Documentation: <https://appium.github.io/java-client/>
 
 
+## v11 to v12 Migration
+
+Since v12 the core of the client has no driver or platform specific API: the drivers live in
+`io.appium.java_client.drivers.<driver>` (`UiAutomator2Driver`, `EspressoDriver`, `XCUITestDriver`, ...) and the server
+plugins in `io.appium.java_client.plugins.<plugin>`.
+Follow the [v11 to v12 Migration Guide](./docs/v11-to-v12-migration-guide.md) to streamline the migration process,
+it includes an [OpenRewrite](https://docs.openrewrite.org) recipe that moves most of the types automatically.
+
 ## v10 to v11 Migration
 
 Since v11 the client depends on `selenium-api` only, the minimum supported Selenium version is `4.50.0`, and the

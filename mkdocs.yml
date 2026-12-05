@@ -24,6 +24,7 @@ nav:
   - Troubleshooting:
       - Environment: environment.md
   - Migration:
+      - v11 to v12: v11-to-v12-migration-guide.md
       - v10 to v11: v10-to-v11-migration-guide.md
       - v9 to v10: v9-to-v10-migration-guide.md
       - v8 to v9: v8-to-v9-migration-guide.md
