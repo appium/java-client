@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.android;
 
+import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.remote.Response;
 import org.jspecify.annotations.Nullable;
 

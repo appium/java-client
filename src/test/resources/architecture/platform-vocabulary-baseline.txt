@@ -152,12 +152,6 @@ io/appium/java_client/remote/AutomationName.java: WINDOWS x1
 io/appium/java_client/remote/AutomationName.java: Wincore x1
 io/appium/java_client/remote/AutomationName.java: Windows x1
 io/appium/java_client/remote/AutomationName.java: XCuiTest x1
-io/appium/java_client/remote/MobileBrowserType.java: ANDROID x1
-io/appium/java_client/remote/MobileBrowserType.java: Android x1
-io/appium/java_client/remote/MobileBrowserType.java: CHROMIUM x1
-io/appium/java_client/remote/MobileBrowserType.java: Chromium x1
-io/appium/java_client/remote/MobileBrowserType.java: SAFARI x1
-io/appium/java_client/remote/MobileBrowserType.java: Safari x1
 io/appium/java_client/remote/MobilePlatform.java: ANDROID x1
 io/appium/java_client/remote/MobilePlatform.java: Android x1
 io/appium/java_client/remote/MobilePlatform.java: IOS x1
