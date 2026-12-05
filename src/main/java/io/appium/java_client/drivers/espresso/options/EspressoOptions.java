@@ -94,6 +94,7 @@ import io.appium.java_client.remote.options.SupportsAppOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Provides options specific to the Espresso Driver.
@@ -196,8 +197,7 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
         SupportsChromeLoggingPrefsOption<EspressoOptions>,
         // Other options: https://appium.github.io/appium-espresso-driver/latest/reference/capabilities/#device-under-test
         SupportsDisableSuppressAccessibilityServiceOption<EspressoOptions>,
-        // Common Android options: https://github.com/appium/appium-android-driver
-        SupportsClearSystemFilesOption<EspressoOptions>,
+        // Common Android options: https://github.com/appium/appium-android
         SupportsEnablePerformanceLoggingOption<EspressoOptions> {
     /** The automation name of the driver. */
     public static final String AUTOMATION_NAME = "Espresso";
@@ -235,5 +235,42 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
     private void setCommonOptions() {
         setPlatformName(PLATFORM_NAME);
         setAutomationName(AUTOMATION_NAME);
+    }
+
+    /**
+     * Enables performance logging.
+     *
+     * @return self instance for chaining.
+     * @deprecated Deprecated by the Android driver, use {@code chromeLoggingPrefs} with {@code performance: ALL}.
+     */
+    @Override
+    @Deprecated
+    public EspressoOptions enablePerformanceLogging() {
+        return SupportsEnablePerformanceLoggingOption.super.enablePerformanceLogging();
+    }
+
+    /**
+     * Sets whether to enable performance logging.
+     *
+     * @param bool Capability value.
+     * @return self instance for chaining.
+     * @deprecated Deprecated by the Android driver, use {@code chromeLoggingPrefs} with {@code performance: ALL}.
+     */
+    @Override
+    @Deprecated
+    public EspressoOptions setEnablePerformanceLogging(boolean bool) {
+        return SupportsEnablePerformanceLoggingOption.super.setEnablePerformanceLogging(bool);
+    }
+
+    /**
+     * Gets whether performance logging is enabled.
+     *
+     * @return the value.
+     * @deprecated Deprecated by the Android driver, use {@code chromeLoggingPrefs} with {@code performance: ALL}.
+     */
+    @Override
+    @Deprecated
+    public Optional<Boolean> isEnablePerformanceLogging() {
+        return SupportsEnablePerformanceLoggingOption.super.isEnablePerformanceLogging();
     }
 }

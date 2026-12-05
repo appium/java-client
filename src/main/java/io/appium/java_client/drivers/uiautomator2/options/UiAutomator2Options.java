@@ -211,8 +211,7 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
         SupportsNativeWebScreenshotOption<UiAutomator2Options>,
         SupportsExtractChromeAndroidPackageFromContextNameOption<UiAutomator2Options>,
         SupportsShowChromedriverLogOption<UiAutomator2Options>,
-        // Common Android options: https://github.com/appium/appium-android-driver
-        SupportsClearSystemFilesOption<UiAutomator2Options>,
+        // Common Android options: https://github.com/appium/appium-android
         SupportsEnablePerformanceLoggingOption<UiAutomator2Options> {
     /** The automation name of the driver. */
     public static final String AUTOMATION_NAME = "UIAutomator2";
@@ -257,43 +256,6 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
     private void setCommonOptions() {
         setPlatformName(PLATFORM_NAME);
         setAutomationName(AUTOMATION_NAME);
-    }
-
-    /**
-     * Clears system files (iOS only).
-     *
-     * @return self instance for chaining.
-     * @deprecated The Android drivers never read this capability.
-     */
-    @Override
-    @Deprecated
-    public UiAutomator2Options clearSystemFiles() {
-        return SupportsClearSystemFilesOption.super.clearSystemFiles();
-    }
-
-    /**
-     * Sets whether to clear system files (iOS only).
-     *
-     * @param bool Capability value.
-     * @return self instance for chaining.
-     * @deprecated The Android drivers never read this capability.
-     */
-    @Override
-    @Deprecated
-    public UiAutomator2Options setClearSystemFiles(boolean bool) {
-        return SupportsClearSystemFilesOption.super.setClearSystemFiles(bool);
-    }
-
-    /**
-     * Gets whether to clear system files (iOS only).
-     *
-     * @return the value.
-     * @deprecated The Android drivers never read this capability.
-     */
-    @Override
-    @Deprecated
-    public Optional<Boolean> doesClearSystemFiles() {
-        return SupportsClearSystemFilesOption.super.doesClearSystemFiles();
     }
 
     /**
