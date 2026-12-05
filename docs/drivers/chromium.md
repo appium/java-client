@@ -29,7 +29,7 @@ it is inside the range of the driver.
 
 ```java
 var options = new ChromiumOptions()
-        .withBrowserName("Chrome");
+        .withBrowserName("chrome");
 var driver = new ChromiumDriver(new URL("http://127.0.0.1:4723"), options);
 try {
     driver.get("https://appium.io");
@@ -43,3 +43,6 @@ try {
 - Everything that was in `io.appium.java_client.chromium` in version 11 is here, in
   `io.appium.java_client.drivers.chromium`; see the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 - The driver has no native locator annotations for page objects.
+- The end-to-end test of the driver (`./gradlew e2eChromiumTest`) opens a page in headless Chrome; it needs Chrome on the
+  machine and `appium-chromium-driver` installed in Appium.
+- The browser name is matched by `chromedriver` as it is, so use the lowercase `chrome` (or `MicrosoftEdge`).
