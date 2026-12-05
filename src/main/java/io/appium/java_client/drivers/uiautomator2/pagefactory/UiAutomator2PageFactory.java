@@ -20,9 +20,10 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.NativeLocators;
 
 /** The page-factory registration of the UiAutomator2 driver. */
-@SuppressWarnings("deprecation")
 public final class UiAutomator2PageFactory {
     /** The annotations and the locator strategies of the UiAutomator2 native content. */
+    // The deprecated UiSelector locator stays available through the uiAutomator member
+    @SuppressWarnings("deprecation")
     public static final NativeLocators LOCATORS = NativeLocators.builder()
             .locators(UiAutomator2FindBy.class, UiAutomator2FindBys.class, UiAutomator2FindAll.class)
             .strategy("uiAutomator", AppiumBy::androidUIAutomator)
