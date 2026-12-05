@@ -5,3 +5,19 @@ plugins {
 description = 'Appium Java client for the Safari driver'
 
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.safari')
+
+testing {
+    suites {
+        e2eSafariTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}

@@ -18,5 +18,7 @@
   { "platform": "ubuntu-latest", "e2e-tests": "storage", "task": "e2eStorageTest", "setup": "none",
     "plugins": "storage" },
   { "platform": "ubuntu-latest", "e2e-tests": "execute-driver", "task": "e2eExecuteDriverTest", "setup": "none",
-    "driver-name": "chromium", "driver-package": "appium-chromium-driver", "plugins": "execute-driver" }
+    "driver-name": "chromium", "driver-package": "appium-chromium-driver", "plugins": "execute-driver" },
+  { "platform": "macos-15", "e2e-tests": "safari", "task": "e2eSafariTest", "setup": "safari",
+    "driver-name": "safari", "driver-package": "appium-safari-driver" }
 ]
