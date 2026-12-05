@@ -23,7 +23,7 @@ import org.openqa.selenium.bidi.module.LogInspector;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class AndroidBiDiTest extends BaseAndroidTest {

@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.Setting;
+import io.appium.java_client.settings.Setting;
 
 /**
  * The Appium settings supported by the XCUITest driver, which can be set and toggled during a test session.

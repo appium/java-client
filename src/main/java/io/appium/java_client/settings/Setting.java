@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.settings;
 
 import io.appium.java_client.annotations.ExtensionApi;
 

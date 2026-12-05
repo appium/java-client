@@ -46,8 +46,8 @@ import static java.util.Objects.requireNonNull;
  * {@link io.appium.java_client.internal.pagefactory.utils.WebDriverUnpackUtility#getCurrentContentType(SearchContext)}
  * (resolving to {@link ContentType#NATIVE_SPECIFIC} for native contexts and
  * {@link ContentType#HTML_OR_DEFAULT} for web/browser contexts or plain {@link SearchContext}
- * implementations that implement neither {@link io.appium.java_client.HasBrowserCheck} nor
- * {@link io.appium.java_client.remote.SupportsContextSwitching}).
+ * implementations that implement neither {@link io.appium.java_client.contexts.HasBrowserCheck} nor
+ * {@link io.appium.java_client.contexts.SupportsContextSwitching}).
  */
 @EqualsAndHashCode(callSuper = true)
 public class ContentMappedBy extends By {

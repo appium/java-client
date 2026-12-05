@@ -1,7 +1,8 @@
-package io.appium.java_client;
+package io.appium.java_client.contexts;
 
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.remote.CapabilityType;
-import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.HasCapabilities;
 import org.openqa.selenium.WebDriverException;

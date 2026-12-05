@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.HasSettings;
+import io.appium.java_client.settings.HasSettings;
 
 import java.time.Duration;
 

@@ -1,6 +1,7 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.contexts.SupportsContextSwitching;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
@@ -12,7 +13,6 @@ import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.remote.AppiumWebElement;
-import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.AbstractFindByBuilder;
 import io.appium.java_client.support.FindAll;
 import io.appium.java_client.support.FindBy;

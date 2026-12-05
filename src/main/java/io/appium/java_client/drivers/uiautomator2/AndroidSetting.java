@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.Setting;
+import io.appium.java_client.settings.Setting;
 
 /**
  * The Appium settings supported by the Android drivers, which can be set and toggled during a test session.

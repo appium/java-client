@@ -16,12 +16,12 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.NoSuchContextException;
+import io.appium.java_client.contexts.NoSuchContextException;
 import io.appium.java_client.utils.TestUtils;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
-import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;

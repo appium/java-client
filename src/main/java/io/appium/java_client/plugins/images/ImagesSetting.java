@@ -16,7 +16,7 @@
 
 package io.appium.java_client.plugins.images;
 
-import io.appium.java_client.Setting;
+import io.appium.java_client.settings.Setting;
 
 /**
  * The settings of the Appium images plugin, which tune the image element lookup.

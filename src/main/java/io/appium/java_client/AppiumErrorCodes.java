@@ -17,6 +17,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.contexts.NoSuchContextException;
 import io.appium.java_client.remote.ErrorCodes;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebDriverException;

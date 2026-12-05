@@ -17,7 +17,7 @@ import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static java.time.Duration.ofMillis;
 import static java.time.Duration.ofSeconds;
 import static org.hamcrest.MatcherAssert.assertThat;

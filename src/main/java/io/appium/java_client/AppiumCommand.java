@@ -43,14 +43,14 @@ public class AppiumCommand {
     @Deprecated(forRemoval = true)
     protected static final String GET_SESSION;
     /** The command that logs a custom event on the server. */
-    protected static final String LOG_EVENT;
+    public static final String LOG_EVENT;
     /** The command that gets the server events. */
-    protected static final String GET_EVENTS;
+    public static final String GET_EVENTS;
 
     /** The command that gets the Appium settings. */
-    protected static final String GET_SETTINGS;
+    public static final String GET_SETTINGS;
     /** The command that changes the Appium settings. */
-    protected static final String SET_SETTINGS;
+    public static final String SET_SETTINGS;
 
     /** The command that gets the available context handles. */
     public static final String GET_CONTEXT_HANDLES = "getContextHandles";

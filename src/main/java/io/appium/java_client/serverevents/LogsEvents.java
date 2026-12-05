@@ -14,14 +14,11 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.serverevents;
 
 import com.google.gson.Gson;
+import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.remote.Response;
-import io.appium.java_client.serverevents.CommandEvent;
-import io.appium.java_client.serverevents.CustomEvent;
-import io.appium.java_client.serverevents.ServerEvents;
-import io.appium.java_client.serverevents.TimedEvent;
 
 import java.util.List;
 import java.util.Map;

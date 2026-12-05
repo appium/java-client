@@ -16,10 +16,10 @@
 
 package io.appium.java_client.internal.pagefactory.utils;
 
-import io.appium.java_client.HasBrowserCheck;
-import io.appium.java_client.NoSuchContextException;
+import io.appium.java_client.contexts.HasBrowserCheck;
+import io.appium.java_client.contexts.NoSuchContextException;
+import io.appium.java_client.contexts.SupportsContextSwitching;
 import io.appium.java_client.internal.pagefactory.bys.ContentType;
-import io.appium.java_client.remote.SupportsContextSwitching;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.UnsupportedCommandException;
@@ -30,7 +30,7 @@ import org.openqa.selenium.WrapsElement;
 import java.util.Optional;
 import java.util.function.Function;
 
-import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static io.appium.java_client.internal.ElementHelpers.findInSearchContextChain;
 import static io.appium.java_client.internal.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
 import static io.appium.java_client.internal.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
