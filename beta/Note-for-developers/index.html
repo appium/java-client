@@ -1910,7 +1910,8 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 </tbody>
 </table>
 <p>The steps are the composite actions in <code>.github/actions</code> (<code>setup-appium</code>, <code>android-emulator</code>, <code>ios-simulator</code>). The <code>build</code> matrix is never
-filtered. The required check of the end-to-end tests is <code>e2e-gate</code>: it passes when the jobs that had to run passed,
+filtered. The e2e jobs do not wait for all of it: <code>build-passed</code> succeeds as soon as one build job has, so a build job that fails
+for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is <code>e2e-gate</code>: it passes when the jobs that had to run passed,
 also when none was needed.</p>
 <h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
 <p>The documentation site is built with <a href="https://zensical.org">Zensical</a> from the <code>docs</code> folder and the <code>mkdocs.yml</code>
