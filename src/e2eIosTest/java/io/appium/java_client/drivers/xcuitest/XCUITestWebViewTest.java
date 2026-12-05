@@ -12,7 +12,7 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class IOSWebViewTest extends BaseIOSWebViewTest {
+public class XCUITestWebViewTest extends BaseXCUITestWebViewTest {
     private static final Duration LOOKUP_TIMEOUT = Duration.ofSeconds(30);
 
     @Test

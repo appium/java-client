@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class ClipboardTest extends AppIOSTest {
+public class ClipboardTest extends AppXCUITestTest {
 
     @Test public void verifySetAndGetClipboardText() {
         final String text = "Happy testing";

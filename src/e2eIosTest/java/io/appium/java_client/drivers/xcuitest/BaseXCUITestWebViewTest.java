@@ -27,7 +27,7 @@ import java.util.function.Supplier;
 
 import static io.appium.java_client.utils.TestUtils.IOS_SIM_VODQA_RELEASE_URL;
 
-public class BaseIOSWebViewTest extends BaseIOSTest {
+public class BaseXCUITestWebViewTest extends BaseXCUITestTest {
     private static final Duration WEB_VIEW_DETECT_INTERVAL = Duration.ofSeconds(2);
     private static final Duration WEB_VIEW_DETECT_DURATION = Duration.ofSeconds(30);
 

@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.openqa.selenium.support.ui.ExpectedConditions.alertIsPresent;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
-public class IOSAlertTest extends AppIOSTest {
+public class XCUITestAlertTest extends AppXCUITestTest {
     private static final Duration ALERT_TIMEOUT = Duration.ofSeconds(5);
     private static final int CLICK_RETRIES = 2;
     private final WebDriverWait waiter = new WebDriverWait(driver, ALERT_TIMEOUT);

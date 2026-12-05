@@ -22,7 +22,7 @@ import org.openqa.selenium.DeviceRotation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class RotationTest extends AppIOSTest {
+public class RotationTest extends AppXCUITestTest {
 
     @AfterEach public void afterMethod() {
         driver.rotate(new DeviceRotation(0, 0, 0));

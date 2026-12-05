@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class IOSSyslogListenerTest extends AppIOSTest {
+public class XCUITestSyslogListenerTest extends AppXCUITestTest {
 
     @Test
     public void verifySyslogListenerCanBeAssigned() {

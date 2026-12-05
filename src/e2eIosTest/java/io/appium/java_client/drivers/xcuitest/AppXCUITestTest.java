@@ -30,7 +30,7 @@ import static io.appium.java_client.AppiumBy.iOSClassChain;
 import static io.appium.java_client.AppiumBy.iOSNsPredicateString;
 import static io.appium.java_client.utils.TestUtils.IOS_SIM_VODQA_RELEASE_URL;
 
-public class AppIOSTest extends BaseIOSTest {
+public class AppXCUITestTest extends BaseXCUITestTest {
     protected static final String BUNDLE_ID = "org.reactjs.native.example.VodQAReactNative";
     protected static final By LOGIN_LINK_ID = accessibilityId("login");
     protected static final By USERNAME_EDIT_PREDICATE = iOSNsPredicateString("name == \"username\"");

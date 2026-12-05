@@ -36,7 +36,7 @@ import static org.hamcrest.core.Is.is;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class ImagesComparisonTest extends AppIOSTest {
+public class ImagesComparisonTest extends AppXCUITestTest {
 
     @Test
     public void verifyFeaturesMatching() {

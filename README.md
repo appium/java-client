@@ -298,4 +298,4 @@ Visit [CHANGELOG.md](CHANGELOG.md) to see the full list of changes between versi
 
 Run a test using
 
->  gradle clean -Dtest.single=IOSAlertTest test
+>  gradle clean -Dtest.single=XCUITestAlertTest test

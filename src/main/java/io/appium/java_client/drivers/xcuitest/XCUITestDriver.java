@@ -52,7 +52,7 @@ import java.net.URL;
 import java.util.Map;
 
 /**
- * iOS driver implementation.
+ * XCUITest driver implementation.
  */
 // The deprecated logs broadcasting API is removed in the next major release
 @SuppressWarnings("removal")
@@ -226,15 +226,15 @@ public class XCUITestDriver extends AppiumDriver implements
 
     private class InnerTargetLocator extends RemoteTargetLocator {
         @Override public Alert alert() {
-            return new IOSAlert(super.alert());
+            return new XCUITestAlert(super.alert());
         }
     }
 
-    class IOSAlert implements Alert {
+    class XCUITestAlert implements Alert {
 
         private final Alert alert;
 
-        IOSAlert(Alert alert) {
+        XCUITestAlert(Alert alert) {
             this.alert = alert;
         }
 

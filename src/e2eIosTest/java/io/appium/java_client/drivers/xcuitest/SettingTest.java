@@ -25,7 +25,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class SettingTest extends AppIOSTest {
+public class SettingTest extends AppXCUITestTest {
 
     @Test public void testSetShouldUseCompactResponses() {
         assertEquals(true, driver.getSettings()

@@ -27,7 +27,7 @@ import static org.hamcrest.core.StringContains.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public class IOSContextTest extends BaseIOSWebViewTest {
+public class XCUITestContextTest extends BaseXCUITestWebViewTest {
 
     @Test public void testGetContext() {
         assertEquals(NATIVE_CONTEXT, driver.getContext());

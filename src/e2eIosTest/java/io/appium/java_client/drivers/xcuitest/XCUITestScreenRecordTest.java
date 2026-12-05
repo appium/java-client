@@ -9,7 +9,7 @@ import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
 
-public class IOSScreenRecordTest extends AppIOSTest {
+public class XCUITestScreenRecordTest extends AppXCUITestTest {
 
     @Test
     public void verifyBasicScreenRecordingWorks() throws InterruptedException {

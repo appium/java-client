@@ -10,7 +10,7 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class IOSNativeWebTapSettingTest extends BaseSafariTest {
+public class XCUITestNativeWebTapSettingTest extends BaseSafariTest {
 
     @Test
     public void nativeWebTapSettingTest() {

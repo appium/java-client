@@ -16,7 +16,7 @@
 
 package io.appium.java_client.selenium;
 
-import io.appium.java_client.drivers.xcuitest.AppIOSTest;
+import io.appium.java_client.drivers.xcuitest.AppXCUITestTest;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.log.LogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;
@@ -26,7 +26,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class IOSBiDiTest extends AppIOSTest {
+public class XCUITestBiDiTest extends AppXCUITestTest {
 
     @Test
     public void listenForIosLogsOfAllContexts() {

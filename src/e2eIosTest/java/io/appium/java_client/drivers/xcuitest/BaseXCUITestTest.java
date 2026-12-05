@@ -25,7 +25,7 @@ import java.time.Duration;
 import java.util.Optional;
 
 @SuppressWarnings("checkstyle:HideUtilityClassConstructor")
-public class BaseIOSTest {
+public class BaseXCUITestTest {
 
     protected static AppiumDriverLocalService service;
     protected static XCUITestDriver driver;

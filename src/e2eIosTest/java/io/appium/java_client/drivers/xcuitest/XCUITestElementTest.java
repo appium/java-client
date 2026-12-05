@@ -25,7 +25,7 @@ import org.openqa.selenium.WebElement;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.openqa.selenium.By.className;
 
-public class IOSElementTest extends AppIOSTest {
+public class XCUITestElementTest extends AppXCUITestTest {
     private static final By SLIDER_CLASS = className("XCUIElementTypeSlider");
 
     @Test

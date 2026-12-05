@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class IOSSearchingTest extends AppIOSTest {
+public class XCUITestSearchingTest extends AppXCUITestTest {
     @Test
     public void findByAccessibilityIdTest() {
         assertNotNull(driver.findElement(LOGIN_LINK_ID).getText());

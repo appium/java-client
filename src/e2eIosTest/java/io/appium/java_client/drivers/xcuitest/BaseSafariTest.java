@@ -21,7 +21,7 @@ import org.junit.jupiter.api.BeforeAll;
 
 import java.time.Duration;
 
-public class BaseSafariTest extends BaseIOSTest {
+public class BaseSafariTest extends BaseXCUITestTest {
     private static final Duration WEBVIEW_CONNECT_TIMEOUT = Duration.ofSeconds(30);
 
     @BeforeAll public static void beforeClass() {
