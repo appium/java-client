@@ -1,0 +1,178 @@
+// Shared build of every published module; one with its own `<module>.version` is a leaf unit (driver, plugin)
+// that depends on the published core range, any other module shares the version of the root project.
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'checkstyle'
+}
+
+def slf4jVersion = '2.0.20'
+def ownVersion = findProperty("${project.name}.version")
+def isLeaf = project != rootProject && ownVersion != null
+
+group = 'io.appium'
+if (project != rootProject) {
+    version = ownVersion ?: rootProject.version
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+    withJavadocJar()
+    withSourcesJar()
+}
+
+['jar', 'sourcesJar', 'javadocJar'].each { archiveTask ->
+    tasks.named(archiveTask, Jar) {
+        from(rootProject.files('LICENSE', 'NOTICE')) {
+            into 'META-INF'
+        }
+    }
+}
+
+if (project != rootProject) {
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs += ['-Xlint:deprecation', '-Xlint:removal']
+    }
+}
+
+checkstyle {
+    toolVersion = '10.23.1'
+    configDirectory = rootProject.file('config/checkstyle')
+    configFile = rootProject.file('config/checkstyle/appium-style.xml')
+    showViolations = true
+    ignoreFailures = false
+}
+
+javadoc {
+    options.addStringOption('encoding', 'UTF-8')
+    options.addBooleanOption('Xwerror', true)
+}
+
+// A module names the others by coordinates (so the POM carries a range) and is built against their sources
+if (project != rootProject) {
+    configurations.configureEach {
+        resolutionStrategy.dependencySubstitution {
+            substitute module('io.appium:java-client') using project(':')
+            rootProject.subprojects.each { other ->
+                if (other != project && other.findProperty("${other.name}.version") != null) {
+                    substitute module("io.appium:${other.name}") using project(other.path)
+                }
+            }
+        }
+    }
+}
+
+if (isLeaf) {
+    evaluationDependsOn(':')
+    def core = rootProject.version.toString()
+    def next = (core.split('[.-]')[0] as int) + 1
+    // a prerelease core is the lowest version that is known to work, a stable one gives its minor
+    def lowest = core.contains('-') ? core : core.split('\\.')[0..1].join('.') + '.0'
+    dependencies {
+        api('io.appium:java-client') {
+            version {
+                strictly "[${lowest},${next})"
+                prefer core
+            }
+        }
+    }
+    // The range names the core version of this build: it must be released before (or with) the leaf
+    tasks.named('publish') {
+        doFirst {
+            def tag = "v${core}"
+            def found = providers.exec {
+                commandLine 'git', 'rev-parse', '-q', '--verify', "refs/tags/${tag}"
+                workingDir = rootProject.projectDir
+                ignoreExitValue = true
+            }.result.get().exitValue == 0
+            if (!found) {
+                throw new GradleException("${project.name} needs java-client ${core}, but the tag ${tag} does not exist: release java-client first or in the same run")
+            }
+        }
+    }
+}
+
+testing {
+    suites {
+        configureEach {
+            useJUnitJupiter()
+            dependencies {
+                implementation 'org.junit.jupiter:junit-jupiter:5.14.4'
+                runtimeOnly 'org.junit.platform:junit-platform-launcher'
+                runtimeOnly "org.slf4j:slf4j-simple:${slf4jVersion}"
+            }
+            targets.configureEach {
+                testTask.configure {
+                    testLogging {
+                        showStandardStreams = true
+                        exceptionFormat = 'full'
+                    }
+                }
+            }
+        }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            groupId = 'io.appium'
+            artifactId = project.name
+            from components.java
+            pom {
+                name = provider { artifactId }
+                description = provider { project.description }
+                url = 'http://appium.io'
+                developers {
+                    developer {
+                        name = 'Jonah Stiennon'
+                        email = 'jonahss@gmail.com'
+                        url = 'https://github.com/jonahss'
+                        id = 'jonahss'
+                    }
+                    developer {
+                        name = 'Sergey Tikhomirov'
+                        email = 'tichomirovsergey@gmail.com'
+                        url = 'https://github.com/TikhomirovSergey'
+                        id = 'TikhomirovSergey'
+                    }
+                    developer {
+                        name = 'Srinivasan Sekar'
+                        email = 'srinivasan.sekar1990@gmail.com'
+                        url = 'https://github.com/SrinivasanTarget'
+                        id = 'SrinivasanTarget'
+                    }
+                    developer {
+                        name = 'Mykola Mokhnach'
+                        url = 'https://github.com/mykola-mokhnach'
+                        id = 'mykola-mokhnach'
+                    }
+                    developer {
+                        name = 'Valery Yatsynovich'
+                        url = 'https://github.com/valfirst'
+                        id = 'valfirst'
+                    }
+                }
+                licenses {
+                    license {
+                        name = 'Apache License, Version 2.0'
+                        url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                        distribution = 'repo'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/appium/java-client'
+                    connection = 'scm:git:ssh://git@github.com/appium/java-client.git'
+                    developerConnection = 'scm:git:ssh://git@github.com/appium/java-client.git'
+                    tag = 'HEAD'
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            url = layout.buildDirectory.dir('staging-deploy')
+        }
+    }
+}

@@ -1,5 +1,7 @@
 plugins {
     id 'java-gradle-plugin'
+    // precompiled script plugins, e.g. io.appium.java-module
+    id 'groovy-gradle-plugin'
 }
 
 repositories {

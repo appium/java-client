@@ -25,14 +25,11 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Set;
 import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 /**
  * Encodes the allowed edges of the modular architecture: a driver depends on core only
@@ -68,32 +65,23 @@ class ModuleDependencyGuardrailTest {
 
     /** Bytecode misses imports used only in Javadoc or for inlined constants; read them from sources. */
     private static Set<String> importViolations() throws IOException {
-        Path root = Paths.get("src", "main", "java");
         Set<String> result = new TreeSet<>();
-        try (Stream<Path> files = Files.walk(root)) {
-            for (Path file : (Iterable<Path>) files.filter(x -> x.toString().endsWith(".java"))::iterator) {
-                String name = qualifiedName(root.relativize(file));
-                String from = Packages.owner(name);
-                for (String line : Files.readAllLines(file)) {
-                    Matcher matcher = IMPORT.matcher(line);
-                    if (!matcher.find()) {
-                        continue;
-                    }
-                    String target = topLevelName(matcher.group(1));
-                    String to = Packages.owner(target);
-                    if (isViolation(from, to)) {
-                        result.add(String.format("%s -> %s [%s -> %s]", name, target, from, to));
-                    }
+        for (Packages.Source source : Packages.sources()) {
+            String name = source.className();
+            String from = Packages.owner(name);
+            for (String line : Files.readAllLines(source.file)) {
+                Matcher matcher = IMPORT.matcher(line);
+                if (!matcher.find()) {
+                    continue;
+                }
+                String target = topLevelName(matcher.group(1));
+                String to = Packages.owner(target);
+                if (isViolation(from, to)) {
+                    result.add(String.format("%s -> %s [%s -> %s]", name, target, from, to));
                 }
             }
         }
         return result;
-    }
-
-    private static String qualifiedName(Path relativeSource) {
-        StringJoiner name = new StringJoiner(".");
-        relativeSource.forEach(x -> name.add(x.toString()));
-        return name.toString().replaceAll("\\.java$", "");
     }
 
     /** Cuts a nested type or a static member off an imported name: the first capitalised segment ends it. */

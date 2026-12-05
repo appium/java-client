@@ -22,8 +22,6 @@ import io.appium.java_client.drivers.espresso.options.localization.AppLocale;
 import io.appium.java_client.drivers.espresso.options.server.EspressoBuildConfig;
 import io.appium.java_client.drivers.gecko.options.GeckoOptions;
 import io.appium.java_client.drivers.gecko.options.Verbosity;
-import io.appium.java_client.drivers.mac2.options.AppleScriptData;
-import io.appium.java_client.drivers.mac2.options.Mac2Options;
 import io.appium.java_client.drivers.safari.options.SafariOptions;
 import io.appium.java_client.drivers.safari.options.WebrtcData;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
@@ -153,21 +151,6 @@ public class OptionsBuildingTest {
             assertEquals(c[1], options.asMap().get("ms:waitForAppLaunch"));
             assertEquals(c[2], options.doesWaitForAppLaunch().orElse(null));
         }
-    }
-
-    @Test
-    public void canBuildMac2Options() {
-        Mac2Options options = new Mac2Options();
-        assertEquals(Platform.MAC, options.getPlatformName());
-        assertEquals(Mac2Options.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .skipAppKill()
-                .setPrerun(new AppleScriptData().withScript("yolo prescript"))
-                .setPostrun(new AppleScriptData().withCommand("yolo command"));
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertEquals("yolo prescript", options.getPrerun().orElse(null).getScript().orElse(null));
-        assertEquals("yolo command", options.getPostrun().orElse(null).getCommand().orElse(null));
-        assertTrue(options.doesSkipAppKill().orElse(false));
     }
 
     @Test

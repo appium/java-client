@@ -22,21 +22,18 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 /**
  * Core must not name a platform, driver or browser in imports, identifiers or string literals
  * (comments are allowed). Hits are recorded per file as {@code path: identifier}.
  */
 class PlatformVocabularyGuardrailTest {
-    private static final Path MAIN = Paths.get("src", "main", "java");
     private static final String HEADER = "Known platform-vocabulary hits in core sources:"
             + " <file>: <identifier> x<occurrences>.\n"
             + "Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.";
@@ -50,19 +47,15 @@ class PlatformVocabularyGuardrailTest {
     @Test
     void coreSourcesDoNotNameAPlatform() throws IOException {
         Map<String, Integer> counts = new TreeMap<>();
-        Path root = MAIN.resolve(Packages.ROOT.replace('.', '/'));
-        try (Stream<Path> files = Files.walk(root)) {
-            files.filter(x -> x.toString().endsWith(".java") && isCore(root.relativize(x)))
-                    .forEach(x -> collect(MAIN.relativize(x).toString().replace('\\', '/'), read(x), counts));
+        for (Packages.Source source : Packages.sources()) {
+            if ("core".equals(Packages.owner(source.className()))) {
+                collect(source.relative.toString().replace('\\', '/'), read(source.file), counts);
+            }
         }
         Set<String> hits = new TreeSet<>();
         counts.forEach((hit, count) -> hits.add(hit + " x" + count));
         Baseline.verify("platform-vocabulary-baseline.txt", HEADER, hits,
                 "Core must pass the test: could a driver for a platform that does not exist implement this unchanged?");
-    }
-
-    private static boolean isCore(Path relative) {
-        return relative.getNameCount() <= 2 || !Packages.DRIVERS.equals(relative.getName(0).toString());
     }
 
     private static String read(Path file) {
