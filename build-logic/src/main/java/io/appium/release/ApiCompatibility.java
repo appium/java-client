@@ -69,7 +69,7 @@ final class ApiCompatibility {
         if (bump.isPresent() && bump.get() == Version.Bump.MAJOR) {
             return Optional.empty();
         }
-        return Optional.of("no breaking commit (a type with "!", e.g. feat!:, or a BREAKING CHANGE footer) since " + lastVersion
+        return Optional.of("no breaking commit (any type with !, e.g. feat!:, or a BREAKING CHANGE footer) since " + lastVersion
                 + ", but the next release is " + bump.map(b -> lastVersion.bump(b).toString()).orElse("not planned"));
     }
 }
