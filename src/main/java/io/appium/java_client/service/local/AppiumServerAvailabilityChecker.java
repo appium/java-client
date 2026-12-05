@@ -16,6 +16,7 @@
 
 package io.appium.java_client.service.local;
 
+import io.appium.java_client.annotations.Internal;
 import lombok.Getter;
 
 import java.io.BufferedReader;
@@ -33,6 +34,7 @@ import java.util.Optional;
 /**
  * Checks the availability of an Appium server by polling its status endpoint.
  */
+@Internal
 public class AppiumServerAvailabilityChecker {
     /**
      * Creates a new instance.

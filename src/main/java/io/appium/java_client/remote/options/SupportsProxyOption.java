@@ -17,6 +17,7 @@
 package io.appium.java_client.remote.options;
 
 import com.google.gson.Gson;
+import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Proxy;
 
@@ -28,6 +29,7 @@ import java.util.Optional;
   *
   * @param <T> the concrete options type, returned for chaining
  */
+@ExtensionApi
 public interface SupportsProxyOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**

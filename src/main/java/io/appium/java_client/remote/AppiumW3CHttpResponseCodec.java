@@ -17,6 +17,7 @@
 package io.appium.java_client.remote;
 
 import com.google.gson.reflect.TypeToken;
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.internal.json.WireJson;
 import io.appium.java_client.internal.webdriver.ErrorCodec;
@@ -35,6 +36,7 @@ import static java.net.HttpURLConnection.HTTP_INTERNAL_ERROR;
  * Decodes responses of W3C WebDriver servers. Adapted from Selenium's
  * {@code W3CHttpResponseCodec} (Apache License 2.0).
  */
+@ExtensionApi
 public class AppiumW3CHttpResponseCodec implements ResponseCodec {
     /**
      * Creates a new instance.

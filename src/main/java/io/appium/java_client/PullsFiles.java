@@ -16,6 +16,8 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
@@ -25,6 +27,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * The interface for the drivers that can pull files and folders from the device.
  */
+@ExtensionApi
 public interface PullsFiles extends ExecutesMethod {
 
     /**

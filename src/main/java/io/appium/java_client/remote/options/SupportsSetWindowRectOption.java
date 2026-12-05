@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote.options;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
@@ -25,6 +26,7 @@ import java.util.Optional;
   *
   * @param <T> the concrete options type, returned for chaining
  */
+@ExtensionApi
 public interface SupportsSetWindowRectOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**

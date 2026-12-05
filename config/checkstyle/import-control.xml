@@ -12,6 +12,7 @@
 <import-control pkg="io.appium.java_client" strategyOnMismatch="allowed">
     <subpackage name="support" strategyOnMismatch="disallowed">
         <allow pkg="io.appium.java_client.support"/>
+        <allow pkg="io.appium.java_client.annotations"/>
         <disallow pkg="org.openqa.selenium.remote"/>
         <disallow pkg="org.openqa.selenium.support"/>
         <disallow pkg="org.openqa.selenium.json"/>
@@ -23,6 +24,7 @@
     </subpackage>
     <subpackage name="http" strategyOnMismatch="disallowed">
         <allow pkg="io.appium.java_client.http"/>
+        <allow pkg="io.appium.java_client.annotations"/>
         <allow pkg="io.appium.java_client.internal.http"/>
         <disallow pkg="org.openqa.selenium.remote"/>
         <disallow pkg="org.openqa.selenium.support"/>

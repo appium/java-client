@@ -18,6 +18,7 @@ package io.appium.java_client.service.local;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.internal.process.ExecutableFinder;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import io.appium.java_client.service.local.flags.ServerArgument;
@@ -49,6 +50,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * Builds {@link AppiumDriverLocalService} instances.
  */
+@ExtensionApi
 public final class AppiumServiceBuilder {
 
     /**

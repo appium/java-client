@@ -16,9 +16,12 @@
 
 package io.appium.java_client.service.local.flags;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /**
  * A server command line argument.
  */
+@ExtensionApi
 public interface ServerArgument {
     /**
      * Returns the argument name as it is passed to the server.

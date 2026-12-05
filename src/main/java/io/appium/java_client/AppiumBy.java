@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.openqa.selenium.By;
@@ -31,6 +32,7 @@ import java.util.List;
  * The base class of the locator strategies supported by Appium.
  */
 @EqualsAndHashCode(callSuper = true)
+@ExtensionApi
 public abstract class AppiumBy extends By implements Remotable {
 
     @Getter

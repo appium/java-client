@@ -17,6 +17,6 @@
 /**
  * The page factory and wait engine, adapted from Selenium's {@code org.openqa.selenium.support}
  * (Apache License 2.0). This package tree must stay self-contained: it may only depend on
- * selenium-api, jspecify and the JDK, which is enforced by the checkstyle import control rules.
+ * selenium-api, jspecify, the JDK and the stability markers, which is enforced by the checkstyle import control rules.
  */
 package io.appium.java_client.support;

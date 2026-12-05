@@ -17,6 +17,9 @@
 /**
  * The HTTP/WebSocket transport abstraction used to talk to Appium servers, adapted from Selenium's
  * {@code org.openqa.selenium.remote.http} (Apache License 2.0). It may only depend on selenium-api,
- * jspecify, SLF4J and the JDK.
+ * jspecify, SLF4J, the JDK and the stability markers.
  */
+@ExtensionApi
 package io.appium.java_client.http;
+
+import io.appium.java_client.annotations.ExtensionApi;

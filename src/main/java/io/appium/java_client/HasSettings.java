@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.remote.Response;
 
 import java.util.EnumMap;
@@ -28,6 +29,7 @@ import static io.appium.java_client.AppiumCommand.setSettingsCommand;
 /**
  * The interface for the drivers that can read and change the Appium settings of the session.
  */
+@ExtensionApi
 public interface HasSettings extends ExecutesMethod {
 
     /**
