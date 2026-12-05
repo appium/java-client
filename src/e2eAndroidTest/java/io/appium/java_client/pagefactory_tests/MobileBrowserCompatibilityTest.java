@@ -16,15 +16,15 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

@@ -16,11 +16,11 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.xcuitest.AppXCUITestTest;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.xcuitest.AppIOSTest;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
@@ -37,7 +37,7 @@ import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @TestMethodOrder(MethodOrderer.MethodName.class)
-public class XCUITModeTest extends AppIOSTest {
+public class XCUITModeTest extends AppXCUITestTest {
 
     private boolean populated = false;
 

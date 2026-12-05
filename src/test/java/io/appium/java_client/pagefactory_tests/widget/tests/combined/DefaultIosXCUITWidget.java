@@ -1,7 +1,7 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.DefaultStubWidget;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;

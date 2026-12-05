@@ -62,7 +62,7 @@ class PlatformVocabularyGuardrailTest {
     }
 
     private static boolean isCore(Path relative) {
-        return relative.getNameCount() == 1 || !Packages.DRIVERS.contains(relative.getName(0).toString());
+        return relative.getNameCount() <= 2 || !Packages.DRIVERS.equals(relative.getName(0).toString());
     }
 
     private static String read(Path file) {
