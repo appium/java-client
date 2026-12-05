@@ -18,8 +18,8 @@ package io.appium.java_client.remote;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -114,8 +114,8 @@ class AppiumDriverOverHttpTest {
         exchange.close();
     }
 
-    private AndroidDriver newDriver() throws IOException {
-        return new AndroidDriver(new URL("http://127.0.0.1:" + server.getAddress().getPort()),
+    private UiAutomator2Driver newDriver() throws IOException {
+        return new UiAutomator2Driver(new URL("http://127.0.0.1:" + server.getAddress().getPort()),
                 new UiAutomator2Options().setDeviceName("emu"));
     }
 

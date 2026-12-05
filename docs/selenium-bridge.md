@@ -21,7 +21,7 @@ returned for the same Appium driver. Quitting either driver ends the session; a 
 call evicts any remaining cached bridge and throws `IllegalStateException`.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options);
+var driver = new UiAutomator2Driver(serverUrl, options);
 RemoteWebDriver selenium = SeleniumBridge.asRemoteWebDriver(driver);
 WebDriver augmented = new Augmenter().augment(selenium);
 ```
@@ -39,7 +39,7 @@ credentials, SSL context and HTTP version of the `AppiumClientConfig` of the dri
 BiDi modules fail with a `BiDiException`.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options.enableBiDi());
+var driver = new UiAutomator2Driver(serverUrl, options.enableBiDi());
 var selenium = SeleniumBridge.asRemoteWebDriver(driver);
 try (var logInspector = new LogInspector(selenium)) {
     logInspector.onGenericLog(entry -> System.out.println(entry.getText()));
@@ -64,7 +64,7 @@ they are based on, are deprecated, as the Appium drivers deprecated the `mobile:
 connection of the session, so there is no need to know the host and the port of the Appium server.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options.enableBiDi());
+var driver = new UiAutomator2Driver(serverUrl, options.enableBiDi());
 var selenium = SeleniumBridge.asRemoteWebDriver(driver);
 try (var logInspector = new LogInspector(selenium)) {
     logInspector.onGenericLog(entry -> {
