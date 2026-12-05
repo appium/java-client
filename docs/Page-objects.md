@@ -47,10 +47,10 @@ RemoteWebElement someElement;
 @SelendroidFindBy(someStrategy) //for Android UI when Selendroid automation is used
 List<RemoteWebElement> someElements;
 
-@iOSFindBy(someStrategy) //for iOS native UI
+@XCUITestFindBy(someStrategy) //for iOS native UI
 IOSElement someElement;
 
-@iOSFindBy(someStrategy) //for iOS native UI
+@XCUITestFindBy(someStrategy) //for iOS native UI
 List<IOSElement> someElements;
 ```
 
@@ -62,11 +62,11 @@ import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
 import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 
 @UiAutomator2FindBy(someStrategy) 
-@iOSFindBy(someStrategy) 
+@XCUITestFindBy(someStrategy) 
 WebElement someElement;
 
 @UiAutomator2FindBy(someStrategy) //for the crossplatform mobile native
-@iOSFindBy(someStrategy) //testing
+@XCUITestFindBy(someStrategy) //testing
 List<WebElement> someElements;
 ```
 
@@ -82,13 +82,13 @@ import io.appium.java_client.support.FindBy;
 //the fully cross platform example
 @FindBy(someStrategy) //for browser or web view html UI
 @UiAutomator2FindBy(someStrategy) //for Android native UI 
-@iOSFindBy(someStrategy)  //for iOS native UI 
+@XCUITestFindBy(someStrategy)  //for iOS native UI 
 RemoteWebElement someElement;
 
 //the fully cross platform example
 @FindBy(someStrategy)
 @UiAutomator2FindBy(someStrategy) //for Android native UI 
-@iOSFindBy(someStrategy)  //for iOS native UI 
+@XCUITestFindBy(someStrategy)  //for iOS native UI 
 List<RemoteWebElement> someElements;
 ```
 
@@ -106,12 +106,12 @@ import io.appium.java_client.support.FindBy;
 
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
 
@@ -130,13 +130,13 @@ import static io.appium.java_client.pagefactory.LocatorGroupStrategy.CHAIN;
 @UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(CHAIN)
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(CHAIN)
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
 
@@ -155,13 +155,13 @@ import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBL
 @UiAutomator2HowToUseLocators(ALL_POSSIBLE) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) 
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @UiAutomator2HowToUseLocators(ALL_POSSIBLE) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
 
@@ -181,13 +181,13 @@ import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBL
 @UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) 
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ``` 
 
@@ -207,14 +207,14 @@ import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBL
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) //this is the chain 
 //by default
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
 @UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) //this is the chain 
 //by default
-@iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
+@XCUITestFindBy(someStrategy1) @XCUITestFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ``` 
 
@@ -235,19 +235,19 @@ import io.appium.java_client.support.FindBy;
 
 //it is necessary to define priorities at this case. The lower number means the higher priority.
 //The default value is 0 (the highest priority)
-@iOSFindBy(someStrategy1)
-@iOSFindAll(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the chained searching contains
+@XCUITestFindBy(someStrategy1)
+@iOSFindAll(value = {@XCUITestBy(subloctor1), @XCUITestBy(subloctor1)}, priority = 1) //it means that the chained searching contains
 //the searching by all possible locators as the element of the chain
-@iOSFindBy(someStrategy2, priority = 2) 
-@iOSFindBy(someStrategy3, priority = 3) 
+@XCUITestFindBy(someStrategy2, priority = 2) 
+@XCUITestFindBy(someStrategy3, priority = 3) 
 RemoteWebElement someElement;
 
 
-@iOSFindBy(someStrategy1)
-@iOSFindAll(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the chained searching contains
+@XCUITestFindBy(someStrategy1)
+@iOSFindAll(value = {@XCUITestBy(subloctor1), @XCUITestBy(subloctor1)}, priority = 1) //it means that the chained searching contains
 //the searching by all possible locators as the element of the chain
-@iOSFindBy(someStrategy2, priority = 2) 
-@iOSFindBy(someStrategy3, priority = 3) 
+@XCUITestFindBy(someStrategy2, priority = 2) 
+@XCUITestFindBy(someStrategy3, priority = 3) 
 List<RemoteWebElement> someElements;
 ```
 
@@ -265,21 +265,21 @@ import io.appium.java_client.support.FindBy;
 //The lower number means the higher priority.
 //The default value is 0 (the highest priority)
 @XCUITestHowToUseLocators(ALL_POSSIBLE)
-@iOSFindBy(someStrategy1)
-@iOSFindBys(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
+@XCUITestFindBy(someStrategy1)
+@XCUITestFindBys(value = {@XCUITestBy(subloctor1), @XCUITestBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
 // contains the searching by chained locator as one of all possible variants
-@iOSFindBy(someStrategy2, priority = 2) 
-@iOSFindBy(someStrategy3, priority = 3) 
+@XCUITestFindBy(someStrategy2, priority = 2) 
+@XCUITestFindBy(someStrategy3, priority = 3) 
 RemoteWebElement someElement;
 
 
 
 @XCUITestHowToUseLocators(ALL_POSSIBLE)
-@iOSFindBy(someStrategy1)
-@iOSFindBys(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
+@XCUITestFindBy(someStrategy1)
+@XCUITestFindBys(value = {@XCUITestBy(subloctor1), @XCUITestBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
 // contains the searching by chained locator as one of all possible variants
-@iOSFindBy(someStrategy2, priority = 2) 
-@iOSFindBy(someStrategy3, priority = 3) 
+@XCUITestFindBy(someStrategy2, priority = 2) 
+@XCUITestFindBy(someStrategy3, priority = 3) 
 List<RemoteWebElement> someElements;
 ```
 
@@ -634,17 +634,17 @@ If there is no special details of interaction with an application browser versio
 ```java
 @FindBy(relevant locator for browser/webview html or by default) 
 @UiAutomator2FindBy(relevant locator for Android UI automator)
-@iOSFindBy(relevant locator for iOS UI automation)
+@XCUITestFindBy(relevant locator for iOS UI automation)
 public class UsersWidget extends Widget {
 
   @FindBy(relevant locator for browser/webview html or by default) 
   @UiAutomator2FindBy(relevant locator for Android UI automator)
-  @iOSFindBy(relevant locator for iOS UI automation)
+  @XCUITestFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement1;
 
   @FindBy(relevant locator for browser/webview html or by default) 
   @UiAutomator2FindBy(relevant locator for Android UI automator)
-  @iOSFindBy(relevant locator for iOS UI automation)
+  @XCUITestFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement2;
 
   //overrides a html/default
@@ -655,7 +655,7 @@ public class UsersWidget extends Widget {
   @UiAutomator2FindBy(relevant locator for Android UI automator) 
   //overrides an iOS UI automation
   //locator declared in the using class 
-  @iOSFindBy(relevant locator for iOS UI automation)   
+  @XCUITestFindBy(relevant locator for iOS UI automation)   
   UsersWidget subWidget;
 
   //and so on..   
@@ -693,7 +693,7 @@ public class UsersWidgetForAndroid extends DefaultAbstractUsersWidget {
 and even
 
 ```java
-@iOSFindBy(locator)
+@XCUITestFindBy(locator)
 public class UsersWidgetForIOS extends DefaultAbstractUsersWidget {
 
 }
