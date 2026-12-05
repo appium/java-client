@@ -16,14 +16,11 @@
 
 package io.appium.java_client.appmanagement;
 
-import io.appium.java_client.annotations.ExtensionApi;
-
 /**
  * Base class for the options of the application activation commands.
  *
  * @param <T> the actual options type, used for chaining
  */
-@ExtensionApi
 public abstract class BaseActivateApplicationOptions<T extends BaseActivateApplicationOptions<T>>
         extends BaseOptions<T> {
     /**

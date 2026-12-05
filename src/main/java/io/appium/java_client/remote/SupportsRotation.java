@@ -18,7 +18,6 @@ package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.DeviceRotation;
 import org.openqa.selenium.ScreenOrientation;
 import org.openqa.selenium.WebDriver;
@@ -28,7 +27,6 @@ import java.util.Map;
 import static java.util.Locale.ROOT;
 
 /** Provides access to the rotation and the orientation of the device. */
-@ExtensionApi
 public interface SupportsRotation extends WebDriver, ExecutesMethod {
     /**
      * Get device rotation.

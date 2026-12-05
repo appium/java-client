@@ -16,8 +16,6 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.annotations.ExtensionApi;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -28,7 +26,6 @@ import java.util.Map;
 /**
  * The interface for the drivers that can push files to the device.
  */
-@ExtensionApi
 public interface PushesFiles extends ExecutesMethod {
 
     /**

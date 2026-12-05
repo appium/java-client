@@ -16,14 +16,11 @@
 
 package io.appium.java_client.appmanagement;
 
-import io.appium.java_client.annotations.ExtensionApi;
-
 /**
  * Base class for the options of the application termination commands.
  *
  * @param <T> the actual options type, used for chaining
  */
-@ExtensionApi
 public abstract class BaseTerminateApplicationOptions<T extends BaseTerminateApplicationOptions<T>>
         extends BaseOptions<T> {
     /**

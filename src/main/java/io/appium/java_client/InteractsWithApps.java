@@ -16,7 +16,6 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.appmanagement.ApplicationState;
 import io.appium.java_client.appmanagement.BaseActivateApplicationOptions;
 import io.appium.java_client.appmanagement.BaseInstallApplicationOptions;
@@ -36,7 +35,6 @@ import static java.util.Optional.ofNullable;
  * The interface for the drivers that can install, launch and manage the apps on the device.
  */
 @SuppressWarnings({"rawtypes", "unchecked"})
-@ExtensionApi
 public interface InteractsWithApps extends ExecutesMethod {
 
     /**

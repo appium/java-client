@@ -16,12 +16,9 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.annotations.ExtensionApi;
-
 /**
  * The interface for the drivers that can hide the on-screen keyboard.
  */
-@ExtensionApi
 public interface HidesKeyboard extends ExecutesMethod {
 
     /**

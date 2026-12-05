@@ -16,14 +16,11 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.annotations.ExtensionApi;
-
 import java.util.Map;
 
 /**
  * The interface for the drivers that can retrieve the device date and time.
  */
-@ExtensionApi
 public interface HasDeviceTime extends ExecutesMethod {
 
     /**
