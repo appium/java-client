@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.uiautomator2.pagefactory;
 
 /**
- * Used to build a complex android automator locator.
+ * Used to build a complex UiAutomator2 locator.
  */
-public @interface AndroidBy {
+public @interface UiAutomator2By {
     /**
-     * A String that can build an Android UiSelector or UiScrollable object.
+     * A String that can build an UiAutomator2 UiSelector or UiScrollable object.
      * Refer to https://developer.android.com/training/testing/ui-automator
      *
-     * @return an Android UIAutomator string
+     * @return an UiAutomator2 UIAutomator string
      * @deprecated Google is going to remove {@code UiSelector} and {@code UiScrollable} from the UiAutomator
      *     framework. Use {@link #androidPredicate()} or {@link #androidClassChain()} instead.
      */
@@ -32,24 +32,24 @@ public @interface AndroidBy {
     String uiAutomator() default "";
 
     /**
-     * It is an Android class chain locator, available since appium-uiautomator2-driver 10.1.0.
+     * It is an UiAutomator2 class chain locator, available since appium-uiautomator2-driver 10.1.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/
      *
-     * @return an Android class chain string
+     * @return an UiAutomator2 class chain string
      */
     String androidClassChain() default "";
 
     /**
-     * It is an Android predicate string locator, available since appium-uiautomator2-driver 10.2.0.
+     * It is an UiAutomator2 predicate string locator, available since appium-uiautomator2-driver 10.2.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/#predicate-string-strategy
      *
-     * @return an Android predicate string
+     * @return an UiAutomator2 predicate string
      */
     String androidPredicate() default "";
 
     /**
-     * It an UI automation accessibility Id which is a convenient to Android.
-     * About Android accessibility
+     * It an UI automation accessibility Id which is a convenient to UiAutomator2.
+     * About UiAutomator2 accessibility
      * https://developer.android.com/intl/ru/training/accessibility/accessible-app.html
      *
      * @return an UI automation accessibility Id

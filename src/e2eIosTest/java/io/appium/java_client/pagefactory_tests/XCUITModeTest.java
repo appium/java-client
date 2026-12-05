@@ -17,10 +17,10 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.pagefactory.HowToUseLocators;
-import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.xcuitest.AppIOSTest;
+import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
@@ -41,34 +41,34 @@ public class XCUITModeTest extends AppIOSTest {
 
     private boolean populated = false;
 
-    @HowToUseLocators(iOSXCUITAutomation = ALL_POSSIBLE)
-    @iOSXCUITFindBy(iOSNsPredicate = "name == \"assets/assets/vodqa.png\"")
-    @iOSXCUITFindBy(className = "XCUIElementTypeImage")
+    @XCUITestHowToUseLocators(ALL_POSSIBLE)
+    @XCUITestFindBy(iOSNsPredicate = "name == \"assets/assets/vodqa.png\"")
+    @XCUITestFindBy(className = "XCUIElementTypeImage")
     private WebElement logoImageAllPossible;
 
-    @HowToUseLocators(iOSXCUITAutomation = CHAIN)
-    @iOSXCUITFindBy(iOSNsPredicate = "name CONTAINS 'vodqa'")
+    @XCUITestHowToUseLocators(CHAIN)
+    @XCUITestFindBy(iOSNsPredicate = "name CONTAINS 'vodqa'")
     private WebElement logoImageChain;
 
-    @iOSXCUITFindBy(iOSNsPredicate = "name == 'username'")
+    @XCUITestFindBy(iOSNsPredicate = "name == 'username'")
     private WebElement usernameFieldPredicate;
 
-    @iOSXCUITFindBy(iOSNsPredicate = "name ENDSWITH '.png'")
+    @XCUITestFindBy(iOSNsPredicate = "name ENDSWITH '.png'")
     private WebElement logoImagePredicate;
 
-    @iOSXCUITFindBy(className = "XCUIElementTypeImage")
+    @XCUITestFindBy(className = "XCUIElementTypeImage")
     private WebElement logoImageClass;
 
-    @iOSXCUITFindBy(accessibility = "login")
+    @XCUITestFindBy(accessibility = "login")
     private WebElement loginLinkAccId;
 
-    @iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeTextField[`name == \"username\"`]")
+    @XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeTextField[`name == \"username\"`]")
     private WebElement usernameFieldClassChain;
 
-    @iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeSecureTextField[`name == \"password\"`][-1]")
+    @XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeSecureTextField[`name == \"password\"`][-1]")
     private WebElement passwordFieldClassChain;
 
-    @iOSXCUITFindBy(iOSClassChain = "**/*[`type CONTAINS \"TextField\"`]")
+    @XCUITestFindBy(iOSClassChain = "**/*[`type CONTAINS \"TextField\"`]")
     private List<WebElement> allTextFields;
 
     /**

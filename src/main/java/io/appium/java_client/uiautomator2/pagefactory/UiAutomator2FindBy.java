@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.uiautomator2.pagefactory;
 
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
@@ -30,16 +30,16 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * element or a list of elements. Used in conjunction with
  * {@link io.appium.java_client.support.PageFactory}
  * this allows users to quickly and easily create PageObjects.
- * using Android UI selectors, accessibility, id, name, class name, tag and xpath
+ * using UiAutomator2 UI selectors, accessibility, id, name, class name, tag and xpath
  */
 @Retention(RUNTIME) @Target({FIELD, TYPE})
-@Repeatable(AndroidFindBySet.class)
-public @interface AndroidFindBy {
+@Repeatable(UiAutomator2FindBySet.class)
+public @interface UiAutomator2FindBy {
     /**
-     * A String that can build an Android UiSelector or UiScrollable object.
+     * A String that can build an UiAutomator2 UiSelector or UiScrollable object.
      * Refer to https://developer.android.com/training/testing/ui-automator
      *
-     * @return an Android UIAutomator string
+     * @return an UiAutomator2 UIAutomator string
      * @deprecated Google is going to remove {@code UiSelector} and {@code UiScrollable} from the UiAutomator
      *     framework. Use {@link #androidPredicate()} or {@link #androidClassChain()} instead.
      */
@@ -47,24 +47,24 @@ public @interface AndroidFindBy {
     String uiAutomator() default "";
 
     /**
-     * It is an Android class chain locator, available since appium-uiautomator2-driver 10.1.0.
+     * It is an UiAutomator2 class chain locator, available since appium-uiautomator2-driver 10.1.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/
      *
-     * @return an Android class chain string
+     * @return an UiAutomator2 class chain string
      */
     String androidClassChain() default "";
 
     /**
-     * It is an Android predicate string locator, available since appium-uiautomator2-driver 10.2.0.
+     * It is an UiAutomator2 predicate string locator, available since appium-uiautomator2-driver 10.2.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/#predicate-string-strategy
      *
-     * @return an Android predicate string
+     * @return an UiAutomator2 predicate string
      */
     String androidPredicate() default "";
 
     /**
-     * It an UI automation accessibility Id which is a convenient to Android.
-     * About Android accessibility
+     * It an UI automation accessibility Id which is a convenient to UiAutomator2.
+     * About UiAutomator2 accessibility
      * https://developer.android.com/intl/ru/training/accessibility/accessible-app.html
      *
      * @return an UI automation accessibility Id
@@ -91,20 +91,6 @@ public @interface AndroidFindBy {
      * @return a desired element tag
      */
     String tagName() default "";
-
-    /**
-     * It is a desired data matcher expression.
-     *
-     * @return a desired data matcher expression
-     */
-    String androidDataMatcher() default "";
-
-    /**
-     * It is a desired view matcher expression.
-     *
-     * @return a desired view matcher expression
-     */
-    String androidViewMatcher() default "";
 
     /**
      * It is a xpath to the target element.

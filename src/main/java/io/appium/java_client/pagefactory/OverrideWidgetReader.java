@@ -18,43 +18,23 @@ package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.pagefactory.bys.ContentType;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.Map;
 
 import static io.appium.java_client.pagefactory.WidgetConstructorUtil.findConvenientConstructor;
-import static io.appium.java_client.remote.MobilePlatform.ANDROID;
-import static io.appium.java_client.remote.MobilePlatform.IOS;
-import static io.appium.java_client.remote.MobilePlatform.WINDOWS;
-import static java.util.Locale.ROOT;
 
 class OverrideWidgetReader {
     private static final Class<? extends Widget> EMPTY = Widget.class;
     private static final String HTML = "html";
-    private static final String ANDROID_UI_AUTOMATOR = "androidUIAutomator";
-    private static final String IOS_XCUIT_AUTOMATION = "iOSXCUITAutomation";
-    private static final String WINDOWS_AUTOMATION = "windowsAutomation";
 
     private OverrideWidgetReader() {
     }
 
-    private static Class<?> getConvenientClass(Class<?> declaredClass,
-                                               AnnotatedElement annotatedElement, String method) {
-        Class<?> convenientClass;
-        OverrideWidget overrideWidget = annotatedElement.getAnnotation(OverrideWidget.class);
-
-        try {
-            if (overrideWidget == null || (convenientClass =
-                    (Class<?>) OverrideWidget.class
-                            .getDeclaredMethod(method).invoke(overrideWidget))
-                    .equals(EMPTY)) {
-                convenientClass = declaredClass;
-            }
-        } catch (NoSuchMethodException | InvocationTargetException | IllegalAccessException e) {
-            throw new RuntimeException(e);
-        }
+    private static Class<?> getConvenientClass(Class<?> declaredClass, Class<? extends Widget> overridden) {
+        Class<?> convenientClass = EMPTY.equals(overridden) ? declaredClass : overridden;
 
         if (!declaredClass.isAssignableFrom(convenientClass)) {
             throw new IllegalArgumentException(
@@ -64,30 +44,22 @@ class OverrideWidgetReader {
         }
 
         return convenientClass;
-
     }
 
     static Class<?> getDefaultOrHTMLWidgetClass(Class<?> declaredClass, AnnotatedElement annotatedElement) {
-        return getConvenientClass(declaredClass, annotatedElement, HTML);
+        OverrideWidget overrideWidget = annotatedElement.getAnnotation(OverrideWidget.class);
+        return getConvenientClass(declaredClass, overrideWidget == null ? EMPTY : overrideWidget.html());
     }
 
     static Class<?> getMobileNativeWidgetClass(Class<?> declaredClass,
-                                               AnnotatedElement annotatedElement, String platform) {
-        String transformedPlatform = String.valueOf(platform).toUpperCase(ROOT).trim();
-
-        if (ANDROID.equalsIgnoreCase(transformedPlatform)) {
-            return getConvenientClass(declaredClass, annotatedElement, ANDROID_UI_AUTOMATOR);
+                                               AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
+        Class<? extends Annotation> type = nativeLocators.widgetOverrideAnnotation().orElse(null);
+        if (type == null) {
+            return getDefaultOrHTMLWidgetClass(declaredClass, annotatedElement);
         }
-
-        if (IOS.equalsIgnoreCase(transformedPlatform)) {
-            return getConvenientClass(declaredClass, annotatedElement, IOS_XCUIT_AUTOMATION);
-        }
-
-        if (WINDOWS.equalsIgnoreCase(transformedPlatform)) {
-            return getConvenientClass(declaredClass, annotatedElement, WINDOWS_AUTOMATION);
-        }
-
-        return getDefaultOrHTMLWidgetClass(declaredClass, annotatedElement);
+        Annotation annotation = annotatedElement.getAnnotation(type);
+        return getConvenientClass(declaredClass, annotation == null
+                ? EMPTY : nativeLocators.widgetOverride(annotation));
     }
 
     /**
@@ -108,17 +80,17 @@ class OverrideWidgetReader {
     }
 
     private static Constructor<? extends Widget> getConstructorOfAMobileNativeWidgets(
-            Class<?> declaredClass, AnnotatedElement annotatedElement, String platform) {
-        return findConstructor(getMobileNativeWidgetClass(declaredClass, annotatedElement, platform));
+            Class<?> declaredClass, AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
+        return findConstructor(getMobileNativeWidgetClass(declaredClass, annotatedElement, nativeLocators));
     }
 
     protected static Map<ContentType, Constructor<? extends Widget>> read(
-            Class<?> declaredClass, AnnotatedElement annotatedElement, String platform) {
+            Class<?> declaredClass, AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
         Map<ContentType, Constructor<? extends Widget>> result = new HashMap<>();
         result.put(ContentType.HTML_OR_DEFAULT,
                 getConstructorOfADefaultOrHTMLWidget(declaredClass, annotatedElement));
         result.put(ContentType.NATIVE_MOBILE_SPECIFIC,
-                getConstructorOfAMobileNativeWidgets(declaredClass, annotatedElement, platform));
+                getConstructorOfAMobileNativeWidgets(declaredClass, annotatedElement, nativeLocators));
         return result;
     }
 }

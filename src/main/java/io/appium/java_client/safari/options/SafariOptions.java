@@ -16,7 +16,6 @@
 
 package io.appium.java_client.safari.options;
 
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAcceptInsecureCertsOption;
 import io.appium.java_client.remote.options.SupportsBrowserNameOption;
@@ -53,6 +52,9 @@ public class SafariOptions extends BaseOptions<SafariOptions> implements
         SupportsSetWindowRectOption<SafariOptions>,
         SupportsProxyOption<SafariOptions>,
         SupportsUnhandledPromptBehaviorOption<SafariOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Safari";
+
     /** Creates options with the default capabilities set. */
     public SafariOptions() {
         setCommonOptions();
@@ -80,6 +82,6 @@ public class SafariOptions extends BaseOptions<SafariOptions> implements
 
     private void setCommonOptions() {
         setPlatformName(Platform.IOS.toString());
-        setAutomationName(AutomationName.SAFARI);
+        setAutomationName(AUTOMATION_NAME);
     }
 }

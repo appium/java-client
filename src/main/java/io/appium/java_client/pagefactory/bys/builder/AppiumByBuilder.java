@@ -16,6 +16,8 @@
 
 package io.appium.java_client.pagefactory.bys.builder;
 
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.support.pagefactory.AbstractAnnotations;
 import io.appium.java_client.support.pagefactory.ByAll;
 import org.jspecify.annotations.Nullable;
@@ -28,15 +30,14 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static io.appium.java_client.remote.AutomationName.IOS_XCUI_TEST;
-import static io.appium.java_client.remote.MobilePlatform.ANDROID;
-import static io.appium.java_client.remote.MobilePlatform.IOS;
-import static io.appium.java_client.remote.MobilePlatform.TVOS;
-import static io.appium.java_client.remote.MobilePlatform.WINDOWS;
 
 /**
  * It is the basic handler of Appium-specific page object annotations.
@@ -61,21 +62,36 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
     };
     /** Holder of the annotated element to build the locator for. */
     protected final AnnotatedElementContainer annotatedElementContainer;
-    /** The name of the current platform. */
-    protected final String platform;
-    /** The name of the current automation. */
-    protected final String automation;
+    /** The page-factory registration of the current driver. */
+    protected final NativeLocators nativeLocators;
 
     /**
      * Creates a new builder.
      *
-     * @param platform the name of the current platform
-     * @param automation the name of the current automation
+     * @param nativeLocators the page-factory registration of the current driver
      */
-    protected AppiumByBuilder(String platform, String automation) {
+    protected AppiumByBuilder(NativeLocators nativeLocators) {
         this.annotatedElementContainer = new AnnotatedElementContainer();
-        this.platform = String.valueOf(platform);
-        this.automation = String.valueOf(automation);
+        this.nativeLocators = Objects.requireNonNull(nativeLocators);
+        nativeLocators.strategyNames().forEach(name -> {
+            if (COMMON_STRATEGIES.containsKey(name)) {
+                throw new IllegalArgumentException(
+                        String.format("'%s' is a common locator strategy, a driver cannot redefine it", name));
+            }
+        });
+    }
+
+    private static final Map<String, Function<String, By>> COMMON_STRATEGIES = new LinkedHashMap<>();
+
+    static {
+        COMMON_STRATEGIES.put("accessibility", AppiumBy::accessibilityId);
+        COMMON_STRATEGIES.put("className", AppiumBy::className);
+        COMMON_STRATEGIES.put("id", AppiumBy::id);
+        COMMON_STRATEGIES.put("tagName", By::tagName);
+        COMMON_STRATEGIES.put("name", AppiumBy::name);
+        COMMON_STRATEGIES.put("xpath", By::xpath);
+        COMMON_STRATEGIES.put("linkText", By::linkText);
+        COMMON_STRATEGIES.put("partialLinkText", By::partialLinkText);
     }
 
     private static List<String> getMethodNames(Method[] methods) {
@@ -95,7 +111,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 }).toArray(Method[]::new);
     }
 
-    private static String getFilledValue(Annotation mobileBy) {
+    private String getFilledValue(Annotation mobileBy) {
         return Stream.of(prepareAnnotationMethods(mobileBy.getClass()))
                 .filter(method -> String.class == method.getReturnType())
                 .filter(method -> {
@@ -111,22 +127,32 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .map(Method::getName)
                 .orElseThrow(() -> new IllegalArgumentException(
                         String.format("@%s: one of %s should be filled",
-                                mobileBy.getClass().getSimpleName(), Strategies.strategiesNames())
+                                mobileBy.getClass().getSimpleName(), strategyNames())
                 ));
     }
 
-    private static By getMobileBy(Annotation annotation, String valueName) {
-        return Stream.of(Strategies.values())
-                .filter(strategy -> strategy.returnValueName().equals(valueName))
-                .findFirst()
-                .map(strategy -> strategy.getBy(annotation))
-                .orElseThrow(() -> new IllegalArgumentException(
-                        String.format("@%s: There is an unknown strategy %s",
-                                annotation.getClass().getSimpleName(), valueName)
-                ));
+    private List<String> strategyNames() {
+        List<String> result = new ArrayList<>(COMMON_STRATEGIES.keySet());
+        nativeLocators.strategyNames().forEach(result::add);
+        return result;
     }
 
-    private static <T extends By> T getComplexMobileBy(Annotation[] annotations, Class<T> requiredByClass) {
+    private By getMobileBy(Annotation annotation, String valueName) {
+        Function<String, By> factory = nativeLocators.strategy(valueName).orElse(COMMON_STRATEGIES.get(valueName));
+        if (factory == null) {
+            throw new IllegalArgumentException(
+                    String.format("@%s: There is an unknown strategy %s",
+                            annotation.getClass().getSimpleName(), valueName));
+        }
+        try {
+            return factory.apply(annotation.getClass().getMethod(valueName, DEFAULT_ANNOTATION_METHOD_ARGUMENTS)
+                    .invoke(annotation).toString());
+        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private <T extends By> T getComplexMobileBy(Annotation[] annotations, Class<T> requiredByClass) {
         By[] byArray = Stream.of(annotations)
                 .map(annotation -> getMobileBy(annotation, getFilledValue(annotation)))
                 .toArray(By[]::new);
@@ -148,7 +174,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
      * @return the locator or null if there are no annotations
      */
     @Nullable
-    protected static By createBy(Annotation[] annotations, HowToUseSelectors howToUseLocators) {
+    protected By createBy(Annotation[] annotations, HowToUseSelectors howToUseLocators) {
         if (annotations == null || annotations.length == 0) {
             return null;
         }
@@ -179,51 +205,6 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
      */
     public void setAnnotated(AnnotatedElement annotated) {
         this.annotatedElementContainer.setAnnotated(annotated);
-    }
-
-    /**
-     * Checks whether the current platform is Android.
-     *
-     * @return true if the platform is Android
-     */
-    protected boolean isAndroid() {
-        return ANDROID.equalsIgnoreCase(platform);
-    }
-
-    /**
-     * Checks whether the current platform is iOS.
-     *
-     * @return true if the platform is iOS
-     */
-    protected boolean isIOS() {
-        return IOS.equalsIgnoreCase(platform);
-    }
-
-    /**
-     * Checks whether the current platform is tvOS.
-     *
-     * @return true if the platform is tvOS
-     */
-    protected boolean isTvOS() {
-        return TVOS.equalsIgnoreCase(platform);
-    }
-
-    /**
-     * Checks whether the current platform is iOS and the automation is XCUITest.
-     *
-     * @return true if the platform is iOS and the automation is XCUITest
-     */
-    protected boolean isIOSXcuit() {
-        return isIOS() && IOS_XCUI_TEST.equalsIgnoreCase(automation);
-    }
-
-    /**
-     * Checks whether the current platform is Windows.
-     *
-     * @return true if the platform is Windows
-     */
-    protected boolean isWindows() {
-        return WINDOWS.equalsIgnoreCase(platform);
     }
 
     /**

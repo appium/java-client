@@ -16,8 +16,6 @@
 
 package io.appium.java_client.service.local;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import io.appium.java_client.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
@@ -48,10 +46,10 @@ class StartingAppLocallyAndroidTest {
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
-            assertEquals(AutomationName.ANDROID_UIAUTOMATOR2, caps.getCapability(AUTOMATION_NAME_OPTION));
+            assertEquals(UiAutomator2Options.AUTOMATION_NAME, caps.getCapability(AUTOMATION_NAME_OPTION));
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
             assertEquals(TestUtils.ANDROID_APIDEMOS_APK_URL, caps.getCapability(APP_OPTION));
         } finally {
@@ -71,7 +69,7 @@ class StartingAppLocallyAndroidTest {
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
@@ -105,7 +103,7 @@ class StartingAppLocallyAndroidTest {
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));

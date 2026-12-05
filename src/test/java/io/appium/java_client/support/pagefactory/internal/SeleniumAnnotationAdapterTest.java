@@ -17,6 +17,7 @@
 package io.appium.java_client.support.pagefactory.internal;
 
 import io.appium.java_client.pagefactory.DefaultElementByBuilder;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.FindAll;
 import io.appium.java_client.support.FindBy;
@@ -69,7 +70,7 @@ class SeleniumAnnotationAdapterTest {
 
     private static final class ExposedDefaultElementByBuilder extends DefaultElementByBuilder {
         ExposedDefaultElementByBuilder() {
-            super(null, null);
+            super(NativeLocators.NONE);
         }
 
         By defaultBy() {

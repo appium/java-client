@@ -29,8 +29,9 @@ import io.appium.java_client.PullsFiles;
 import io.appium.java_client.PushesFiles;
 import io.appium.java_client.battery.HasBattery;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.remote.SupportsLocation;
 import io.appium.java_client.remote.SupportsRotation;
@@ -40,6 +41,8 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.uiautomator2.connection.HasNetworkConnection;
 import io.appium.java_client.uiautomator2.geolocation.SupportsExtendedGeolocationCommands;
 import io.appium.java_client.uiautomator2.nativekey.PressesKey;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.ws.StringWebSocketClient;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -80,9 +83,10 @@ public class UiAutomator2Driver extends AppiumDriver implements
         CanReplaceElementValue,
         SupportsGpsStateManagement,
         HasNotifications,
-        SupportsExtendedGeolocationCommands {
+        SupportsExtendedGeolocationCommands,
+        HasNativeLocators {
     private static final String ANDROID_PLATFORM = Platform.ANDROID.name();
-    private static final String AUTOMATION_NAME = AutomationName.ANDROID_UIAUTOMATOR2;
+    private static final String AUTOMATION_NAME = UiAutomator2Options.AUTOMATION_NAME;
 
     private StringWebSocketClient logcatClient;
 
@@ -236,5 +240,10 @@ public class UiAutomator2Driver extends AppiumDriver implements
             logcatClient = new StringWebSocketClient(getHttpClient());
         }
         return logcatClient;
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return UiAutomator2PageFactory.LOCATORS;
     }
 }

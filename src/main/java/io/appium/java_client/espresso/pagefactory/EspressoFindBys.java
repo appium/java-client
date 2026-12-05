@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.espresso.pagefactory;
 
+import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -24,17 +25,24 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Defines set of chained/possible locators. Each one locator
- * should be defined with {@link io.appium.java_client.pagefactory.AndroidFindBy}
+ * Used to mark a field on a Page Object to indicate that lookup should use
+ * a series of {@link io.appium.java_client.espresso.pagefactory.EspressoBy} tags.
  */
-@Target(value = {TYPE, FIELD})
-@Retention(value = RUNTIME)
-public @interface AndroidFindBySet {
+@Retention(RUNTIME) @Target({FIELD, TYPE})
+@Repeatable(EspressoFindByChainSet.class)
+public @interface EspressoFindBys {
     /**
-     * An array of which builds a sequence of the chained searching for elements or a set of possible locators.
+     * It is a set of {@link io.appium.java_client.espresso.pagefactory.EspressoBy} strategies which build
+     * the chain of the searching for the target element.
      *
-     * @return an array of {@link io.appium.java_client.pagefactory.AndroidFindBy} which builds a sequence of
-     *     the chained searching for elements or a set of possible locators
+     * @return a collection of strategies which build the chain of the searching for the target element
      */
-    AndroidFindBy[] value();
+    EspressoBy[] value();
+
+    /**
+     * Priority of the searching. Higher number means lower priority.
+     *
+     * @return priority of the searching
+     */
+    int priority() default 0;
 }

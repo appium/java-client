@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.xcuitest.pagefactory;
 
-import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -25,25 +24,15 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Used to mark a field on a Page/Screen Object to indicate that lookup should use a series
- * of {@link io.appium.java_client.pagefactory.iOSXCUITBy} tags.
- * It will then search for all elements that match any criteria. Note that elements
- * are not guaranteed to be in document order.
+ * Container of repeatable {@link XCUITestFindBy} annotations.
  */
 @Retention(RUNTIME) @Target({FIELD, TYPE})
-@Repeatable(iOSXCUITFindByAllSet.class)
-public @interface iOSXCUITFindAll {
+public @interface XCUITestFindBySet {
     /**
-     * It is a set of {@link iOSXCUITBy} strategies which may be used to find the target element.
+     * An array of which builds a sequence of the chained searching for elements or a set of possible locators.
      *
-     * @return a collection of strategies which may be used to find the target element
+     * @return an array of {@link XCUITestFindBy} which builds a sequence of
+     *     the chained searching for elements or a set of possible locators
      */
-    iOSXCUITBy[] value();
-
-    /**
-     * Priority of the searching. Higher number means lower priority.
-     *
-     * @return priority of the searching
-     */
-    int priority() default 0;
+    XCUITestFindBy[] value();
 }

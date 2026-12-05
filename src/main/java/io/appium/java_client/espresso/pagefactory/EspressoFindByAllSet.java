@@ -1,4 +1,4 @@
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.espresso.pagefactory;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -9,16 +9,16 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * Defines set of chained/possible locators. Each one locator
- * should be defined with {@link io.appium.java_client.pagefactory.iOSXCUITFindBys}
+ * should be defined with {@link EspressoFindAll}
  */
 @Target(value = {TYPE, FIELD})
 @Retention(value = RUNTIME)
-public @interface iOSXCUITFindByChainSet {
+public @interface EspressoFindByAllSet {
     /**
-     * An array of which builds a sequence of the chained searching for elements or a set of possible locators.
+     * An array which builds a sequence of the chained searching for elements or a set of possible locators.
      *
-     * @return an array of {@link io.appium.java_client.pagefactory.iOSXCUITFindBys} which builds a sequence of
+     * @return an array of {@link EspressoFindAll} which builds a sequence of
      *     the chained searching for elements or a set of possible locators
      */
-    iOSXCUITFindBys[] value();
+    EspressoFindAll[] value();
 }

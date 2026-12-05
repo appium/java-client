@@ -1,7 +1,6 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.Widget;
@@ -10,13 +9,13 @@ import io.appium.java_client.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.remote.AppiumWebElement;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.AbstractFindByBuilder;
 import io.appium.java_client.support.FindAll;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactoryFinder;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -283,11 +282,11 @@ class CustomFindByAnnotationTest {
         WebElement inferredFieldIdButton;
 
         @DataTestId("web-checkout")
-        @AndroidFindBy(id = "com.test:id/native_checkout")
+        @UiAutomator2FindBy(id = "com.test:id/native_checkout")
         WebElement hybridCheckoutButton;
 
         @DataTestId("web-checkout-by")
-        @AndroidFindBy(id = "com.test:id/native_checkout_by")
+        @UiAutomator2FindBy(id = "com.test:id/native_checkout_by")
         By hybridCheckoutBy;
 
         @ScrollingAndroidFindBy(scrollingResourceId = "com.test:id/widgetContainer")
@@ -588,10 +587,7 @@ class CustomFindByAnnotationTest {
                 driver.captureFirstBy(page.nullFallbackWidget::tapRoot)
         );
 
-        DefaultElementByBuilder classBuilder = new DefaultElementByBuilder(
-                MobilePlatform.ANDROID,
-                AutomationName.ANDROID_UIAUTOMATOR2
-        );
+        DefaultElementByBuilder classBuilder = new DefaultElementByBuilder(UiAutomator2PageFactory.LOCATORS);
         classBuilder.setAnnotated(MultiFinderClassWidget.class);
         assertEquals(By.id("two"), classBuilder.buildBy());
     }
