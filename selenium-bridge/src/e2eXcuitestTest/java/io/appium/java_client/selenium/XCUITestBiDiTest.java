@@ -21,12 +21,30 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.log.LogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;
 
+import java.time.Duration;
+import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class XCUITestBiDiTest extends AppXCUITestTest {
+    private static final Duration LOGS_TIMEOUT = Duration.ofSeconds(15);
+
+    // The events arrive asynchronously and the device log can be quiet: do something, then wait for the first entry
+    private void provokeLogs(List<LogEntry> logs) {
+        driver.getPageSource();
+        driver.activateApp(BUNDLE_ID);
+        var deadline = System.nanoTime() + LOGS_TIMEOUT.toNanos();
+        while (logs.isEmpty() && System.nanoTime() < deadline) {
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
 
     @Test
     public void listenForIosLogsOfAllContexts() {
@@ -34,7 +52,7 @@ public class XCUITestBiDiTest extends AppXCUITestTest {
         var logs = new CopyOnWriteArrayList<LogEntry>();
         try (var logInspector = new LogInspector(selenium)) {
             logInspector.onLog(logs::add);
-            driver.getPageSource();
+            provokeLogs(logs);
         } finally {
             selenium.closeBiDi();
         }
@@ -47,7 +65,7 @@ public class XCUITestBiDiTest extends AppXCUITestTest {
         var logs = new CopyOnWriteArrayList<LogEntry>();
         try (var logInspector = new LogInspector(NATIVE_CONTEXT, selenium)) {
             logInspector.onLog(logs::add);
-            driver.getPageSource();
+            provokeLogs(logs);
         } finally {
             selenium.closeBiDi();
         }
