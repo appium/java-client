@@ -1759,6 +1759,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BOM
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#if-a-run-fails" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1881,6 +1892,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Units
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BOM
       </span>
     </span>
   </a>
@@ -2163,8 +2185,30 @@ publish prereleases of every unit that has releasable commits since its last tag
 <td><code>chromium-driver-v&lt;version&gt;</code></td>
 <td><code>chromium-driver.version</code></td>
 </tr>
+<tr>
+<td><code>bom</code></td>
+<td><code>io.appium:bom</code></td>
+<td><code>bom-v&lt;version&gt;</code></td>
+<td>none, derived from the units of a run (see <a href="#bom">BOM</a>)</td>
+</tr>
 </tbody>
 </table>
+<h3 id="bom">BOM<a class="headerlink" href="#bom" title="Permanent link">&para;</a></h3>
+<p><code>io.appium:bom</code> lists the versions of all modules that were tested together (<code>gradle.properties</code> at the release commit), so
+users import it and declare the modules without versions. It has no commits and no changelog of its own and is released by the
+same run as the units, with the tag <code>bom-v&lt;version&gt;</code>; the GitHub release lists its modules:</p>
+<ul>
+<li>The first BOM has the version of the core. Every later one bumps the last <code>bom-v*</code> tag by the highest change of a unit in the
+  run: a major of the core is a major, a major or minor of any other unit (or a unit that is released for the first time) a
+  minor, anything else a patch. In the beta line the BOM counts its own prereleases (<code>12.0.0-beta.1</code>, <code>-beta.2</code>, ...; a bigger
+  change than its line, e.g. a core major, starts a new one), and
+  graduating releases the base of the last one. The first beta BOM needs the core in the same line (release it in the same run).</li>
+<li>A run without a released unit has no BOM; a run that releases any unit (also a limited one) releases a BOM, so every change of a
+  unit is in some BOM. A stable run is refused while the last BOM tag is a prerelease (graduate first).</li>
+<li>After the release build and before anything is pushed, <code>.github/scripts/check-bom-central.mjs</code> verifies that every module the BOM
+  names is on Maven Central or published by the same run. If not, the run stops with nothing tagged: release the missing unit first.</li>
+<li>A BOM that must be published again goes through the <code>Publish package</code> workflow with its tag (<code>bom-v12.0.0</code>).</li>
+</ul>
 <p>A run publishes only the artifacts of the units it released. A driver depends on the range of <code>java-client</code> it was
 released with (<code>[&lt;core minor&gt;, &lt;next major&gt;)</code>, for a prerelease of the core: from that prerelease), so release the
 client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
