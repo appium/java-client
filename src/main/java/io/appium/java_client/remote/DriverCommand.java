@@ -37,7 +37,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * The names of the standard WebDriver commands, adapted from Selenium's
  * {@code org.openqa.selenium.remote.DriverCommand} (Apache License 2.0).
- * Appium-specific commands are defined in {@link io.appium.java_client.MobileCommand}.
+ * Appium-specific commands are defined in {@link io.appium.java_client.AppiumCommand}.
  */
 @SuppressWarnings({"checkstyle:MethodName", "checkstyle:AbbreviationAsWordInName"})
 public final class DriverCommand {

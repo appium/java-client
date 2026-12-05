@@ -22,8 +22,8 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static io.appium.java_client.MobileCommand.getSettingsCommand;
-import static io.appium.java_client.MobileCommand.setSettingsCommand;
+import static io.appium.java_client.AppiumCommand.getSettingsCommand;
+import static io.appium.java_client.AppiumCommand.setSettingsCommand;
 
 /**
  * The interface for the drivers that can read and change the Appium settings of the session.

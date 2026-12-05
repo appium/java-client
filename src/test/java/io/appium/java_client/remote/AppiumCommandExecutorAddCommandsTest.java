@@ -17,9 +17,9 @@
 package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumClientConfig;
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.CommandClashPolicy;
-import io.appium.java_client.MobileCommand;
 import org.junit.jupiter.api.Test;
 
 import java.net.MalformedURLException;
@@ -34,12 +34,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumCommandExecutorAddCommandsTest {
-    private static final AppiumCommandInfo COMPARE = MobileCommand.postC("/session/:sessionId/appium/compare");
-    private static final AppiumCommandInfo OTHER = MobileCommand.getC("/session/:sessionId/appium/other");
+    private static final AppiumCommandInfo COMPARE = AppiumCommand.postC("/session/:sessionId/appium/compare");
+    private static final AppiumCommandInfo OTHER = AppiumCommand.getC("/session/:sessionId/appium/other");
 
     private static AppiumCommandExecutor createExecutor() {
         try {
-            return new AppiumCommandExecutor(MobileCommand.commandRepository,
+            return new AppiumCommandExecutor(AppiumCommand.commandRepository,
                     AppiumClientConfig.defaultConfig().baseUrl(new URL("http://localhost:4723")));
         } catch (MalformedURLException e) {
             throw new AssertionError(e);
@@ -52,7 +52,7 @@ class AppiumCommandExecutorAddCommandsTest {
         executor.addCommands(Map.of("plugin", COMPARE), CommandClashPolicy.FAIL);
 
         assertEquals(COMPARE, executor.getAdditionalCommands().get("plugin"));
-        assertEquals(MobileCommand.commandRepository.get("getSettings"),
+        assertEquals(AppiumCommand.commandRepository.get("getSettings"),
                 executor.getAdditionalCommands().get("getSettings"));
     }
 
@@ -62,7 +62,7 @@ class AppiumCommandExecutorAddCommandsTest {
         executor.addCommands(Map.of("plugin", COMPARE), CommandClashPolicy.FAIL);
 
         for (CommandClashPolicy policy : CommandClashPolicy.values()) {
-            executor.addCommands(Map.of("plugin", MobileCommand.postC("/session/:sessionId/appium/compare")), policy);
+            executor.addCommands(Map.of("plugin", AppiumCommand.postC("/session/:sessionId/appium/compare")), policy);
             assertEquals(COMPARE, executor.getAdditionalCommands().get("plugin"));
         }
     }
@@ -102,7 +102,7 @@ class AppiumCommandExecutorAddCommandsTest {
     @Test
     void protectsTheCoreCommandsByDefault() {
         AppiumCommandExecutor executor = createExecutor();
-        AppiumCommandInfo core = MobileCommand.commandRepository.get("getSettings");
+        AppiumCommandInfo core = AppiumCommand.commandRepository.get("getSettings");
         executor.addCommands(Map.of("getSettings", OTHER));
 
         assertEquals(core, executor.getAdditionalCommands().get("getSettings"));

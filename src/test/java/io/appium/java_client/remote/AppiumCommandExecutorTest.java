@@ -1,7 +1,7 @@
 package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.MobileCommand;
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
@@ -98,7 +98,7 @@ class AppiumCommandExecutorTest {
             throw new AssertionError(e);
         }
         AppiumClientConfig clientConfig = AppiumClientConfig.defaultConfig().baseUrl(baseUrl);
-        return new AppiumCommandExecutor(MobileCommand.commandRepository, clientConfig);
+        return new AppiumCommandExecutor(AppiumCommand.commandRepository, clientConfig);
     }
 
     @Test
@@ -123,7 +123,7 @@ class AppiumCommandExecutorTest {
                 .baseUrl(new URL(APPIUM_URL))
                 .readTimeout(Duration.ofSeconds(45));
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository, null, factory, initialConfig);
+                AppiumCommand.commandRepository, null, factory, initialConfig);
         final HttpClient firstClient = executor.getClient();
 
         URL overrideUrl = new URL("https://203.0.113.1:4443/wd/hub");
@@ -152,7 +152,7 @@ class AppiumCommandExecutorTest {
         };
         URL initialUrl = new URL(APPIUM_URL);
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository, null, factory,
+                AppiumCommand.commandRepository, null, factory,
                 AppiumClientConfig.defaultConfig().baseUrl(initialUrl));
 
         assertThrows(SessionNotCreatedException.class,
@@ -176,7 +176,7 @@ class AppiumCommandExecutorTest {
                 .readTimeout(Duration.ofSeconds(90));
 
         try (AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository, service, customConfig)) {
+                AppiumCommand.commandRepository, service, customConfig)) {
             assertEquals(service.getUrl(), executor.getAddressOfRemoteServer());
             assertEquals(service.getUrl(), executor.getAppiumClientConfig().baseUrl());
             assertEquals(Duration.ofSeconds(90), executor.getAppiumClientConfig().readTimeout());
@@ -187,7 +187,7 @@ class AppiumCommandExecutorTest {
     void acceptsNullableLocalServiceWithClientConfig() throws MalformedURLException {
         URL baseUrl = new URL(APPIUM_URL);
         try (AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository,
+                AppiumCommand.commandRepository,
                 (AppiumDriverLocalService) null,
                 AppiumClientConfig.defaultConfig().baseUrl(baseUrl)
         )) {
@@ -204,7 +204,7 @@ class AppiumCommandExecutorTest {
                 + "\"appium:directConnectPath\":\"wd/hub\"}";
         HttpClient.Factory factory = cfg -> new RecordingHttpClient(cfg, caps);
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository, null, factory,
+                AppiumCommand.commandRepository, null, factory,
                 AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL)).directConnect(true));
 
         UiAutomator2Driver driver = new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"));
@@ -456,7 +456,7 @@ class AppiumCommandExecutorTest {
                 "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\"}"
         );
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository,
+                AppiumCommand.commandRepository,
                 null,
                 cfg -> client,
                 AppiumClientConfig.defaultConfig()
@@ -498,7 +498,7 @@ class AppiumCommandExecutorTest {
         if (initialBaseUrl != null) {
             config = config.baseUrl(initialBaseUrl);
         }
-        return new AppiumCommandExecutor(MobileCommand.commandRepository, null, factory, config);
+        return new AppiumCommandExecutor(AppiumCommand.commandRepository, null, factory, config);
     }
 
     @Test
@@ -516,7 +516,7 @@ class AppiumCommandExecutorTest {
                         + "\"appium:directConnectPath\":\"\"}")) {
             HttpClient.Factory factory = cfg -> new RecordingHttpClient(cfg, invalidCaps);
             AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                    MobileCommand.commandRepository,
+                    AppiumCommand.commandRepository,
                     null,
                     factory,
                     AppiumClientConfig.defaultConfig()
@@ -542,7 +542,7 @@ class AppiumCommandExecutorTest {
         URL initialUrl = new URL("http://hub.example.com:4723");
         HttpClient.Factory factory = cfg -> new RecordingHttpClient(cfg, capsWithSpacePath);
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository,
+                AppiumCommand.commandRepository,
                 null,
                 factory,
                 AppiumClientConfig.defaultConfig().baseUrl(initialUrl).directConnect(true)

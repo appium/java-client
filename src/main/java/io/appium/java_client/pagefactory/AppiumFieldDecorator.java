@@ -471,21 +471,21 @@ public class AppiumFieldDecorator implements FieldDecorator {
         builder.setDecorationContext(pageClass, null);
         builder.assertValidAnnotations();
 
-        By mobileNativeBy = builder.buildMobileNativeBy();
+        By nativeBy = builder.buildNativeBy();
         By defaultBy = builder.buildDefaultBy();
-        if (mobileNativeBy == null && defaultBy == null) {
+        if (nativeBy == null && defaultBy == null) {
             return null;
         }
         if (type.isAssignableFrom(ContentMappedBy.class)) {
-            return builder.buildMappedBy(defaultBy, mobileNativeBy);
+            return builder.buildMappedBy(defaultBy, nativeBy);
         }
 
-        By result = coerceToType(type, mobileNativeBy);
+        By result = coerceToType(type, nativeBy);
         if (result == null) {
             result = coerceToType(type, defaultBy);
         }
         if (result == null) {
-            By built = mobileNativeBy != null ? unwrapSingleBy(mobileNativeBy) : unwrapSingleBy(defaultBy);
+            By built = nativeBy != null ? unwrapSingleBy(nativeBy) : unwrapSingleBy(defaultBy);
             LOG.warn(
                     "Cannot decorate field '{}.{}' of narrow type {}: built locator {} ({}) is not assignable to {}",
                     field.getDeclaringClass().getName(),

@@ -16,8 +16,8 @@
 
 package io.appium.java_client.plugins.executedriver;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
-import io.appium.java_client.MobileCommand;
 
 import java.util.Map;
 
@@ -32,7 +32,7 @@ public final class ExecuteDriverCommands {
      * The commands of the plugin, to be added to a driver with {@code addCommands}.
      */
     public static final Map<String, AppiumCommandInfo> COMMANDS = Map.of(
-            EXECUTE_DRIVER_SCRIPT, MobileCommand.postC("/session/:sessionId/appium/execute_driver"));
+            EXECUTE_DRIVER_SCRIPT, AppiumCommand.postC("/session/:sessionId/appium/execute_driver"));
 
     private ExecuteDriverCommands() {
     }

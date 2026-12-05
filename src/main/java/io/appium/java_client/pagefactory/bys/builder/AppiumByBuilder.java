@@ -116,12 +116,12 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 }).toArray(Method[]::new);
     }
 
-    private String getFilledValue(Annotation mobileBy) {
-        return Stream.of(prepareAnnotationMethods(mobileBy.getClass()))
+    private String getFilledValue(Annotation strategyAnnotation) {
+        return Stream.of(prepareAnnotationMethods(strategyAnnotation.getClass()))
                 .filter(method -> String.class == method.getReturnType())
                 .filter(method -> {
                     try {
-                        Object strategyParameter = method.invoke(mobileBy);
+                        Object strategyParameter = method.invoke(strategyAnnotation);
                         return strategyParameter != null && !String.valueOf(strategyParameter).isEmpty();
                     } catch (IllegalAccessException | IllegalArgumentException
                              | InvocationTargetException e) {
@@ -132,7 +132,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .map(Method::getName)
                 .orElseThrow(() -> new IllegalArgumentException(
                         String.format("@%s: one of %s should be filled",
-                                mobileBy.getClass().getSimpleName(), strategyNames())
+                                strategyAnnotation.getClass().getSimpleName(), strategyNames())
                 ));
     }
 
@@ -142,7 +142,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
         return result;
     }
 
-    private By getMobileBy(Annotation annotation, String valueName) {
+    private By getAnnotatedBy(Annotation annotation, String valueName) {
         Function<String, By> factory = nativeLocators.strategy(valueName).orElse(COMMON_STRATEGIES.get(valueName));
         if (factory == null) {
             throw new IllegalArgumentException(
@@ -157,9 +157,9 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
         }
     }
 
-    private <T extends By> T getComplexMobileBy(Annotation[] annotations, Class<T> requiredByClass) {
+    private <T extends By> T getComplexBy(Annotation[] annotations, Class<T> requiredByClass) {
         By[] byArray = Stream.of(annotations)
-                .map(annotation -> getMobileBy(annotation, getFilledValue(annotation)))
+                .map(annotation -> getAnnotatedBy(annotation, getFilledValue(annotation)))
                 .toArray(By[]::new);
         try {
             Constructor<T> c = requiredByClass.getConstructor(By[].class);
@@ -186,13 +186,13 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
 
         switch (howToUseLocators) {
             case USE_ONE: {
-                return getMobileBy(annotations[0], getFilledValue(annotations[0]));
+                return getAnnotatedBy(annotations[0], getFilledValue(annotations[0]));
             }
             case BUILD_CHAINED: {
-                return getComplexMobileBy(annotations, ByChained.class);
+                return getComplexBy(annotations, ByChained.class);
             }
             case USE_ANY: {
-                return getComplexMobileBy(annotations, ByAll.class);
+                return getComplexBy(annotations, ByAll.class);
             }
             default: {
                 return null;
@@ -232,11 +232,11 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
     protected abstract By buildDefaultBy();
 
     /**
-     * Builds the locator for the native mobile content.
+     * Builds the locator for the native content.
      *
      * @return the locator or null if it is not defined
      */
-    protected abstract By buildMobileNativeBy();
+    protected abstract By buildNativeBy();
 
     /** Verifies that the annotations of the annotated element are valid. */
     protected abstract void assertValidAnnotations();

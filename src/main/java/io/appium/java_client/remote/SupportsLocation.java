@@ -16,10 +16,10 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.Location;
-import io.appium.java_client.MobileCommand;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 
@@ -37,7 +37,7 @@ public interface SupportsLocation extends WebDriver, ExecutesMethod {
      *     location is not available.
      */
     default Location getLocation() {
-        Map<String, Number> result = CommandExecutionHelper.execute(this, MobileCommand.GET_LOCATION);
+        Map<String, Number> result = CommandExecutionHelper.execute(this, AppiumCommand.GET_LOCATION);
         return new Location(
                 result.get("latitude").doubleValue(),
                 result.get("longitude").doubleValue(),
@@ -55,6 +55,6 @@ public interface SupportsLocation extends WebDriver, ExecutesMethod {
         locationParameters.put("latitude", location.getLatitude());
         locationParameters.put("longitude", location.getLongitude());
         Optional.ofNullable(location.getAltitude()).ifPresent(altitude -> locationParameters.put("altitude", altitude));
-        execute(MobileCommand.SET_LOCATION, Map.of("location", locationParameters));
+        execute(AppiumCommand.SET_LOCATION, Map.of("location", locationParameters));
     }
 }

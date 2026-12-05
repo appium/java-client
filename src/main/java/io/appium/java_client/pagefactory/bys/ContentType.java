@@ -20,6 +20,6 @@ package io.appium.java_client.pagefactory.bys;
 public enum ContentType {
     /** The HTML (web) or default content. */
     HTML_OR_DEFAULT,
-    /** The native mobile content. */
-    NATIVE_MOBILE_SPECIFIC
+    /** The native content. */
+    NATIVE_SPECIFIC
 }

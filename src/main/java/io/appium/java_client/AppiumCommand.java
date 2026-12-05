@@ -28,11 +28,11 @@ import java.util.Map;
  * Platform-specific features are available as `mobile:` extensions of the drivers.
  */
 @SuppressWarnings({"checkstyle:HideUtilityClassConstructor", "checkstyle:ConstantName"})
-public class MobileCommand {
+public class AppiumCommand {
     /**
      * Creates a new instance.
      */
-    public MobileCommand() {
+    public AppiumCommand() {
     }
 
     /**

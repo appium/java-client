@@ -38,7 +38,7 @@ import static java.util.Optional.ofNullable;
 public interface InteractsWithApps extends ExecutesMethod {
 
     /**
-     * Install an app on the mobile device.
+     * Install an app on the device.
      *
      * @param appPath path to app to install.
      */
@@ -47,7 +47,7 @@ public interface InteractsWithApps extends ExecutesMethod {
     }
 
     /**
-     * Install an app on the mobile device.
+     * Install an app on the device.
      *
      * @param appPath path to app to install or a remote URL.
      * @param options Set of the corresponding installation options for

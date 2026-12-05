@@ -55,7 +55,7 @@ import java.util.Map;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
 import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
-import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_MOBILE_SPECIFIC;
+import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static io.appium.java_client.support.PageFactory.initElements;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -252,7 +252,7 @@ public class ByFieldDecorationTest {
         @UiAutomator2FindBy(id = "ignored_mapped_native")
         private ContentMappedBy preInitializedContentMappedBy = new ContentMappedBy(Map.of(
                 HTML_OR_DEFAULT, By.id("preset_mapped_web"),
-                NATIVE_MOBILE_SPECIFIC, AppiumBy.id("preset_mapped_native")
+                NATIVE_SPECIFIC, AppiumBy.id("preset_mapped_native")
         ));
 
         @CacheLookup
@@ -399,19 +399,19 @@ public class ByFieldDecorationTest {
     public void explicitUseContentIsHonoredWithoutExtraContextChecksOrHashCodeMutation() {
         Map<io.appium.java_client.pagefactory.bys.ContentType, By> locatorMap = Map.of(
                 HTML_OR_DEFAULT, By.id("web_target"),
-                NATIVE_MOBILE_SPECIFIC, AppiumBy.id("native_target")
+                NATIVE_SPECIFIC, AppiumBy.id("native_target")
         );
         ContentMappedBy mappedBy = new ContentMappedBy(locatorMap);
         ContentMappedBy webPinnedBy = new ContentMappedBy(locatorMap);
         webPinnedBy.useContent(HTML_OR_DEFAULT);
 
         assertTrue(mappedBy.toString().contains("HTML_OR_DEFAULT="));
-        assertTrue(mappedBy.toString().contains("NATIVE_MOBILE_SPECIFIC="));
+        assertTrue(mappedBy.toString().contains("NATIVE_SPECIFIC="));
 
         // Explicitly select native content even when driver is in WEBVIEW_1
         ContextSwitchingAndroidDriver driver = new ContextSwitchingAndroidDriver();
         driver.context("WEBVIEW_1");
-        mappedBy.useContent(NATIVE_MOBILE_SPECIFIC);
+        mappedBy.useContent(NATIVE_SPECIFIC);
         assertEquals(AppiumBy.id("native_target").toString(), mappedBy.toString());
         assertNotEquals(webPinnedBy, mappedBy);
 

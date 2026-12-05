@@ -19,10 +19,10 @@ package io.appium.java_client.screenrecording;
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
 
-import static io.appium.java_client.MobileCommand.START_RECORDING_SCREEN;
-import static io.appium.java_client.MobileCommand.STOP_RECORDING_SCREEN;
-import static io.appium.java_client.MobileCommand.startRecordingScreenCommand;
-import static io.appium.java_client.MobileCommand.stopRecordingScreenCommand;
+import static io.appium.java_client.AppiumCommand.START_RECORDING_SCREEN;
+import static io.appium.java_client.AppiumCommand.STOP_RECORDING_SCREEN;
+import static io.appium.java_client.AppiumCommand.startRecordingScreenCommand;
+import static io.appium.java_client.AppiumCommand.stopRecordingScreenCommand;
 
 /**
  * Provides the screen recording of the device under test.

@@ -16,11 +16,11 @@
 
 package io.appium.java_client.plugins.executedriver;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.CanAddCommands;
 import io.appium.java_client.CommandClashPolicy;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.MobileCommand;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.remote.AppiumW3CHttpCommandCodec;
 import io.appium.java_client.remote.Command;
@@ -76,7 +76,7 @@ class ExecuteDriverPluginTest {
         FakeDriver driver = new FakeDriver();
         new ExecuteDriverPlugin<>(driver);
 
-        assertEquals(MobileCommand.postC("/session/:sessionId/appium/execute_driver"),
+        assertEquals(AppiumCommand.postC("/session/:sessionId/appium/execute_driver"),
                 driver.commands.get("executeDriverScript"));
     }
 
@@ -117,7 +117,7 @@ class ExecuteDriverPluginTest {
     @Test
     void failsWhenTheDriverKnowsTheCommandWithAnotherRoute() {
         FakeDriver driver = new FakeDriver();
-        driver.commands.put("executeDriverScript", MobileCommand.postC("/session/:sessionId/other"));
+        driver.commands.put("executeDriverScript", AppiumCommand.postC("/session/:sessionId/other"));
 
         assertThrows(IllegalArgumentException.class, () -> new ExecuteDriverPlugin<>(driver));
     }

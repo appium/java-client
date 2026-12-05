@@ -51,7 +51,7 @@ class OverrideWidgetReader {
         return getConvenientClass(declaredClass, overrideWidget == null ? EMPTY : overrideWidget.html());
     }
 
-    static Class<?> getMobileNativeWidgetClass(Class<?> declaredClass,
+    static Class<?> getNativeWidgetClass(Class<?> declaredClass,
                                                AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
         Class<? extends Annotation> type = nativeLocators.widgetOverrideAnnotation().orElse(null);
         if (type == null) {
@@ -79,9 +79,9 @@ class OverrideWidgetReader {
         return findConstructor(getDefaultOrHTMLWidgetClass(declaredClass, annotatedElement));
     }
 
-    private static Constructor<? extends Widget> getConstructorOfAMobileNativeWidgets(
+    private static Constructor<? extends Widget> getConstructorOfNativeWidgets(
             Class<?> declaredClass, AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
-        return findConstructor(getMobileNativeWidgetClass(declaredClass, annotatedElement, nativeLocators));
+        return findConstructor(getNativeWidgetClass(declaredClass, annotatedElement, nativeLocators));
     }
 
     protected static Map<ContentType, Constructor<? extends Widget>> read(
@@ -89,8 +89,8 @@ class OverrideWidgetReader {
         Map<ContentType, Constructor<? extends Widget>> result = new HashMap<>();
         result.put(ContentType.HTML_OR_DEFAULT,
                 getConstructorOfADefaultOrHTMLWidget(declaredClass, annotatedElement));
-        result.put(ContentType.NATIVE_MOBILE_SPECIFIC,
-                getConstructorOfAMobileNativeWidgets(declaredClass, annotatedElement, nativeLocators));
+        result.put(ContentType.NATIVE_SPECIFIC,
+                getConstructorOfNativeWidgets(declaredClass, annotatedElement, nativeLocators));
         return result;
     }
 }

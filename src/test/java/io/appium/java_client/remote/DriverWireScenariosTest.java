@@ -18,7 +18,7 @@ package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.MobileCommand;
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
@@ -463,7 +463,7 @@ class DriverWireScenariosTest {
     }
 
     private static UiAutomator2Driver newDriver(FakeTransport transport, AppiumClientConfig config) {
-        var executor = new AppiumCommandExecutor(MobileCommand.commandRepository, null, transport,
+        var executor = new AppiumCommandExecutor(AppiumCommand.commandRepository, null, transport,
                 config.baseUrl(serverUrl()));
         return new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"));
     }

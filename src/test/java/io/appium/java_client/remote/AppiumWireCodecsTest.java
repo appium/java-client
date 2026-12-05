@@ -16,9 +16,9 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
-import io.appium.java_client.ErrorCodesMobile;
-import io.appium.java_client.MobileCommand;
+import io.appium.java_client.AppiumErrorCodes;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
@@ -58,13 +58,13 @@ class AppiumWireCodecsTest {
                 }
             }
         }
-        names.addAll(MobileCommand.commandRepository.keySet());
+        names.addAll(AppiumCommand.commandRepository.keySet());
         return names;
     }
 
     private static AppiumW3CHttpCommandCodec newCodec() {
         var codec = new AppiumW3CHttpCommandCodec();
-        MobileCommand.commandRepository.forEach((name, info) -> {
+        AppiumCommand.commandRepository.forEach((name, info) -> {
             var appiumInfo = (AppiumCommandInfo) info;
             codec.defineCommand(name, appiumInfo.getMethod(),
                     appiumInfo.getUrl());
@@ -214,7 +214,7 @@ class AppiumWireCodecsTest {
     @Test
     void errorMapping() {
         var codec = new AppiumW3CHttpResponseCodec();
-        var handler = new ErrorHandler(new ErrorCodesMobile());
+        var handler = new ErrorHandler(new AppiumErrorCodes());
         Map<String, Object> result = new LinkedHashMap<>();
         responseCases().forEach((name, response) -> {
             Map<String, Object> described = new LinkedHashMap<>();

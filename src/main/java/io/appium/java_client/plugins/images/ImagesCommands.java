@@ -16,8 +16,8 @@
 
 package io.appium.java_client.plugins.images;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
-import io.appium.java_client.MobileCommand;
 import io.appium.java_client.plugins.images.comparison.BaseComparisonOptions;
 import io.appium.java_client.plugins.images.comparison.ComparisonMode;
 import org.jspecify.annotations.Nullable;
@@ -39,7 +39,7 @@ public final class ImagesCommands {
      * The commands of the plugin, to be added to a driver with {@code addCommands}.
      */
     public static final Map<String, AppiumCommandInfo> COMMANDS = Map.of(
-            COMPARE_IMAGES, MobileCommand.postC("/session/:sessionId/appium/compare_images"));
+            COMPARE_IMAGES, AppiumCommand.postC("/session/:sessionId/appium/compare_images"));
 
     private ImagesCommands() {
     }
