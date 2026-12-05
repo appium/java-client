@@ -28,7 +28,7 @@ public class BaseSafariTest extends BaseIOSTest {
         startAppiumServer();
 
         XCUITestOptions options = new XCUITestOptions()
-                .withBrowserName("Safari")
+                .withBrowserName(XCUITestOptions.BROWSER_SAFARI)
                 .setDeviceName(DEVICE_NAME)
                 .setPlatformVersion(PLATFORM_VERSION)
                 .setWebviewConnectTimeout(WEBVIEW_CONNECT_TIMEOUT)

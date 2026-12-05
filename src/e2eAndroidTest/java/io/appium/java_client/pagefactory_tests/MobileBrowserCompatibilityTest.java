@@ -63,7 +63,7 @@ public class MobileBrowserCompatibilityTest {
         service.start();
 
         UiAutomator2Options options = new UiAutomator2Options()
-                .withBrowserName("Browser")
+                .withBrowserName(UiAutomator2Options.BROWSER_DEFAULT)
                 .setDeviceName("Android Emulator");
         driver = new AndroidDriver(service.getUrl(), options);
         //This time out is set because test can be run on slow Android SDK emulator

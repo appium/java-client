@@ -52,7 +52,7 @@ public class ExecuteCDPCommandTest {
         service.start();
 
         driver = new AndroidDriver(service.getUrl(), new UiAutomator2Options()
-                .withBrowserName("Chrome")
+                .withBrowserName(UiAutomator2Options.BROWSER_CHROME)
                 .setDeviceName("Android Emulator"));
         //This time out is set because test can be run on slow Android SDK emulator
         PageFactory.initElements(new AppiumFieldDecorator(driver, ofSeconds(5)), this);
