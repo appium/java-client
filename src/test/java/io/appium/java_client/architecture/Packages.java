@@ -28,10 +28,10 @@ final class Packages {
 
     /** Driver package (first segment under the root) to the module it becomes. */
     static final Set<String> DRIVERS = Set.of(
-            "android", "ios", "mac", "wincore", "windows", "flutter", "safari", "gecko", "chromium");
+            "android", "xcuitest", "mac", "wincore", "windows", "flutter", "safari", "gecko", "chromium");
 
     /** Sideways edges that stay legal: Flutter extends the Android and iOS drivers (becomes module deps). */
-    static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES = Map.of("flutter", Set.of("android", "ios"));
+    static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES = Map.of("flutter", Set.of("android", "xcuitest"));
 
     private Packages() {
     }

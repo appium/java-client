@@ -5,9 +5,9 @@ import io.appium.java_client.flutter.options.SupportsFlutterElementWaitTimeoutOp
 import io.appium.java_client.flutter.options.SupportsFlutterEnableMockCamera;
 import io.appium.java_client.flutter.options.SupportsFlutterServerLaunchTimeoutOption;
 import io.appium.java_client.flutter.options.SupportsFlutterSystemPortOption;
-import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;
