@@ -1,0 +1,32 @@
+// CI runs an end-to-end suite only when a module it is built from changed (see .github/scripts/e2e-matrix.mjs).
+// The scope of a suite is every project on its runtime classpath, so it follows the dependencies of the modules.
+tasks.register('e2eScopes') {
+    group = 'verification'
+    description = 'Writes build/e2e-scopes.json: the folder of every project and the folders each e2e suite is built from'
+    def output = layout.buildDirectory.file('e2e-scopes.json')
+    outputs.file(output)
+    outputs.upToDateWhen { false } // the project graph is not a declared input
+    doLast {
+        def folders = { Project p -> rootProject.relativePath(p.projectDir) }
+        def scopes = new TreeMap<String, Set<String>>()
+        rootProject.allprojects.each { p ->
+            p.extensions.findByName('testing')?.suites?.each { suite ->
+                def classpath = p.configurations.findByName("${suite.name}RuntimeClasspath")
+                if (suite.name.startsWith('e2e') && classpath != null) {
+                    def scope = scopes.computeIfAbsent(suite.name) { new TreeSet<String>() }
+                    scope << folders(p)
+                    classpath.incoming.resolutionResult.allComponents.each { component ->
+                        if (component.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier) {
+                            scope << folders(rootProject.project(component.id.projectPath))
+                        }
+                    }
+                }
+            }
+        }
+        def result = [
+                projects: rootProject.allprojects.collect { folders(it) }.sort(),
+                scopes  : scopes
+        ]
+        output.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(result)) + '\n'
+    }
+}

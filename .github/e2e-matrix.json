@@ -1,0 +1,6 @@
+[
+  { "platform": "macos-15", "e2e-tests": "ios", "task": "e2eIosTest" },
+  { "platform": "macos-15", "e2e-tests": "flutter-ios", "task": "e2eFlutterTest" },
+  { "platform": "ubuntu-latest", "e2e-tests": "android", "task": "e2eAndroidTest" },
+  { "platform": "ubuntu-latest", "e2e-tests": "flutter-android", "task": "e2eFlutterTest" }
+]
