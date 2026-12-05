@@ -35,8 +35,8 @@ import io.appium.java_client.remote.Response;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByChained;
-import io.appium.java_client.teststubs.android.StubAndroidFindBy;
-import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
@@ -81,29 +81,29 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SeleniumDecoratorCompatibilityTest {
-    @StubAndroidFindBy(id = "some_id")
+    @StubAlphaFindBy(id = "some_id")
     private WebElement element;
 
-    @StubAndroidFindBy(accessibility = "acc_id")
+    @StubAlphaFindBy(accessibility = "acc_id")
     private AppiumWebElement appiumElement;
 
-    @StubAndroidFindBy(id = "some_id")
+    @StubAlphaFindBy(id = "some_id")
     private AppiumWebElement sameAppiumElement;
 
-    @StubAndroidFindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<AppiumWebElement> appiumElements;
 
-    @StubAndroidFindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<WebElement> webElements;
 
     @CacheLookup
-    @StubAndroidFindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<AppiumWebElement> cachedAppiumElements;
 
-    @StubAndroidFindBy(id = "widget_root")
+    @StubAlphaFindBy(id = "widget_root")
     private SampleWidget widget;
 
-    @StubAndroidFindBy(id = "widget_list")
+    @StubAlphaFindBy(id = "widget_list")
     private List<SampleWidget> widgets;
 
     @Test
@@ -365,7 +365,7 @@ public class SeleniumDecoratorCompatibilityTest {
     }
 
     public static class SampleWidget extends Widget {
-        @StubAndroidFindBy(id = "child_id")
+        @StubAlphaFindBy(id = "child_id")
         private WebElement child;
 
         protected SampleWidget(WebElement element) {
@@ -381,7 +381,7 @@ public class SeleniumDecoratorCompatibilityTest {
 
         @Override
         public NativeLocators nativeLocators() {
-            return StubAndroidPageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         private final CountingElement element = new CountingElement();
@@ -390,8 +390,8 @@ public class SeleniumDecoratorCompatibilityTest {
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
 
@@ -556,7 +556,7 @@ public class SeleniumDecoratorCompatibilityTest {
 
         @Override
         public NativeLocators nativeLocators() {
-            return StubAndroidPageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         private final StubAppiumWebElement primaryElement = new StubAppiumWebElement("appium-el-1");
@@ -565,8 +565,8 @@ public class SeleniumDecoratorCompatibilityTest {
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
 
@@ -717,8 +717,8 @@ public class SeleniumDecoratorCompatibilityTest {
         public Capabilities getCapabilities() {
             capabilitiesReads++;
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
     }

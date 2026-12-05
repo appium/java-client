@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumCommandExecutorTest {
     private static final ImmutableCapabilities DEVICE_CAPS = new ImmutableCapabilities(
-            "platformName", "Android", "appium:automationName", "UIAutomator2", "appium:deviceName", "emu");
+            "platformName", "Alpha", "appium:automationName", "Alpha", "appium:deviceName", "emu");
 
     private static final String APPIUM_URL = "https://appium.example.com";
     private static final File NODE = new File(Path.of(System.getProperty("java.home"), "bin", "java").toString());
@@ -114,7 +114,7 @@ class AppiumCommandExecutorTest {
     void overrideServerUrl() throws MalformedURLException {
         List<RecordingHttpClient> created = new ArrayList<>();
         HttpClient.Factory factory = cfg -> {
-            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Alpha\"}");
             created.add(client);
             return client;
         };
@@ -145,7 +145,7 @@ class AppiumCommandExecutorTest {
     void overrideServerUrlRejectsLoopbackTarget() throws MalformedURLException {
         List<RecordingHttpClient> created = new ArrayList<>();
         HttpClient.Factory factory = cfg -> {
-            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Alpha\"}");
             created.add(client);
             return client;
         };
@@ -196,7 +196,7 @@ class AppiumCommandExecutorTest {
 
     @Test
     void directConnectSupportsUppercaseProtocolIpv6LiteralAndRelativePath() throws MalformedURLException {
-        String caps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+        String caps = "{\"platformName\":\"Alpha\",\"appium:automationName\":\"Alpha\","
                 + "\"appium:directConnectProtocol\":\"HTTPS\","
                 + "\"appium:directConnectHost\":\"2001:db8::1\","
                 + "\"appium:directConnectPort\":4443,"
@@ -241,12 +241,12 @@ class AppiumCommandExecutorTest {
     @Test
     void blankDirectConnectValuesFailWithSessionNotCreatedException() throws MalformedURLException {
         for (String invalidCaps : List.of(
-                "{\"platformName\":\"Android\","
+                "{\"platformName\":\"Alpha\","
                         + "\"appium:directConnectProtocol\":\"https\","
                         + "\"appium:directConnectHost\":\"x\","
                         + "\"appium:directConnectPort\":\"\","
                         + "\"appium:directConnectPath\":\"/wd/hub\"}",
-                "{\"platformName\":\"Android\","
+                "{\"platformName\":\"Alpha\","
                         + "\"appium:directConnectProtocol\":\"\","
                         + "\"appium:directConnectHost\":\"\","
                         + "\"appium:directConnectPort\":\"\","
@@ -271,7 +271,7 @@ class AppiumCommandExecutorTest {
     @Test
     void directConnectPathWithSpaceThrowsSessionNotCreatedExceptionWithoutLeakingRuntimeException()
             throws MalformedURLException {
-        String capsWithSpacePath = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+        String capsWithSpacePath = "{\"platformName\":\"Alpha\",\"appium:automationName\":\"Alpha\","
                 + "\"appium:directConnectProtocol\":\"https\","
                 + "\"appium:directConnectHost\":\"203.0.113.1\","
                 + "\"appium:directConnectPort\":4443,"

@@ -61,7 +61,8 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   tests that need HTTP, and `TestUtils` for the end-to-end tests. A module that has end-to-end tests defines its own
   `e2e<Name>Test` suite; add an entry for it to `.github/e2e-matrix.json` and a run step to `ci.yml`.
 - The tests of core use no driver or plugin module: `io.appium.java_client.teststubs` has two stand-in families of
-  page-factory annotations and locators (`StubAndroid*`, `StubIos*`), and the wire tests use `AppiumDriver`. What a
+  page-factory annotations and locators (`StubAlpha*`, `StubBeta*`), and the wire tests use `AppiumDriver`. They name no
+  platform, which the architecture guardrails check for the test sources too. What a
   driver adds (routes, options, annotations) is tested in its module.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.

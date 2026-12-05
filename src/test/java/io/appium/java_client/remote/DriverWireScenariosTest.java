@@ -67,12 +67,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class DriverWireScenariosTest {
     private static final ImmutableCapabilities DEVICE_CAPS = new ImmutableCapabilities(
-            "platformName", "Android", "appium:automationName", "UIAutomator2", "appium:deviceName", "emu");
+            "platformName", "Alpha", "appium:automationName", "Alpha", "appium:deviceName", "emu");
 
     private static final String ELEMENT_KEY = "element-6066-11e4-a52e-4f735466cecf";
     private static final String JSON = "application/json; charset=utf-8";
     private static final String SESSION_RESPONSE = "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":"
-            + "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\",\"appium:width\":1080}}}";
+            + "{\"platformName\":\"Alpha\",\"appium:automationName\":\"Alpha\",\"appium:width\":1080}}}";
     private static final Pattern VERSION = Pattern.compile("\\d+\\.\\d+\\.\\d+(-SNAPSHOT)?");
     private static final Pattern UUID_PATTERN = Pattern.compile("[0-9a-f]{8}-[0-9a-f-]{27}");
 
@@ -241,10 +241,10 @@ class DriverWireScenariosTest {
         });
         for (var by : new By[]{By.id("a"), By.name("n"), By.className("c"), By.cssSelector(".x > y"),
                 By.xpath("//a[@b='c']"), By.linkText("l"), By.partialLinkText("p"), By.tagName("t"),
-                AppiumBy.accessibilityId("acc"), StubLocators.androidUIAutomator("new UiSelector()"),
-                StubLocators.androidClassChain("**/*[`text == 'a'`]"),
-                StubLocators.androidPredicateString("text == 'a'"),
-                StubLocators.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
+                AppiumBy.accessibilityId("acc"), StubLocators.alphaQuery("new UiSelector()"),
+                StubLocators.alphaClassChain("**/*[`text == 'a'`]"),
+                StubLocators.alphaPredicate("text == 'a'"),
+                StubLocators.betaClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
                 AppiumBy.of("-image", "aGVsbG8="), AppiumBy.className("cn")}) {
             SCENARIOS.put("findElement " + by, c -> c.driver.findElement(by));
             SCENARIOS.put("findElements " + by, c -> c.driver.findElements(by));
@@ -576,7 +576,7 @@ class DriverWireScenariosTest {
                 "{\"value\":{\"error\":\"session not created\",\"message\":\"no device\","
                         + "\"stacktrace\":\"\"}}"));
         setups.put("jsonWireResponse", FakeTransport.withDefaults().route("POST", "/session", 200,
-                "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Android\"}}"));
+                "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Alpha\"}}"));
         setups.put("emptyResponse", FakeTransport.withDefaults().route("POST", "/session", 200, "{\"value\":null}"));
         setups.put("connectionRefused", FakeTransport.withDefaults().route("POST", "/session", -1, ""));
         Map<String, Object> result = new LinkedHashMap<>();
@@ -595,7 +595,7 @@ class DriverWireScenariosTest {
 
     @Test
     void directConnect() {
-        String capabilities = "{\"platformName\":\"Android\",\"appium:directConnectProtocol\":\"https\","
+        String capabilities = "{\"platformName\":\"Alpha\",\"appium:directConnectProtocol\":\"https\","
                 + "\"appium:directConnectHost\":\"%s\",\"appium:directConnectPort\":4443,"
                 + "\"appium:directConnectPath\":\"/wd/hub\"}";
         Map<String, FakeTransport> setups = new LinkedHashMap<>();

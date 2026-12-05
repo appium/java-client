@@ -22,6 +22,7 @@ testing {
                     // -Darchitecture.updateBaseline=true regenerates the guardrail baselines
                     systemProperty 'architecture.updateBaseline', System.getProperty('architecture.updateBaseline', 'false')
                     systemProperty 'architecture.coreSourceRoot', rootProject.file('src/main/java').path
+                    systemProperty 'architecture.coreTestSourceRoot', rootProject.file('src/test/java').path
                     systemProperty 'architecture.sourceRoots',
                             checked.collect { rootProject.project(it).file('src/main/java') }.join(File.pathSeparator)
                 }

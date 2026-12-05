@@ -33,8 +33,8 @@ class NativeLocatorsTest {
 
     @Test
     void registrationAcceptsADriverStrategy() {
-        var locators = NativeLocators.builder().strategy("androidClassChain",
-                StubLocators::androidClassChain).build();
-        assertTrue(locators.strategy("androidClassChain").isPresent());
+        var locators = NativeLocators.builder().strategy("alphaClassChain",
+                StubLocators::alphaClassChain).build();
+        assertTrue(locators.strategy("alphaClassChain").isPresent());
     }
 }

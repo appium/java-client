@@ -9,7 +9,7 @@
   "specialString": "a<b>&'\"\\\n\t\u0001é\u2028😀",
   "optionalPresent": "x",
   "optionalEmpty": null,
-  "enum": "ANDROID",
+  "enum": "linux",
   "date": 1700000000,
   "instant": "2023-11-14T22:13:20Z",
   "uri": "https://example.com/a?b=c",
@@ -49,10 +49,10 @@
   "immutableCapabilities": {
     "appium:deviceName": "x",
     "appium:width": 1080,
-    "platformName": "ANDROID"
+    "platformName": "Alpha"
   },
   "mutableCapabilitiesWithPlatform": {
-    "platformName": "ANDROID"
+    "platformName": "linux"
   },
   "element": {
     "element-6066-11e4-a52e-4f735466cecf": "e1"

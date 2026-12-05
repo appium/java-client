@@ -152,7 +152,7 @@ class AppiumWireCodecsTest {
         String json = "application/json; charset=utf-8";
         Map<String, Object> cases = new LinkedHashMap<>();
         cases.put("newSession", httpResponse(200, json, "{\"value\":{\"sessionId\":\"abc\",\"capabilities\":"
-                + "{\"platformName\":\"Android\",\"appium:width\":1080,\"appium:scale\":2.5,\"flag\":true,"
+                + "{\"platformName\":\"Alpha\",\"appium:width\":1080,\"appium:scale\":2.5,\"flag\":true,"
                 + "\"nested\":{\"n\":null,\"arr\":[1,2.0,\"3\"]}}}}"));
         cases.put("null", httpResponse(200, json, "{\"value\":null}"));
         cases.put("string", httpResponse(200, json, "{\"value\":\"text\"}"));

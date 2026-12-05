@@ -4,8 +4,8 @@ import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.Response;
-import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
-import io.appium.java_client.teststubs.ios.StubIosPageFactory;
+import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
+import io.appium.java_client.teststubs.beta.StubBetaPageFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Cookie;
@@ -200,39 +200,39 @@ public abstract class AbstractStubWebDriver implements
         };
     }
 
-    public static class StubAndroidDriver extends AbstractStubWebDriver implements HasNativeLocators {
+    public static class StubAlphaDriver extends AbstractStubWebDriver implements HasNativeLocators {
 
         @Override
         public NativeLocators nativeLocators() {
-            return StubAndroidPageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         @Override
         public String getPlatformName() {
-            return "Android";
+            return "Alpha";
         }
 
         @Override
         public String getAutomationName() {
-            return "UIAutomator2";
+            return "Alpha";
         }
     }
 
-    public static class StubIOSXCUITDriver extends AbstractStubWebDriver implements HasNativeLocators {
+    public static class StubBetaDriver extends AbstractStubWebDriver implements HasNativeLocators {
 
         @Override
         public NativeLocators nativeLocators() {
-            return StubIosPageFactory.LOCATORS;
+            return StubBetaPageFactory.LOCATORS;
         }
 
         @Override
         public String getPlatformName() {
-            return "iOS";
+            return "beta";
         }
 
         @Override
         public String getAutomationName() {
-            return "XCuiTest";
+            return "Beta";
         }
     }
 
@@ -270,21 +270,21 @@ public abstract class AbstractStubWebDriver implements
         }
     }
 
-    public static class StubAndroidBrowserOrWebViewDriver extends AbstractStubWebDriver implements HasNativeLocators {
+    public static class StubAlphaBrowserOrWebViewDriver extends AbstractStubWebDriver implements HasNativeLocators {
 
         @Override
         public NativeLocators nativeLocators() {
-            return StubAndroidPageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         @Override
         public String getPlatformName() {
-            return "Android";
+            return "Alpha";
         }
 
         @Override
         public String getAutomationName() {
-            return "Android";
+            return "Alpha";
         }
 
         @Override

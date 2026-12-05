@@ -32,12 +32,12 @@ import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDrive
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.pagefactory.ByAll;
-import io.appium.java_client.teststubs.android.StubAndroidBy;
-import io.appium.java_client.teststubs.android.StubAndroidFindAll;
-import io.appium.java_client.teststubs.android.StubAndroidFindBy;
-import io.appium.java_client.teststubs.android.StubAndroidHowToUseLocators;
-import io.appium.java_client.teststubs.android.StubAndroidOverrideWidget;
-import io.appium.java_client.teststubs.ios.StubIosOverrideWidget;
+import io.appium.java_client.teststubs.alpha.StubAlphaBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindAll;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaHowToUseLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaOverrideWidget;
+import io.appium.java_client.teststubs.beta.StubBetaOverrideWidget;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -111,10 +111,10 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     /**
-     * {@code @StubAndroidFindAll} is the other way to declare the same set of alternative locators.
+     * {@code @StubAlphaFindAll} is the other way to declare the same set of alternative locators.
      */
     @Test
-    public void nestedElementIsFoundUnderALaterAndroidFindAllWidget() {
+    public void nestedElementIsFoundUnderALaterAlphaFindAllWidget() {
         assertFoundAcrossWidgets(new FindAllPage(), new SelectiveDriver(WIDGET_1, WIDGET_2));
     }
 
@@ -268,7 +268,7 @@ public class WidgetMultipleLocatorLookupTest {
 
     @Test
     public void allRootMissesAreSuppressedOnTheFirstMiss() {
-        FixedElement first = new FixedElement(new AbstractStubWebDriver.StubAndroidDriver(), "r1", null);
+        FixedElement first = new FixedElement(new AbstractStubWebDriver.StubAlphaDriver(), "r1", null);
         FixedElement second = new FixedElement(first.getWrappedDriver(), "r2", null);
         HandBuiltWidget widget = handBuilt(new PairLocator(first, second, true));
 
@@ -281,7 +281,7 @@ public class WidgetMultipleLocatorLookupTest {
 
     @Test
     public void customLocatorSuppliesTheNextRootWithoutReplayingTheMethod() {
-        AbstractStubWebDriver.StubAndroidDriver driver = new AbstractStubWebDriver.StubAndroidDriver();
+        AbstractStubWebDriver.StubAlphaDriver driver = new AbstractStubWebDriver.StubAlphaDriver();
         FixedElement first = new FixedElement(driver, "r1", null);
         TextElement child = new TextElement(driver, FOUND_TEXT);
         FixedElement second = new FixedElement(driver, "r2", child);
@@ -296,7 +296,7 @@ public class WidgetMultipleLocatorLookupTest {
 
     @Test
     public void singleLocatorWidgetKeepsTheRealElement() {
-        AbstractStubWebDriver.StubAndroidDriver driver = new AbstractStubWebDriver.StubAndroidDriver();
+        AbstractStubWebDriver.StubAlphaDriver driver = new AbstractStubWebDriver.StubAlphaDriver();
         RichElement real = new RichElement(driver, "dom-text");
         PlainWidget widget = plain(new PairLocator(real, null, false));
 
@@ -348,7 +348,7 @@ public class WidgetMultipleLocatorLookupTest {
 
     @Test
     public void directByAllDoesNotPreferALaterRoot() {
-        AbstractStubWebDriver.StubAndroidDriver driver = new AbstractStubWebDriver.StubAndroidDriver();
+        AbstractStubWebDriver.StubAlphaDriver driver = new AbstractStubWebDriver.StubAlphaDriver();
         List<String> lookups = new ArrayList<>();
         RootElement root1 = new RootElement(driver, "r1", Set.of(ELEMENT_2), lookups);
         RootElement root2 = new RootElement(driver, "r2", Set.of(ELEMENT_1), lookups);
@@ -522,9 +522,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class SampleWidget extends Widget {
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = ELEMENT_1)
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = ELEMENT_1)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected SampleWidget(WebElement element) {
@@ -551,7 +551,7 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class SingleWidget extends Widget {
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected SingleWidget(WebElement element) {
@@ -569,7 +569,7 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class SinglePage implements Readable {
-        @StubAndroidFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_1)
         private SingleWidget widget;
 
         @Override
@@ -598,12 +598,12 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class InterfaceSamplePage implements Readable {
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         @OverrideWidget(html = InterfaceSampleWidget.class)
-        @StubAndroidOverrideWidget(InterfaceSampleWidget.class)
-        @StubIosOverrideWidget(InterfaceSampleWidget.class)
+        @StubAlphaOverrideWidget(InterfaceSampleWidget.class)
+        @StubBetaOverrideWidget(InterfaceSampleWidget.class)
         private RootedWidget widget;
 
         @Override
@@ -614,9 +614,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class SamplePage implements Readable {
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private SampleWidget widget;
 
         @Override
@@ -668,9 +668,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class FindAllWidget extends Widget {
 
-        @StubAndroidFindAll({
-            @StubAndroidBy(id = ELEMENT_1),
-            @StubAndroidBy(id = ELEMENT_2)
+        @StubAlphaFindAll({
+            @StubAlphaBy(id = ELEMENT_1),
+            @StubAlphaBy(id = ELEMENT_2)
         })
         private WebElement element;
 
@@ -690,9 +690,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class FindAllPage implements Readable {
 
-        @StubAndroidFindAll({
-            @StubAndroidBy(id = WIDGET_1),
-            @StubAndroidBy(id = WIDGET_2)
+        @StubAlphaFindAll({
+            @StubAlphaBy(id = WIDGET_1),
+            @StubAlphaBy(id = WIDGET_2)
         })
         private FindAllWidget widget;
 
@@ -704,8 +704,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class ChainedPage implements Readable {
 
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private SampleWidget widget;
 
         @Override
@@ -716,8 +716,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class DefaultStrategyWidget extends Widget {
 
-        @StubAndroidFindBy(id = ELEMENT_1)
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaFindBy(id = ELEMENT_1)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected DefaultStrategyWidget(WebElement element) {
@@ -737,9 +737,9 @@ public class WidgetMultipleLocatorLookupTest {
     public static class OnceWidget extends Widget {
         static final AtomicInteger VISITS = new AtomicInteger();
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = ELEMENT_1)
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = ELEMENT_1)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected OnceWidget(WebElement element) {
@@ -768,9 +768,9 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class OncePage implements Readable {
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private OnceWidget widget;
 
         @Override
@@ -784,12 +784,12 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class TwoFieldWidget extends Widget {
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = ELEMENT_1)
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = ELEMENT_1)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
-        @StubAndroidFindBy(id = OTHER)
+        @StubAlphaFindBy(id = OTHER)
         private WebElement other;
 
         protected TwoFieldWidget(WebElement element) {
@@ -817,9 +817,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class TwoFieldPage {
         @CacheLookup
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private TwoFieldWidget widget;
 
         public String readElement() {
@@ -838,9 +838,9 @@ public class WidgetMultipleLocatorLookupTest {
     public static class RevealingWidget extends Widget {
         private final SelectiveDriver driver;
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = ELEMENT_1)
-        @StubAndroidFindBy(id = ELEMENT_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = ELEMENT_1)
+        @StubAlphaFindBy(id = ELEMENT_2)
         private WebElement element;
 
         protected RevealingWidget(WebElement element) {
@@ -860,9 +860,9 @@ public class WidgetMultipleLocatorLookupTest {
     }
 
     public static class RevealingPage implements Readable {
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private RevealingWidget widget;
 
         @Override
@@ -888,9 +888,9 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class ExplodingPage {
         @CacheLookup
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private ExplodingWidget widget;
 
         public void explode() {
@@ -965,8 +965,8 @@ public class WidgetMultipleLocatorLookupTest {
 
     public static class DefaultStrategyPage implements Readable {
 
-        @StubAndroidFindBy(id = WIDGET_1)
-        @StubAndroidFindBy(id = WIDGET_2)
+        @StubAlphaFindBy(id = WIDGET_1)
+        @StubAlphaFindBy(id = WIDGET_2)
         private DefaultStrategyWidget widget;
 
         @Override
@@ -1002,7 +1002,7 @@ public class WidgetMultipleLocatorLookupTest {
         }
     }
 
-    private static class SelectiveDriver extends AbstractStubWebDriver.StubAndroidDriver {
+    private static class SelectiveDriver extends AbstractStubWebDriver.StubAlphaDriver {
         private final Map<String, Set<String>> roots = new HashMap<>();
         private final Map<String, RootElement> elements = new HashMap<>();
         private final List<String> lookups = new ArrayList<>();

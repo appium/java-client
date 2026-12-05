@@ -17,9 +17,9 @@
           "capabilities": {
             "firstMatch": [
               {
-                "appium:automationName": "UIAutomator2",
+                "appium:automationName": "Alpha",
                 "appium:deviceName": "emu",
-                "platformName": "ANDROID"
+                "platformName": "Alpha"
               }
             ]
           }
@@ -31,7 +31,7 @@
   "jsonWireResponse": {
     "result": {
       "thrown": "org.openqa.selenium.SessionNotCreatedException",
-      "message": "Could not start a new session. Handshake response does not match any supported protocol. Response payload: {\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Android\"}} "
+      "message": "Could not start a new session. Handshake response does not match any supported protocol. Response payload: {\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Alpha\"}} "
     },
     "requests": [
       {
@@ -46,9 +46,9 @@
           "capabilities": {
             "firstMatch": [
               {
-                "appium:automationName": "UIAutomator2",
+                "appium:automationName": "Alpha",
                 "appium:deviceName": "emu",
-                "platformName": "ANDROID"
+                "platformName": "Alpha"
               }
             ]
           }
@@ -75,9 +75,9 @@
           "capabilities": {
             "firstMatch": [
               {
-                "appium:automationName": "UIAutomator2",
+                "appium:automationName": "Alpha",
                 "appium:deviceName": "emu",
-                "platformName": "ANDROID"
+                "platformName": "Alpha"
               }
             ]
           }
@@ -104,9 +104,9 @@
           "capabilities": {
             "firstMatch": [
               {
-                "appium:automationName": "UIAutomator2",
+                "appium:automationName": "Alpha",
                 "appium:deviceName": "emu",
-                "platformName": "ANDROID"
+                "platformName": "Alpha"
               }
             ]
           }

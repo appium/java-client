@@ -30,7 +30,7 @@ public class SessionConnectTest {
 
     @Test
     void canConnectToASession() throws MalformedURLException {
-        AppiumDriver driver = new AppiumDriver(new URL("http://localhost:4723/session/1234"), "iOS", "XCUITest");
+        AppiumDriver driver = new AppiumDriver(new URL("http://localhost:4723/session/1234"), "beta", "Beta");
         assertEquals(driver.getSessionId().toString(), "1234");
         assertThrows(WebDriverException.class, driver::quit);
     }

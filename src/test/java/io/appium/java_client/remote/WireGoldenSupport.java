@@ -181,7 +181,7 @@ final class WireGoldenSupport {
                 + new String(Character.toChars(0x1f600)));
         samples.put("optionalPresent", Optional.of("x"));
         samples.put("optionalEmpty", Optional.empty());
-        samples.put("enum", Platform.ANDROID);
+        samples.put("enum", Platform.LINUX);
         samples.put("date", new Date(1700000000000L));
         samples.put("instant", Instant.ofEpochSecond(1700000000L));
         samples.put("uri", URI.create("https://example.com/a?b=c"));
@@ -192,9 +192,9 @@ final class WireGoldenSupport {
         samples.put("cookie", new Cookie.Builder("n", "v").path("/").domain("d").isSecure(true)
                 .expiresOn(new Date(1700000000000L)).sameSite("Lax").build());
         samples.put("immutableCapabilities", new ImmutableCapabilities(
-                "platformName", "Android", "appium:deviceName", "x", "appium:width", 1080));
+                "platformName", "Alpha", "appium:deviceName", "x", "appium:width", 1080));
         samples.put("mutableCapabilitiesWithPlatform", new MutableCapabilities(
-                Map.of("platformName", Platform.ANDROID)));
+                Map.of("platformName", Platform.LINUX)));
         samples.put("element", element);
         samples.put("elementList", List.of(element));
         samples.put("sequence", pointerSequence());

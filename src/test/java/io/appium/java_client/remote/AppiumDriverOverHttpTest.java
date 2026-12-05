@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class AppiumDriverOverHttpTest {
     private static final ImmutableCapabilities DEVICE_CAPS = new ImmutableCapabilities(
-            "platformName", "Android", "appium:automationName", "UIAutomator2", "appium:deviceName", "emu");
+            "platformName", "Alpha", "appium:automationName", "Alpha", "appium:deviceName", "emu");
 
     private static final String ELEMENT_KEY = "element-6066-11e4-a52e-4f735466cecf";
 
@@ -81,8 +81,8 @@ class AppiumDriverOverHttpTest {
         String body;
         switch (key) {
             case "POST /session":
-                body = "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":{\"platformName\":\"Android\","
-                        + "\"appium:automationName\":\"UiAutomator2\"}}}";
+                body = "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":{\"platformName\":\"Alpha\","
+                        + "\"appium:automationName\":\"Alpha\"}}}";
                 break;
             case "GET /session/s1/title":
                 body = "{\"value\":\"A title\"}";

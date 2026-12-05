@@ -54,17 +54,17 @@ class ProtocolHandshakeTest {
 
     @Test
     void sendsOnlyFirstMatchCapabilitiesAndReturnsTheSession() {
-        var handler = server(200, "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":{\"platformName\":\"Android\","
+        var handler = server(200, "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":{\"platformName\":\"Alpha\","
                 + "\"appium:width\":1080}}}");
 
         final var result = new ProtocolHandshake().createSession(handler,
-                newSession(new ImmutableCapabilities("platformName", "Android", "appium:deviceName", "emu")));
+                newSession(new ImmutableCapabilities("platformName", "Alpha", "appium:deviceName", "emu")));
 
         HttpRequest request = requests.get(0);
         assertEquals(HttpMethod.POST, request.getMethod());
         assertEquals("/session", request.getUri());
         assertEquals("application/json; charset=utf-8", request.getHeader("content-type"));
-        assertEquals(JsonParser.parseString("{\"capabilities\":{\"firstMatch\":[{\"platformName\":\"ANDROID\","
+        assertEquals(JsonParser.parseString("{\"capabilities\":{\"firstMatch\":[{\"platformName\":\"Alpha\","
                         + "\"appium:deviceName\":\"emu\"}]}}"),
                 JsonParser.parseString(Contents.string(request)));
         var response = result.createResponse();
@@ -76,10 +76,10 @@ class ProtocolHandshakeTest {
     @Test
     void sendsEachDistinctAlternativeOnce() {
         var handler = server(200, "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":{}}}");
-        var first = new ImmutableCapabilities("platformName", "Android");
+        var first = new ImmutableCapabilities("platformName", "Alpha");
 
         new ProtocolHandshake().createSession(handler, newSession(first, first,
-                new ImmutableCapabilities("platformName", "iOS")));
+                new ImmutableCapabilities("platformName", "beta")));
 
         var body = JsonParser.parseString(Contents.string(requests.get(0))).getAsJsonObject();
         assertEquals(2, body.getAsJsonObject("capabilities").getAsJsonArray("firstMatch").size());
@@ -101,7 +101,7 @@ class ProtocolHandshakeTest {
         var handler = server(500, "{\"value\":{\"error\":\"session not created\",\"message\":\"no device\"}}");
 
         var error = assertThrows(SessionNotCreatedException.class, () -> new ProtocolHandshake()
-                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Android"))));
+                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Alpha"))));
 
         assertTrue(error.getMessage().contains("Response code 500. Message: no device"), error.getMessage());
     }
@@ -111,17 +111,17 @@ class ProtocolHandshakeTest {
         var handler = server(200, "<html></html>");
 
         var error = assertThrows(SessionNotCreatedException.class, () -> new ProtocolHandshake()
-                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Android"))));
+                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Alpha"))));
 
         assertTrue(error.getMessage().contains("Unable to parse remote response: <html></html>"));
     }
 
     @Test
     void rejectsLegacyJsonWireResponses() {
-        var handler = server(200, "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Android\"}}");
+        var handler = server(200, "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Alpha\"}}");
 
         var error = assertThrows(SessionNotCreatedException.class, () -> new ProtocolHandshake()
-                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Android"))));
+                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Alpha"))));
 
         assertTrue(error.getMessage().contains("does not match any supported protocol"));
     }
@@ -131,6 +131,6 @@ class ProtocolHandshakeTest {
         var handler = server(200, "{\"value\":{\"error\":\"session not created\",\"message\":\"boom\"}}");
 
         assertThrows(SessionNotCreatedException.class, () -> new ProtocolHandshake()
-                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Android"))));
+                .createSession(handler, newSession(new ImmutableCapabilities("platformName", "Alpha"))));
     }
 }

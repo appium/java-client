@@ -54,8 +54,8 @@ class ProxyHelpersTest {
         assertThrows(AbstractMethodError.class, proxy::run);
     }
 
-    public static class FakeIOSDriver extends AppiumDriver {
-        public FakeIOSDriver(URL url, Capabilities caps) {
+    public static class FakeBETADriver extends AppiumDriver {
+        public FakeBETADriver(URL url, Capabilities caps) {
             super(url, caps);
         }
 
@@ -157,9 +157,9 @@ class ProxyHelpersTest {
                 throw e;
             }
         };
-        FakeIOSDriver driver = createProxy(
-                FakeIOSDriver.class,
-                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "iOS")},
+        FakeBETADriver driver = createProxy(
+                FakeBETADriver.class,
+                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "beta")},
                 new Class[] {URL.class, Capabilities.class},
                 listener
         );
@@ -188,9 +188,9 @@ class ProxyHelpersTest {
             }
         };
 
-        FakeIOSDriver driver = createProxy(
-                FakeIOSDriver.class,
-                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "iOS")},
+        FakeBETADriver driver = createProxy(
+                FakeBETADriver.class,
+                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "beta")},
                 new Class[] {URL.class, Capabilities.class},
                 remoteWebElementListener
         );

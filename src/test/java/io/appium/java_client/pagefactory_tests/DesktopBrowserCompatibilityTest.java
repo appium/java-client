@@ -23,9 +23,9 @@ import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDrive
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.teststubs.android.StubAndroidFindBy;
-import io.appium.java_client.teststubs.ios.StubIosFindBy;
-import io.appium.java_client.teststubs.ios.StubIosHowToUseLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -39,9 +39,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class DesktopBrowserCompatibilityTest {
-    @StubIosHowToUseLocators(ALL_POSSIBLE)
-    @StubAndroidFindBy(className = "someClass")
-    @StubIosFindBy(xpath = "//selector[1]") @StubIosFindBy(xpath = "//someTag")
+    @StubBetaHowToUseLocators(ALL_POSSIBLE)
+    @StubAlphaFindBy(className = "someClass")
+    @StubBetaFindBy(xpath = "//selector[1]") @StubBetaFindBy(xpath = "//someTag")
     @FindBys({@FindBy(id = "main"), @FindBy(tagName = "p")})
     private List<WebElement> foundLinks;
     private List<WebElement> main; //this list is located by id="main"

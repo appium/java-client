@@ -24,11 +24,11 @@ import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.support.pagefactory.ByAll;
-import io.appium.java_client.teststubs.android.StubAndroidFindBy;
-import io.appium.java_client.teststubs.android.StubAndroidHowToUseLocators;
-import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
-import io.appium.java_client.teststubs.ios.StubIosFindBy;
-import io.appium.java_client.teststubs.ios.StubIosHowToUseLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaHowToUseLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -81,7 +81,7 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    private static class RecordingAndroidDriver extends AbstractStubWebDriver.StubAndroidDriver implements ByRecorder {
+    private static class RecordingAlphaDriver extends AbstractStubWebDriver.StubAlphaDriver implements ByRecorder {
         private final List<By> recordedBys = new ArrayList<>();
 
         @Override
@@ -111,7 +111,7 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    private static class RecordingIOSDriver extends AbstractStubWebDriver.StubIOSXCUITDriver implements ByRecorder {
+    private static class RecordingBETADriver extends AbstractStubWebDriver.StubBetaDriver implements ByRecorder {
         private final List<By> recordedBys = new ArrayList<>();
 
         @Override
@@ -149,47 +149,47 @@ public class DefaultLocatorGroupStrategyTest {
     }
 
     public static class UnannotatedPage {
-        @StubAndroidFindBy(id = "submit")
-        @StubAndroidFindBy(id = "done")
-        @StubIosFindBy(id = "submit")
-        @StubIosFindBy(id = "done")
+        @StubAlphaFindBy(id = "submit")
+        @StubAlphaFindBy(id = "done")
+        @StubBetaFindBy(id = "submit")
+        @StubBetaFindBy(id = "done")
         private WebElement submitButton;
 
-        @StubAndroidHowToUseLocators(CHAIN)
-        @StubIosHowToUseLocators(CHAIN)
-        @StubAndroidFindBy(id = "parent")
-        @StubAndroidFindBy(id = "child")
-        @StubIosFindBy(id = "parent")
-        @StubIosFindBy(id = "child")
+        @StubAlphaHowToUseLocators(CHAIN)
+        @StubBetaHowToUseLocators(CHAIN)
+        @StubAlphaFindBy(id = "parent")
+        @StubAlphaFindBy(id = "child")
+        @StubBetaFindBy(id = "parent")
+        @StubBetaFindBy(id = "child")
         private WebElement explicitChainElement;
 
-        @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-        @StubAndroidFindBy(id = "one")
-        @StubAndroidFindBy(id = "two")
-        @StubIosFindBy(id = "one")
-        @StubIosFindBy(id = "two")
-        private WebElement androidOnlyAllPossibleElement;
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = "one")
+        @StubAlphaFindBy(id = "two")
+        @StubBetaFindBy(id = "one")
+        @StubBetaFindBy(id = "two")
+        private WebElement alphaOnlyAllPossibleElement;
 
-        @StubAndroidFindBy(id = "root")
-        @StubIosFindBy(id = "root")
+        @StubAlphaFindBy(id = "root")
+        @StubBetaFindBy(id = "root")
         private SubWidget widget;
 
-        @StubAndroidFindBy(id = "itemRoot")
-        @StubIosFindBy(id = "itemRoot")
+        @StubAlphaFindBy(id = "itemRoot")
+        @StubBetaFindBy(id = "itemRoot")
         private List<SubWidget> widgets;
 
-        @StubAndroidFindBy(id = "annotatedWidget1")
-        @StubAndroidFindBy(id = "annotatedWidget2")
-        @StubIosFindBy(id = "annotatedWidget1")
-        @StubIosFindBy(id = "annotatedWidget2")
+        @StubAlphaFindBy(id = "annotatedWidget1")
+        @StubAlphaFindBy(id = "annotatedWidget2")
+        @StubBetaFindBy(id = "annotatedWidget1")
+        @StubBetaFindBy(id = "annotatedWidget2")
         private ClassAnnotatedWidget annotatedWidget;
     }
 
     public static class SubWidget extends Widget {
-        @StubAndroidFindBy(id = "inner1")
-        @StubAndroidFindBy(id = "inner2")
-        @StubIosFindBy(id = "inner1")
-        @StubIosFindBy(id = "inner2")
+        @StubAlphaFindBy(id = "inner1")
+        @StubAlphaFindBy(id = "inner2")
+        @StubBetaFindBy(id = "inner1")
+        @StubBetaFindBy(id = "inner2")
         private WebElement innerButton;
 
         protected SubWidget(WebElement element) {
@@ -201,13 +201,13 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    @StubAndroidHowToUseLocators(CHAIN)
-    @StubIosHowToUseLocators(CHAIN)
+    @StubAlphaHowToUseLocators(CHAIN)
+    @StubBetaHowToUseLocators(CHAIN)
     public static class ClassAnnotatedWidget extends Widget {
-        @StubAndroidFindBy(id = "widgetInner1")
-        @StubAndroidFindBy(id = "widgetInner2")
-        @StubIosFindBy(id = "widgetInner1")
-        @StubIosFindBy(id = "widgetInner2")
+        @StubAlphaFindBy(id = "widgetInner1")
+        @StubAlphaFindBy(id = "widgetInner2")
+        @StubBetaFindBy(id = "widgetInner1")
+        @StubBetaFindBy(id = "widgetInner2")
         private WebElement innerElement;
 
         protected ClassAnnotatedWidget(WebElement element) {
@@ -219,92 +219,92 @@ public class DefaultLocatorGroupStrategyTest {
         }
     }
 
-    @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-    @StubIosHowToUseLocators(ALL_POSSIBLE)
+    @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+    @StubBetaHowToUseLocators(ALL_POSSIBLE)
     public static class ClassAnnotatedPage {
-        @StubAndroidFindBy(id = "submit")
-        @StubAndroidFindBy(id = "done")
-        @StubIosFindBy(id = "submit")
-        @StubIosFindBy(id = "done")
+        @StubAlphaFindBy(id = "submit")
+        @StubAlphaFindBy(id = "done")
+        @StubBetaFindBy(id = "submit")
+        @StubBetaFindBy(id = "done")
         protected WebElement submitButton;
 
-        @StubAndroidHowToUseLocators(CHAIN)
-        @StubIosHowToUseLocators(CHAIN)
-        @StubAndroidFindBy(id = "parent")
-        @StubAndroidFindBy(id = "child")
-        @StubIosFindBy(id = "parent")
-        @StubIosFindBy(id = "child")
+        @StubAlphaHowToUseLocators(CHAIN)
+        @StubBetaHowToUseLocators(CHAIN)
+        @StubAlphaFindBy(id = "parent")
+        @StubAlphaFindBy(id = "child")
+        @StubBetaFindBy(id = "parent")
+        @StubBetaFindBy(id = "child")
         protected WebElement explicitChainElement;
     }
 
     public static class InheritedClassAnnotatedPage extends ClassAnnotatedPage {
-        @StubAndroidFindBy(id = "cancel")
-        @StubAndroidFindBy(id = "close")
-        @StubIosFindBy(id = "cancel")
-        @StubIosFindBy(id = "close")
+        @StubAlphaFindBy(id = "cancel")
+        @StubAlphaFindBy(id = "close")
+        @StubBetaFindBy(id = "cancel")
+        @StubBetaFindBy(id = "close")
         private WebElement cancelButton;
     }
 
     public static class UnannotatedBasePage {
-        @StubAndroidFindBy(id = "base1")
-        @StubAndroidFindBy(id = "base2")
-        @StubIosFindBy(id = "base1")
-        @StubIosFindBy(id = "base2")
+        @StubAlphaFindBy(id = "base1")
+        @StubAlphaFindBy(id = "base2")
+        @StubBetaFindBy(id = "base1")
+        @StubBetaFindBy(id = "base2")
         protected WebElement baseElement;
     }
 
-    @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-    @StubIosHowToUseLocators(ALL_POSSIBLE)
+    @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+    @StubBetaHowToUseLocators(ALL_POSSIBLE)
     public static class AnnotatedSubclassOfUnannotatedBasePage extends UnannotatedBasePage {
     }
 
-    @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-    @StubIosHowToUseLocators(ALL_POSSIBLE)
+    @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+    @StubBetaHowToUseLocators(ALL_POSSIBLE)
     public interface AllPossibleLocatorsMarker {
     }
 
     public static class InterfaceAnnotatedPage implements AllPossibleLocatorsMarker {
-        @StubAndroidFindBy(id = "iface1")
-        @StubAndroidFindBy(id = "iface2")
-        @StubIosFindBy(id = "iface1")
-        @StubIosFindBy(id = "iface2")
+        @StubAlphaFindBy(id = "iface1")
+        @StubAlphaFindBy(id = "iface2")
+        @StubBetaFindBy(id = "iface1")
+        @StubBetaFindBy(id = "iface2")
         private WebElement interfaceElement;
     }
 
-    @StubAndroidHowToUseLocators(ALL_POSSIBLE)
-    @StubIosHowToUseLocators(ALL_POSSIBLE)
+    @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+    @StubBetaHowToUseLocators(ALL_POSSIBLE)
     public static class EnclosingAnnotatedContainer {
         public static class NestedPage {
-            @StubAndroidFindBy(id = "nested1")
-            @StubAndroidFindBy(id = "nested2")
-            @StubIosFindBy(id = "nested1")
-            @StubIosFindBy(id = "nested2")
+            @StubAlphaFindBy(id = "nested1")
+            @StubAlphaFindBy(id = "nested2")
+            @StubBetaFindBy(id = "nested1")
+            @StubBetaFindBy(id = "nested2")
             private WebElement nestedElement;
         }
     }
 
     @Test
     public void defaultsToChainWhenNotConfigured() {
-        RecordingAndroidDriver androidDriver = new RecordingAndroidDriver();
-        UnannotatedPage androidPage = new UnannotatedPage();
-        initElements(new AppiumFieldDecorator(androidDriver), androidPage);
+        RecordingAlphaDriver alphaDriver = new RecordingAlphaDriver();
+        UnannotatedPage alphaPage = new UnannotatedPage();
+        initElements(new AppiumFieldDecorator(alphaDriver), alphaPage);
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(androidDriver, () -> androidPage.submitButton.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.submitButton.isDisplayed())
         );
 
-        RecordingIOSDriver iosDriver = new RecordingIOSDriver();
-        UnannotatedPage iosPage = new UnannotatedPage();
-        initElements(new AppiumFieldDecorator(iosDriver), iosPage);
+        RecordingBETADriver betaDriver = new RecordingBETADriver();
+        UnannotatedPage betaPage = new UnannotatedPage();
+        initElements(new AppiumFieldDecorator(betaDriver), betaPage);
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(iosDriver, () -> iosPage.submitButton.isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.submitButton.isDisplayed())
         );
     }
 
     @Test
     public void rejectsNullDefaultLocatorGroupStrategy() {
-        RecordingAndroidDriver driver = new RecordingAndroidDriver();
+        RecordingAlphaDriver driver = new RecordingAlphaDriver();
         assertThrows(
                 NullPointerException.class,
                 () -> new AppiumFieldDecorator(driver, (LocatorGroupStrategy) null)
@@ -315,79 +315,79 @@ public class DefaultLocatorGroupStrategyTest {
         );
         assertThrows(
                 NullPointerException.class,
-                () -> new DefaultElementByBuilder(StubAndroidPageFactory.LOCATORS, null)
+                () -> new DefaultElementByBuilder(StubAlphaPageFactory.LOCATORS, null)
         );
     }
 
     @Test
     public void programmaticDefaultLocatorStrategyAppliesToUnannotatedFieldsWidgetsAndWidgetLists() {
-        RecordingAndroidDriver androidDriver = new RecordingAndroidDriver();
-        UnannotatedPage androidPage = new UnannotatedPage();
-        initElements(new AppiumFieldDecorator(androidDriver, ALL_POSSIBLE), androidPage);
+        RecordingAlphaDriver alphaDriver = new RecordingAlphaDriver();
+        UnannotatedPage alphaPage = new UnannotatedPage();
+        initElements(new AppiumFieldDecorator(alphaDriver, ALL_POSSIBLE), alphaPage);
 
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> androidPage.submitButton.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.submitButton.isDisplayed())
         );
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(androidDriver, () -> androidPage.explicitChainElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.explicitChainElement.isDisplayed())
         );
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> androidPage.widget.getInnerButton().isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.widget.getInnerButton().isDisplayed())
         );
-        assertEquals(2, androidPage.widgets.size());
+        assertEquals(2, alphaPage.widgets.size());
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> androidPage.widgets.get(0).getInnerButton().isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.widgets.get(0).getInnerButton().isDisplayed())
         );
         // ClassAnnotatedWidget carries @HowToUseLocators(CHAIN), overriding the decorator's ALL_POSSIBLE
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(androidDriver, () -> androidPage.annotatedWidget.getInnerElement().isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.annotatedWidget.getInnerElement().isDisplayed())
         );
-        // Single-platform field annotation @StubAndroidHowToUseLocators(ALL_POSSIBLE):
-        // Android uses ALL_POSSIBLE, while iOS ignores it and uses the decorator's default
+        // Single-platform field annotation @StubAlphaHowToUseLocators(ALL_POSSIBLE):
+        // Alpha uses ALL_POSSIBLE, while beta ignores it and uses the decorator's default
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> androidPage.androidOnlyAllPossibleElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> alphaPage.alphaOnlyAllPossibleElement.isDisplayed())
         );
 
-        RecordingIOSDriver iosDriver = new RecordingIOSDriver();
-        UnannotatedPage iosPage = new UnannotatedPage();
-        initElements(new AppiumFieldDecorator(iosDriver, Duration.ZERO, ALL_POSSIBLE), iosPage);
+        RecordingBETADriver betaDriver = new RecordingBETADriver();
+        UnannotatedPage betaPage = new UnannotatedPage();
+        initElements(new AppiumFieldDecorator(betaDriver, Duration.ZERO, ALL_POSSIBLE), betaPage);
 
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(iosDriver, () -> iosPage.submitButton.isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.submitButton.isDisplayed())
         );
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(iosDriver, () -> iosPage.explicitChainElement.isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.explicitChainElement.isDisplayed())
         );
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(iosDriver, () -> iosPage.widget.getInnerButton().isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.widget.getInnerButton().isDisplayed())
         );
-        assertEquals(2, iosPage.widgets.size());
+        assertEquals(2, betaPage.widgets.size());
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(iosDriver, () -> iosPage.widgets.get(0).getInnerButton().isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.widgets.get(0).getInnerButton().isDisplayed())
         );
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(iosDriver, () -> iosPage.annotatedWidget.getInnerElement().isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.annotatedWidget.getInnerElement().isDisplayed())
         );
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(iosDriver, () -> iosPage.androidOnlyAllPossibleElement.isDisplayed())
+                lastRecordedBy(betaDriver, () -> betaPage.alphaOnlyAllPossibleElement.isDisplayed())
         );
     }
 
     @Test
     public void explicitNativeLocatorsReachTheWidgetsOfADriverWithoutRegistration() {
-        RecordingAndroidDriver driver = new RecordingAndroidDriver() {
+        RecordingAlphaDriver driver = new RecordingAlphaDriver() {
             @Override
             public NativeLocators nativeLocators() {
                 return NativeLocators.NONE;
@@ -395,7 +395,7 @@ public class DefaultLocatorGroupStrategyTest {
         };
         UnannotatedPage page = new UnannotatedPage();
         initElements(
-                new AppiumFieldDecorator(driver, Duration.ZERO, ALL_POSSIBLE, StubAndroidPageFactory.LOCATORS),
+                new AppiumFieldDecorator(driver, Duration.ZERO, ALL_POSSIBLE, StubAlphaPageFactory.LOCATORS),
                 page
         );
 
@@ -405,42 +405,42 @@ public class DefaultLocatorGroupStrategyTest {
 
     @Test
     public void classLevelHowToUseLocatorsAppliesAcrossHierarchyInterfacesAndEnclosingClasses() {
-        RecordingAndroidDriver androidDriver = new RecordingAndroidDriver();
+        RecordingAlphaDriver alphaDriver = new RecordingAlphaDriver();
         InheritedClassAnnotatedPage inheritedPage = new InheritedClassAnnotatedPage();
-        initElements(new AppiumFieldDecorator(androidDriver), inheritedPage);
+        initElements(new AppiumFieldDecorator(alphaDriver), inheritedPage);
 
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> inheritedPage.submitButton.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> inheritedPage.submitButton.isDisplayed())
         );
         assertInstanceOf(
                 ByChained.class,
-                lastRecordedBy(androidDriver, () -> inheritedPage.explicitChainElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> inheritedPage.explicitChainElement.isDisplayed())
         );
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> inheritedPage.cancelButton.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> inheritedPage.cancelButton.isDisplayed())
         );
 
         AnnotatedSubclassOfUnannotatedBasePage subclassPage = new AnnotatedSubclassOfUnannotatedBasePage();
-        initElements(new AppiumFieldDecorator(androidDriver), subclassPage);
+        initElements(new AppiumFieldDecorator(alphaDriver), subclassPage);
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> subclassPage.baseElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> subclassPage.baseElement.isDisplayed())
         );
 
         InterfaceAnnotatedPage interfacePage = new InterfaceAnnotatedPage();
-        initElements(new AppiumFieldDecorator(androidDriver), interfacePage);
+        initElements(new AppiumFieldDecorator(alphaDriver), interfacePage);
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> interfacePage.interfaceElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> interfacePage.interfaceElement.isDisplayed())
         );
 
         EnclosingAnnotatedContainer.NestedPage nestedPage = new EnclosingAnnotatedContainer.NestedPage();
-        initElements(new AppiumFieldDecorator(androidDriver), nestedPage);
+        initElements(new AppiumFieldDecorator(alphaDriver), nestedPage);
         assertInstanceOf(
                 ByAll.class,
-                lastRecordedBy(androidDriver, () -> nestedPage.nestedElement.isDisplayed())
+                lastRecordedBy(alphaDriver, () -> nestedPage.nestedElement.isDisplayed())
         );
     }
 }

@@ -32,9 +32,9 @@ import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;
-import io.appium.java_client.teststubs.android.StubAndroidFindBy;
-import io.appium.java_client.teststubs.android.StubAndroidHowToUseLocators;
-import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaHowToUseLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.HasCapabilities;
@@ -109,8 +109,8 @@ class AppiumFieldDecoratorTest {
                                 return capabilities;
                             case "nativeLocators":
                                 var platform = String.valueOf(capabilities.getCapability(CapabilityType.PLATFORM_NAME));
-                                return "android".equalsIgnoreCase(platform)
-                                        ? StubAndroidPageFactory.LOCATORS : NativeLocators.NONE;
+                                return "alpha".equalsIgnoreCase(platform)
+                                        ? StubAlphaPageFactory.LOCATORS : NativeLocators.NONE;
                             case "isBrowser":
                                 return capabilities.getCapability(CapabilityType.PLATFORM_NAME) == null;
                             default:
@@ -160,7 +160,7 @@ class AppiumFieldDecoratorTest {
         @OverrideWidget(html = CustomSampleWidget.class)
         List<? extends SampleWidget> overriddenWildcardWidgets;
 
-        List<? extends AllPossibleAndroidWidget> androidAllPossibleWidgets;
+        List<? extends AllPossibleAlphaWidget> alphaAllPossibleWidgets;
 
         @FindBy(css = ".timeout-wildcard-widgets")
         List<? extends FastTimeoutWidget> timeoutWildcardWidgets;
@@ -212,11 +212,11 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @StubAndroidHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
-    @StubAndroidFindBy(id = "android-w1")
-    @StubAndroidFindBy(id = "android-w2")
-    public static class AllPossibleAndroidWidget extends Widget {
-        protected AllPossibleAndroidWidget(WebElement element) {
+    @StubAlphaHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
+    @StubAlphaFindBy(id = "alpha-w1")
+    @StubAlphaFindBy(id = "alpha-w2")
+    public static class AllPossibleAlphaWidget extends Widget {
+        protected AllPossibleAlphaWidget(WebElement element) {
             super(element);
         }
     }
@@ -229,11 +229,11 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @StubAndroidHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
+    @StubAlphaHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
     @WithTimeout(time = 75, chronoUnit = ChronoUnit.MILLIS)
     @FindBy(css = ".fancy-widget-root")
-    @StubAndroidFindBy(id = "fancy-a1")
-    @StubAndroidFindBy(id = "fancy-a2")
+    @StubAlphaFindBy(id = "fancy-a1")
+    @StubAlphaFindBy(id = "fancy-a2")
     public static class FancyWidget extends SampleWidget {
         protected FancyWidget(WebElement element) {
             super(element);
@@ -407,17 +407,17 @@ class AppiumFieldDecoratorTest {
                 extractWaitingDuration(page.timeoutWildcardWidgets)
         );
 
-        MutableCapabilities androidCaps = new MutableCapabilities(Map.of(
-                CapabilityType.PLATFORM_NAME, "Android",
-                AUTOMATION_NAME_OPTION, "UiAutomator2"
+        MutableCapabilities alphaCaps = new MutableCapabilities(Map.of(
+                CapabilityType.PLATFORM_NAME, "Alpha",
+                AUTOMATION_NAME_OPTION, "Alpha"
         ));
-        RecordingDriver androidRecorder = new RecordingDriver(androidCaps);
-        Page androidPage = initialized(androidRecorder);
-        assertEquals(2, androidPage.androidAllPossibleWidgets.size());
-        assertInstanceOf(ContentMappedBy.class, androidRecorder.bys.get(0));
+        RecordingDriver alphaRecorder = new RecordingDriver(alphaCaps);
+        Page alphaPage = initialized(alphaRecorder);
+        assertEquals(2, alphaPage.alphaAllPossibleWidgets.size());
+        assertInstanceOf(ContentMappedBy.class, alphaRecorder.bys.get(0));
         assertEquals(
-                new ByAll(AppiumBy.id("android-w1"), AppiumBy.id("android-w2")).toString(),
-                androidRecorder.locators.get(0)
+                new ByAll(AppiumBy.id("alpha-w1"), AppiumBy.id("alpha-w2")).toString(),
+                alphaRecorder.locators.get(0)
         );
     }
 
@@ -433,11 +433,11 @@ class AppiumFieldDecoratorTest {
 
     @Test
     void resolvesConcreteTypeArgumentsOnParameterizedGenericPageSubclasses() throws Exception {
-        MutableCapabilities androidCaps = new MutableCapabilities(Map.of(
-                CapabilityType.PLATFORM_NAME, "Android",
-                AUTOMATION_NAME_OPTION, "UiAutomator2"
+        MutableCapabilities alphaCaps = new MutableCapabilities(Map.of(
+                CapabilityType.PLATFORM_NAME, "Alpha",
+                AUTOMATION_NAME_OPTION, "Alpha"
         ));
-        RecordingDriver recorder = new RecordingDriver(androidCaps);
+        RecordingDriver recorder = new RecordingDriver(alphaCaps);
         ConcreteGenericPage page = new ConcreteGenericPage();
         PageFactory.initElements(new AppiumFieldDecorator(recorder.driver, Duration.ofSeconds(5)), page);
 
@@ -515,7 +515,7 @@ class AppiumFieldDecoratorTest {
 
     @SuppressWarnings("unused")
     private static final class Annotated {
-        @StubAndroidFindBy(id = "a")
+        @StubAlphaFindBy(id = "a")
         WebElement native1;
         @FindBy(id = "a")
         WebElement common;
@@ -524,7 +524,7 @@ class AppiumFieldDecoratorTest {
 
     @Test
     void nativeAnnotationOfFindsOnlyTheDriverAnnotations() throws NoSuchFieldException {
-        assertEquals(StubAndroidFindBy.class,
+        assertEquals(StubAlphaFindBy.class,
                 AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("native1")).orElseThrow());
         assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("common")).isEmpty());
         assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("plain")).isEmpty());

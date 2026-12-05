@@ -5,9 +5,9 @@ import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractApp;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.DefaultStubWidget;
-import io.appium.java_client.pagefactory_tests.widget.tests.android.DefaultAndroidWidget;
-import io.appium.java_client.teststubs.android.StubAndroidOverrideWidget;
-import io.appium.java_client.teststubs.ios.StubIosOverrideWidget;
+import io.appium.java_client.pagefactory_tests.widget.tests.alpha.DefaultAlphaWidget;
+import io.appium.java_client.teststubs.alpha.StubAlphaOverrideWidget;
+import io.appium.java_client.teststubs.beta.StubBetaOverrideWidget;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -45,23 +45,23 @@ public class CombinedWidgetTest {
     public static Stream<Arguments> data() {
         return Stream.of(
                 Arguments.of(new AppWithCombinedWidgets(),
-                    new AbstractStubWebDriver.StubAndroidDriver(), DefaultAndroidWidget.class),
+                    new AbstractStubWebDriver.StubAlphaDriver(), DefaultAlphaWidget.class),
                 Arguments.of(new AppWithCombinedWidgets(),
-                    new AbstractStubWebDriver.StubIOSXCUITDriver(), DefaultIosXCUITWidget.class),
+                    new AbstractStubWebDriver.StubBetaDriver(), DefaultBetaWidget.class),
                 Arguments.of(new AppWithCombinedWidgets(),
                     new AbstractStubWebDriver.StubBrowserDriver(), DefaultFindByWidget.class),
                 Arguments.of(new AppWithCombinedWidgets(),
-                    new AbstractStubWebDriver.StubAndroidBrowserOrWebViewDriver(), DefaultFindByWidget.class),
+                    new AbstractStubWebDriver.StubAlphaBrowserOrWebViewDriver(), DefaultFindByWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
-                    new AbstractStubWebDriver.StubAndroidDriver(), DefaultAndroidWidget.class),
+                    new AbstractStubWebDriver.StubAlphaDriver(), DefaultAlphaWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
-                    new AbstractStubWebDriver.StubIOSXCUITDriver(), DefaultStubWidget.class),
+                    new AbstractStubWebDriver.StubBetaDriver(), DefaultStubWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
                     new AbstractStubWebDriver.StubOtherDriver(), DefaultStubWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
                     new AbstractStubWebDriver.StubBrowserDriver(), DefaultFindByWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
-                    new AbstractStubWebDriver.StubAndroidBrowserOrWebViewDriver(), DefaultFindByWidget.class)
+                    new AbstractStubWebDriver.StubAlphaBrowserOrWebViewDriver(), DefaultFindByWidget.class)
         );
     }
 
@@ -87,13 +87,13 @@ public class CombinedWidgetTest {
     public static class CombinedWidget extends DefaultStubWidget {
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
-        @StubIosOverrideWidget(DefaultIosXCUITWidget.class)
+        @StubAlphaOverrideWidget(DefaultAlphaWidget.class)
+        @StubBetaOverrideWidget(DefaultBetaWidget.class)
         private DefaultStubWidget singleWidget;
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
-        @StubIosOverrideWidget(DefaultIosXCUITWidget.class)
+        @StubAlphaOverrideWidget(DefaultAlphaWidget.class)
+        @StubBetaOverrideWidget(DefaultBetaWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
 
@@ -115,11 +115,11 @@ public class CombinedWidgetTest {
     public static class PartiallyCombinedWidget extends DefaultStubWidget {
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
+        @StubAlphaOverrideWidget(DefaultAlphaWidget.class)
         private DefaultStubWidget singleWidget;
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
+        @StubAlphaOverrideWidget(DefaultAlphaWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
 
