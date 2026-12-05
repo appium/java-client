@@ -16,11 +16,15 @@
 
 package io.appium.release;
 
+import org.gradle.api.NamedDomainObjectContainer;
 import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
 
-/** Settings of the {@code release} block. */
+/** Settings of the {@code release} block: the root settings describe the first unit, {@link #getUnits()} adds more. */
 public interface ReleaseExtension {
+    /** The name of the unit that the root settings describe. */
+    Property<String> getUnitName();
+
     /** Tag name prefix, e.g. {@code v} for {@code v11.1.0}. */
     Property<String> getTagPrefix();
 
@@ -36,4 +40,7 @@ public interface ReleaseExtension {
 
     /** Only commits touching these paths count; empty means the whole repository. */
     ListProperty<String> getPaths();
+
+    /** The other units; they release one after another after the root unit. */
+    NamedDomainObjectContainer<ReleaseUnit> getUnits();
 }
