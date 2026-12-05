@@ -1861,7 +1861,8 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
   platform, which the architecture guardrails check for the test sources too. What a
   driver adds (routes, options, annotations) is tested in its module.</li>
 <li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
-  module, drivers may use the documented API of core only.</li>
+  module, drivers may use the documented API of core only, and no package may be in two modules (they would split
+  a package across jars). The guardrails have no list of known violations: they must pass.</li>
 <li>Add its page to <code>docs/drivers</code> (<code>docs/plugins</code> for a plugin) and to the matching section of the <code>nav</code> in <code>mkdocs.yml</code>.</li>
 </ul>
 <h1 id="end-to-end-tests-in-ci">End-to-end tests in CI<a class="headerlink" href="#end-to-end-tests-in-ci" title="Permanent link">&para;</a></h1>
