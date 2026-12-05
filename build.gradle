@@ -38,6 +38,12 @@ release {
             paths = ['drivers/wincore']
             changelogFile = 'drivers/wincore/CHANGELOG.md'
         }
+        register('flutter-integration-driver') {
+            tagPrefix = 'flutter-integration-driver-v'
+            versionProperty = 'flutter-integration-driver.version'
+            paths = ['drivers/flutter-integration']
+            changelogFile = 'drivers/flutter-integration/CHANGELOG.md'
+        }
         register('safari-driver') {
             tagPrefix = 'safari-driver-v'
             versionProperty = 'safari-driver.version'
@@ -203,6 +209,7 @@ testing {
             }
             dependencies {
                 implementation project()
+                implementation project(':testkit')
                 implementation(sourceSets.test.output)
             }
 
@@ -226,6 +233,7 @@ testing {
             }
             dependencies {
                 implementation project()
+                implementation project(':testkit')
                 implementation(sourceSets.test.output)
                 implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
                     exclude group: 'org.seleniumhq.selenium'
@@ -255,25 +263,6 @@ testing {
                         exclude '**/AndroidPageObjectTest.class'
                         exclude '**/MobileBrowserCompatibilityTest.class'
                     }
-                }
-            }
-        }
-
-        e2eFlutterTest(JvmTestSuite) {
-            sources {
-                java {
-                    srcDirs = ['src/e2eFlutterTest/java']
-                }
-            }
-            dependencies {
-                implementation project()
-                implementation(sourceSets.test.output)
-            }
-
-            targets.configureEach {
-                testTask.configure {
-                    shouldRunAfter(test)
-                    systemProperties project.properties.subMap(["platform", "flutterApp"])
                 }
             }
         }

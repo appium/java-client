@@ -1,7 +1,6 @@
-package io.appium.java_client.drivers.uiautomator2;
+package io.appium.java_client.drivers.flutterintegration;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebElement;
 

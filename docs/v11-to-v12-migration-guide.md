@@ -88,11 +88,12 @@ files: add the dependency of every driver you use (the artifact brings `java-cli
 |---|---|---|
 | Mac2 | `io.appium:mac2-driver` | [Mac2 driver](drivers/mac2.md) |
 | Wincore | `io.appium:wincore-driver` | [Wincore driver](drivers/wincore.md) |
+| Flutter Integration | `io.appium:flutter-integration-driver` | [Flutter Integration driver](drivers/flutter-integration.md) |
 | Safari | `io.appium:safari-driver` | [Safari driver](drivers/safari.md) |
 | Gecko | `io.appium:gecko-driver` | [Gecko driver](drivers/gecko.md) |
 | Chromium | `io.appium:chromium-driver` | [Chromium driver](drivers/chromium.md) |
 
-The other drivers (UiAutomator2, Espresso, XCUITest and Flutter) are still in `io.appium:java-client` and move the
+The other drivers (UiAutomator2, Espresso and XCUITest) are still in `io.appium:java-client` and move the
 same way before the release. Replace this table by the full list when they do.
 
 Subpackages move with their driver (`options.*`, `pagefactory`, `nativekey`, ...). The names that contained "iOS" follow

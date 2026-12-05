@@ -28,7 +28,7 @@ import java.time.Duration;
 import static io.appium.java_client.AppiumBy.accessibilityId;
 import static io.appium.java_client.drivers.xcuitest.XCUITestLocators.iOSClassChain;
 import static io.appium.java_client.drivers.xcuitest.XCUITestLocators.iOSNsPredicateString;
-import static io.appium.java_client.utils.TestUtils.IOS_SIM_VODQA_RELEASE_URL;
+import static io.appium.java_client.testkit.TestUtils.IOS_SIM_VODQA_RELEASE_URL;
 
 public class AppXCUITestTest extends BaseXCUITestTest {
     protected static final String BUNDLE_ID = "org.reactjs.native.example.VodQAReactNative";

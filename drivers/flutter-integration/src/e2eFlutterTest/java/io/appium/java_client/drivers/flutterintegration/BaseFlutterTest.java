@@ -1,8 +1,5 @@
-package io.appium.java_client.drivers.uiautomator2;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutterintegration.FlutterBy;
-import io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions;
-import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationTestDriver;
 import io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver;
 import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
 import io.appium.java_client.drivers.flutterintegration.ios.FlutterIOSDriver;

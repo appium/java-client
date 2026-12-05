@@ -17,7 +17,7 @@
 package io.appium.java_client.plugin;
 
 import io.appium.java_client.plugins.storage.StorageClient;
-import io.appium.java_client.utils.TestUtils;
+import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

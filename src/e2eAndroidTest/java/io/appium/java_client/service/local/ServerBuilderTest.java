@@ -1,7 +1,7 @@
 package io.appium.java_client.service.local;
 
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.utils.TestUtils;
+import io.appium.java_client.testkit.TestUtils;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -22,7 +22,7 @@ import static io.appium.java_client.service.local.AppiumServiceBuilder.BROADCAST
 import static io.appium.java_client.service.local.AppiumServiceBuilder.DEFAULT_APPIUM_PORT;
 import static io.appium.java_client.service.local.flags.GeneralServerFlag.BASEPATH;
 import static io.appium.java_client.service.local.flags.GeneralServerFlag.SESSION_OVERRIDE;
-import static io.appium.java_client.utils.TestUtils.getLocalIp4Address;
+import static io.appium.java_client.testkit.TestUtils.getLocalIp4Address;
 import static io.github.bonigarcia.wdm.WebDriverManager.chromedriver;
 import static java.lang.System.getProperty;
 import static java.lang.System.setProperty;

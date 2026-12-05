@@ -8,5 +8,8 @@ description = 'Test helpers for the modules of Appium Java client: a stub Appium
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.testkit')
 
 dependencies {
+    // the modules that use the helpers have them
+    compileOnly "org.seleniumhq.selenium:selenium-api:${project.property('selenium.version')}"
+    compileOnly 'org.jspecify:jspecify:1.0.1'
     implementation 'com.google.code.gson:gson:2.15.0'
 }
