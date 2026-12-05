@@ -3,7 +3,7 @@
 import {appendFile, readFile} from 'node:fs/promises';
 
 // Files that cannot change what an end-to-end suite does
-const IGNORED = [/\.md$/, /^docs\//, /^(LICENSE|NOTICE)$/, /^\.github\/(?!scripts\/|e2e-matrix\.json$|workflows\/ci\.yml$)/];
+const IGNORED = [/\.md$/, /^docs\//, /^(LICENSE|NOTICE|\.gitignore|jitpack\.yml|mkdocs\.yml)$/, /^\.github\/(?!scripts\/|e2e-matrix\.json$|workflows\/ci\.yml$)/];
 
 function select({projects, scopes}, matrix, changedFiles) {
   const unknown = matrix.filter(({task}) => !(task in scopes)).map(({task}) => task);

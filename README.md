@@ -71,6 +71,8 @@ dependencies {
 
 Java client project is available to use even before it is officially published to Maven Central. Refer [jitpack.io](https://jitpack.io/#appium/java-client)
 
+JitPack builds the sources without running the tests. A driver or plugin from JitPack still depends on a released range of `io.appium:java-client` from Maven Central, so an unreleased change of the core is only visible through `com.github.appium:java-client`.
+
 #### Maven
 
 Add the following to pom.xml:
