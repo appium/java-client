@@ -1215,9 +1215,6 @@ description: >
   Driver, plugin and core types whose v12 location does not depend on the driver in use.
 recipeList:
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: io.appium.java_client.Setting
-      newFullyQualifiedTypeName: io.appium.java_client.settings.Setting
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.HasSettings
       newFullyQualifiedTypeName: io.appium.java_client.settings.HasSettings
   - org.openrewrite.java.ChangeType:
@@ -2136,6 +2133,7 @@ recipeList:
   - io.appium.java_client.MigrateToV12UiAutomator2
   - io.appium.java_client.MigrateToV12Types
   - io.appium.java_client.MigrateToV12Locators
+  - io.appium.java_client.MigrateToV12Settings
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.appium.java_client.MigrateToV12ForEspresso
@@ -2316,3 +2314,13 @@ recipeList:
   - org.openrewrite.java.search.FindMethods:
       methodPattern: io.appium.java_client.ExecutesDriverScript *(..)
       matchOverrides: true
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12Settings
+displayName: Move the Setting type
+description: >
+  Runs last: the recipes above replace the constants of the old Setting enum first.
+recipeList:
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.Setting
+      newFullyQualifiedTypeName: io.appium.java_client.settings.Setting
