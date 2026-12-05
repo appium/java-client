@@ -66,28 +66,47 @@ if (project != rootProject) {
 if (isLeaf) {
     evaluationDependsOn(':')
     def core = rootProject.version.toString()
-    def next = (core.split('[.-]')[0] as int) + 1
-    // a prerelease core is the lowest version that is known to work, a stable one gives its minor
-    def lowest = core.contains('-') ? core : core.split('\\.')[0..1].join('.') + '.0'
+    // A prerelease is the lowest version that is known to work, a stable one gives its minor
+    def rangeOf = { String version ->
+        def next = (version.split('[.-]')[0] as int) + 1
+        def lowest = version.contains('-') ? version : version.split('\\.')[0..1].join('.') + '.0'
+        "[${lowest},${next})"
+    }
+    // Every dependency below is named by coordinates, so the POM carries a range; its tag must exist to publish
+    def requiredTags = ["v${core}"]
     dependencies {
         api('io.appium:java-client') {
             version {
-                strictly "[${lowest},${next})"
+                strictly rangeOf(core)
                 prefer core
             }
         }
     }
-    // The range names the core version of this build: it must be released before (or with) the leaf
+    // A driver that builds on another module of this repository (e.g. Flutter on UiAutomator2): `requiresModule 'uiautomator2-driver'`
+    ext.requiresModule = { String module ->
+        def version = findProperty("${module}.version")?.toString()
+        if (version == null) {
+            throw new GradleException("requiresModule '${module}': there is no ${module}.version in gradle.properties")
+        }
+        requiredTags << "${module}-v${version}"
+        def dependency = project.dependencies.create("io.appium:${module}")
+        dependency.version {
+            strictly rangeOf(version)
+            prefer version
+        }
+        project.dependencies.add('api', dependency)
+    }
     tasks.named('publish') {
         doFirst {
-            def tag = "v${core}"
-            def found = providers.exec {
-                commandLine 'git', 'rev-parse', '-q', '--verify', "refs/tags/${tag}"
-                workingDir = rootProject.projectDir
-                ignoreExitValue = true
-            }.result.get().exitValue == 0
-            if (!found) {
-                throw new GradleException("${project.name} needs java-client ${core}, but the tag ${tag} does not exist: release java-client first or in the same run")
+            requiredTags.each { tag ->
+                def found = providers.exec {
+                    commandLine 'git', 'rev-parse', '-q', '--verify', "refs/tags/${tag}"
+                    workingDir = rootProject.projectDir
+                    ignoreExitValue = true
+                }.result.get().exitValue == 0
+                if (!found) {
+                    throw new GradleException("${project.name} needs the version of the tag ${tag}, which does not exist: release it first or in the same run")
+                }
             }
         }
     }

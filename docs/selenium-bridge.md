@@ -9,6 +9,8 @@ for example the Selenium `Augmenter`, or the BiDi modules like `LogInspector`. I
 dependencies {
     implementation('io.appium:java-client:X.Y.Z')
     implementation('io.appium:java-client-selenium-bridge:X.Y.Z')
+    // and the driver you automate with, e.g.
+    implementation('io.appium:uiautomator2-driver:X.Y.Z')
 }
 ```
 

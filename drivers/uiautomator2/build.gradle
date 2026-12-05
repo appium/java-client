@@ -1,0 +1,58 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the UiAutomator2 driver'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.uiautomator2')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+}
+
+testing {
+    suites {
+        configureEach {
+            dependencies {
+                implementation 'org.hamcrest:hamcrest:3.0'
+                implementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
+            }
+        }
+
+        e2eAndroidTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+                implementation project(':testkit')
+                implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
+                    exclude group: 'org.seleniumhq.selenium'
+                }
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                    filter {
+                        // The following tests fail and should be reviewed/fixed
+                        exclude '**/AndroidAbilityToUseSupplierTest.class'
+                        exclude '**/AndroidConnectionTest.class'
+                        exclude '**/AndroidContextTest.class'
+                        exclude '**/AndroidDriverTest.class'
+                        exclude '**/AndroidElementTest.class'
+                        exclude '**/AndroidFunctionTest.class'
+                        exclude '**/AndroidSearchingTest.class'
+                        exclude '**/ExecuteCDPCommandTest.class'
+                        exclude '**/ExecuteDriverScriptTest.class'
+                        exclude '**/FingerPrintTest.class'
+                        exclude '**/ImagesComparisonTest.class'
+                        exclude '**/KeyCodeTest.class'
+                        exclude '**/UIAutomator2Test.class'
+                        exclude '**/AndroidPageObjectTest.class'
+                        exclude '**/MobileBrowserCompatibilityTest.class'
+                    }
+                }
+            }
+        }
+    }
+}

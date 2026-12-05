@@ -6,6 +6,8 @@ description = 'Appium Java client for the Flutter Integration driver'
 
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.flutterintegration')
 
+requiresModule 'uiautomator2-driver'
+
 dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.48'
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
