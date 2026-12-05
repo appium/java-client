@@ -33,12 +33,15 @@ final class Release {
         final String tag;
         final String notes;
         final boolean applied;
+        /** The version of the unit before this release, null for its first one. */
+        final String previous;
 
-        Result(String version, String tag, String notes, boolean applied) {
+        Result(String version, String tag, String notes, boolean applied, String previous) {
             this.version = version;
             this.tag = tag;
             this.notes = notes;
             this.applied = applied;
+            this.previous = previous;
         }
     }
 
@@ -146,11 +149,16 @@ final class Release {
             git.commit("chore(release): " + config.unit + " " + next, List.of(config.propertiesFile, config.changelogFile));
             git.tag(tag);
         }
-        return Optional.of(new Result(next.toString(), tag, text, !preview));
+        return Optional.of(new Result(next.toString(), tag, text, !preview, tagged == null ? null : tagged.toString()));
     }
 
     private Pattern versionLine() {
         return Pattern.compile("(?m)^(" + Pattern.quote(config.versionProperty) + "\\s*=\\s*)(\\S+)\\s*$");
+    }
+
+    /** The version in the properties file now. */
+    String currentVersion() {
+        return readVersion();
     }
 
     private String readVersion() {

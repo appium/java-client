@@ -6,7 +6,7 @@ on:
     branches: [master]
     inputs:
       release_tag:
-        description: 'Tag to publish (e.g. v10.1.0). Use for re-publishing a release.'
+        description: 'Tag to publish (e.g. v10.1.0, bom-v12.0.0). Use for re-publishing a release.'
         required: true
 jobs:
   publish:
@@ -15,12 +15,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
-      # `v<version>` is the client (java-client and its Selenium bridge), `<module>-v<version>` a driver or plugin
+      # `v<version>` is the client (java-client and its Selenium bridge), `<module>-v<version>` a driver, a plugin or the
+      # BOM (its version is the one of the tag)
       - name: Find the artifacts of the tag
         id: unit
         env:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
         run: |
+          props=""
           case "$TAG" in
             v[0-9]*)
               version="${TAG#v}"
@@ -32,12 +34,13 @@ jobs:
               version="${TAG#"$module"-v}"
               artifacts="$module"
               modules=":$module"
-              tasks=":$module:publish" ;;
+              tasks=":$module:publish"
+              if [ "$module" = "bom" ]; then props="-Pbom.version=$version"; fi ;;
             *)
               echo "::error::$TAG is not a release tag of a module"
               exit 1 ;;
           esac
-          { echo "version=$version"; echo "artifacts=$artifacts"; echo "modules=$modules"; echo "tasks=$tasks"; } >> "$GITHUB_OUTPUT"
+          { echo "version=$version"; echo "artifacts=$artifacts"; echo "modules=$modules"; echo "tasks=$tasks"; echo "props=$props"; } >> "$GITHUB_OUTPUT"
 
       # Creating the GitHub release by hand after release.yml published the version must not publish it again
       - name: Check Maven Central
@@ -93,7 +96,8 @@ jobs:
           JRELEASER_MAVENCENTRAL_SONATYPE_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           JRELEASER_MAVENCENTRAL_SONATYPE_PASSWORD: ${{ secrets.OSSRH_TOKEN }}
           TASKS: ${{ steps.unit.outputs.tasks }}
+          PROPS: ${{ steps.unit.outputs.props }}
           MODULES: ${{ steps.unit.outputs.modules }}
         run: |
-          ./gradlew $TASKS
+          ./gradlew $TASKS $PROPS
           ./gradlew jreleaserDeploy -PpublishModules="$MODULES"

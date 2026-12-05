@@ -2,7 +2,9 @@ plugins {
     id 'io.appium.java-module'
 }
 
-// Not published yet: the release workflow lists the modules it publishes
+// Test helpers of this repository: never released and not in the BOM
+tasks.withType(AbstractPublishToMaven).configureEach { enabled = false }
+
 description = 'Test helpers for the modules of Appium Java client: a stub Appium server'
 
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.testkit')
