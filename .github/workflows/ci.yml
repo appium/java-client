@@ -85,21 +85,44 @@ jobs:
       if: matrix.selenium == 'snapshot'
       run: ./gradlew clean build -Pselenium.version=$latest_snapshot
 
-  e2e:
-    needs: [build]
+  # The e2e jobs of the modules that changed or that a changed module is a dependency of
+  # (.github/scripts/e2e-matrix.mjs, the scopes come from the Gradle project graph); everything on a change of the
+  # core, the build or this workflow. Add the suite of a new module to .github/e2e-matrix.json
+  changes:
     if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Set up JDK
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'zulu'
+        java-version: 17
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v6.4.1
+
+    - name: Resolve the scope of every e2e suite
+      run: ./gradlew e2eScopes
+
+    - name: Select the e2e jobs
+      id: matrix
+      run: >-
+        git diff --name-only ${{ github.event.pull_request.base.sha }} HEAD |
+        node .github/scripts/e2e-matrix.mjs build/e2e-scopes.json .github/e2e-matrix.json
+
+  e2e:
+    needs: [build, changes]
+    if: github.event_name == 'pull_request' && needs.changes.outputs.matrix != '[]'
 
     strategy:
       matrix:
-        include:
-        - platform: macos-15
-          e2e-tests: ios
-        - platform: macos-15
-          e2e-tests: flutter-ios
-        - platform: ubuntu-latest
-          e2e-tests: android
-        - platform: ubuntu-latest
-          e2e-tests: flutter-android
+        include: ${{ fromJSON(needs.changes.outputs.matrix) }}
       fail-fast: false
 
     runs-on: ${{ matrix.platform }}
@@ -209,3 +232,16 @@ jobs:
     - name: Run Flutter iOS E2E tests
       if: matrix.e2e-tests == 'flutter-ios' && steps.flutter-driver.outputs.supported != 'false'
       run: ./gradlew e2eFlutterTest -Pplatform="ios" -PflutterApp=${{ env.FLUTTER_IOS_APP }}
+
+  # The required check: a skipped e2e job (nothing to run) would block the merge, this one always reports
+  e2e-gate:
+    needs: [changes, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check the e2e jobs
+      env:
+        RESULTS: ${{ join(needs.*.result, ' ') }}
+      run: |
+        echo "$RESULTS"
+        case "$RESULTS" in *failure*|*cancelled*) exit 1 ;; esac

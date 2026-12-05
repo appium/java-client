@@ -59,10 +59,20 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
 - Tests of the module live in the module; `testImplementation project(':testkit')` gives a stub Appium server (`StubAppiumServer`) for
   tests that need HTTP, and `TestUtils` for the end-to-end tests. A module that has end-to-end tests defines its own
-  `e2e<Name>Test` suite; add a matrix entry and a run step for it to `ci.yml`.
+  `e2e<Name>Test` suite; add an entry for it to `.github/e2e-matrix.json` and a run step to `ci.yml`.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.
 - Add its page to `docs/drivers` and to the `nav` of `mkdocs.yml`.
+
+# End-to-end tests in CI
+
+A pull request runs only the end-to-end jobs that its files can affect (the `changes` job of `ci.yml`). The scope of a
+suite is every project on its runtime classpath (`./gradlew e2eScopes` prints it to `build/e2e-scopes.json`), so a change
+of `drivers/uiautomator2` runs the Android job and the Flutter ones, a change of `drivers/mac2` none. A change of the
+core, of the build (`build.gradle`, `gradle`, `build-logic`, ...) or of `ci.yml` runs all of them; markdown and
+the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json`. The `build` matrix is never
+filtered. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
+also when none was needed.
 
 # Documentation
 
