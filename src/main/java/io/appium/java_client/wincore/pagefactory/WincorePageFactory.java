@@ -14,23 +14,17 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote;
+package io.appium.java_client.wincore.pagefactory;
 
-/**
- * The names of the mobile and desktop platforms supported by Appium.
- */
-public interface MobilePlatform {
+import io.appium.java_client.pagefactory.NativeLocators;
 
-    /** The Android platform. */
-    String ANDROID = "Android";
-    /** The iOS platform. */
-    String IOS = "iOS";
-    /** The Firefox OS platform. */
-    String FIREFOX_OS = "FirefoxOS";
-    /** The Windows platform. */
-    String WINDOWS = "Windows";
-    /** The tvOS platform. */
-    String TVOS = "tvOS";
-    /** The macOS platform. */
-    String MAC = "Mac";
+/** The page-factory registration of the Wincore driver. */
+public final class WincorePageFactory {
+    /** The widget override of the Windows native content. */
+    public static final NativeLocators LOCATORS = NativeLocators.builder()
+            .widgetOverride(WincoreOverrideWidget.class, WincoreOverrideWidget::value)
+            .build();
+
+    private WincorePageFactory() {
+    }
 }

@@ -89,8 +89,6 @@ import io.appium.java_client.espresso.options.server.SupportsSkipSettingsAppRein
 import io.appium.java_client.espresso.options.server.SupportsSystemPortOption;
 import io.appium.java_client.espresso.options.signing.SupportsKeystoreOptions;
 import io.appium.java_client.espresso.options.signing.SupportsNoSignOption;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.remote.options.SupportsAutoWebViewOption;
@@ -210,6 +208,10 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
         // Other options: https://appium.github.io/appium-espresso-driver/latest/reference/capabilities/#device-under-test
         SupportsDisableSuppressAccessibilityServiceOption<EspressoOptions>,
         SupportsSkipLogCaptureOption<EspressoOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Espresso";
+    private static final String PLATFORM_NAME = "Android";
+
     /**
      * Creates options with the default platform and automation names set.
      */
@@ -240,8 +242,8 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.ANDROID);
-        setAutomationName(AutomationName.ESPRESSO);
+        setPlatformName(PLATFORM_NAME);
+        setAutomationName(AUTOMATION_NAME);
     }
 
     /**

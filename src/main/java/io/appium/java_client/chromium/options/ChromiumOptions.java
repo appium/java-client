@@ -16,7 +16,6 @@
 
 package io.appium.java_client.chromium.options;
 
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsBrowserNameOption;
 import org.openqa.selenium.Capabilities;
@@ -40,6 +39,9 @@ public class ChromiumOptions extends BaseOptions<ChromiumOptions> implements
         SupportsBuildCheckOption<ChromiumOptions>,
         SupportsAutodownloadOption<ChromiumOptions>,
         SupportsUseSystemExecutableOption<ChromiumOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Chromium";
+
     /** Creates options with the default capabilities set. */
     public ChromiumOptions() {
         setCommonOptions();
@@ -66,6 +68,6 @@ public class ChromiumOptions extends BaseOptions<ChromiumOptions> implements
     }
 
     private void setCommonOptions() {
-        setAutomationName(AutomationName.CHROMIUM);
+        setAutomationName(AUTOMATION_NAME);
     }
 }

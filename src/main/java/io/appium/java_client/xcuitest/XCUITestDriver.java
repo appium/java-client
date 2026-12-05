@@ -30,8 +30,9 @@ import io.appium.java_client.PullsFiles;
 import io.appium.java_client.PushesFiles;
 import io.appium.java_client.battery.HasBattery;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.DriverCommand;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.SupportsContextSwitching;
@@ -41,6 +42,8 @@ import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.ws.StringWebSocketClient;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.xcuitest.pagefactory.XCUITestPageFactory;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -72,7 +75,8 @@ public class XCUITestDriver extends AppiumDriver implements
         CanRecordScreen,
         HasXCUITestClipboard,
         ListensToSyslogMessages,
-        HasBattery<XCUITestBatteryInfo> {
+        HasBattery<XCUITestBatteryInfo>,
+        HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.IOS.name();
 
     private StringWebSocketClient syslogClient;
@@ -199,7 +203,7 @@ public class XCUITestDriver extends AppiumDriver implements
      * @param remoteSessionAddress The address of the **running** session including the session identifier.
      */
     public XCUITestDriver(URL remoteSessionAddress) {
-        super(remoteSessionAddress, PLATFORM_NAME, AutomationName.IOS_XCUI_TEST);
+        super(remoteSessionAddress, PLATFORM_NAME, XCUITestOptions.AUTOMATION_NAME);
     }
 
     /**
@@ -260,5 +264,10 @@ public class XCUITestDriver extends AppiumDriver implements
             syslogClient = new StringWebSocketClient(getHttpClient());
         }
         return syslogClient;
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return XCUITestPageFactory.LOCATORS;
     }
 }

@@ -19,8 +19,8 @@ package io.appium.java_client.mac;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.mac.options.Mac2Options;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
@@ -41,7 +41,7 @@ import java.net.URL;
 public class Mac2Driver extends AppiumDriver implements
         CanRecordScreen {
     private static final String PLATFORM_NAME = Platform.MAC.name();
-    private static final String AUTOMATION_NAME = AutomationName.MAC2;
+    private static final String AUTOMATION_NAME = Mac2Options.AUTOMATION_NAME;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

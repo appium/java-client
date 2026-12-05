@@ -16,8 +16,6 @@
 
 package io.appium.java_client.mac.options;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsPostrunOption;
 import io.appium.java_client.remote.options.SupportsPrerunOption;
@@ -45,6 +43,10 @@ public class Mac2Options extends BaseOptions<Mac2Options> implements
         SupportsShowServerLogsOption<Mac2Options>,
         SupportsPrerunOption<Mac2Options, AppleScriptData>,
         SupportsPostrunOption<Mac2Options, AppleScriptData> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Mac2";
+    private static final String PLATFORM_NAME = "Mac";
+
     /** Creates options with the default capabilities set. */
     public Mac2Options() {
         setCommonOptions();
@@ -71,8 +73,8 @@ public class Mac2Options extends BaseOptions<Mac2Options> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.MAC);
-        setAutomationName(AutomationName.MAC2);
+        setPlatformName(PLATFORM_NAME);
+        setAutomationName(AUTOMATION_NAME);
     }
 
     /**

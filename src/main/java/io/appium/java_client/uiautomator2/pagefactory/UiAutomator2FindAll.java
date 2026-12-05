@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.uiautomator2.pagefactory;
 
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
@@ -26,19 +26,19 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * Used to mark a field on a Page/Screen Object to indicate that lookup should use a
- * series of {@link AndroidBy} tags
+ * series of {@link UiAutomator2By} tags
  * It will then search for all elements that match any criteria. Note that elements
  * are not guaranteed to be in document order.
  */
 @Retention(RUNTIME) @Target({FIELD, TYPE})
-@Repeatable(AndroidFindByAllSet.class)
-public @interface AndroidFindAll {
+@Repeatable(UiAutomator2FindByAllSet.class)
+public @interface UiAutomator2FindAll {
     /**
-     * It is a set of {@link AndroidBy} strategies which may be used to find the target element.
+     * It is a set of {@link UiAutomator2By} strategies which may be used to find the target element.
      *
      * @return a collection of strategies which may be used to find the target element
      */
-    AndroidBy[] value();
+    UiAutomator2By[] value();
 
     /**
      * Priority of the searching. Higher number means lower priority.

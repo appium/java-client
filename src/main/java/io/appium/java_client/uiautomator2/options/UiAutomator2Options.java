@@ -16,8 +16,6 @@
 
 package io.appium.java_client.uiautomator2.options;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.remote.options.SupportsAutoWebViewOption;
@@ -229,6 +227,10 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
         SupportsClearSystemFilesOption<UiAutomator2Options>,
         SupportsEnablePerformanceLoggingOption<UiAutomator2Options>,
         SupportsSkipLogCaptureOption<UiAutomator2Options> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "UIAutomator2";
+    private static final String PLATFORM_NAME = "Android";
+
     /** The browser name of Chrome. */
     public static final String BROWSER_CHROME = "Chrome";
     /** The browser name of Chromium. */
@@ -266,8 +268,8 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.ANDROID);
-        setAutomationName(AutomationName.ANDROID_UIAUTOMATOR2);
+        setPlatformName(PLATFORM_NAME);
+        setAutomationName(AUTOMATION_NAME);
     }
 
     /**

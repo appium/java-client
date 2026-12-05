@@ -22,12 +22,15 @@ import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.PullsFiles;
 import io.appium.java_client.PushesFiles;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.wincore.options.WincoreOptions;
+import io.appium.java_client.wincore.pagefactory.WincorePageFactory;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -50,9 +53,10 @@ public class WincoreDriver extends AppiumDriver implements
         PullsFiles,
         PushesFiles,
         SupportsContextSwitching,
-        CanRecordScreen {
+        CanRecordScreen,
+        HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.WINDOWS.name();
-    private static final String AUTOMATION_NAME = AutomationName.WINCORE;
+    private static final String AUTOMATION_NAME = WincoreOptions.AUTOMATION_NAME;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
@@ -258,5 +262,10 @@ public class WincoreDriver extends AppiumDriver implements
      */
     public void closeApp() {
         CommandExecutionHelper.executeScript(this, "windows: closeApp");
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return WincorePageFactory.LOCATORS;
     }
 }

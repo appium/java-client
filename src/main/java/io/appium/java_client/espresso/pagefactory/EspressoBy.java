@@ -14,35 +14,16 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.espresso.pagefactory;
 
 /**
- * Used to build a complex iOS XCUIT mode locator.
+ * Used to build a complex Espresso locator.
  */
-public @interface iOSXCUITBy {
-
+public @interface EspressoBy {
     /**
-     * The Class Chain locator is similar to xpath, but it's faster and can only
-     * search direct children elements. See the
-     * <a href="https://github.com/facebookarchive/WebDriverAgent/wiki/Class-Chain-Queries-Construction-Rules">
-     * documentation</a> for more details.
-     *
-     * @return iOS class chain
-     */
-    String iOSClassChain() default "";
-
-    /**
-     * The NSPredicate class is used to define logical conditions used to constrain
-     * a search either for a fetch or for in-memory filtering.
-     *
-     * @return iOS NSPredicate
-     */
-    String iOSNsPredicate() default "";
-
-    /**
-     * It an UI automation accessibility Id which is a convenient to iOS.
-     * About iOS accessibility
-     * See  <a href="https://goo.gl/a3AivX">UIAccessibilityIdentification</a>
+     * It an UI automation accessibility Id which is a convenient to Espresso.
+     * About Espresso accessibility
+     * https://developer.android.com/intl/ru/training/accessibility/accessible-app.html
      *
      * @return an UI automation accessibility Id
      */
@@ -56,9 +37,9 @@ public @interface iOSXCUITBy {
     String id() default "";
 
     /**
-     * It is a name of a type/class of the target element.
+     * It is a className of the target element.
      *
-     * @return a name of a type/class of the target element
+     * @return a className of the target element
      */
     String className() default "";
 

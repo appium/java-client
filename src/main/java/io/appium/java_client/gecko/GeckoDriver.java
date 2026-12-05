@@ -18,9 +18,9 @@ package io.appium.java_client.gecko;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.gecko.options.GeckoOptions;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
@@ -38,7 +38,7 @@ import java.net.URL;
  * @since Appium 1.20.0
  */
 public class GeckoDriver extends AppiumDriver {
-    private static final String AUTOMATION_NAME = AutomationName.GECKO;
+    private static final String AUTOMATION_NAME = GeckoOptions.AUTOMATION_NAME;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

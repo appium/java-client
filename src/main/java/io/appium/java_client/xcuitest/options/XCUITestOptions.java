@@ -16,8 +16,6 @@
 
 package io.appium.java_client.xcuitest.options;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.remote.options.SupportsAutoWebViewOption;
@@ -264,6 +262,10 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsShowIosLogOption<XCUITestOptions>,
         SupportsIosSyslogFileOption<XCUITestOptions>,
         SupportsClearSystemFilesOption<XCUITestOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "XCuiTest";
+    private static final String PLATFORM_NAME = "iOS";
+
     /** The browser name of Safari. */
     public static final String BROWSER_SAFARI = "Safari";
 
@@ -293,7 +295,7 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.IOS);
-        setAutomationName(AutomationName.IOS_XCUI_TEST);
+        setPlatformName(PLATFORM_NAME);
+        setAutomationName(AUTOMATION_NAME);
     }
 }

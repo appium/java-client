@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.espresso.pagefactory;
 
 import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
@@ -25,18 +25,20 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Used to mark a field on a Page Object to indicate that lookup should use
- * a series of {@link io.appium.java_client.pagefactory.iOSXCUITBy} tags.
+ * Used to mark a field on a Page/Screen Object to indicate that lookup should use a
+ * series of {@link EspressoBy} tags
+ * It will then search for all elements that match any criteria. Note that elements
+ * are not guaranteed to be in document order.
  */
 @Retention(RUNTIME) @Target({FIELD, TYPE})
-@Repeatable(iOSXCUITFindByChainSet.class)
-public @interface iOSXCUITFindBys {
+@Repeatable(EspressoFindByAllSet.class)
+public @interface EspressoFindAll {
     /**
-     * It is a set of {@link iOSXCUITBy} strategies which build the chain of the searching for the target element.
+     * It is a set of {@link EspressoBy} strategies which may be used to find the target element.
      *
-     * @return a collection of strategies which build the chain of the searching for the target element
+     * @return a collection of strategies which may be used to find the target element
      */
-    iOSXCUITBy[] value();
+    EspressoBy[] value();
 
     /**
      * Priority of the searching. Higher number means lower priority.

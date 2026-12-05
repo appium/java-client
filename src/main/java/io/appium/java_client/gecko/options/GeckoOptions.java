@@ -16,7 +16,6 @@
 
 package io.appium.java_client.gecko.options;
 
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAcceptInsecureCertsOption;
 import io.appium.java_client.remote.options.SupportsBrowserNameOption;
@@ -48,6 +47,9 @@ public class GeckoOptions extends BaseOptions<GeckoOptions> implements
         SupportsSetWindowRectOption<GeckoOptions>,
         SupportsProxyOption<GeckoOptions>,
         SupportsUnhandledPromptBehaviorOption<GeckoOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Gecko";
+
     /** Creates options with the default capabilities set. */
     public GeckoOptions() {
         setCommonOptions();
@@ -74,6 +76,6 @@ public class GeckoOptions extends BaseOptions<GeckoOptions> implements
     }
 
     private void setCommonOptions() {
-        setAutomationName(AutomationName.GECKO);
+        setAutomationName(AUTOMATION_NAME);
     }
 }

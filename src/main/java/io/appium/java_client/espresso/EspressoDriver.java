@@ -29,9 +29,12 @@ import io.appium.java_client.PushesFiles;
 import io.appium.java_client.espresso.connection.HasNetworkConnection;
 import io.appium.java_client.espresso.geolocation.SupportsExtendedGeolocationCommands;
 import io.appium.java_client.espresso.nativekey.PressesKey;
+import io.appium.java_client.espresso.options.EspressoOptions;
+import io.appium.java_client.espresso.pagefactory.EspressoPageFactory;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.remote.SupportsLocation;
 import io.appium.java_client.remote.SupportsRotation;
@@ -74,9 +77,10 @@ public class EspressoDriver extends AppiumDriver implements
         HasAndroidClipboard,
         ExecuteCDPCommand,
         SupportsGpsStateManagement,
-        SupportsExtendedGeolocationCommands {
+        SupportsExtendedGeolocationCommands,
+        HasNativeLocators {
     private static final String ANDROID_PLATFORM = Platform.ANDROID.name();
-    private static final String AUTOMATION_NAME = AutomationName.ESPRESSO;
+    private static final String AUTOMATION_NAME = EspressoOptions.AUTOMATION_NAME;
 
     private StringWebSocketClient logcatClient;
 
@@ -225,5 +229,10 @@ public class EspressoDriver extends AppiumDriver implements
             logcatClient = new StringWebSocketClient(getHttpClient());
         }
         return logcatClient;
+    }
+
+    @Override
+    public NativeLocators nativeLocators() {
+        return EspressoPageFactory.LOCATORS;
     }
 }

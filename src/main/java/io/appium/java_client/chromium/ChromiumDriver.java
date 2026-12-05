@@ -18,9 +18,9 @@ package io.appium.java_client.chromium;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.chromium.options.ChromiumOptions;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
@@ -37,7 +37,7 @@ import java.net.URL;
  * for more details on how to configure and use it.</p>
  */
 public class ChromiumDriver extends AppiumDriver {
-    private static final String AUTOMATION_NAME = AutomationName.CHROMIUM;
+    private static final String AUTOMATION_NAME = ChromiumOptions.AUTOMATION_NAME;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

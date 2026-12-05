@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.uiautomator2.pagefactory;
 
-import java.lang.annotation.Repeatable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -25,24 +24,17 @@ import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Used to mark a field on a Page Object to indicate that lookup should use
- * a series of {@link io.appium.java_client.pagefactory.AndroidBy} tags.
+ * Defines set of chained/possible locators. Each one locator
+ * should be defined with {@link io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy}
  */
-@Retention(RUNTIME) @Target({FIELD, TYPE})
-@Repeatable(AndroidFindByChainSet.class)
-public @interface AndroidFindBys {
+@Target(value = {TYPE, FIELD})
+@Retention(value = RUNTIME)
+public @interface UiAutomator2FindBySet {
     /**
-     * It is a set of {@link io.appium.java_client.pagefactory.AndroidBy} strategies which build
-     * the chain of the searching for the target element.
+     * An array of which builds a sequence of the chained searching for elements or a set of possible locators.
      *
-     * @return a collection of strategies which build the chain of the searching for the target element
+     * @return an array of {@link io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy}
+     *     which builds a sequence of the chained searching for elements or a set of possible locators
      */
-    AndroidBy[] value();
-
-    /**
-     * Priority of the searching. Higher number means lower priority.
-     *
-     * @return priority of the searching
-     */
-    int priority() default 0;
+    UiAutomator2FindBy[] value();
 }

@@ -46,6 +46,8 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
     private final Class<?> declaredType;
     private final Duration duration;
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
+    @Nullable
+    private final NativeLocators nativeLocators;
     private final WeakReference<WebDriver> driver;
     private final List<WeakReference<WebElement>> cachedElementReferences = new ArrayList<>();
 
@@ -83,7 +85,20 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
+        this(locator, driver, instantiationMap, declaredType, duration, defaultLocatorGroupStrategy, null);
+    }
+
+    WidgetListInterceptor(
+            @Nullable CacheableLocator locator,
+            WeakReference<WebDriver> driver,
+            Map<ContentType, Constructor<? extends Widget>> instantiationMap,
+            Class<?> declaredType,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators nativeLocators
+    ) {
         super(locator);
+        this.nativeLocators = nativeLocators;
         this.instantiationMap = instantiationMap;
         this.declaredType = declaredType;
         this.duration = duration;
@@ -112,7 +127,8 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
                         elementReference,
                         instantiationMap,
                         duration,
-                        defaultLocatorGroupStrategy
+                        defaultLocatorGroupStrategy,
+                        nativeLocators
                 );
                 if (declaredType.isInterface()) {
                     cachedWidgets.add(getEnhancedInterfaceProxy(declaredType, interceptor));

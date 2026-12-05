@@ -14,26 +14,43 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.xcuitest.pagefactory;
 
+import java.lang.annotation.Repeatable;
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
 
-/**
- * Used to build a complex iOS automation locator.
- */
-public @interface iOSBy {
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.ElementType.TYPE;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
+
+/** Marks a field or a type to be located by iOS XCUITest-specific locators. */
+@Retention(RUNTIME) @Target({FIELD, TYPE})
+@Repeatable(XCUITestFindBySet.class)
+public @interface XCUITestFindBy {
+
     /**
-     * It is an iOS UIAutomation string.
-     * Read https://developer.apple.com/library/tvos/documentation/DeveloperTools/
-     * Conceptual/InstrumentsUserGuide/UIAutomation.html
+     * The Class Chain locator is similar to xpath, but it's faster and can only
+     * search direct children elements. See the
+     * <a href="https://github.com/facebookarchive/WebDriverAgent/wiki/Class-Chain-Queries-Construction-Rules">
+     * documentation</a> for more details.
      *
-     * @return an iOS UIAutomation string
+     * @return iOS class chain
      */
-    String uiAutomator() default "";
+    String iOSClassChain() default "";
+
+    /**
+     * The NSPredicate class is used to define logical conditions used to constrain
+     * a search either for a fetch or for in-memory filtering.
+     *
+     * @return iOS NSPredicate
+     */
+    String iOSNsPredicate() default "";
 
     /**
      * It an UI automation accessibility Id which is a convenient to iOS.
      * About iOS accessibility
-     * See  <a href="https://goo.gl/7sEkoB">UIAccessibilityIdentification</a>
+     * See  <a href="https://goo.gl/a3AivX">UIAccessibilityIdentification</a>
      *
      * @return an UI automation accessibility Id
      */

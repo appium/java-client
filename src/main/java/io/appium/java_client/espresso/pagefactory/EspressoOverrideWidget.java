@@ -14,25 +14,27 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.pagefactory;
+package io.appium.java_client.espresso.pagefactory;
 
+import io.appium.java_client.pagefactory.NativeWidgetOverride;
+import io.appium.java_client.pagefactory.Widget;
+
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import static java.lang.annotation.ElementType.FIELD;
-import static java.lang.annotation.ElementType.TYPE;
-import static java.lang.annotation.RetentionPolicy.RUNTIME;
-
 /**
- * Container of repeatable {@link iOSXCUITFindBy} annotations.
+ * Sets the widget class for the Espresso native content. The class must be a subclass of the field type,
+ * or an implementation of the field type when that type is an interface, and must not be abstract.
  */
-@Retention(RUNTIME) @Target({FIELD, TYPE})
-public @interface iOSXCUITFindBySet {
+@NativeWidgetOverride
+@Retention(RetentionPolicy.RUNTIME) @Target({ElementType.FIELD})
+public @interface EspressoOverrideWidget {
     /**
-     * An array of which builds a sequence of the chained searching for elements or a set of possible locators.
+     * The widget class.
      *
-     * @return an array of {@link iOSXCUITFindBy} which builds a sequence of
-     *     the chained searching for elements or a set of possible locators
+     * @return a class which extends {@link Widget}
      */
-    iOSXCUITFindBy[] value();
+    Class<? extends Widget> value();
 }
