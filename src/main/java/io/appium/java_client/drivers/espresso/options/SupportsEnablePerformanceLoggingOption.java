@@ -24,44 +24,44 @@ import org.openqa.selenium.Capabilities;
 import java.util.Optional;
 
 /**
- * Support for the {@code skipLogCapture} capability: whether the driver skips capturing device logs.
- * Only the XCUITest driver defines it; Android drivers use {@code skipLogcatCapture}.
+ * Support for the {@code enablePerformanceLogging} capability: whether performance logging is enabled.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsSkipLogCaptureOption<T extends BaseOptions<T>> extends
+public interface SupportsEnablePerformanceLoggingOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code skipLogCapture} capability.
+     * Name of the {@code enablePerformanceLogging} capability.
      */
-    String SKIP_LOG_CAPTURE_OPTION = "skipLogCapture";
+    String ENABLE_PERFORMANCE_LOGGING_OPTION = "enablePerformanceLogging";
 
     /**
-     * Skips capturing system logs.
+     * Set the app to enable performance logging. Safari performance logging on iOS,
+     * Chrome performance logging on Android (deprecated there, use {@code chromeLoggingPrefs}).
      *
      * @return self instance for chaining.
      */
-    default T skipLogCapture() {
-        return amend(SKIP_LOG_CAPTURE_OPTION, true);
+    default T enablePerformanceLogging() {
+        return setEnablePerformanceLogging(true);
     }
 
     /**
-     * Skips to start capturing system logs. Log-related commands won't work
-     * if the capability is enabled. Defaults to false.
+     * Set whether performance logging is enabled. Safari performance logging on iOS,
+     * Chrome performance logging on Android (deprecated there, use {@code chromeLoggingPrefs}).
      *
-     * @param value Set it to true in order to skip system log capture.
+     * @param bool is whether performance logging is enabled.
      * @return self instance for chaining.
      */
-    default T setSkipLogCapture(boolean value) {
-        return amend(SKIP_LOG_CAPTURE_OPTION, value);
+    default T setEnablePerformanceLogging(boolean bool) {
+        return amend(ENABLE_PERFORMANCE_LOGGING_OPTION, bool);
     }
 
     /**
-     * Get whether to skip capturing system logs.
+     * Get whether performance logging is enabled.
      *
-     * @return True or false.
+     * @return true if performance logging is enabled.
      */
-    default Optional<Boolean> doesSkipLogCapture() {
-        return new CapabilityReader(this).getBoolean(SKIP_LOG_CAPTURE_OPTION);
+    default Optional<Boolean> isEnablePerformanceLogging() {
+        return new CapabilityReader(this).getBoolean(ENABLE_PERFORMANCE_LOGGING_OPTION);
     }
 }

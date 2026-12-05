@@ -211,10 +211,9 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
         SupportsNativeWebScreenshotOption<UiAutomator2Options>,
         SupportsExtractChromeAndroidPackageFromContextNameOption<UiAutomator2Options>,
         SupportsShowChromedriverLogOption<UiAutomator2Options>,
-        // Other options (not defined by the driver)
+        // Common Android options: https://github.com/appium/appium-android-driver
         SupportsClearSystemFilesOption<UiAutomator2Options>,
-        SupportsEnablePerformanceLoggingOption<UiAutomator2Options>,
-        SupportsSkipLogCaptureOption<UiAutomator2Options> {
+        SupportsEnablePerformanceLoggingOption<UiAutomator2Options> {
     /** The automation name of the driver. */
     public static final String AUTOMATION_NAME = "UIAutomator2";
     private static final String PLATFORM_NAME = "Android";
@@ -258,43 +257,6 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
     private void setCommonOptions() {
         setPlatformName(PLATFORM_NAME);
         setAutomationName(AUTOMATION_NAME);
-    }
-
-    /**
-     * Skips capturing system logs (iOS only).
-     *
-     * @return self instance for chaining.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public UiAutomator2Options skipLogCapture() {
-        return SupportsSkipLogCaptureOption.super.skipLogCapture();
-    }
-
-    /**
-     * Sets whether to skip capturing system logs (iOS only).
-     *
-     * @param value Capability value.
-     * @return self instance for chaining.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public UiAutomator2Options setSkipLogCapture(boolean value) {
-        return SupportsSkipLogCaptureOption.super.setSkipLogCapture(value);
-    }
-
-    /**
-     * Gets whether to skip capturing system logs (iOS only).
-     *
-     * @return the value.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public Optional<Boolean> doesSkipLogCapture() {
-        return SupportsSkipLogCaptureOption.super.doesSkipLogCapture();
     }
 
     /**

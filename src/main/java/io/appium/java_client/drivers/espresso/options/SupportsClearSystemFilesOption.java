@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.drivers.uiautomator2.options;
+package io.appium.java_client.drivers.espresso.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;
@@ -24,44 +24,42 @@ import org.openqa.selenium.Capabilities;
 import java.util.Optional;
 
 /**
- * Support for the {@code skipLogCapture} capability: whether the driver skips capturing device logs.
- * Only the XCUITest driver defines it; Android drivers use {@code skipLogcatCapture}.
+ * Support for the {@code clearSystemFiles} capability: whether temporary files created by the driver are deleted.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsSkipLogCaptureOption<T extends BaseOptions<T>> extends
+public interface SupportsClearSystemFilesOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code skipLogCapture} capability.
+     * Name of the {@code clearSystemFiles} capability.
      */
-    String SKIP_LOG_CAPTURE_OPTION = "skipLogCapture";
+    String CLEAR_SYSTEM_FILES_OPTION = "clearSystemFiles";
 
     /**
-     * Skips capturing system logs.
+     * Set the app to delete any generated files at the end of a session.
      *
      * @return self instance for chaining.
      */
-    default T skipLogCapture() {
-        return amend(SKIP_LOG_CAPTURE_OPTION, true);
+    default T clearSystemFiles() {
+        return setClearSystemFiles(true);
     }
 
     /**
-     * Skips to start capturing system logs. Log-related commands won't work
-     * if the capability is enabled. Defaults to false.
+     * Set whether the app deletes generated files at the end of a session.
      *
-     * @param value Set it to true in order to skip system log capture.
+     * @param bool is whether the app deletes generated files at the end of a session.
      * @return self instance for chaining.
      */
-    default T setSkipLogCapture(boolean value) {
-        return amend(SKIP_LOG_CAPTURE_OPTION, value);
+    default T setClearSystemFiles(boolean bool) {
+        return amend(CLEAR_SYSTEM_FILES_OPTION, bool);
     }
 
     /**
-     * Get whether to skip capturing system logs.
+     * Get whether the app deletes generated files at the end of a session.
      *
-     * @return True or false.
+     * @return true if the app deletes generated files at the end of a session.
      */
-    default Optional<Boolean> doesSkipLogCapture() {
-        return new CapabilityReader(this).getBoolean(SKIP_LOG_CAPTURE_OPTION);
+    default Optional<Boolean> doesClearSystemFiles() {
+        return new CapabilityReader(this).getBoolean(CLEAR_SYSTEM_FILES_OPTION);
     }
 }
