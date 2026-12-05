@@ -22,6 +22,8 @@ ext {
 release {
     versionProperty = 'appiumClient.version'
     repoUrl = 'https://github.com/appium/java-client'
+    // Test modules are not published: their commits are no release of the client
+    paths = [':(exclude)testkit', ':(exclude)architecture-tests']
 
     units {
         register('mac2-driver') {
@@ -29,6 +31,12 @@ release {
             versionProperty = 'mac2-driver.version'
             paths = ['drivers/mac2']
             changelogFile = 'drivers/mac2/CHANGELOG.md'
+        }
+        register('wincore-driver') {
+            tagPrefix = 'wincore-driver-v'
+            versionProperty = 'wincore-driver.version'
+            paths = ['drivers/wincore']
+            changelogFile = 'drivers/wincore/CHANGELOG.md'
         }
     }
 }
@@ -160,12 +168,10 @@ testing {
 
         test {
             dependencies {
-                implementation 'com.tngtech.archunit:archunit:1.4.1'
+                implementation project(':testkit')
             }
             targets.configureEach {
                 testTask.configure {
-                    // -Darchitecture.updateBaseline=true regenerates the guardrail baselines
-                    systemProperty 'architecture.updateBaseline', System.getProperty('architecture.updateBaseline', 'false')
                     finalizedBy jacocoTestReport
                 }
             }

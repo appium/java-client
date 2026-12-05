@@ -81,6 +81,17 @@ your build files.
 | `io.appium.java_client.{wincore,safari,gecko,chromium}.*`                                            | `io.appium.java_client.drivers.{wincore,safari,gecko,chromium}.*`                                 |
 | `io.appium.java_client.flutter.*`                                                                    | `io.appium.java_client.drivers.flutterintegration.*` (`FlutterAndroidDriver` and `FlutterIOSDriver` keep their names) |
 
+Each driver is its own artifact, with its own version. The recipe renames the packages but does not change your build
+files: add the dependency of every driver you use (the artifact brings `java-client` with it).
+
+| Driver | Artifact | Page |
+|---|---|---|
+| Mac2 | `io.appium:mac2-driver` | [Mac2 driver](drivers/mac2.md) |
+| Wincore | `io.appium:wincore-driver` | [Wincore driver](drivers/wincore.md) |
+
+The other drivers are still in `io.appium:java-client` and move the same way before the release. Replace this table
+by the full list when they do.
+
 Subpackages move with their driver (`options.*`, `pagefactory`, `nativekey`, ...). The names that contained "iOS" follow
 the driver: `IOSSetting` is `XCUITestSetting`, `HasIOSSettings` is `HasXCUITestSettings`, `HasIOSClipboard` is
 `HasXCUITestClipboard`, `IOSBatteryInfo` is `XCUITestBatteryInfo`, `IOSStartScreenRecordingOptions` and

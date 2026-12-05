@@ -2,7 +2,6 @@ package io.appium.java_client.pagefactory_tests.widget.tests;
 
 import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
-import io.appium.java_client.drivers.wincore.pagefactory.WincorePageFactory;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestPageFactory;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
@@ -237,21 +236,24 @@ public abstract class AbstractStubWebDriver implements
         }
     }
 
-    public static class StubWindowsDriver extends AbstractStubWebDriver implements HasNativeLocators {
+    /** A driver with native locators of its own that no page object in the tests uses. */
+    public static class StubOtherDriver extends AbstractStubWebDriver implements HasNativeLocators {
 
         @Override
         public NativeLocators nativeLocators() {
-            return WincorePageFactory.LOCATORS;
+            return NativeLocators.builder()
+                    .widgetOverride(OtherOverrideWidget.class, OtherOverrideWidget::value)
+                    .build();
         }
 
         @Override
         public String getPlatformName() {
-            return "Windows";
+            return "Other";
         }
 
         @Override
         public String getAutomationName() {
-            return "Windows";
+            return "Other";
         }
     }
 

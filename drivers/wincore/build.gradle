@@ -1,0 +1,12 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Wincore driver'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.wincore')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    testImplementation project(':testkit')
+}

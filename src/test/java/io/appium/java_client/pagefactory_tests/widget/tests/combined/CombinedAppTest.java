@@ -45,7 +45,7 @@ public class CombinedAppTest {
                         DefaultAndroidWidget.class),
                 arguments(new PartiallyCombinedApp(), new AbstractStubWebDriver.StubIOSXCUITDriver(),
                         DefaultStubWidget.class),
-                arguments(new PartiallyCombinedApp(), new AbstractStubWebDriver.StubWindowsDriver(),
+                arguments(new PartiallyCombinedApp(), new AbstractStubWebDriver.StubOtherDriver(),
                         DefaultStubWidget.class),
                 arguments(new PartiallyCombinedApp(), new AbstractStubWebDriver.StubBrowserDriver(),
                         DefaultFindByWidget.class),
