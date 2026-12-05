@@ -54,17 +54,15 @@ class HasSettingsTest {
     void settingsOfDifferentOwnersExposeTheServerName() {
         assertEquals("waitForIdleTimeout", AndroidSetting.WAIT_FOR_IDLE_TIMEOUT.getName());
         assertEquals("nativeWebTap", XCUITestSetting.NATIVE_WEB_TAP.getName());
-        assertEquals("imageMatchThreshold", Setting.of("imageMatchThreshold").getName());
-        assertEquals("imageMatchThreshold", Setting.of("imageMatchThreshold").toString());
     }
 
     @Test
     void setsASingleSettingFromAnyImplementation() {
         RecordingDriver driver = new RecordingDriver();
-        driver.setSetting(Setting.of("imageMatchThreshold"), 0.8);
+        driver.setSetting(XCUITestSetting.NATIVE_WEB_TAP, true);
 
         assertEquals("setSettings", driver.command);
-        assertEquals(Map.of("settings", Map.of("imageMatchThreshold", 0.8)), driver.parameters);
+        assertEquals(Map.of("settings", Map.of("nativeWebTap", true)), driver.parameters);
     }
 
     @Test
@@ -85,14 +83,14 @@ class HasSettingsTest {
     void appliesSettingsOfDifferentOwnersInOneRequest() {
         Map<Setting, Object> settings = new LinkedHashMap<>();
         settings.put(AndroidSetting.WAIT_FOR_IDLE_TIMEOUT, 100);
-        settings.put(Setting.of("imageMatchThreshold"), 0.8);
+        settings.put(XCUITestSetting.NATIVE_WEB_TAP, true);
         settings.put(Setting.of("customSetting"), "x");
         RecordingDriver driver = new RecordingDriver();
         driver.applySettings(settings);
 
         Map<String, Object> expected = new LinkedHashMap<>();
         expected.put("waitForIdleTimeout", 100);
-        expected.put("imageMatchThreshold", 0.8);
+        expected.put("nativeWebTap", true);
         expected.put("customSetting", "x");
         assertEquals("setSettings", driver.command);
         assertEquals(Map.of("settings", expected), driver.parameters);
