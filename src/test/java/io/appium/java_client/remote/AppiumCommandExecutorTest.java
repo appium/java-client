@@ -11,10 +11,10 @@ import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.Message;
 import io.appium.java_client.http.WebSocket;
-import io.appium.java_client.ios.IOSDriver;
-import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.xcuitest.XCUITestDriver;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -268,7 +268,7 @@ class AppiumCommandExecutorTest {
                 new URL("http://hub.example.com:4723"), iosCaps, iosClients
         );
 
-        IOSDriver iosDriver = new IOSDriver(
+        XCUITestDriver iosDriver = new XCUITestDriver(
                 iosExecutor,
                 new XCUITestOptions().setDeviceName("iPhone 16")
         );
@@ -428,7 +428,7 @@ class AppiumCommandExecutorTest {
         List<RecordingHttpClient> iosClients = new ArrayList<>();
         AppiumCommandExecutor iosExecutor = newDirectConnectExecutor(null, iosCaps, iosClients);
 
-        IOSDriver iosDriver = new IOSDriver(
+        XCUITestDriver iosDriver = new XCUITestDriver(
                 iosExecutor,
                 new XCUITestOptions().setDeviceName("iPhone 16")
         );

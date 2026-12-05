@@ -63,7 +63,7 @@ class ModuleDependencyGuardrailTest {
         }
         violations.addAll(importViolations());
         Baseline.verify("dependency-baseline.txt", HEADER, violations,
-                "Allowed edges: driver -> core, flutter -> android|ios. Nothing else.");
+                "Allowed edges: driver -> core, flutter -> android|xcuitest. Nothing else.");
     }
 
     /** Bytecode misses imports used only in Javadoc or for inlined constants; read them from sources. */

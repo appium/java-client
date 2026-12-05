@@ -31,7 +31,7 @@ List<WebElement> someElements;
 import io.appium.java_client.android.AndroidElement;
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.ios.IOSElement;
+import io.appium.java_client.xcuitest.IOSElement;
 
 @AndroidFindBy(someStrategy) //for Android UI when Android UI automator is used
 AndroidElement someElement;

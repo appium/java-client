@@ -193,7 +193,7 @@ new AndroidDriver<>(service.getUrl(), clientCapabilities);
 
 # How to create an AppiumDriver instance
 
-Many constructors of [AndroidDriver](http://appium.github.io/java-client/io/appium/java_client/android/AndroidDriver.html)/[IOSDriver](http://appium.github.io/java-client/io/appium/java_client/ios/IOSDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
+Many constructors of [AndroidDriver](http://appium.github.io/java-client/io/appium/java_client/android/AndroidDriver.html)/[XCUITestDriver](http://appium.github.io/java-client/io/appium/java_client/ios/XCUITestDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
 The list of constructors is below.
 
 ```java
@@ -225,31 +225,31 @@ public AndroidDriver(org.openqa.selenium.Capabilities desiredCapabilities)
 ```
 
 ```java
-public IOSDriver(URL remoteAddress,
+public XCUITestDriver(URL remoteAddress,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(URL remoteAddress,
+public XCUITestDriver(URL remoteAddress,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(AppiumDriverLocalService service,
+public XCUITestDriver(AppiumDriverLocalService service,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(AppiumDriverLocalService service,
+public XCUITestDriver(AppiumDriverLocalService service,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(AppiumServiceBuilder builder,
+public XCUITestDriver(AppiumServiceBuilder builder,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(AppiumServiceBuilder builder,
+public XCUITestDriver(AppiumServiceBuilder builder,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(io.appium.java_client.http.HttpClient.Factory httpClientFactory,
+public XCUITestDriver(io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public IOSDriver(org.openqa.selenium.Capabilities desiredCapabilities)
+public XCUITestDriver(org.openqa.selenium.Capabilities desiredCapabilities)
 ```
 
 An instance of __AppiumDriverLocalService__ which has passed through constructors will be stopped when
@@ -265,5 +265,5 @@ If it is necessary to keep the service alive during a long time then something l
 
   ....
 
-  new IOSDriver<MobileElement>(service.getUrl(), capabilities)
+  new XCUITestDriver<MobileElement>(service.getUrl(), capabilities)
 ```
