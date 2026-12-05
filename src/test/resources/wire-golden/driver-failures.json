@@ -61,7 +61,7 @@
   },
   "noSuchContext": {
     "result": {
-      "thrown": "io.appium.java_client.NoSuchContextException",
+      "thrown": "io.appium.java_client.contexts.NoSuchContextException",
       "message": "No such context found (error code: \"no such context\")"
     },
     "requests": [

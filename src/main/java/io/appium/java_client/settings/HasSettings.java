@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.settings;
 
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.remote.Response;
 

@@ -18,6 +18,7 @@ package io.appium.java_client.drivers.espresso;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.contexts.SupportsContextSwitching;
 import io.appium.java_client.drivers.espresso.connection.HasNetworkConnection;
 import io.appium.java_client.drivers.espresso.geolocation.SupportsExtendedGeolocationCommands;
 import io.appium.java_client.drivers.espresso.nativekey.PressesKey;
@@ -28,7 +29,6 @@ import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;

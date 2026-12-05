@@ -234,6 +234,9 @@ build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not 
 | `MobilePlatform` (`ANDROID`, `IOS`, `MAC`, `WINDOWS`, `FIREFOX_OS`, `TVOS`)                      | removed without a replacement. The options classes of the drivers set `platformName` themselves; otherwise use a string or `org.openqa.selenium.Platform` |
 | `MobileBrowserType`                                                                               | removed. `UiAutomator2Options.BROWSER_CHROME`/`BROWSER_CHROMIUM`/`BROWSER_DEFAULT`, `XCUITestOptions.BROWSER_SAFARI` |
 | `internal.CapabilityHelpers`                                                                      | `remote.options.CapabilityReader`: `new CapabilityReader(this).getBoolean(NAME)` and friends, they return `Optional`s |
+| `Setting`, `HasSettings`                                                                          | `settings.Setting`, `settings.HasSettings`                                                   |
+| `remote.SupportsContextSwitching`, `HasBrowserCheck`, `NoSuchContextException`                    | `contexts.*`                                                                                 |
+| `LogsEvents`                                                                                      | `serverevents.LogsEvents`                                                                    |
 
 ## The removed APIs
 

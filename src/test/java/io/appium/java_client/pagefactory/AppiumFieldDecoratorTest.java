@@ -17,7 +17,7 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;

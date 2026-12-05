@@ -18,8 +18,8 @@ package io.appium.java_client.plugins.images;
 
 import io.appium.java_client.CanAddCommands;
 import io.appium.java_client.CommandClashPolicy;
-import io.appium.java_client.HasSettings;
 import io.appium.java_client.remote.Response;
+import io.appium.java_client.settings.HasSettings;
 
 import java.util.Map;
 

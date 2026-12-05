@@ -17,7 +17,8 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.contexts.HasBrowserCheck;
+import io.appium.java_client.contexts.SupportsContextSwitching;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.events.stubs.EmptyWebDriver;
@@ -33,7 +34,6 @@ import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.Response;
-import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByChained;

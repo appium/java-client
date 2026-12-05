@@ -1,6 +1,6 @@
 package io.appium.java_client.pagefactory_tests.widget.tests;
 
-import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.drivers.wincore.pagefactory.WincorePageFactory;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestPageFactory;

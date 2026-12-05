@@ -1215,6 +1215,24 @@ description: >
   Driver, plugin and core types whose v12 location does not depend on the driver in use.
 recipeList:
   - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.Setting
+      newFullyQualifiedTypeName: io.appium.java_client.settings.Setting
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.HasSettings
+      newFullyQualifiedTypeName: io.appium.java_client.settings.HasSettings
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.HasBrowserCheck
+      newFullyQualifiedTypeName: io.appium.java_client.contexts.HasBrowserCheck
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.NoSuchContextException
+      newFullyQualifiedTypeName: io.appium.java_client.contexts.NoSuchContextException
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.remote.SupportsContextSwitching
+      newFullyQualifiedTypeName: io.appium.java_client.contexts.SupportsContextSwitching
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.LogsEvents
+      newFullyQualifiedTypeName: io.appium.java_client.serverevents.LogsEvents
+  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.ComparesImages
       newFullyQualifiedTypeName: io.appium.java_client.plugins.images.ComparesImages
   - org.openrewrite.java.ChangeType:

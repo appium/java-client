@@ -14,33 +14,32 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.settings;
 
-import org.openqa.selenium.NotFoundException;
+import lombok.EqualsAndHashCode;
+
 
 /**
- * Thrown when the requested context does not exist.
+ * A setting that is only known by its name, see {@link Setting#of(String)}.
  */
-@SuppressWarnings("serial")
-public class NoSuchContextException extends NotFoundException {
+@EqualsAndHashCode
+final class NamedSetting implements Setting {
+    private final String name;
 
-    /**
-     * Creates a new exception with the given reason.
-     *
-     * @param reason the reason of the failure
-     */
-    public NoSuchContextException(String reason) {
-        super(reason);
+    NamedSetting(String name) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Must supply a not empty setting name.");
+        }
+        this.name = name;
     }
 
-    /**
-     * Creates a new exception with the given reason and cause.
-     *
-     * @param reason the reason of the failure
-     * @param cause the cause of the failure
-     */
-    public NoSuchContextException(String reason, Throwable cause) {
-        super(reason, cause);
+    @Override
+    public String getName() {
+        return name;
     }
 
+    @Override
+    public String toString() {
+        return name;
+    }
 }

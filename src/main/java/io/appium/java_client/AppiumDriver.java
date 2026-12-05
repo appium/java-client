@@ -17,6 +17,7 @@
 package io.appium.java_client;
 
 import io.appium.java_client.annotations.ExtensionApi;
+import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.internal.SessionHelpers;
@@ -30,8 +31,10 @@ import io.appium.java_client.remote.ExecuteMethod;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CapabilityReader;
+import io.appium.java_client.serverevents.LogsEvents;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.settings.HasSettings;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.ImmutableCapabilities;

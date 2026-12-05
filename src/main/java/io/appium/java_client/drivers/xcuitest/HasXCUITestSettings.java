@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.HasSettings;
+import io.appium.java_client.settings.HasSettings;
 
 /**
  * The interface for the drivers that can change the iOS-specific Appium settings.

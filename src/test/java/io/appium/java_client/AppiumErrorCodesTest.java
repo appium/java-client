@@ -1,5 +1,6 @@
 package io.appium.java_client;
 
+import io.appium.java_client.contexts.NoSuchContextException;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;

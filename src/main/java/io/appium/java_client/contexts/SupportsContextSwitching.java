@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote;
+package io.appium.java_client.contexts;
 
 import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.NoSuchContextException;
 import io.appium.java_client.annotations.ExtensionApi;
+import io.appium.java_client.remote.Response;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;

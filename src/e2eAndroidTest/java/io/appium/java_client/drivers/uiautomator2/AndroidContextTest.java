@@ -16,11 +16,11 @@
 
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.NoSuchContextException;
+import io.appium.java_client.contexts.NoSuchContextException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+import static io.appium.java_client.contexts.HasBrowserCheck.NATIVE_CONTEXT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
