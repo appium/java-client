@@ -88,6 +88,22 @@ publish prereleases of every unit that has releasable commits since its last tag
 | `safari-driver` | `io.appium:safari-driver` | `safari-driver-v<version>` | `safari-driver.version` |
 | `gecko-driver` | `io.appium:gecko-driver` | `gecko-driver-v<version>` | `gecko-driver.version` |
 | `chromium-driver` | `io.appium:chromium-driver` | `chromium-driver-v<version>` | `chromium-driver.version` |
+| `bom` | `io.appium:bom` | `bom-v<version>` | none, derived from the units of a run (see [BOM](#bom)) |
+
+### BOM
+
+`io.appium:bom` lists the versions of all modules that were tested together (`gradle.properties` at the release commit), so
+users import it and declare the modules without versions. It has no commits and no changelog of its own and is released by the
+same run as the units, with the tag `bom-v<version>`; the GitHub release lists its modules:
+
+- The first BOM has the version of the core. Every later one bumps the last `bom-v*` tag by the highest change of a unit in the
+  run: a major of the core is a major, a major or minor of any other unit (or a unit that is released for the first time) a
+  minor, anything else a patch. In the beta line the BOM counts its own prereleases (`12.0.0-beta.1`, `-beta.2`, ...), and
+  graduating releases the base of the last one. The first beta BOM needs the core in the same line (release it in the same run).
+- A run without a released unit has no BOM. `--unit=bom` together with units keeps it in a limited run.
+- Before the BOM is deployed, `.github/scripts/check-bom-central.mjs` verifies that every module it names is on Maven Central
+  or published by the same run. If not, the run stops before the deployment: release the missing unit first.
+- A BOM that must be published again goes through the `Publish package` workflow with its tag (`bom-v12.0.0`).
 
 A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was
 released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the

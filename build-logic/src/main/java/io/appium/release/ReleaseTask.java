@@ -81,7 +81,7 @@ public abstract class ReleaseTask extends DefaultTask {
 
         List<ReleaseConfig> configs = configs();
         for (String name : units) {
-            if (configs.stream().noneMatch(c -> c.unit.equals(name))) {
+            if (!BomRelease.UNIT.equals(name) && configs.stream().noneMatch(c -> c.unit.equals(name))) {
                 throw new GradleException("Unknown unit '" + name + "', known: "
                         + configs.stream().map(c -> c.unit).collect(java.util.stream.Collectors.joining(", ")));
             }
@@ -91,6 +91,7 @@ public abstract class ReleaseTask extends DefaultTask {
         Files.deleteIfExists(outDir.resolve("units.txt"));
 
         StringBuilder summary = new StringBuilder();
+        List<BomRelease.Released> released = new ArrayList<>();
         for (ReleaseConfig config : configs) {
             if (!units.isEmpty() && !units.contains(config.unit)) {
                 continue;
@@ -112,6 +113,8 @@ public abstract class ReleaseTask extends DefaultTask {
                 continue;
             }
             Release.Result r = result.get();
+            released.add(new BomRelease.Released(config.unit, r.previous == null ? null : Version.parse(r.previous),
+                    Version.parse(r.version), config == configs.get(0)));
             Path unitDir = outDir.resolve(config.unit);
             Files.createDirectories(unitDir);
             Files.writeString(unitDir.resolve("notes.md"), r.notes, StandardCharsets.UTF_8);
@@ -120,9 +123,61 @@ public abstract class ReleaseTask extends DefaultTask {
             getLogger().lifecycle("{} {} {}\n\n{}", config.unit, r.applied ? "released" : "next release (preview):",
                     r.tag, r.notes);
         }
+        if ((units.isEmpty() || units.contains(BomRelease.UNIT)) && !released.isEmpty()) {
+            releaseBom(configs, released, channel, outDir, summary);
+        }
         if (summary.length() > 0) {
             Files.writeString(outDir.resolve("units.txt"), summary.toString(), StandardCharsets.UTF_8);
         }
+    }
+
+    /** The BOM follows the units of the run: it has no commit, only a tag (and the notes with its modules). */
+    private void releaseBom(List<ReleaseConfig> configs, List<BomRelease.Released> released, Release.Channel channel,
+                            Path outDir, StringBuilder summary) throws IOException {
+        GitRepo git = new GitRepo(configs.get(0).projectDir);
+        Optional<Version> lastTag = git.lastTag(BomRelease.TAG_PREFIX)
+                .map(t -> Version.parse(t.substring(BomRelease.TAG_PREFIX.length())));
+        Optional<Version> lastStable = git.lastReleaseTag(BomRelease.TAG_PREFIX)
+                .map(t -> Version.parse(t.substring(BomRelease.TAG_PREFIX.length())));
+        List<String> modules = new ArrayList<>();
+        Version core = null;
+        for (ReleaseConfig config : configs) {
+            Version version = released.stream().filter(r -> r.unit.equals(config.unit)).map(r -> r.next).findFirst()
+                    .orElseGet(() -> Version.parse(new Release(config).currentVersion()));
+            if (config == configs.get(0)) {
+                core = version;
+                modules.add("io.appium:java-client:" + version);
+                modules.add("io.appium:java-client-selenium-bridge:" + version);
+            } else {
+                modules.add("io.appium:" + config.unit + ":" + version);
+            }
+        }
+        Optional<Version> next;
+        try {
+            next = BomRelease.nextVersion(channel, lastTag, lastStable, released, core);
+        } catch (IllegalStateException e) {
+            getLogger().warn("{}: skipped, {}", BomRelease.UNIT, e.getMessage());
+            return;
+        }
+        if (next.isEmpty()) {
+            getLogger().lifecycle("{}: nothing to release", BomRelease.UNIT);
+            return;
+        }
+        String tag = BomRelease.TAG_PREFIX + next.get();
+        if (git.hasTag(tag)) {
+            throw new GradleException(BomRelease.UNIT + ": The tag " + tag + " already exists");
+        }
+        String notes = BomRelease.notes(modules);
+        Path unitDir = outDir.resolve(BomRelease.UNIT);
+        Files.createDirectories(unitDir);
+        Files.writeString(unitDir.resolve("notes.md"), notes, StandardCharsets.UTF_8);
+        if (!preview) {
+            git.tag(tag);
+        }
+        summary.append(BomRelease.UNIT).append('\t').append(next.get()).append('\t').append(tag).append('\t')
+                .append(false).append('\n');
+        getLogger().lifecycle("{} {} {}\n\n{}", BomRelease.UNIT, preview ? "next release (preview):" : "released",
+                tag, notes);
     }
 
     private List<ReleaseConfig> configs() {
