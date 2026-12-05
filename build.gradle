@@ -128,8 +128,9 @@ jreleaser {
 // One staging repository per published module; -PpublishModules=:,:mac2-driver limits the deployment to the released ones
 gradle.projectsEvaluated {
     def only = (findProperty('publishModules') ?: '').toString().split(',').collect { it.trim() }.findAll { it }
+    // without the list only the modules that were published (have a staging directory) are deployed
     ([rootProject] + rootProject.subprojects)
-            .findAll { it.plugins.hasPlugin('maven-publish') && (only.isEmpty() || only.contains(it.path)) }
+            .findAll { it.plugins.hasPlugin('maven-publish') && (only.isEmpty() ? it.file('build/staging-deploy').exists() : only.contains(it.path)) }
             .each { module ->
                 jreleaser.deploy.maven.mavenCentral.sonatype.stagingRepository(
                         module.layout.buildDirectory.dir('staging-deploy').get().asFile.path)

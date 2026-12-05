@@ -264,6 +264,9 @@ as the Espresso driver does not have these features.
   It is the way plugin clients register routes. `AppiumCommandInfo` has `equals`, `hashCode` and `toString`.
 - `AppiumDriver#getAppiumClientConfig()` and `getHttpClientFactory()` are public, `new StorageClient(driver)` uses them.
 - A `PageFactory` field that uses a driver annotation on a generic `AppiumDriver` is not resolved, and logs a warning.
+- The jars have a fixed Java module name (`Automatic-Module-Name`): `io.appium.java_client` for `java-client` and
+  `io.appium.java_client.selenium` for `java-client-selenium-bridge` (a driver module: `io.appium.java_client.drivers.<driver>`).
+  In version 11 it came from the file name (`java.client`), so `requires java.client;` in a `module-info.java` must change.
 
 ## What the recipe does not do
 

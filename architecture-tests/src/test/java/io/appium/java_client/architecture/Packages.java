@@ -59,11 +59,18 @@ final class Packages {
     /** All Java sources of the checked modules: the file and its relative path in the source root. */
     static List<Source> sources() throws IOException {
         List<Source> result = new ArrayList<>();
-        for (Path root : sourceRoots()) {
+        List<Path> roots = sourceRoots();
+        if (roots.isEmpty()) {
+            throw new IllegalStateException("architecture.sourceRoots is not set: run the tests with Gradle");
+        }
+        for (Path root : roots) {
             try (Stream<Path> files = Files.walk(root)) {
                 files.filter(x -> x.toString().endsWith(".java"))
                         .forEach(x -> result.add(new Source(x, root.relativize(x))));
             }
+        }
+        if (result.isEmpty()) {
+            throw new IllegalStateException("No sources found in " + roots);
         }
         return result;
     }

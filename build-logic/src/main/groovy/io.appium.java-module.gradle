@@ -1,10 +1,5 @@
-/*
- * Shared build of every published module: Java 11 library, checkstyle, javadoc with -Xwerror,
- * sources/javadoc jars, LICENSE/NOTICE, the common POM and the staging repository for jreleaser.
- *
- * A module with its own `<module>.version` property is a leaf release unit (a driver or a plugin): it takes that
- * version and depends on the published core range. Any other module shares the version of the root project.
- */
+// Shared build of every published module; one with its own `<module>.version` is a leaf unit (driver, plugin)
+// that depends on the published core range, any other module shares the version of the root project.
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -79,6 +74,20 @@ if (isLeaf) {
             version {
                 strictly "[${lowest},${next})"
                 prefer core
+            }
+        }
+    }
+    // The range names the core version of this build: it must be released before (or with) the leaf
+    tasks.named('publish') {
+        doFirst {
+            def tag = "v${core}"
+            def found = providers.exec {
+                commandLine 'git', 'rev-parse', '-q', '--verify', "refs/tags/${tag}"
+                workingDir = rootProject.projectDir
+                ignoreExitValue = true
+            }.result.get().exitValue == 0
+            if (!found) {
+                throw new GradleException("${project.name} needs java-client ${core}, but the tag ${tag} does not exist: release java-client first or in the same run")
             }
         }
     }
