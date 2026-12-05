@@ -1,8 +1,8 @@
-package io.appium.java_client.drivers.flutter.xcuitest;
+package io.appium.java_client.drivers.flutter.android;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.drivers.flutter.FlutterIntegrationTestDriver;
-import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -12,9 +12,9 @@ import org.openqa.selenium.Capabilities;
 import java.net.URL;
 
 /**
- * Custom XCUITestDriver implementation with additional Flutter-specific capabilities.
+ * Custom UiAutomator2Driver implementation with additional Flutter-specific capabilities.
  */
-public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterIntegrationTestDriver {
+public class FlutterAndroidDriver extends UiAutomator2Driver implements FlutterIntegrationTestDriver {
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
@@ -22,7 +22,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param executor the command executor that sends the commands to the server
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(AppiumCommandExecutor executor, Capabilities capabilities) {
+    public FlutterAndroidDriver(AppiumCommandExecutor executor, Capabilities capabilities) {
         super(executor, capabilities);
     }
 
@@ -32,7 +32,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param remoteAddress the address of the remote Appium server
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(URL remoteAddress, Capabilities capabilities) {
+    public FlutterAndroidDriver(URL remoteAddress, Capabilities capabilities) {
         super(remoteAddress, capabilities);
     }
 
@@ -44,7 +44,8 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(URL remoteAddress, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
+    public FlutterAndroidDriver(
+            URL remoteAddress, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
         super(remoteAddress, httpClientFactory, capabilities);
     }
 
@@ -54,7 +55,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param service the local Appium service to start and connect to
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(AppiumDriverLocalService service, Capabilities capabilities) {
+    public FlutterAndroidDriver(AppiumDriverLocalService service, Capabilities capabilities) {
         super(service, capabilities);
     }
 
@@ -66,7 +67,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(
+    public FlutterAndroidDriver(
             AppiumDriverLocalService service, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
         super(service, httpClientFactory, capabilities);
     }
@@ -77,7 +78,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param builder the builder of the local Appium service to start and connect to
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(AppiumServiceBuilder builder, Capabilities capabilities) {
+    public FlutterAndroidDriver(AppiumServiceBuilder builder, Capabilities capabilities) {
         super(builder, capabilities);
     }
 
@@ -89,7 +90,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(
+    public FlutterAndroidDriver(
             AppiumServiceBuilder builder, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
         super(builder, httpClientFactory, capabilities);
     }
@@ -101,7 +102,7 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(HttpClient.Factory httpClientFactory, Capabilities capabilities) {
+    public FlutterAndroidDriver(HttpClient.Factory httpClientFactory, Capabilities capabilities) {
         super(httpClientFactory, capabilities);
     }
 
@@ -111,18 +112,8 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      * @param appiumClientConfig the HTTP client configuration
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(AppiumClientConfig appiumClientConfig, Capabilities capabilities) {
+    public FlutterAndroidDriver(AppiumClientConfig appiumClientConfig, Capabilities capabilities) {
         super(appiumClientConfig, capabilities);
-    }
-
-    /**
-     * Connects to a running session at the given address.
-     * This API is supposed to be used for <b>debugging purposes only</b>.
-     *
-     * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
-     */
-    public FlutterXCUITestDriver(URL remoteSessionAddress) {
-        super(remoteSessionAddress);
     }
 
     /**
@@ -130,7 +121,18 @@ public class FlutterXCUITestDriver extends XCUITestDriver implements FlutterInte
      *
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterXCUITestDriver(Capabilities capabilities) {
+    public FlutterAndroidDriver(Capabilities capabilities) {
         super(capabilities);
+    }
+
+    /**
+     * Connects to a running session at the given address.
+     * This API is supposed to be used for <b>debugging purposes only</b>.
+     *
+     * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
+     * @param automationName the name of the target automation
+     */
+    public FlutterAndroidDriver(URL remoteSessionAddress, String automationName) {
+        super(remoteSessionAddress, automationName);
     }
 }

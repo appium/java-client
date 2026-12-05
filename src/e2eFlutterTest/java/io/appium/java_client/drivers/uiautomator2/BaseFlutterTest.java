@@ -3,9 +3,9 @@ package io.appium.java_client.drivers.uiautomator2;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.drivers.flutter.FlutterDriverOptions;
 import io.appium.java_client.drivers.flutter.FlutterIntegrationTestDriver;
+import io.appium.java_client.drivers.flutter.android.FlutterAndroidDriver;
 import io.appium.java_client.drivers.flutter.commands.ScrollParameter;
-import io.appium.java_client.drivers.flutter.uiautomator2.FlutterUiAutomator2Driver;
-import io.appium.java_client.drivers.flutter.xcuitest.FlutterXCUITestDriver;
+import io.appium.java_client.drivers.flutter.ios.FlutterIOSDriver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -62,7 +62,7 @@ class BaseFlutterTest {
                 .setFlutterEnableMockCamera(true);
 
         if (IS_ANDROID) {
-            driver = new FlutterUiAutomator2Driver(service.getUrl(), flutterOptions
+            driver = new FlutterAndroidDriver(service.getUrl(), flutterOptions
                     .setUiAutomator2Options(new UiAutomator2Options()
                             .setApp(System.getProperty("flutterApp"))
                             .setAutoGrantPermissions(true)
@@ -85,7 +85,7 @@ class BaseFlutterTest {
             if (PREBUILT_WDA_PATH != null) {
                 xcuiTestOptions.usePreinstalledWda().setPrebuiltWdaPath(PREBUILT_WDA_PATH);
             }
-            driver = new FlutterXCUITestDriver(
+            driver = new FlutterIOSDriver(
                     service.getUrl(),
                     flutterOptions.setXCUITestOptions(xcuiTestOptions)
             );
