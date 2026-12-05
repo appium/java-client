@@ -184,19 +184,6 @@ public abstract class ReleaseTask extends DefaultTask {
     }
 
     private List<ReleaseConfig> configs() {
-        ReleaseExtension ext = getExtension().get();
-        Path dir = getProject().getProjectDir().toPath();
-        String repoUrl = ext.getRepoUrl().get();
-        List<ReleaseConfig> result = new ArrayList<>();
-        List<List<String>> unitPaths = new ArrayList<>();
-        ext.getUnits().forEach(u -> unitPaths.add(u.getPaths().getOrElse(List.of())));
-        // the changes of the other units are not changes of the root unit
-        result.add(new ReleaseConfig(dir, ext.getUnitName().get(), ext.getTagPrefix().get(),
-                ext.getVersionProperty().get(), ext.getPropertiesFile().get(), ext.getChangelogFile().get(), repoUrl,
-                ReleaseConfig.withExclusions(ext.getPaths().getOrElse(List.of()), unitPaths)));
-        ext.getUnits().forEach(u -> result.add(new ReleaseConfig(dir, u.getName(), u.getTagPrefix().get(),
-                u.getVersionProperty().get(), u.getPropertiesFile().get(), u.getChangelogFile().get(), repoUrl,
-                u.getPaths().getOrElse(List.of()))));
-        return result;
+        return ReleaseConfig.all(getProject().getProjectDir().toPath(), getExtension().get());
     }
 }

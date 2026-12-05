@@ -88,6 +88,30 @@ jobs:
       if: matrix.selenium == 'snapshot'
       run: ./gradlew clean build -Pselenium.version=$latest_snapshot
 
+  # The public API of every module against its last release: a change that breaks the callers needs a breaking commit
+  # (see "API compatibility" in docs/Note-for-developers.md)
+  api:
+    runs-on: ubuntu-latest
+    name: API compatibility
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0 # the tags of the releases
+
+    - name: Set up JDK
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'zulu'
+        java-version: 17
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v6.4.1
+      with:
+        cache-read-only: ${{ github.ref_name != 'master' && github.ref_name != 'beta' }}
+
+    - name: Compare with the last releases
+      run: ./gradlew apiCompatibility
+
   # Only the e2e jobs a changed module can affect (.github/scripts/e2e-matrix.mjs, see "End-to-end tests in CI"
   # in docs/Note-for-developers.md). What a job needs is in its entry of .github/e2e-matrix.json,
   # the setup is in .github/actions

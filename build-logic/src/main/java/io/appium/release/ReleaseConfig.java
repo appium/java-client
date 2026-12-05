@@ -17,6 +17,7 @@
 package io.appium.release;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Where the release data lives; one instance describes one release unit. */
@@ -46,7 +47,7 @@ final class ReleaseConfig {
 
     /** The paths of a unit plus the exclusion of the paths of the other units (their commits are not its changes). */
     static List<String> withExclusions(List<String> own, List<List<String>> others) {
-        List<String> result = new java.util.ArrayList<>(own);
+        List<String> result = new ArrayList<>(own);
         for (List<String> paths : others) {
             for (String path : paths) {
                 if (!path.startsWith(":")) {
@@ -54,6 +55,22 @@ final class ReleaseConfig {
                 }
             }
         }
+        return result;
+    }
+
+    /** The units of the extension, the one of the root settings first. */
+    static List<ReleaseConfig> all(Path dir, ReleaseExtension ext) {
+        String repoUrl = ext.getRepoUrl().get();
+        List<ReleaseConfig> result = new ArrayList<>();
+        List<List<String>> unitPaths = new ArrayList<>();
+        ext.getUnits().forEach(u -> unitPaths.add(u.getPaths().getOrElse(List.of())));
+        // the changes of the other units are not changes of the root unit
+        result.add(new ReleaseConfig(dir, ext.getUnitName().get(), ext.getTagPrefix().get(),
+                ext.getVersionProperty().get(), ext.getPropertiesFile().get(), ext.getChangelogFile().get(), repoUrl,
+                withExclusions(ext.getPaths().getOrElse(List.of()), unitPaths)));
+        ext.getUnits().forEach(u -> result.add(new ReleaseConfig(dir, u.getName(), u.getTagPrefix().get(),
+                u.getVersionProperty().get(), u.getPropertiesFile().get(), u.getChangelogFile().get(), repoUrl,
+                u.getPaths().getOrElse(List.of()))));
         return result;
     }
 }

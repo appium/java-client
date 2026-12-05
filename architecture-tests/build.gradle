@@ -4,7 +4,7 @@ plugins {
 
 // Guardrails over the sources and classes of every module: never released and not in the BOM
 tasks.withType(AbstractPublishToMaven).configureEach { enabled = false }
-
+ext.apiCompatibility = false
 description = 'Architecture guardrails'
 
 evaluationDependsOn(':')

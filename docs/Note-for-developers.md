@@ -99,6 +99,15 @@ The Gradle build cache is on (`org.gradle.caching`) and the modules build in par
 cache in CI and the pull requests restore it, so a pull request recompiles and retests only the modules it changes (and the ones that
 depend on them); `e2e*` suites are never cached, they need a live server.
 
+# API compatibility
+
+`./gradlew apiCompatibility` (the `API compatibility` job of `ci.yml`) compares the public API of every released module with its
+last release: the `japicmp` task of a module compares its jar with the one of the last tag of its unit from Maven Central (a module
+that was never released has none), and the report is in `build/reports/japicmp`. Types in `internal` packages and the ones marked
+`@Internal` are not API. A change that breaks the binary or the source compatibility is announced by a breaking commit
+(a commit type with `!`, e.g. `feat!:` or `refactor!:`, or a `BREAKING CHANGE:` footer) since that release, otherwise the next release would be a minor or a patch that
+breaks its users, and the task fails. A pull request is squash-merged, so the `!` belongs in its title: the commit that lands on `master`/`beta` is the one that counts, and the job runs there again. After a prerelease the comparison is only informative: a prerelease line may break between its releases.
+
 # Documentation
 
 The documentation site is built with [Zensical](https://zensical.org) from the `docs` folder and the `mkdocs.yml`
