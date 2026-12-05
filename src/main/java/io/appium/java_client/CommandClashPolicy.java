@@ -16,6 +16,8 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /**
  * What to do when a command that is being added has the same name as a command the driver already knows, either
  * a standard one or one that was added earlier, and a different method or URL. Adding the very same definition
@@ -23,6 +25,7 @@ package io.appium.java_client;
  *
  * @see CanAddCommands
  */
+@ExtensionApi
 public enum CommandClashPolicy {
     /** Keep the known command, ignore the new one and log a warning. */
     KEEP_EXISTING,

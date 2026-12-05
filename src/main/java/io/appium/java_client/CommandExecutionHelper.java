@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.remote.Response;
 import org.jspecify.annotations.Nullable;
 
@@ -27,6 +28,7 @@ import static io.appium.java_client.remote.DriverCommand.EXECUTE_SCRIPT;
 /**
  * The helper that simplifies the execution of the Appium commands and extension scripts.
  */
+@ExtensionApi
 public final class CommandExecutionHelper {
 
     private CommandExecutionHelper() {

@@ -16,6 +16,8 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -26,5 +28,6 @@ import java.lang.annotation.Target;
  * so a field with it is decorated as a widget even if the current driver does not read it.
  */
 @Retention(RetentionPolicy.RUNTIME) @Target({ElementType.ANNOTATION_TYPE})
+@ExtensionApi
 public @interface NativeWidgetOverride {
 }

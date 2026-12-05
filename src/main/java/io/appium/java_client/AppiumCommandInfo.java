@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.HttpMethod;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -27,6 +28,7 @@ import lombok.ToString;
 @Getter
 @EqualsAndHashCode
 @ToString
+@ExtensionApi
 public class AppiumCommandInfo {
     private final String url;
     private final HttpMethod method;

@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfASingleElement;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
@@ -51,6 +52,7 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.get
  * root before the next. A value returned without being looked up, such as a lazy proxy,
  * tries the later roots when that value is actually searched.
  */
+@Internal
 public class WidgetInterceptor extends InterceptorOfASingleElement {
 
     private final Map<ContentType, Constructor<? extends Widget>> instantiationMap;

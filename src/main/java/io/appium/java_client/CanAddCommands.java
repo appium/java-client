@@ -16,6 +16,8 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 import java.util.Map;
 
 /**
@@ -23,6 +25,7 @@ import java.util.Map;
  * registers its commands explicitly, usually in its constructor, so nothing depends on the classpath and every
  * driver instance only knows the commands that were added to it.
  */
+@ExtensionApi
 public interface CanAddCommands {
 
     /**

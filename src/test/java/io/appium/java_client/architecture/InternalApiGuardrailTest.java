@@ -20,6 +20,7 @@ import com.tngtech.archunit.core.domain.Dependency;
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import io.appium.java_client.annotations.Internal;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -37,7 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Driver and plugin packages become separate modules, so they may only use the documented API of core:
- * the private {@code io.appium.java_client.internal} package is off limits for them.
+ * the private {@code io.appium.java_client.internal} package and everything marked {@link Internal} are off
+ * limits for them.
  */
 class InternalApiGuardrailTest {
     private static final String INTERNAL = Packages.ROOT + ".internal.";
@@ -54,15 +56,21 @@ class InternalApiGuardrailTest {
                 continue;
             }
             for (Dependency dependency : origin.getDirectDependenciesFromSelf()) {
-                if (dependency.getTargetClass().getName().startsWith(INTERNAL)) {
+                if (isInternal(dependency.getTargetClass())) {
                     violations.add(origin.getName() + " -> " + dependency.getTargetClass().getName());
                 }
             }
         }
         violations.addAll(importViolations());
-        assertTrue(violations.isEmpty(), () -> "Drivers and plugins must not use io.appium.java_client.internal; "
-                + "promote what they need to io.appium.java_client.extension or avoid the dependency:\n  "
+        assertTrue(violations.isEmpty(), () -> "Drivers and plugins must not use io.appium.java_client.internal "
+                + "or code marked @Internal; mark what they need @ExtensionApi or avoid the dependency:\n  "
                 + String.join("\n  ", violations));
+    }
+
+    private static boolean isInternal(JavaClass target) {
+        return target.getName().startsWith(INTERNAL)
+                || target.isAnnotatedWith(Internal.class)
+                || target.getPackage().isAnnotatedWith(Internal.class);
     }
 
     private static boolean isModuleCode(String className) {

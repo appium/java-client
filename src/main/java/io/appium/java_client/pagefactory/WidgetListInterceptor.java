@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfAListOfElements;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
@@ -40,6 +41,7 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.get
 import static java.util.Optional.ofNullable;
 
 /** Proxy interceptor class for lists of widgets. */
+@Internal
 public class WidgetListInterceptor extends InterceptorOfAListOfElements {
     private final Map<ContentType, Constructor<? extends Widget>> instantiationMap;
     private final List<Object> cachedWidgets = new ArrayList<>();

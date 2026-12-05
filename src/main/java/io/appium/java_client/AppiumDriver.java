@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.internal.SessionHelpers;
@@ -53,6 +54,7 @@ import static java.util.Collections.singleton;
 /**
  * Default Appium driver implementation.
  */
+@ExtensionApi
 public class AppiumDriver extends AppiumRemoteWebDriver implements
         ExecutesMethod,
         CanAddCommands,

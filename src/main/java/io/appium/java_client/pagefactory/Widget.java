@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.By;
 import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
@@ -35,6 +36,7 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unp
  * - https://code.google.com/p/selenium/wiki/PageObjects
  * - https://code.google.com/p/selenium/wiki/PageFactory
  */
+@ExtensionApi
 public abstract class Widget implements SearchContext, WrapsDriver, WrapsElement {
 
     private final SearchContext element;

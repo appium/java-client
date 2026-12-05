@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.pagefactory.bys.builder.AppiumByBuilder;
 import org.openqa.selenium.By;
 
@@ -33,6 +34,7 @@ import static java.util.Objects.requireNonNull;
  * the locator strategies they use, and the annotations that choose the widget class and
  * the {@link LocatorGroupStrategy}. A driver returns it from {@link HasNativeLocators}.
  */
+@ExtensionApi
 public final class NativeLocators {
     /** No native content support: only the HTML (default) content is located. */
     public static final NativeLocators NONE = builder().build();

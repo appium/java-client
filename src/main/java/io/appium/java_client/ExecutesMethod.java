@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.remote.Response;
 
 import java.util.Map;
@@ -23,6 +24,7 @@ import java.util.Map;
 /**
  * The interface for the objects that can execute Appium commands.
  */
+@ExtensionApi
 public interface ExecutesMethod {
     /**
      * Executes the given command and returns a response.

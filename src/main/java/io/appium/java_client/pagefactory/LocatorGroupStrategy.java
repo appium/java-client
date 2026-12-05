@@ -16,7 +16,10 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /** The strategy of using a group of locators. */
+@ExtensionApi
 public enum LocatorGroupStrategy {
     /** The locators are applied one after another as a chain. */
     CHAIN,

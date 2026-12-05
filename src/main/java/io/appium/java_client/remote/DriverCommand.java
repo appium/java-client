@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Cookie;
@@ -40,6 +41,7 @@ import static java.util.Objects.requireNonNull;
  * Appium-specific commands are defined in {@link io.appium.java_client.AppiumCommand}.
  */
 @SuppressWarnings({"checkstyle:MethodName", "checkstyle:AbbreviationAsWordInName"})
+@ExtensionApi
 public final class DriverCommand {
     /** Gets the capabilities of the session. */
     public static final String GET_CAPABILITIES = "getCapabilities";

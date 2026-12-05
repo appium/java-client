@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.HttpMethod;
 
 import java.util.HashMap;
@@ -26,6 +27,7 @@ import java.util.Map;
  * Platform-specific features are available as `mobile:` extensions of the drivers.
  */
 @SuppressWarnings({"checkstyle:HideUtilityClassConstructor", "checkstyle:ConstantName"})
+@ExtensionApi
 public class AppiumCommand {
     /**
      * Creates a new instance.
