@@ -3,14 +3,10 @@
 # The recipes need the v11 client on the classpath: run them before upgrading the dependency.
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: io.appium.java_client.MigrateToV12Espresso
+name: io.appium.java_client.MigrateToV12EspressoTypes
 displayName: Move the shared types to the Espresso driver
 description: >
-  Applies to the files that use EspressoOptions.
-  Moves the types that every driver of the family has its own copy of.
-preconditions:
-  - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.android.options.EspressoOptions
+  Moves the types that every driver of the family has its own copy of, without looking at the file.
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.ExecuteCDPCommand
@@ -349,9 +345,6 @@ recipeList:
       oldFullyQualifiedTypeName: io.appium.java_client.pagefactory.AndroidFindBys
       newFullyQualifiedTypeName: io.appium.java_client.drivers.espresso.pagefactory.EspressoFindBys
   - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: io.appium.java_client.pagefactory.HowToUseLocators
-      newFullyQualifiedTypeName: io.appium.java_client.drivers.espresso.pagefactory.EspressoHowToUseLocators
-  - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.SupportsLocation
       newFullyQualifiedTypeName: io.appium.java_client.drivers.espresso.SupportsLocation
   - org.openrewrite.java.ChangeType:
@@ -401,14 +394,21 @@ recipeList:
       newFullyQualifiedTypeName: io.appium.java_client.drivers.espresso.screenrecording.ScreenRecordingUploadOptions
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: io.appium.java_client.MigrateToV12XCUITest
-displayName: Move the shared types to the XCUITest driver
+name: io.appium.java_client.MigrateToV12EspressoByEspressoOptions
+displayName: Move the shared types to the Espresso driver in the files that use EspressoOptions
 description: >
-  Applies to the files that use IOSDriver.
-  Moves the types that every driver of the family has its own copy of.
+  Applies to the files that use EspressoOptions.
 preconditions:
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.ios.IOSDriver
+      fullyQualifiedTypeName: io.appium.java_client.android.options.EspressoOptions
+recipeList:
+  - io.appium.java_client.MigrateToV12EspressoTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12XCUITestTypes
+displayName: Move the shared types to the XCUITest driver
+description: >
+  Moves the types that every driver of the family has its own copy of, without looking at the file.
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.HasAppStrings
@@ -431,9 +431,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.clipboard.HasClipboard
       newFullyQualifiedTypeName: io.appium.java_client.drivers.xcuitest.clipboard.HasClipboard
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: io.appium.java_client.pagefactory.HowToUseLocators
-      newFullyQualifiedTypeName: io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.SupportsLocation
       newFullyQualifiedTypeName: io.appium.java_client.drivers.xcuitest.SupportsLocation
@@ -514,14 +511,32 @@ recipeList:
       fullyQualifiedConstantName: io.appium.java_client.drivers.xcuitest.XCUITestSetting.ELEMENT_RESPONSE_ATTRIBUTES
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: io.appium.java_client.MigrateToV12Mac2
-displayName: Move the shared types to the Mac2 driver
+name: io.appium.java_client.MigrateToV12XCUITestByIOSDriver
+displayName: Move the shared types to the XCUITest driver in the files that use IOSDriver
 description: >
-  Applies to the files that use Mac2Driver.
-  Moves the types that every driver of the family has its own copy of.
+  Applies to the files that use IOSDriver.
 preconditions:
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.mac.Mac2Driver
+      fullyQualifiedTypeName: io.appium.java_client.ios.IOSDriver
+recipeList:
+  - io.appium.java_client.MigrateToV12XCUITestTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12XCUITestByXCUITestOptions
+displayName: Move the shared types to the XCUITest driver in the files that use XCUITestOptions
+description: >
+  Applies to the files that use XCUITestOptions.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.XCUITestOptions
+recipeList:
+  - io.appium.java_client.MigrateToV12XCUITestTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12Mac2Types
+displayName: Move the shared types to the Mac2 driver
+description: >
+  Moves the types that every driver of the family has its own copy of, without looking at the file.
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.options.SupportsPostrunOption
@@ -549,14 +564,32 @@ recipeList:
       newFullyQualifiedTypeName: io.appium.java_client.drivers.mac2.screenrecording.ScreenRecordingUploadOptions
 ---
 type: specs.openrewrite.org/v1beta/recipe
-name: io.appium.java_client.MigrateToV12Wincore
-displayName: Move the shared types to the Wincore driver
+name: io.appium.java_client.MigrateToV12Mac2ByMac2Driver
+displayName: Move the shared types to the Mac2 driver in the files that use Mac2Driver
 description: >
-  Applies to the files that use WincoreDriver.
-  Moves the types that every driver of the family has its own copy of.
+  Applies to the files that use Mac2Driver.
 preconditions:
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.wincore.WincoreDriver
+      fullyQualifiedTypeName: io.appium.java_client.mac.Mac2Driver
+recipeList:
+  - io.appium.java_client.MigrateToV12Mac2Types
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12Mac2ByMac2Options
+displayName: Move the shared types to the Mac2 driver in the files that use Mac2Options
+description: >
+  Applies to the files that use Mac2Options.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.mac.options.Mac2Options
+recipeList:
+  - io.appium.java_client.MigrateToV12Mac2Types
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12WincoreTypes
+displayName: Move the shared types to the Wincore driver
+description: >
+  Moves the types that every driver of the family has its own copy of, without looking at the file.
 recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.options.SupportsDeviceNameOption
@@ -570,6 +603,50 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.options.SystemScript
       newFullyQualifiedTypeName: io.appium.java_client.drivers.wincore.options.SystemScript
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12WincoreByWincoreDriver
+displayName: Move the shared types to the Wincore driver in the files that use WincoreDriver
+description: >
+  Applies to the files that use WincoreDriver.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.wincore.WincoreDriver
+recipeList:
+  - io.appium.java_client.MigrateToV12WincoreTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12WincoreByWincoreOptions
+displayName: Move the shared types to the Wincore driver in the files that use WincoreOptions
+description: >
+  Applies to the files that use WincoreOptions.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.wincore.options.WincoreOptions
+recipeList:
+  - io.appium.java_client.MigrateToV12WincoreTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12WincoreByWindowsDriver
+displayName: Move the shared types to the Wincore driver in the files that use WindowsDriver
+description: >
+  Applies to the files that use WindowsDriver.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.windows.WindowsDriver
+recipeList:
+  - io.appium.java_client.MigrateToV12WincoreTypes
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12WincoreByWindowsOptions
+displayName: Move the shared types to the Wincore driver in the files that use WindowsOptions
+description: >
+  Applies to the files that use WindowsOptions.
+preconditions:
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.windows.options.WindowsOptions
+recipeList:
+  - io.appium.java_client.MigrateToV12WincoreTypes
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.appium.java_client.MigrateToV12UiAutomator2
@@ -920,9 +997,6 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.pagefactory.AndroidFindBys
       newFullyQualifiedTypeName: io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBys
-  - org.openrewrite.java.ChangeType:
-      oldFullyQualifiedTypeName: io.appium.java_client.pagefactory.HowToUseLocators
-      newFullyQualifiedTypeName: io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.remote.SupportsLocation
       newFullyQualifiedTypeName: io.appium.java_client.drivers.uiautomator2.SupportsLocation
@@ -1782,6 +1856,15 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.windows.options.WindowsOptions
       newFullyQualifiedTypeName: io.appium.java_client.drivers.wincore.options.WincoreOptions
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.AppiumBy$FlutterBy
+      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterBy
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.AppiumBy$FlutterByHierarchy
+      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterByHierarchy
+  - org.openrewrite.java.ChangeType:
+      oldFullyQualifiedTypeName: io.appium.java_client.AppiumBy$ByImage
+      newFullyQualifiedTypeName: io.appium.java_client.plugins.images.ImagesBy
   - org.openrewrite.java.ReplaceConstantWithAnotherConstant:
       existingFullyQualifiedConstantName: io.appium.java_client.Setting.IMAGE_ELEMENT_TAP_STRATEGY
       fullyQualifiedConstantName: io.appium.java_client.plugins.images.ImagesSetting.IMAGE_ELEMENT_TAP_STRATEGY
@@ -1900,13 +1983,66 @@ description: >
   Run it with the v11 client still on the classpath, then upgrade the dependency. The recipes that are specific to a driver run first,
   so a file that uses EspressoOptions gets the Espresso types and every other Android file gets the UiAutomator2 ones.
 recipeList:
-  - io.appium.java_client.MigrateToV12Espresso
-  - io.appium.java_client.MigrateToV12XCUITest
-  - io.appium.java_client.MigrateToV12Mac2
-  - io.appium.java_client.MigrateToV12Wincore
+  - io.appium.java_client.MigrateToV12EspressoByEspressoOptions
+  - io.appium.java_client.MigrateToV12XCUITestByIOSDriver
+  - io.appium.java_client.MigrateToV12XCUITestByXCUITestOptions
+  - io.appium.java_client.MigrateToV12Mac2ByMac2Driver
+  - io.appium.java_client.MigrateToV12Mac2ByMac2Options
+  - io.appium.java_client.MigrateToV12WincoreByWincoreDriver
+  - io.appium.java_client.MigrateToV12WincoreByWincoreOptions
+  - io.appium.java_client.MigrateToV12WincoreByWindowsDriver
+  - io.appium.java_client.MigrateToV12WincoreByWindowsOptions
   - io.appium.java_client.MigrateToV12UiAutomator2
   - io.appium.java_client.MigrateToV12Types
   - io.appium.java_client.MigrateToV12Locators
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12ForEspresso
+displayName: Migrate a module that automates the Espresso driver only
+description: >
+  Use it instead of MigrateToV12 on the source set of a module that uses only the Espresso driver:
+  the shared types are moved without looking for a trigger type in each file.
+recipeList:
+  - io.appium.java_client.MigrateToV12EspressoTypes
+  - io.appium.java_client.MigrateToV12
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12ForXCUITest
+displayName: Migrate a module that automates the XCUITest driver only
+description: >
+  Use it instead of MigrateToV12 on the source set of a module that uses only the XCUITest driver:
+  the shared types are moved without looking for a trigger type in each file.
+recipeList:
+  - io.appium.java_client.MigrateToV12XCUITestTypes
+  - io.appium.java_client.MigrateToV12
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12ForMac2
+displayName: Migrate a module that automates the Mac2 driver only
+description: >
+  Use it instead of MigrateToV12 on the source set of a module that uses only the Mac2 driver:
+  the shared types are moved without looking for a trigger type in each file.
+recipeList:
+  - io.appium.java_client.MigrateToV12Mac2Types
+  - io.appium.java_client.MigrateToV12
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12ForWincore
+displayName: Migrate a module that automates the Wincore driver only
+description: >
+  Use it instead of MigrateToV12 on the source set of a module that uses only the Wincore driver:
+  the shared types are moved without looking for a trigger type in each file.
+recipeList:
+  - io.appium.java_client.MigrateToV12WincoreTypes
+  - io.appium.java_client.MigrateToV12
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: io.appium.java_client.MigrateToV12ForUiAutomator2
+displayName: Migrate a module that automates the UiAutomator2 driver only
+description: >
+  Same as MigrateToV12: the shared types of the Android drivers go to UiAutomator2 by default.
+recipeList:
+  - io.appium.java_client.MigrateToV12
 ---
 type: specs.openrewrite.org/v1beta/recipe
 name: io.appium.java_client.FindV12Breakages
@@ -1962,9 +2098,53 @@ recipeList:
   - org.openrewrite.java.search.FindTypes:
       fullyQualifiedTypeName: io.appium.java_client.wincore.WincoreStopScreenRecordingOptions
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.HowToUseLocators
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.internal..*
+      fullyQualifiedTypeName: io.appium.java_client.internal.CapabilityHelpers
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.app.SupportsAppInstallStrategyOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.wda.SupportsUseSimpleBuildTestOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.wda.SupportsSimpleIsVisibleCheckOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.wda.SupportsWaitForQuiescenceOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.general.SupportsIncludeDeviceCapsToSessionInfoOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.webview.SupportsWebkitResponseTimeoutOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.simulator.SupportsWebkitResponseTimeoutOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.other.SupportsLaunchWithIdbOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.ios.options.simulator.SupportsCalendarAccessAuthorizedOption
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: SHELL
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: CALLBACK_ADDRESS
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: CALLBACK_PORT
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: CONFIGURATION_FILE
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: STRICT_CAPS
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: DEBUG_LOG_SPACING
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: ASYNC_TRACE
+  - org.openrewrite.java.search.FindFields:
+      fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
+      fieldName: ENABLE_HEAP_DUMP
+  - org.openrewrite.java.search.FindAnnotations:
+      annotationPattern: '@io.appium.java_client.pagefactory.OverrideWidget'
   - org.openrewrite.java.search.FindMethods:
       methodPattern: io.appium.java_client.ComparesImages *(..)
       matchOverrides: true

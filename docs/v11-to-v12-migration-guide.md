@@ -53,16 +53,20 @@ rewrite {
 ./gradlew rewriteRun
 ```
 
-| Recipe                                  | What it does                                                                                                                              |
-|-----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| `io.appium.java_client.FindV12Breakages` | Marks (`/*~~>*/`) the usages of the removed APIs that have no replacement. Keep it **before** `MigrateToV12`, as it looks for the v11 types. |
-| `io.appium.java_client.MigrateToV12`     | Moves the types, the locator factories and the constants to the v12 packages, see [what moved](#what-moved).                               |
+| Recipe                                       | What it does                                                                                                                                  |
+|----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `io.appium.java_client.FindV12Breakages`      | Marks (`/*~~>*/`) the usages of the removed or changed APIs that have no replacement. Keep it **before** `MigrateToV12`, as it looks for the v11 types. |
+| `io.appium.java_client.MigrateToV12`          | Moves the types, the locator factories and the constants to the v12 packages, see [what moved](#what-moved).                                  |
+| `io.appium.java_client.MigrateToV12ForEspresso`, `...ForXCUITest`, `...ForMac2`, `...ForWincore`, `...ForUiAutomator2` | Use one of them **instead of** `MigrateToV12` on a module (a source set) that automates one driver only. |
 
-The recipe picks the driver of the copied types from the file. A file that uses `EspressoOptions` gets the Espresso
-copies and `EspressoDriver`, a file that uses `IOSDriver` gets the XCUITest ones, `Mac2Driver` and `WincoreDriver` the
-Mac2 and Wincore ones. Any other file that uses an Android type gets UiAutomator2. A helper that is shared between
-the drivers (for example, a method that takes `LocksDevice`) is **not** split by the recipe: it gets the copy of the
-first matching driver, so review such files. The recipe does not touch your build files.
+The drivers copy many types (`LocksDevice`, `Location`, the option mixins, the page-factory annotations, ...), so the
+right target depends on the driver. `MigrateToV12` decides it per file, from the types the file uses: `EspressoOptions`
+for Espresso, `IOSDriver` or `XCUITestOptions` for XCUITest, `Mac2Driver` or `Mac2Options`, `WincoreDriver`, `WincoreOptions`,
+`WindowsDriver` or `WindowsOptions`. Any other file that uses a copied type gets **UiAutomator2**. Page objects and helpers
+rarely mention the driver, so if your project automates Espresso, XCUITest, Mac2 or Wincore, run the `MigrateToV12For<Driver>`
+recipe on its module instead (the rewrite plugin runs per module). A helper that is shared between the drivers (for
+example, a method that takes `LocksDevice`) is **not** split by the recipe, review such files. The recipe does not touch
+your build files.
 
 ## What moved
 
@@ -183,7 +187,7 @@ field uses a driver annotation, as the annotation would be ignored.
 | `@AndroidFindBy`, `@AndroidFindBys`, `@AndroidFindAll`, `@AndroidBy`            | `@UiAutomator2FindBy...` or `@EspressoFindBy...` (`drivers.<driver>.pagefactory`; the Espresso ones have `androidDataMatcher` and `androidViewMatcher`) |
 | `@iOSXCUITFindBy`, `@iOSXCUITFindBys`, `@iOSXCUITFindAll`, `@iOSXCUITBy`        | `@XCUITestFindBy...`                                                                                          |
 | `@iOSBy`                                                                        | removed                                                                                                       |
-| `@HowToUseLocators`                                                             | `@UiAutomator2HowToUseLocators`, `@EspressoHowToUseLocators`, `@XCUITestHowToUseLocators`                     |
+| `@HowToUseLocators(androidAutomation = X, iOSXCUITAutomation = Y)`                | One annotation per driver with a single `value`: `@UiAutomator2HowToUseLocators(X)`, `@EspressoHowToUseLocators(X)`, `@XCUITestHowToUseLocators(Y)`. The recipe only marks the usages |
 | `@OverrideWidget(androidUIAutomator = ..., iOSXCUITAutomation = ..., windowsAutomation = ...)`           | `@OverrideWidget` keeps only `html`; use `@UiAutomator2OverrideWidget`, `@EspressoOverrideWidget`, `@XCUITestOverrideWidget` and `@WincoreOverrideWidget` |
 | `Strategies`, the platform and automation name inputs of `AppiumByBuilder`, `DefaultElementByBuilder`, `WidgetByBuilder` | removed, `NativeLocators` replaces them                                           |
 | `ContentType.NATIVE_MOBILE_SPECIFIC`                                            | `ContentType.NATIVE_SPECIFIC`                                                                                 |
@@ -226,7 +230,8 @@ build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not 
 |---------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
 | `MobileCommand`                                                                                   | `AppiumCommand`. The recording, location and CDP routes moved to the drivers (`UiAutomator2Commands`, `EspressoCommands`, `XCUITestCommands`, `Mac2Commands`) |
 | `ErrorCodesMobile`                                                                                | `AppiumErrorCodes`                                                                           |
-| `AutomationName`, `MobilePlatform`                                                                | removed. Use the `AUTOMATION_NAME` constant of the driver options (`UiAutomator2Options`, `EspressoOptions`, `XCUITestOptions`, `Mac2Options`, `WincoreOptions`, `ChromiumOptions`, `GeckoOptions`, `SafariOptions`, `FlutterDriverOptions`). `YOUI_ENGINE`, `FIREFOX_OS`, `TVOS` and the deprecated `WINDOWS` name are dropped |
+| `AutomationName`                                                                                  | removed. Use the `AUTOMATION_NAME` constant of the driver options (`UiAutomator2Options`, `EspressoOptions`, `XCUITestOptions`, `Mac2Options`, `WincoreOptions`, `ChromiumOptions`, `GeckoOptions`, `SafariOptions`, `FlutterDriverOptions`). `YOUI_ENGINE` and the deprecated `WINDOWS` name are dropped |
+| `MobilePlatform` (`ANDROID`, `IOS`, `MAC`, `WINDOWS`, `FIREFOX_OS`, `TVOS`)                      | removed without a replacement. The options classes of the drivers set `platformName` themselves; otherwise use a string or `org.openqa.selenium.Platform` |
 | `MobileBrowserType`                                                                               | removed. `UiAutomator2Options.BROWSER_CHROME`/`BROWSER_CHROMIUM`/`BROWSER_DEFAULT`, `XCUITestOptions.BROWSER_SAFARI` |
 | `internal.CapabilityHelpers`                                                                      | `remote.options.CapabilityReader`: `new CapabilityReader(this).getBoolean(NAME)` and friends, they return `Optional`s |
 
@@ -263,4 +268,9 @@ as the Espresso driver does not have these features.
   calls are marked.
 - It does not change `EnumMap<Setting, Object>`, `AppiumByBuilder` subclasses, custom drivers (add `HasNativeLocators`)
   and the usages of the removed constants of `MobileCommand`.
+- It does not move the nested locator classes (`AppiumBy.ByAndroidClassChain`, `ByIosClassChain`, `ByFlutterKey`, ...): they are
+  nested in `UiAutomator2Locators`, `EspressoLocators`, `XCUITestLocators` and `FlutterBy` now. `AppiumBy.FlutterBy`,
+  `AppiumBy.FlutterByHierarchy` and `AppiumBy.ByImage` (now `ImagesBy`) are moved.
+- It marks, but does not rewrite, `@HowToUseLocators` and `@OverrideWidget` (the per-driver attributes are gone), the removed
+  `GeneralServerFlag` constants and the removed XCUITest mixins.
 - It does not change the dependencies in your build files.
