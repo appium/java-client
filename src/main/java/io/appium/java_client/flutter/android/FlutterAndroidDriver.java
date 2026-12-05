@@ -1,20 +1,20 @@
 package io.appium.java_client.flutter.android;
 
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.flutter.FlutterIntegrationTestDriver;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
 import org.openqa.selenium.Capabilities;
 
 import java.net.URL;
 
 /**
- * Custom AndroidDriver implementation with additional Flutter-specific capabilities.
+ * Custom UiAutomator2Driver implementation with additional Flutter-specific capabilities.
  */
-public class FlutterAndroidDriver extends AndroidDriver implements FlutterIntegrationTestDriver {
+public class FlutterAndroidDriver extends UiAutomator2Driver implements FlutterIntegrationTestDriver {
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
@@ -129,9 +129,8 @@ public class FlutterAndroidDriver extends AndroidDriver implements FlutterIntegr
      * This API is supposed to be used for <b>debugging purposes only</b>.
      *
      * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
-     * @param automationName the name of the target automation
      */
-    public FlutterAndroidDriver(URL remoteSessionAddress, String automationName) {
-        super(remoteSessionAddress, automationName);
+    public FlutterAndroidDriver(URL remoteSessionAddress) {
+        super(remoteSessionAddress);
     }
 }

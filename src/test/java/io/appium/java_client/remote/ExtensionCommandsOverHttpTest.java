@@ -19,9 +19,9 @@ package io.appium.java_client.remote;
 import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.PowerACState;
-import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.uiautomator2.PowerACState;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.wincore.WincoreDriver;
 import io.appium.java_client.wincore.WincoreStartScreenRecordingOptions;
 import io.appium.java_client.wincore.options.WincoreOptions;
@@ -118,7 +118,7 @@ class ExtensionCommandsOverHttpTest {
 
     @Test
     void emulatorPowerStateUsesTheDriverExtension() throws IOException {
-        var driver = new AndroidDriver(url(), new UiAutomator2Options());
+        var driver = new UiAutomator2Driver(url(), new UiAutomator2Options());
 
         driver.setPowerAC(PowerACState.OFF);
 

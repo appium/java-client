@@ -42,7 +42,7 @@ decorate the original WebDriver instance with this decorator and use the new Web
 created by the decorator instead of the original one: 
 
 ```java
-WebDriver original = new AndroidDriver(); 
+WebDriver original = new UiAutomator2Driver(); 
 // it is expected that MyListener class implements WebDriverListener
 // interface or its descendant
 WebDriverListener listener = new MyListener(); 

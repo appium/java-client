@@ -28,7 +28,7 @@ List<WebElement> someElements;
 # If there is need to use convenient locators for mobile native applications then the following is available:
 
 ```java
-import io.appium.java_client.android.AndroidElement;
+import io.appium.java_client.uiautomator2.AndroidElement;
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
 import io.appium.java_client.xcuitest.IOSElement;
