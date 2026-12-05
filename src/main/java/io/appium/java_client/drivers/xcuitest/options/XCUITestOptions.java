@@ -16,22 +16,18 @@
 
 package io.appium.java_client.drivers.xcuitest.options;
 
-import io.appium.java_client.drivers.xcuitest.options.app.SupportsAppInstallStrategyOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsAppPushTimeoutOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsAppTimeZoneOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsBundleIdOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsInitialDeeplinkUrlOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsLocalizableStringsDirOption;
-import io.appium.java_client.drivers.xcuitest.options.general.SupportsIncludeDeviceCapsToSessionInfoOption;
 import io.appium.java_client.drivers.xcuitest.options.general.SupportsResetLocationServiceOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsCommandTimeoutsOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsIosSyslogFileOption;
-import io.appium.java_client.drivers.xcuitest.options.other.SupportsLaunchWithIdbOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsResetOnSessionStartOnlyOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsShowIosLogOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsUseJsonSourceOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsAutoFillPasswordsOption;
-import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsCalendarAccessAuthorizedOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsCalendarFormatOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsConnectHardwareKeyboardOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsCustomSslCertOption;
@@ -52,7 +48,6 @@ import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSimulato
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSimulatorTracePointerOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSimulatorWindowCenterOption;
 import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsSkipSyncUiDialogTranslationOption;
-import io.appium.java_client.drivers.xcuitest.options.simulator.SupportsWebkitResponseTimeoutOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsAllowProvisioningDeviceRegistrationOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsAppLaunchStateTimeoutSecOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsAutoAcceptAlertsOption;
@@ -73,17 +68,14 @@ import io.appium.java_client.drivers.xcuitest.options.wda.SupportsScreenshotQual
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsShouldTerminateAppOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsShouldUseSingletonTestManagerOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsShowXcodeLogOption;
-import io.appium.java_client.drivers.xcuitest.options.wda.SupportsSimpleIsVisibleCheckOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUpdatedWdaBundleIdOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUpdatedWdaBundleIdSuffixOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUseNativeCachingStrategyOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUseNewWdaOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUsePrebuiltWdaOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUsePreinstalledWdaOption;
-import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUseSimpleBuildTestOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsUseXctestrunFileOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWaitForIdleTimeoutOption;
-import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWaitForQuiescenceOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWdaBaseUrlOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWdaBindingIpOption;
 import io.appium.java_client.drivers.xcuitest.options.wda.SupportsWdaConnectionTimeoutOption;
@@ -128,12 +120,10 @@ import java.util.Map;
  * <p>For more details, refer to the
  * <a href="https://appium.github.io/appium-xcuitest-driver/latest/reference/capabilities/">capabilities documentation</a></p>
  */
-@SuppressWarnings("deprecation")
 public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         // General options: https://appium.github.io/appium-xcuitest-driver/latest/reference/capabilities/#general
         SupportsDeviceNameOption<XCUITestOptions>,
         SupportsUdidOption<XCUITestOptions>,
-        SupportsIncludeDeviceCapsToSessionInfoOption<XCUITestOptions>,
         SupportsResetLocationServiceOption<XCUITestOptions>,
         // Localization Options
         SupportsLocalizableStringsDirOption<XCUITestOptions>,
@@ -144,7 +134,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsBundleIdOption<XCUITestOptions>,
         SupportsOtherAppsOption<XCUITestOptions>,
         SupportsAppPushTimeoutOption<XCUITestOptions>,
-        SupportsAppInstallStrategyOption<XCUITestOptions>,
         SupportsEnforceAppInstallOption<XCUITestOptions>,
         SupportsAppTimeZoneOption<XCUITestOptions>,
         SupportsInitialDeeplinkUrlOption<XCUITestOptions>,
@@ -172,7 +161,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsShouldUseSingletonTestManagerOption<XCUITestOptions>,
         SupportsWaitForIdleTimeoutOption<XCUITestOptions>,
         SupportsUseXctestrunFileOption<XCUITestOptions>,
-        SupportsUseSimpleBuildTestOption<XCUITestOptions>,
         SupportsWdaEventloopIdleDelayOption<XCUITestOptions>,
         SupportsAppLaunchStateTimeoutSecOption<XCUITestOptions>,
         SupportsIosInstallPauseOption<XCUITestOptions>,
@@ -180,8 +168,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsAllowProvisioningDeviceRegistrationOption<XCUITestOptions>,
         SupportsResultBundlePathOption<XCUITestOptions>,
         SupportsMaxTypingFrequencyOption<XCUITestOptions>,
-        SupportsSimpleIsVisibleCheckOption<XCUITestOptions>,
-        SupportsWaitForQuiescenceOption<XCUITestOptions>,
         SupportsMjpegServerPortOption<XCUITestOptions>,
         SupportsMjpegScreenshotUrlOption<XCUITestOptions>,
         SupportsScreenshotQualityOption<XCUITestOptions>,
@@ -196,7 +182,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsScaleFactorOption<XCUITestOptions>,
         SupportsConnectHardwareKeyboardOption<XCUITestOptions>,
         SupportsForceSimulatorSoftwareKeyboardPresenceOption<XCUITestOptions>,
-        SupportsCalendarAccessAuthorizedOption<XCUITestOptions>,
         SupportsCalendarFormatOption<XCUITestOptions>,
         SupportsIsHeadlessOption<XCUITestOptions>,
         SupportsSimulatorWindowCenterOption<XCUITestOptions>,
@@ -237,7 +222,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsSafariIgnoreFraudWarningOption<XCUITestOptions>,
         SupportsSafariOpenLinksInBackgroundOption<XCUITestOptions>,
         SupportsWebviewConnectRetriesOption<XCUITestOptions>,
-        SupportsWebkitResponseTimeoutOption<XCUITestOptions>,
         SupportsEnableAsyncExecuteFromHttpsOption<XCUITestOptions>,
         SupportsFullContextListOption<XCUITestOptions>,
         SupportsEnablePerformanceLoggingOption<XCUITestOptions>,
@@ -246,7 +230,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
         SupportsCommandTimeoutsOption<XCUITestOptions>,
         SupportsUseJsonSourceOption<XCUITestOptions>,
         SupportsSkipLogCaptureOption<XCUITestOptions>,
-        SupportsLaunchWithIdbOption<XCUITestOptions>,
         SupportsShowIosLogOption<XCUITestOptions>,
         SupportsIosSyslogFileOption<XCUITestOptions>,
         SupportsClearSystemFilesOption<XCUITestOptions> {
