@@ -24,8 +24,8 @@ import java.lang.annotation.Target;
 
 /**
  * Marks the stable API that the authors of driver and plugin clients build on, for example the command
- * execution helpers, the command registration and the transport. It follows the same compatibility rules
- * as the rest of the public API, but is documented separately in the guide for driver authors.
+ * execution helpers and the command registration. It follows the same compatibility rules as the rest
+ * of the public API, and is the part that driver authors are expected to use.
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

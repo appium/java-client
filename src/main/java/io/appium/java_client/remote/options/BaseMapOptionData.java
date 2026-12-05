@@ -18,6 +18,7 @@ package io.appium.java_client.remote.options;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import io.appium.java_client.annotations.ExtensionApi;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -29,6 +30,7 @@ import java.util.Optional;
  *
  * @param <T> The concrete data type, used for chaining.
  */
+@ExtensionApi
 public abstract class BaseMapOptionData<T extends BaseMapOptionData<T>> {
     private Map<String, Object> options;
     private static final Gson GSON = new Gson();

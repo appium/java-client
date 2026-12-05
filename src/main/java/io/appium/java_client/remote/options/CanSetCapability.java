@@ -16,11 +16,14 @@
 
 package io.appium.java_client.remote.options;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /**
  * Marks types that allow setting capabilities and provides a chainable way to do so.
  *
  * @param <T> The concrete options type, used for chaining.
  */
+@ExtensionApi
 public interface CanSetCapability<T extends BaseOptions<T>> {
     /**
      * Sets a capability.
