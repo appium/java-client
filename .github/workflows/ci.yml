@@ -85,9 +85,8 @@ jobs:
       if: matrix.selenium == 'snapshot'
       run: ./gradlew clean build -Pselenium.version=$latest_snapshot
 
-  # The e2e jobs of the modules that changed or that a changed module is a dependency of
-  # (.github/scripts/e2e-matrix.mjs, the scopes come from the Gradle project graph); everything on a change of the
-  # core, the build or this workflow. Add the suite of a new module to .github/e2e-matrix.json
+  # Only the e2e jobs a changed module can affect (.github/scripts/e2e-matrix.mjs, see "End-to-end tests in CI"
+  # in docs/Note-for-developers.md); a new suite goes to .github/e2e-matrix.json
   changes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -112,9 +111,9 @@ jobs:
 
     - name: Select the e2e jobs
       id: matrix
-      run: >-
-        git diff --name-only ${{ github.event.pull_request.base.sha }} HEAD |
-        node .github/scripts/e2e-matrix.mjs build/e2e-scopes.json .github/e2e-matrix.json
+      run: |
+        git diff --name-only --no-renames ${{ github.event.pull_request.base.sha }} HEAD > "$RUNNER_TEMP/changed.txt"
+        node .github/scripts/e2e-matrix.mjs build/e2e-scopes.json .github/e2e-matrix.json < "$RUNNER_TEMP/changed.txt"
 
   e2e:
     needs: [build, changes]
@@ -233,9 +232,10 @@ jobs:
       if: matrix.e2e-tests == 'flutter-ios' && steps.flutter-driver.outputs.supported != 'false'
       run: ./gradlew e2eFlutterTest -Pplatform="ios" -PflutterApp=${{ env.FLUTTER_IOS_APP }}
 
-  # The required check: a skipped e2e job (nothing to run) would block the merge, this one always reports
+  # The required check: a skipped e2e job (nothing to run) would block the merge, this one always reports;
+  # it also fails when the build does
   e2e-gate:
-    needs: [changes, e2e]
+    needs: [build, changes, e2e]
     if: always()
     runs-on: ubuntu-latest
     steps:

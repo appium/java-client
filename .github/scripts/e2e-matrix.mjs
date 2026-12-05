@@ -1,16 +1,24 @@
-// Picks the end-to-end jobs of a pull request: the ones whose suite is built from a module that changed.
-// Usage: node e2e-matrix.mjs <e2e-scopes.json> <e2e-matrix.json>; the changed files come on stdin, one per line.
-// Prints the matrix as JSON and writes it to the step output `matrix`.
+// Picks the e2e jobs of a pull request whose suite is built from a changed module; the changed files come on stdin.
+// Usage: node e2e-matrix.mjs <e2e-scopes.json> <e2e-matrix.json>; the matrix goes to stdout and the output `matrix`.
 import {appendFile, readFile} from 'node:fs/promises';
 
 // Files that cannot change what an end-to-end suite does
 const IGNORED = [/\.md$/, /^docs\//, /^(LICENSE|NOTICE)$/, /^\.github\/(?!scripts\/|e2e-matrix\.json$|workflows\/ci\.yml$)/];
 
 function select({projects, scopes}, matrix, changedFiles) {
+  const unknown = matrix.filter(({task}) => !(task in scopes)).map(({task}) => task);
+  if (unknown.length > 0) {
+    throw new Error(`No e2e suite named ${unknown.join(', ')}: fix .github/e2e-matrix.json or define the suite`);
+  }
+  const files = changedFiles.filter((f) => f);
+  // No changed files (a failed diff) must not mean "nothing to test"
+  if (files.length === 0) {
+    return matrix;
+  }
   const modules = projects.filter((dir) => dir !== '.').sort((a, b) => b.length - a.length);
   const touched = new Set();
   let everything = false;
-  for (const file of changedFiles.filter((f) => f && !IGNORED.some((re) => re.test(f)))) {
+  for (const file of files.filter((f) => !IGNORED.some((re) => re.test(f)))) {
     const module = modules.find((dir) => file.startsWith(`${dir}/`));
     // Core, the build logic, the Gradle files and the CI itself can change every suite
     if (module) {
@@ -22,7 +30,7 @@ function select({projects, scopes}, matrix, changedFiles) {
   if (everything) {
     return matrix;
   }
-  return matrix.filter(({task}) => (scopes[task] ?? []).some((dir) => touched.has(dir)));
+  return matrix.filter(({task}) => scopes[task].some((dir) => touched.has(dir)));
 }
 
 async function readStdin() {

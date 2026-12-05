@@ -5,6 +5,7 @@ tasks.register('e2eScopes') {
     description = 'Writes build/e2e-scopes.json: the folder of every project and the folders each e2e suite is built from'
     def output = layout.buildDirectory.file('e2e-scopes.json')
     outputs.file(output)
+    outputs.upToDateWhen { false } // the project graph is not a declared input
     doLast {
         def folders = { Project p -> rootProject.relativePath(p.projectDir) }
         def scopes = new TreeMap<String, Set<String>>()
