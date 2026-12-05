@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote;
+package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.Location;
@@ -37,7 +36,7 @@ public interface SupportsLocation extends WebDriver, ExecutesMethod {
      *     location is not available.
      */
     default Location getLocation() {
-        Map<String, Number> result = CommandExecutionHelper.execute(this, AppiumCommand.GET_LOCATION);
+        Map<String, Number> result = CommandExecutionHelper.execute(this, UiAutomator2Commands.GET_LOCATION);
         return new Location(
                 result.get("latitude").doubleValue(),
                 result.get("longitude").doubleValue(),
@@ -55,6 +54,6 @@ public interface SupportsLocation extends WebDriver, ExecutesMethod {
         locationParameters.put("latitude", location.getLatitude());
         locationParameters.put("longitude", location.getLongitude());
         Optional.ofNullable(location.getAltitude()).ifPresent(altitude -> locationParameters.put("altitude", altitude));
-        execute(AppiumCommand.SET_LOCATION, Map.of("location", locationParameters));
+        execute(UiAutomator2Commands.SET_LOCATION, Map.of("location", locationParameters));
     }
 }

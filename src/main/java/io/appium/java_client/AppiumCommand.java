@@ -17,8 +17,6 @@
 package io.appium.java_client;
 
 import io.appium.java_client.http.HttpMethod;
-import io.appium.java_client.screenrecording.BaseStartScreenRecordingOptions;
-import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -55,18 +53,10 @@ public class AppiumCommand {
     /** The command that pushes a file to the device. */
     public static final String PUSH_FILE;
 
-    /** The command that starts the screen recording. */
-    public static final String START_RECORDING_SCREEN;
-    /** The command that stops the screen recording. */
-    public static final String STOP_RECORDING_SCREEN;
-
-    //Android
     /** The command that gets the Appium settings. */
     protected static final String GET_SETTINGS;
     /** The command that changes the Appium settings. */
     protected static final String SET_SETTINGS;
-    /** The command that executes a Chrome DevTools Protocol command. */
-    public static final String EXECUTE_GOOGLE_CDP_COMMAND;
 
     /** The command that gets the screen orientation. */
     public static final String GET_SCREEN_ORIENTATION = "getScreenOrientation";
@@ -84,11 +74,6 @@ public class AppiumCommand {
     /** The command that switches to the given context. */
     public static final String SWITCH_TO_CONTEXT = "switchToContext";
 
-    /** The command that gets the device location. */
-    public static final String GET_LOCATION = "getLocation";
-    /** The command that sets the device location. */
-    public static final String SET_LOCATION = "setLocation";
-
     /** The repository of the Appium command definitions by the command name. */
     public static final Map<String, AppiumCommandInfo> commandRepository;
 
@@ -101,12 +86,8 @@ public class AppiumCommand {
         PULL_FOLDER = "pullFolder";
         PUSH_FILE = "pushFile";
 
-        START_RECORDING_SCREEN = "startRecordingScreen";
-        STOP_RECORDING_SCREEN = "stopRecordingScreen";
-
         GET_SETTINGS = "getSettings";
         SET_SETTINGS = "setSettings";
-        EXECUTE_GOOGLE_CDP_COMMAND = "executeCdp";
 
         commandRepository = new HashMap<>();
         // TODO(Appium 5): remove getSession together with its constant, Appium 4 has no such route
@@ -116,17 +97,10 @@ public class AppiumCommand {
         commandRepository.put(PUSH_FILE, postC("/session/:sessionId/appium/device/push_file"));
         commandRepository.put(GET_SETTINGS, getC("/session/:sessionId/appium/settings"));
         commandRepository.put(SET_SETTINGS, postC("/session/:sessionId/appium/settings"));
-        commandRepository.put(START_RECORDING_SCREEN,
-                postC("/session/:sessionId/appium/start_recording_screen"));
-        commandRepository.put(STOP_RECORDING_SCREEN,
-                postC("/session/:sessionId/appium/stop_recording_screen"));
         commandRepository.put(GET_EVENTS,
                 postC("/session/:sessionId/appium/events"));
         commandRepository.put(LOG_EVENT,
                 postC("/session/:sessionId/appium/log_event"));
-
-        //Android
-        commandRepository.put(EXECUTE_GOOGLE_CDP_COMMAND, postC("/session/:sessionId/goog/cdp/execute"));
 
         // TODO(Appium 5): the orientation, rotation and context routes below are deprecated in the base driver.
         // Use /session/:sessionId/appium/device/orientation|rotation and /appium/context(s) once Appium 3.0-3.6
@@ -139,11 +113,6 @@ public class AppiumCommand {
         commandRepository.put(GET_CONTEXT_HANDLES, getC("/session/:sessionId/contexts"));
         commandRepository.put(GET_CURRENT_CONTEXT_HANDLE, getC("/session/:sessionId/context"));
         commandRepository.put(SWITCH_TO_CONTEXT, postC("/session/:sessionId/context"));
-
-        // TODO(Appium 5): the base driver no longer has /location; the drivers still serve it but mark it deprecated.
-        // Replace it with the driver commands (mobile: setGeolocation, mobile: setSimulatedLocation).
-        commandRepository.put(GET_LOCATION, getC("/session/:sessionId/location"));
-        commandRepository.put(SET_LOCATION, postC("/session/:sessionId/location"));
     }
 
     /**
@@ -204,26 +173,6 @@ public class AppiumCommand {
      */
     public static Map.Entry<String, Map<String, ?>> setSettingsCommand(Map<String, Object> settings) {
         return Map.entry(SET_SETTINGS, Map.of("settings", settings));
-    }
-
-    /**
-     * Creates the command that starts the screen recording.
-     *
-     * @param opts the recording options
-     * @return key-value pairs
-     */
-    public static Map.Entry<String, Map<String, ?>> startRecordingScreenCommand(BaseStartScreenRecordingOptions opts) {
-        return Map.entry(START_RECORDING_SCREEN, Map.of("options", opts.build()));
-    }
-
-    /**
-     * Creates the command that stops the screen recording.
-     *
-     * @param opts the recording options
-     * @return key-value pairs
-     */
-    public static Map.Entry<String, Map<String, ?>> stopRecordingScreenCommand(BaseStopScreenRecordingOptions opts) {
-        return Map.entry(STOP_RECORDING_SCREEN, Map.of("options", opts.build()));
     }
 
 }

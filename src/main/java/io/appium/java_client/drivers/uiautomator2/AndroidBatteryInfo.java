@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.battery.BatteryInfo;
+import io.appium.java_client.drivers.uiautomator2.battery.BatteryInfo;
 
 import java.util.Map;
 

@@ -28,7 +28,6 @@ import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.remote.SupportsContextSwitching;
-import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.jspecify.annotations.Nullable;
@@ -53,7 +52,6 @@ public class WincoreDriver extends AppiumDriver implements
         PullsFiles,
         PushesFiles,
         SupportsContextSwitching,
-        CanRecordScreen,
         HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.WINDOWS.name();
     private static final String AUTOMATION_NAME = WincoreOptions.AUTOMATION_NAME;
@@ -233,17 +231,6 @@ public class WincoreDriver extends AppiumDriver implements
                 "path", remotePath,
                 "data", new String(base64Data, StandardCharsets.UTF_8)
         )));
-    }
-
-    /**
-     * Starts the screen recording with the default options. The driver returns no value,
-     * so the options overload is used to stay null-safe.
-     *
-     * @return `not used`.
-     */
-    @Override
-    public String startRecordingScreen() {
-        return startRecordingScreen(new WincoreStartScreenRecordingOptions());
     }
 
     private static byte[] decodeBase64(@Nullable String base64String) {

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.screenrecording;
+package io.appium.java_client.drivers.espresso.screenrecording;
 
 import java.util.Collections;
 import java.util.HashMap;

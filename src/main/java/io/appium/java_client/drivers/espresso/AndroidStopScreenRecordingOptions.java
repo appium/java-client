@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.espresso;
 
-import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
+import io.appium.java_client.drivers.espresso.screenrecording.BaseStopScreenRecordingOptions;
 
 /** Android-specific options for stopping a screen recording. */
 public class AndroidStopScreenRecordingOptions extends

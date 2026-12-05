@@ -19,11 +19,11 @@ package io.appium.java_client.drivers.mac2;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.drivers.mac2.options.Mac2Options;
+import io.appium.java_client.drivers.mac2.screenrecording.CanRecordScreen;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
@@ -45,6 +45,11 @@ public class Mac2Driver extends AppiumDriver implements
         HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.MAC.name();
     private static final String AUTOMATION_NAME = Mac2Options.AUTOMATION_NAME;
+
+    // Runs after super(...) in every constructor: the driver routes are known to each instance
+    {
+        addCommands(Mac2Commands.COMMANDS);
+    }
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

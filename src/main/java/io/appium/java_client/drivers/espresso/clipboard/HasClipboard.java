@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.clipboard;
+package io.appium.java_client.drivers.espresso.clipboard;
 
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;

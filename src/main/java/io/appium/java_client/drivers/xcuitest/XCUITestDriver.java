@@ -19,18 +19,16 @@ package io.appium.java_client.drivers.xcuitest;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.CommandExecutionHelper;
-import io.appium.java_client.HasAppStrings;
 import io.appium.java_client.HasDeviceTime;
 import io.appium.java_client.HasOnScreenKeyboard;
 import io.appium.java_client.HidesKeyboard;
-import io.appium.java_client.HidesKeyboardWithKeyName;
 import io.appium.java_client.InteractsWithApps;
-import io.appium.java_client.LocksDevice;
 import io.appium.java_client.PullsFiles;
 import io.appium.java_client.PushesFiles;
-import io.appium.java_client.battery.HasBattery;
+import io.appium.java_client.drivers.xcuitest.battery.HasBattery;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestPageFactory;
+import io.appium.java_client.drivers.xcuitest.screenrecording.CanRecordScreen;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
@@ -38,9 +36,7 @@ import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.remote.DriverCommand;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.SupportsContextSwitching;
-import io.appium.java_client.remote.SupportsLocation;
 import io.appium.java_client.remote.SupportsRotation;
-import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.ws.StringWebSocketClient;
@@ -80,6 +76,11 @@ public class XCUITestDriver extends AppiumDriver implements
     private static final String PLATFORM_NAME = Platform.IOS.name();
 
     private StringWebSocketClient syslogClient;
+
+    // Runs after super(...) in every constructor: the driver routes are known to each instance
+    {
+        addCommands(XCUITestCommands.COMMANDS);
+    }
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

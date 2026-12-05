@@ -16,8 +16,8 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.clipboard.ClipboardContentType;
-import io.appium.java_client.clipboard.HasClipboard;
+import io.appium.java_client.drivers.xcuitest.clipboard.ClipboardContentType;
+import io.appium.java_client.drivers.xcuitest.clipboard.HasClipboard;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

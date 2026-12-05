@@ -18,12 +18,10 @@ package io.appium.java_client.drivers.espresso;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.HasAppStrings;
 import io.appium.java_client.HasDeviceTime;
 import io.appium.java_client.HasOnScreenKeyboard;
 import io.appium.java_client.HidesKeyboard;
 import io.appium.java_client.InteractsWithApps;
-import io.appium.java_client.LocksDevice;
 import io.appium.java_client.PullsFiles;
 import io.appium.java_client.PushesFiles;
 import io.appium.java_client.drivers.espresso.connection.HasNetworkConnection;
@@ -31,14 +29,13 @@ import io.appium.java_client.drivers.espresso.geolocation.SupportsExtendedGeoloc
 import io.appium.java_client.drivers.espresso.nativekey.PressesKey;
 import io.appium.java_client.drivers.espresso.options.EspressoOptions;
 import io.appium.java_client.drivers.espresso.pagefactory.EspressoPageFactory;
+import io.appium.java_client.drivers.espresso.screenrecording.CanRecordScreen;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.remote.SupportsContextSwitching;
-import io.appium.java_client.remote.SupportsLocation;
 import io.appium.java_client.remote.SupportsRotation;
-import io.appium.java_client.screenrecording.CanRecordScreen;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.ws.StringWebSocketClient;
@@ -86,6 +83,11 @@ public class EspressoDriver extends AppiumDriver implements
 
     private static Capabilities withDefaultNames(Capabilities capabilities) {
         return ensurePlatformAndAutomationNames(capabilities, ANDROID_PLATFORM, AUTOMATION_NAME);
+    }
+
+    // Runs after super(...) in every constructor: the driver routes are known to each instance
+    {
+        addCommands(EspressoCommands.COMMANDS);
     }
 
     /**

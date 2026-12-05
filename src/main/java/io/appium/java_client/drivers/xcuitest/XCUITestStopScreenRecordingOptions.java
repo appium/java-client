@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
+import io.appium.java_client.drivers.xcuitest.screenrecording.BaseStopScreenRecordingOptions;
 
 /** iOS-specific options for stopping a screen recording. */
 public class XCUITestStopScreenRecordingOptions extends
