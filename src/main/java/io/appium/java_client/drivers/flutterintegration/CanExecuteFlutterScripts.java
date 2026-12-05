@@ -1,6 +1,6 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutter.commands.FlutterCommandParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.FlutterCommandParameter;
 import org.openqa.selenium.JavascriptExecutor;
 
 import java.util.Map;

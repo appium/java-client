@@ -1,6 +1,6 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutter.commands.WaitParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.WaitParameter;
 
 /**
  * The interface for the drivers that can wait for Flutter elements.

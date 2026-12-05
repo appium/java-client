@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter.commands;
+package io.appium.java_client.drivers.flutterintegration.commands;
 
 import lombok.Getter;
 import lombok.experimental.Accessors;

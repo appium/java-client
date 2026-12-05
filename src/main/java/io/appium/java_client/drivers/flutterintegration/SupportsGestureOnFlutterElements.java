@@ -1,8 +1,8 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutter.commands.DoubleClickParameter;
-import io.appium.java_client.drivers.flutter.commands.DragAndDropParameter;
-import io.appium.java_client.drivers.flutter.commands.LongPressParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.DoubleClickParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.DragAndDropParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.LongPressParameter;
 
 /**
  * The interface for the drivers that can perform gestures on Flutter elements.

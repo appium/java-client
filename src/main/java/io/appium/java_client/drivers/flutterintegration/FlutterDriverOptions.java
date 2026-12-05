@@ -1,9 +1,9 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutter.options.SupportsFlutterElementWaitTimeoutOption;
-import io.appium.java_client.drivers.flutter.options.SupportsFlutterEnableMockCamera;
-import io.appium.java_client.drivers.flutter.options.SupportsFlutterServerLaunchTimeoutOption;
-import io.appium.java_client.drivers.flutter.options.SupportsFlutterSystemPortOption;
+import io.appium.java_client.drivers.flutterintegration.options.SupportsFlutterElementWaitTimeoutOption;
+import io.appium.java_client.drivers.flutterintegration.options.SupportsFlutterEnableMockCamera;
+import io.appium.java_client.drivers.flutterintegration.options.SupportsFlutterServerLaunchTimeoutOption;
+import io.appium.java_client.drivers.flutterintegration.options.SupportsFlutterSystemPortOption;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.remote.options.BaseOptions;

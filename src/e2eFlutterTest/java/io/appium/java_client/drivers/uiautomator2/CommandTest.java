@@ -1,11 +1,11 @@
 package io.appium.java_client.drivers.uiautomator2;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.drivers.flutter.commands.DoubleClickParameter;
-import io.appium.java_client.drivers.flutter.commands.DragAndDropParameter;
-import io.appium.java_client.drivers.flutter.commands.LongPressParameter;
-import io.appium.java_client.drivers.flutter.commands.ScrollParameter;
-import io.appium.java_client.drivers.flutter.commands.WaitParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.DoubleClickParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.DragAndDropParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.LongPressParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.WaitParameter;
 import io.appium.java_client.utils.TestUtils;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Point;

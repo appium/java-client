@@ -31,7 +31,7 @@ final class Packages {
 
     /** Sideways edges that stay legal: Flutter extends the UiAutomator2 and XCUITest drivers (becomes module deps). */
     static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES =
-            Map.of("flutter", Set.of("uiautomator2", "xcuitest"));
+            Map.of("flutterintegration", Set.of("uiautomator2", "xcuitest"));
 
     private Packages() {
     }

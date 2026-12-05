@@ -1,6 +1,6 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutter.commands.ScrollParameter;
+import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
 import org.openqa.selenium.WebElement;
 
 /**

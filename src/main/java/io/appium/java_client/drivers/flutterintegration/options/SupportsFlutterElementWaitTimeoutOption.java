@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter.options;
+package io.appium.java_client.drivers.flutterintegration.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.CanSetCapability;

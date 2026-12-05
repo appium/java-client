@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter.commands;
+package io.appium.java_client.drivers.flutterintegration.commands;
 
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;

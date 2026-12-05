@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
 import java.io.File;
 import java.io.IOException;

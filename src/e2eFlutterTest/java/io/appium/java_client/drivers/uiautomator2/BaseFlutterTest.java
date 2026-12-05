@@ -1,11 +1,11 @@
 package io.appium.java_client.drivers.uiautomator2;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.drivers.flutter.FlutterDriverOptions;
-import io.appium.java_client.drivers.flutter.FlutterIntegrationTestDriver;
-import io.appium.java_client.drivers.flutter.android.FlutterAndroidDriver;
-import io.appium.java_client.drivers.flutter.commands.ScrollParameter;
-import io.appium.java_client.drivers.flutter.ios.FlutterIOSDriver;
+import io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions;
+import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationTestDriver;
+import io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver;
+import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
+import io.appium.java_client.drivers.flutterintegration.ios.FlutterIOSDriver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;

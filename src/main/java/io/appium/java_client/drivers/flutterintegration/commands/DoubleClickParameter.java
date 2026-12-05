@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter.commands;
+package io.appium.java_client.drivers.flutterintegration.commands;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -13,20 +13,21 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The parameters of the Flutter long press gesture.
+ * The parameters of the Flutter double click gesture.
  */
 @Accessors(chain = true)
 @Setter
 @Getter
-public class LongPressParameter extends FlutterCommandParameter {
+public class DoubleClickParameter extends FlutterCommandParameter {
     /**
      * Creates a new instance.
      */
-    public LongPressParameter() {
+    public DoubleClickParameter() {
     }
 
     private WebElement element;
     private Point offset;
+
 
     @Override
     public Map<String, Object> toJson() {

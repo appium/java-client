@@ -1,4 +1,4 @@
-package io.appium.java_client.drivers.flutter;
+package io.appium.java_client.drivers.flutterintegration;
 
 import org.openqa.selenium.WebDriver;
 
