@@ -278,6 +278,32 @@
     
     
       <li class="md-tabs__item">
+        <a href="../drivers/mac2/" class="md-tabs__link">
+          
+  
+  Drivers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
         <a href="../environment/" class="md-tabs__link">
           
   
@@ -697,7 +723,7 @@
   <span class="md-ellipsis">
     
   
-  Troubleshooting
+  Drivers
 
     
   </span>
@@ -710,6 +736,96 @@
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Drivers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/mac2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mac2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -785,10 +901,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -806,8 +922,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -994,10 +1110,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1015,8 +1131,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1206,6 +1322,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Units
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#if-a-run-fails" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1317,6 +1444,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Beta releases
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Units
       </span>
     </span>
   </a>
@@ -1510,12 +1648,40 @@ publish prereleases of every unit that has releasable commits since its last tag
   stable run is refused while the last tag is a prerelease.</li>
 <li>To preview locally: <code>./gradlew release --preview --prerelease=beta</code> (<code>--unit=&lt;name&gt;</code> limits it to one unit).</li>
 </ul>
+<h3 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Published artifacts</th>
+<th>Tag</th>
+<th>Version in <code>gradle.properties</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>java-client</code></td>
+<td><code>io.appium:java-client</code>, <code>io.appium:java-client-selenium-bridge</code></td>
+<td><code>v&lt;version&gt;</code></td>
+<td><code>appiumClient.version</code></td>
+</tr>
+<tr>
+<td><code>mac2-driver</code></td>
+<td><code>io.appium:mac2-driver</code></td>
+<td><code>mac2-driver-v&lt;version&gt;</code></td>
+<td><code>mac2-driver.version</code></td>
+</tr>
+</tbody>
+</table>
+<p>A run publishes only the artifacts of the units it released. A driver depends on the range of <code>java-client</code> it was
+released with (<code>[&lt;core minor&gt;, &lt;next major&gt;)</code>, for a prerelease of the core: from that prerelease), so release the
+client first when a driver needs its new API; <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
 <h3 id="if-a-run-fails">If a run fails<a class="headerlink" href="#if-a-run-fails" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Before the push (including a failed build or a rejected push): nothing was published and no tag exists
   remotely, run the workflow again.</li>
 <li>After the push, when the artifacts were not published (the publishing step failed or never started): create the
-  GitHub release for the <code>v&lt;version&gt;</code> tag by hand (web UI, or <code>gh release create v&lt;version&gt; --notes-file ...</code>, the
+  GitHub release for the tag of the unit (<code>v&lt;version&gt;</code> for the client) by hand (web UI, or <code>gh release create v&lt;version&gt; --notes-file ...</code>, the
   notes are in <code>CHANGELOG.md</code>). That alone starts the
   <a href="https://github.com/appium/java-client/blob/master/.github/workflows/publish.yml">Publish package</a> workflow (<code>release: published</code>, so saving a draft is not enough, publish it); do not also run it manually and
   do not run the Release workflow again, the version is already tagged.</li>

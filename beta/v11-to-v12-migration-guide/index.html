@@ -280,6 +280,32 @@
     
     
       <li class="md-tabs__item">
+        <a href="../drivers/mac2/" class="md-tabs__link">
+          
+  
+  Drivers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
         <a href="../environment/" class="md-tabs__link">
           
   
@@ -699,7 +725,7 @@
   <span class="md-ellipsis">
     
   
-  Troubleshooting
+  Drivers
 
     
   </span>
@@ -712,6 +738,96 @@
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Drivers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/mac2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mac2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -792,10 +908,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -813,8 +929,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_4">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1210,10 +1326,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1231,8 +1347,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2166,6 +2282,9 @@ as the Espresso driver does not have these features.</p>
   It is the way plugin clients register routes. <code>AppiumCommandInfo</code> has <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</li>
 <li><code>AppiumDriver#getAppiumClientConfig()</code> and <code>getHttpClientFactory()</code> are public, <code>new StorageClient(driver)</code> uses them.</li>
 <li>A <code>PageFactory</code> field that uses a driver annotation on a generic <code>AppiumDriver</code> is not resolved, and logs a warning.</li>
+<li>The jars have a fixed Java module name (<code>Automatic-Module-Name</code>): <code>io.appium.java_client</code> for <code>java-client</code> and
+  <code>io.appium.java_client.selenium</code> for <code>java-client-selenium-bridge</code> (a driver module: <code>io.appium.java_client.drivers.&lt;driver&gt;</code>).
+  In version 11 it came from the file name (<code>java.client</code>), so <code>requires java.client;</code> in a <code>module-info.java</code> must change.</li>
 </ul>
 <h2 id="what-the-recipe-does-not-do">What the recipe does not do<a class="headerlink" href="#what-the-recipe-does-not-do" title="Permanent link">&para;</a></h2>
 <ul>

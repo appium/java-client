@@ -280,6 +280,32 @@
     
     
       <li class="md-tabs__item">
+        <a href="../drivers/mac2/" class="md-tabs__link">
+          
+  
+  Drivers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
         <a href="../environment/" class="md-tabs__link">
           
   
@@ -699,7 +725,7 @@
   <span class="md-ellipsis">
     
   
-  Troubleshooting
+  Drivers
 
     
   </span>
@@ -712,6 +738,96 @@
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Drivers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/mac2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mac2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -787,10 +903,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -808,8 +924,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -996,10 +1112,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -1017,8 +1133,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1297,6 +1413,23 @@
 <p>It is needed to go to the directory where <code>java_client</code> is located. You can do it via command line. And then run the following command</p>
 <p><code>gradle check</code>. If everything is ok then all checks should be passed. Otherwise you can open reports at <code>JAVA_CLIENT_DIRECTORY/build/reports</code></p>
 <p><strong>The adding of new tests is required when new feature is added or some bug is fixed.</strong></p>
+<h1 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h1>
+<p>The repository is a multi-module Gradle build: <code>java-client</code> (core) is the root project, drivers and plugins are
+modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&gt;-driver</code> (artifact <code>io.appium:&lt;x&gt;-driver</code>) and <code>plugins/&lt;x&gt;</code> is
+<code>:&lt;x&gt;-plugin</code>; <code>settings.gradle</code> includes every such folder that has a <code>build.gradle</code>. All modules apply the <code>io.appium.java-module</code> convention plugin from
+<code>build-logic</code> (Java 11, checkstyle, javadoc with <code>-Xwerror</code>, jars, POM, <code>Automatic-Module-Name</code>).</p>
+<p>To add a driver or plugin module (this is what the extraction of <code>mac2-driver</code> changed):</p>
+<ul>
+<li>Create the folder (<code>drivers/&lt;x&gt;</code>), add <code>&lt;module&gt;.version=1.0.0</code> to <code>gradle.properties</code> and a <code>description</code>, an
+  <code>Automatic-Module-Name</code> and the dependencies of the module to its <code>build.gradle</code>. A module with its own version
+  depends on the published range of core (<code>api</code> on <code>io.appium:java-client</code> comes from the plugin), a build uses the
+  sources of core.</li>
+<li>Register the release unit in the <code>release { units }</code> block of the root <code>build.gradle</code>, named like the project (the
+  tag prefix is <code>&lt;project&gt;-v</code>, <code>paths</code> and <code>changelogFile</code> point into the folder); <code>release.yml</code> and <code>publish.yml</code> publish a unit by its name.</li>
+<li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
+  module, drivers may use the documented API of core only.</li>
+<li>Add its page to <code>docs/drivers</code> and to the <code>nav</code> of <code>mkdocs.yml</code>.</li>
+</ul>
 <h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
 <p>The documentation site is built with <a href="https://zensical.org">Zensical</a> from the <code>docs</code> folder and the <code>mkdocs.yml</code>
 config (Zensical reads the MkDocs format). Versions are published with the Zensical-compatible <code>mike</code> fork. Only
