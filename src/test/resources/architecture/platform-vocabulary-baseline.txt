@@ -1,9 +1,2 @@
 # Known platform-vocabulary hits in core sources: <file>: <identifier> x<occurrences>.
 # Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.
-io/appium/java_client/internal/process/ExecutableFinder.java: IS_WINDOWS x2
-io/appium/java_client/service/local/AppiumServiceBuilder.java: WINDOWS x1
-io/appium/java_client/service/local/AppiumServiceBuilder.java: autoQuoteCapabilitiesOnWindows x5
-io/appium/java_client/service/local/flags/AndroidServerFlag.java: AndroidServerFlag x2
-io/appium/java_client/service/local/flags/IOSServerFlag.java: IOSServerFlag x2
-io/appium/java_client/service/local/flags/IOSServerFlag.java: SAFARI x1
-io/appium/java_client/service/local/flags/IOSServerFlag.java: safari x1

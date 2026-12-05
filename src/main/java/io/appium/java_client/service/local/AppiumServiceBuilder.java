@@ -211,6 +211,60 @@ public final class AppiumServiceBuilder {
         return this;
     }
 
+    /**
+     * Adds an argument of an Appium driver, which the server names {@code --driver-<name>-<flag>}.
+     *
+     * @param driverName the name of the driver as it is installed in Appium, for example {@code xcuitest}
+     * @param flag       the flag without the prefix, for example {@code webdriveragent-port}
+     * @return the self-reference.
+     */
+    public AppiumServiceBuilder withDriverArgument(String driverName, String flag) {
+        return withArgument(scopedArgument("driver", driverName, flag));
+    }
+
+    /**
+     * Adds an argument with a value of an Appium driver, which the server names {@code --driver-<name>-<flag>}.
+     *
+     * @param driverName the name of the driver as it is installed in Appium, for example {@code xcuitest}
+     * @param flag       the flag without the prefix, for example {@code webdriveragent-port}
+     * @param value      A non null string value.
+     * @return the self-reference.
+     */
+    public AppiumServiceBuilder withDriverArgument(String driverName, String flag, String value) {
+        return withArgument(scopedArgument("driver", driverName, flag), requireNonNull(value));
+    }
+
+    /**
+     * Adds an argument of an Appium plugin, which the server names {@code --plugin-<name>-<flag>}.
+     *
+     * @param pluginName the name of the plugin as it is installed in Appium, for example {@code images}
+     * @param flag       the flag without the prefix
+     * @return the self-reference.
+     */
+    public AppiumServiceBuilder withPluginArgument(String pluginName, String flag) {
+        return withArgument(scopedArgument("plugin", pluginName, flag));
+    }
+
+    /**
+     * Adds an argument with a value of an Appium plugin, which the server names {@code --plugin-<name>-<flag>}.
+     *
+     * @param pluginName the name of the plugin as it is installed in Appium, for example {@code images}
+     * @param flag       the flag without the prefix
+     * @param value      A non null string value.
+     * @return the self-reference.
+     */
+    public AppiumServiceBuilder withPluginArgument(String pluginName, String flag, String value) {
+        return withArgument(scopedArgument("plugin", pluginName, flag), requireNonNull(value));
+    }
+
+    private static ServerArgument scopedArgument(String kind, String name, String flag) {
+        checkArgument(!isNullOrEmpty(name) && !name.isBlank(), "The %s name must not be blank", kind);
+        checkArgument(!isNullOrEmpty(flag) && !flag.isBlank() && !flag.startsWith("-"),
+                "The %s flag must not be blank or start with a dash: %s", kind, flag);
+        String argument = String.format("--%s-%s-%s", kind, name.trim(), flag.trim());
+        return () -> argument;
+    }
+
     private static String sanitizeBasePath(String basePath) {
         basePath = requireNonNull(basePath).trim();
         checkArgument(
