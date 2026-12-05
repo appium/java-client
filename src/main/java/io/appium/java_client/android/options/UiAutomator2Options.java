@@ -229,6 +229,13 @@ public class UiAutomator2Options extends BaseOptions<UiAutomator2Options> implem
         SupportsClearSystemFilesOption<UiAutomator2Options>,
         SupportsEnablePerformanceLoggingOption<UiAutomator2Options>,
         SupportsSkipLogCaptureOption<UiAutomator2Options> {
+    /** The browser name of Chrome. */
+    public static final String BROWSER_CHROME = "Chrome";
+    /** The browser name of Chromium. */
+    public static final String BROWSER_CHROMIUM = "Chromium";
+    /** The browser name of the default browser of the device. */
+    public static final String BROWSER_DEFAULT = "Browser";
+
     /**
      * Creates options with the default platform and automation names set.
      */

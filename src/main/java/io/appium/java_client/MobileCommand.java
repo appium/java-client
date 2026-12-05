@@ -66,7 +66,7 @@ public class MobileCommand {
     /** The command that changes the Appium settings. */
     protected static final String SET_SETTINGS;
     /** The command that executes a Chrome DevTools Protocol command. */
-    protected static final String EXECUTE_GOOGLE_CDP_COMMAND;
+    public static final String EXECUTE_GOOGLE_CDP_COMMAND;
 
     /** The command that gets the screen orientation. */
     public static final String GET_SCREEN_ORIENTATION = "getScreenOrientation";

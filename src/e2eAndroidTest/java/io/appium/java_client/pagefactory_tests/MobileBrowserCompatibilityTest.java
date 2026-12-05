@@ -21,7 +21,6 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.remote.AppiumWebElement;
-import io.appium.java_client.remote.MobileBrowserType;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
@@ -64,7 +63,7 @@ public class MobileBrowserCompatibilityTest {
         service.start();
 
         UiAutomator2Options options = new UiAutomator2Options()
-                .withBrowserName(MobileBrowserType.BROWSER)
+                .withBrowserName(UiAutomator2Options.BROWSER_DEFAULT)
                 .setDeviceName("Android Emulator");
         driver = new AndroidDriver(service.getUrl(), options);
         //This time out is set because test can be run on slow Android SDK emulator
