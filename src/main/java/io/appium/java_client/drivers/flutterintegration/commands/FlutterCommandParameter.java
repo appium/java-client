@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.flutterintegration.commands;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import org.openqa.selenium.By;
 
 import java.util.Map;
@@ -21,7 +21,7 @@ public abstract class FlutterCommandParameter {
      * @param by The FlutterBy instance representing the locator to parse.
      * @return A Map containing the parsed locator information with keys using and value.
      */
-    protected static Map<String, Object> parseFlutterLocator(AppiumBy.FlutterBy by) {
+    protected static Map<String, Object> parseFlutterLocator(FlutterBy by) {
         By.Remotable.Parameters parameters = by.getRemoteParameters();
         return Map.of(
                 "using", parameters.using(),

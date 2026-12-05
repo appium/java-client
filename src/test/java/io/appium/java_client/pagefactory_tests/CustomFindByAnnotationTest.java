@@ -1,6 +1,7 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -60,7 +61,7 @@ class CustomFindByAnnotationTest {
             @Override
             public By buildIt(ScrollingAndroidFindBy annotation, @Nullable Field field) {
                 lastSeenField = field;
-                return AppiumBy.androidUIAutomator(
+                return UiAutomator2Locators.androidUIAutomator(
                         buildScrollIntoViewExpression(annotation.scrollingResourceId())
                 );
             }
@@ -386,35 +387,35 @@ class CustomFindByAnnotationTest {
         CustomFinderPage page = new CustomFinderPage();
         initElements(new AppiumFieldDecorator(driver, Duration.ZERO), page);
 
-        By expectedButtonBy = AppiumBy.androidUIAutomator(
+        By expectedButtonBy = UiAutomator2Locators.androidUIAutomator(
                 buildScrollIntoViewExpression("com.test:id/buttonNotInView")
         );
         assertEquals(expectedButtonBy, driver.captureFirstBy(page.scrollingButton::click));
 
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/appiumButton")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/appiumButton")),
                 driver.captureFirstBy(page.scrollingAppiumButton::click)
         );
 
         assertEquals(2, page.scrollingItems.size());
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/listItem")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/listItem")),
                 driver.recordedBys.get(driver.recordedBys.size() - 1)
         );
 
         By expectedChained = new ByChained(new By[]{
-            AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/container")),
-            AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/nestedRow"))
+            UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/container")),
+            UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/nestedRow"))
         });
         assertEquals(expectedChained.toString(), driver.captureFirstBy(page.repeatedScrollingRow::click).toString());
 
         assertInstanceOf(ContentMappedBy.class, page.scrollingBy);
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/byTarget")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/byTarget")),
                 driver.captureFirstBy(() -> driver.findElement(page.scrollingBy))
         );
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/appiumByTarget")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/appiumByTarget")),
                 page.scrollingAppiumBy
         );
 
@@ -427,8 +428,12 @@ class CustomFindByAnnotationTest {
         page.fieldAnnotatedWidget.tapInner();
         assertEquals(
                 List.of(
-                        AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/widgetContainer")),
-                        AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/innerAction"))
+                        UiAutomator2Locators.androidUIAutomator(
+                            buildScrollIntoViewExpression("com.test:id/widgetContainer")
+                        ),
+                        UiAutomator2Locators.androidUIAutomator(
+                            buildScrollIntoViewExpression("com.test:id/innerAction")
+                        )
                 ),
                 driver.recordedBys
         );
@@ -438,8 +443,10 @@ class CustomFindByAnnotationTest {
         page.fieldAnnotatedWidgets.get(0).tapInner();
         assertEquals(
                 List.of(
-                        AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/widgetRow")),
-                        AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/innerAction"))
+                        UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/widgetRow")),
+                        UiAutomator2Locators.androidUIAutomator(
+                            buildScrollIntoViewExpression("com.test:id/innerAction")
+                        )
                 ),
                 driver.recordedBys
         );
@@ -459,7 +466,9 @@ class CustomFindByAnnotationTest {
         assertNull(ScrollingAndroidFindBy.Builder.lastSeenField);
 
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/classAnnotatedCard")),
+                UiAutomator2Locators.androidUIAutomator(
+                    buildScrollIntoViewExpression("com.test:id/classAnnotatedCard")
+                ),
                 driver.captureFirstBy(classPage.classAnnotatedWidget::tapRoot)
         );
 
@@ -504,7 +513,7 @@ class CustomFindByAnnotationTest {
                 driver.captureFirstBy(() -> driver.findElement(page.hybridCheckoutBy))
         );
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/buttonNotInView")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/buttonNotInView")),
                 driver.captureFirstBy(page.scrollingButton::click)
         );
     }
@@ -530,7 +539,9 @@ class CustomFindByAnnotationTest {
         assertEquals(
                 List.of(
                         By.id("legacyWidget"),
-                        AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/innerAction"))
+                        UiAutomator2Locators.androidUIAutomator(
+                            buildScrollIntoViewExpression("com.test:id/innerAction")
+                        )
                 ),
                 driver.recordedBys
         );
@@ -583,7 +594,7 @@ class CustomFindByAnnotationTest {
                 driver.captureFirstBy(page.builtinPrecedenceWidget::tapRoot)
         );
         assertEquals(
-                AppiumBy.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/fallback")),
+                UiAutomator2Locators.androidUIAutomator(buildScrollIntoViewExpression("com.test:id/fallback")),
                 driver.captureFirstBy(page.nullFallbackWidget::tapRoot)
         );
 

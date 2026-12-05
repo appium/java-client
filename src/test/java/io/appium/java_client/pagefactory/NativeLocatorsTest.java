@@ -17,6 +17,7 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -32,7 +33,8 @@ class NativeLocatorsTest {
 
     @Test
     void registrationAcceptsADriverStrategy() {
-        var locators = NativeLocators.builder().strategy("androidClassChain", AppiumBy::androidClassChain).build();
+        var locators = NativeLocators.builder().strategy("androidClassChain",
+                UiAutomator2Locators::androidClassChain).build();
         assertTrue(locators.strategy("androidClassChain").isPresent());
     }
 }

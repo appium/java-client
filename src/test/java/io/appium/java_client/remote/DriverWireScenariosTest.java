@@ -20,7 +20,9 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.MobileCommand;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
@@ -236,9 +238,10 @@ class DriverWireScenariosTest {
         });
         for (var by : new By[]{By.id("a"), By.name("n"), By.className("c"), By.cssSelector(".x > y"),
                 By.xpath("//a[@b='c']"), By.linkText("l"), By.partialLinkText("p"), By.tagName("t"),
-                AppiumBy.accessibilityId("acc"), AppiumBy.androidUIAutomator("new UiSelector()"),
-                AppiumBy.androidClassChain("**/*[`text == 'a'`]"), AppiumBy.androidPredicateString("text == 'a'"),
-                AppiumBy.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
+                AppiumBy.accessibilityId("acc"), UiAutomator2Locators.androidUIAutomator("new UiSelector()"),
+                UiAutomator2Locators.androidClassChain("**/*[`text == 'a'`]"),
+                UiAutomator2Locators.androidPredicateString("text == 'a'"),
+                XCUITestLocators.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
                 ImagesBy.image("aGVsbG8="), AppiumBy.className("cn")}) {
             SCENARIOS.put("findElement " + by, c -> c.driver.findElement(by));
             SCENARIOS.put("findElements " + by, c -> c.driver.findElements(by));

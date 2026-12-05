@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.uiautomator2.pagefactory;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.pagefactory.NativeLocators;
 
 /** The page-factory registration of the UiAutomator2 driver. */
@@ -26,9 +26,9 @@ public final class UiAutomator2PageFactory {
     @SuppressWarnings("deprecation")
     public static final NativeLocators LOCATORS = NativeLocators.builder()
             .locators(UiAutomator2FindBy.class, UiAutomator2FindBys.class, UiAutomator2FindAll.class)
-            .strategy("uiAutomator", AppiumBy::androidUIAutomator)
-            .strategy("androidClassChain", AppiumBy::androidClassChain)
-            .strategy("androidPredicate", AppiumBy::androidPredicateString)
+            .strategy("uiAutomator", UiAutomator2Locators::androidUIAutomator)
+            .strategy("androidClassChain", UiAutomator2Locators::androidClassChain)
+            .strategy("androidPredicate", UiAutomator2Locators::androidPredicateString)
             .groupStrategy(UiAutomator2HowToUseLocators.class, UiAutomator2HowToUseLocators::value)
             .widgetOverride(UiAutomator2OverrideWidget.class, UiAutomator2OverrideWidget::value)
             .build();

@@ -126,7 +126,7 @@ guide for the syntax.
 @UiAutomator2FindBy(androidClassChain = "**/android.widget.LinearLayout[$text == 'Settings'$]")
 ```
 
-The same locators are available as `AppiumBy.androidPredicateString` and `AppiumBy.androidClassChain`.
+The same locators are available as `UiAutomator2Locators.androidPredicateString` and `UiAutomator2Locators.androidClassChain`.
 
 ## Android's uiAutomator String (deprecated)
 

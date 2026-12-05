@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.xcuitest.pagefactory;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 
 /** The page-factory registration of the XCUITest driver. */
@@ -24,8 +24,8 @@ public final class XCUITestPageFactory {
     /** The annotations and the locator strategies of the XCUITest native content. */
     public static final NativeLocators LOCATORS = NativeLocators.builder()
             .locators(XCUITestFindBy.class, XCUITestFindBys.class, XCUITestFindAll.class)
-            .strategy("iOSClassChain", AppiumBy::iOSClassChain)
-            .strategy("iOSNsPredicate", AppiumBy::iOSNsPredicateString)
+            .strategy("iOSClassChain", XCUITestLocators::iOSClassChain)
+            .strategy("iOSNsPredicate", XCUITestLocators::iOSNsPredicateString)
             .groupStrategy(XCUITestHowToUseLocators.class, XCUITestHowToUseLocators::value)
             .widgetOverride(XCUITestOverrideWidget.class, XCUITestOverrideWidget::value)
             .build();

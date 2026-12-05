@@ -1,6 +1,6 @@
 package io.appium.java_client.drivers.flutterintegration.commands;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -19,8 +19,8 @@ import java.util.Optional;
 @Getter
 @Setter
 public class ScrollParameter extends FlutterCommandParameter {
-    private AppiumBy.FlutterBy scrollTo;
-    private AppiumBy.FlutterBy scrollView;
+    private FlutterBy scrollTo;
+    private FlutterBy scrollView;
     private ScrollDirection scrollDirection;
     private Integer delta;
     private Integer maxScrolls;
@@ -35,7 +35,7 @@ public class ScrollParameter extends FlutterCommandParameter {
      *
      * @param scrollTo the locator used for scrolling to a specific element
      */
-    public ScrollParameter(AppiumBy.FlutterBy scrollTo) {
+    public ScrollParameter(FlutterBy scrollTo) {
         this(scrollTo, ScrollDirection.DOWN);
     }
 
@@ -46,7 +46,7 @@ public class ScrollParameter extends FlutterCommandParameter {
      * @param scrollDirection the direction in which to scroll (e.g., ScrollDirection.DOWN)
      * @throws IllegalArgumentException if scrollTo is null
      */
-    public ScrollParameter(AppiumBy.FlutterBy scrollTo, ScrollDirection scrollDirection) {
+    public ScrollParameter(FlutterBy scrollTo, ScrollDirection scrollDirection) {
         Require.precondition(scrollTo != null, "Must supply a valid locator for scrollTo");
         this.scrollTo = scrollTo;
         this.scrollDirection = scrollDirection;

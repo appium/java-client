@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.espresso.pagefactory;
 
-import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.espresso.EspressoLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 
 /** The page-factory registration of the Espresso driver. */
@@ -24,8 +24,8 @@ public final class EspressoPageFactory {
     /** The annotations and the locator strategies of the Espresso native content. */
     public static final NativeLocators LOCATORS = NativeLocators.builder()
             .locators(EspressoFindBy.class, EspressoFindBys.class, EspressoFindAll.class)
-            .strategy("androidDataMatcher", AppiumBy::androidDataMatcher)
-            .strategy("androidViewMatcher", AppiumBy::androidViewMatcher)
+            .strategy("androidDataMatcher", EspressoLocators::androidDataMatcher)
+            .strategy("androidViewMatcher", EspressoLocators::androidViewMatcher)
             .groupStrategy(EspressoHowToUseLocators.class, EspressoHowToUseLocators::value)
             .widgetOverride(EspressoOverrideWidget.class, EspressoOverrideWidget::value)
             .build();

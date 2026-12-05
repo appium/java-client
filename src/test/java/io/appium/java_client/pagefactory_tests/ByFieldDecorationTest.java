@@ -17,11 +17,13 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2By;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindAll;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBys;
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestBy;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindAll;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
@@ -331,8 +333,10 @@ public class ByFieldDecorationTest {
         assertInstanceOf(ContentMappedBy.class, page.cachedAndTimedBy);
 
         assertEquals(AppiumBy.id("appium_android"), page.somethingAppiumBy);
-        assertEquals(AppiumBy.androidClassChain("**/*[`text == 'chain_android'`]"), page.classChainAppiumBy);
-        assertEquals(AppiumBy.androidPredicateString("text == 'predicate_android'"), page.predicateAppiumBy);
+        assertEquals(UiAutomator2Locators.androidClassChain("**/*[`text == 'chain_android'`]"),
+                page.classChainAppiumBy);
+        assertEquals(UiAutomator2Locators.androidPredicateString("text == 'predicate_android'"),
+                page.predicateAppiumBy);
         assertInstanceOf(ByChained.class, page.multiLocatorBy);
         assertInstanceOf(ByAll.class, page.allPossibleBy);
         assertInstanceOf(ByChained.class, page.findBysField);
@@ -444,7 +448,7 @@ public class ByFieldDecorationTest {
         assertInstanceOf(ByAll.class, page.allPossibleBy);
         assertInstanceOf(ByChained.class, page.findBysField);
         assertInstanceOf(ByAll.class, page.findAllField);
-        assertEquals(AppiumBy.iOSNsPredicateString("name == 'inner_ios'"), page.widget.getInnerAppiumBy());
+        assertEquals(XCUITestLocators.iOSNsPredicateString("name == 'inner_ios'"), page.widget.getInnerAppiumBy());
         assertEquals(By.id("constant_id"), page.finalAnnotatedBy);
         assertEquals(By.id("preserved_id"), page.preInitializedBy);
         assertNull(page.unannotatedNullBy);

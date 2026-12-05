@@ -1,4 +1,4 @@
-package io.appium.java_client;
+package io.appium.java_client.drivers.flutterintegration;
 
 import com.google.gson.Gson;
 import org.junit.jupiter.api.Test;
@@ -7,16 +7,16 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class AppiumByFlutterHierarchyTest {
+class FlutterByHierarchyTest {
 
     private final Gson gson = new Gson();
 
     @Test
     void flutterDescendantLocatorIsValidJsonWithExpectedShape() {
-        AppiumBy.FlutterBy of = AppiumBy.flutterType("myType");
-        AppiumBy.FlutterBy matching = AppiumBy.flutterText("myText");
+        FlutterBy of = FlutterBy.flutterType("myType");
+        FlutterBy matching = FlutterBy.flutterText("myText");
 
-        String locatorString = (String) AppiumBy.flutterDescendant(of, matching, true, false)
+        String locatorString = (String) FlutterBy.flutterDescendant(of, matching, true, false)
                 .getRemoteParameters().value();
 
         @SuppressWarnings("unchecked")
@@ -28,10 +28,10 @@ class AppiumByFlutterHierarchyTest {
 
     @Test
     void flutterAncestorLocatorIsValidJsonWithExpectedShape() {
-        AppiumBy.FlutterBy of = AppiumBy.flutterKey("myKey");
-        AppiumBy.FlutterBy matching = AppiumBy.flutterSemanticsLabel("myLabel");
+        FlutterBy of = FlutterBy.flutterKey("myKey");
+        FlutterBy matching = FlutterBy.flutterSemanticsLabel("myLabel");
 
-        String locatorString = (String) AppiumBy.flutterAncestor(of, matching, true).getRemoteParameters().value();
+        String locatorString = (String) FlutterBy.flutterAncestor(of, matching, true).getRemoteParameters().value();
 
         @SuppressWarnings("unchecked")
         Map<String, Object> locator = gson.fromJson(locatorString, Map.class);
