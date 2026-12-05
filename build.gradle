@@ -22,8 +22,8 @@ ext {
 release {
     versionProperty = 'appiumClient.version'
     repoUrl = 'https://github.com/appium/java-client'
-    // Test modules are not published: their commits are no release of the client
-    paths = [':(exclude)testkit', ':(exclude)architecture-tests']
+    // Test modules are not published and the BOM is released by its own rule: their commits are no release of the client
+    paths = [':(exclude)testkit', ':(exclude)architecture-tests', ':(exclude)bom']
 
     units {
         register('mac2-driver') {
@@ -103,6 +103,7 @@ release {
 
 tasks.named('check') {
     dependsOn gradle.includedBuild('build-logic').task(':test')
+    dependsOn ':bom:checkBom'
 }
 
 description = 'Java client for Appium Mobile Webdriver'

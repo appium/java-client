@@ -1,0 +1,55 @@
+// The POM metadata every published artifact of the repository carries (the name and the description are the module's own)
+plugins {
+    id 'maven-publish'
+}
+
+publishing {
+    publications.withType(MavenPublication).configureEach {
+        pom {
+            url = 'http://appium.io'
+            developers {
+                developer {
+                    name = 'Jonah Stiennon'
+                    email = 'jonahss@gmail.com'
+                    url = 'https://github.com/jonahss'
+                    id = 'jonahss'
+                }
+                developer {
+                    name = 'Sergey Tikhomirov'
+                    email = 'tichomirovsergey@gmail.com'
+                    url = 'https://github.com/TikhomirovSergey'
+                    id = 'TikhomirovSergey'
+                }
+                developer {
+                    name = 'Srinivasan Sekar'
+                    email = 'srinivasan.sekar1990@gmail.com'
+                    url = 'https://github.com/SrinivasanTarget'
+                    id = 'SrinivasanTarget'
+                }
+                developer {
+                    name = 'Mykola Mokhnach'
+                    url = 'https://github.com/mykola-mokhnach'
+                    id = 'mykola-mokhnach'
+                }
+                developer {
+                    name = 'Valery Yatsynovich'
+                    url = 'https://github.com/valfirst'
+                    id = 'valfirst'
+                }
+            }
+            licenses {
+                license {
+                    name = 'Apache License, Version 2.0'
+                    url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                    distribution = 'repo'
+                }
+            }
+            scm {
+                url = 'https://github.com/appium/java-client'
+                connection = 'scm:git:ssh://git@github.com/appium/java-client.git'
+                developerConnection = 'scm:git:ssh://git@github.com/appium/java-client.git'
+                tag = 'HEAD'
+            }
+        }
+    }
+}

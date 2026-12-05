@@ -50,7 +50,8 @@ modules next to it: `drivers/<x>` is the project `:<x>-driver` (artifact `io.app
 
 To add a driver or plugin module (see the extraction of `mac2-driver` and `uiautomator2-driver`):
 
-- Create the folder (`drivers/<x>`), add `<module>.version=1.0.0` to `gradle.properties` and a `description`, an
+- Create the folder (`drivers/<x>`), add `<module>.version=1.0.0` to `gradle.properties` (this also puts it into the `io.appium:bom`
+  platform, which `./gradlew check` verifies) and a `description`, an
   `Automatic-Module-Name` and the dependencies of the module to its `build.gradle`. A module with its own version
   depends on the published range of core (`api` on `io.appium:java-client` comes from the plugin), a build uses the
   sources of core. A module that builds on another one (Flutter on UiAutomator2) names it with `requiresModule

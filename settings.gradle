@@ -4,6 +4,7 @@ pluginManagement {
 
 rootProject.name = 'java-client'
 
+include 'bom'
 include 'selenium-bridge'
 include 'testkit'
 include 'architecture-tests'
