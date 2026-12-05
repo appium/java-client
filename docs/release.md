@@ -79,6 +79,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 | `mac2-driver` | `io.appium:mac2-driver` | `mac2-driver-v<version>` | `mac2-driver.version` |
 | `wincore-driver` | `io.appium:wincore-driver` | `wincore-driver-v<version>` | `wincore-driver.version` |
 | `flutter-integration-driver` | `io.appium:flutter-integration-driver` | `flutter-integration-driver-v<version>` | `flutter-integration-driver.version` |
+| `uiautomator2-driver` | `io.appium:uiautomator2-driver` | `uiautomator2-driver-v<version>` | `uiautomator2-driver.version` |
 | `espresso-driver` | `io.appium:espresso-driver` | `espresso-driver-v<version>` | `espresso-driver.version` |
 | `safari-driver` | `io.appium:safari-driver` | `safari-driver-v<version>` | `safari-driver.version` |
 | `gecko-driver` | `io.appium:gecko-driver` | `gecko-driver-v<version>` | `gecko-driver.version` |
@@ -86,7 +87,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 
 A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was
 released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the
-client first when a driver needs its new API; `--unit=<name>` / the `units` input limits a run.
+client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); `--unit=<name>` / the `units` input limits a run.
 
 ### If a run fails
 

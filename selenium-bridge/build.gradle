@@ -5,6 +5,7 @@ plugins {
 description = 'Selenium interoperability (RemoteWebDriver adapter and BiDi) for Appium Java client'
 
 evaluationDependsOn(':')
+evaluationDependsOn(':uiautomator2-driver')
 
 def seleniumVersion = rootProject.ext.seleniumVersion
 def slf4jVersion = rootProject.ext.slf4jVersion
@@ -34,6 +35,12 @@ publishing.publications.named('mavenJava') {
 
 testing {
     suites {
+        test {
+            dependencies {
+                implementation project(':uiautomator2-driver')
+            }
+        }
+
         e2eIosTest(JvmTestSuite) {
             sources {
                 java {
@@ -60,8 +67,10 @@ testing {
             }
             dependencies {
                 implementation project()
+                implementation project(':uiautomator2-driver')
+                implementation project(':testkit')
                 implementation(rootProject.sourceSets.test.output)
-                implementation(rootProject.sourceSets.e2eAndroidTest.output)
+                implementation(rootProject.project(':uiautomator2-driver').sourceSets.e2eAndroidTest.output)
             }
             targets.configureEach {
                 testTask.configure {

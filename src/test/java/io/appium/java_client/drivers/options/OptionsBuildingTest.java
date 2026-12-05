@@ -16,8 +16,6 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.drivers.uiautomator2.options.signing.KeystoreConfig;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.drivers.xcuitest.options.other.CommandTimeouts;
 import io.appium.java_client.drivers.xcuitest.options.simulator.Permissions;
@@ -31,7 +29,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("ConstantConditions")
 public class OptionsBuildingTest {
@@ -57,24 +54,5 @@ public class OptionsBuildingTest {
         assertEquals(10L, (long) options.getSafariSocketChunkSize().orElse(0));
         assertEquals(1L, options.getCommandTimeouts().orElse(null).left()
                 .getCommandTimeout("yolo").orElse(null).getSeconds());
-    }
-
-    @Test
-    public void canBuildUiAutomator2Options() throws MalformedURLException {
-        UiAutomator2Options options = new UiAutomator2Options();
-        assertEquals(Platform.ANDROID, options.getPlatformName());
-        assertEquals(UiAutomator2Options.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .noReset()
-                .setAdbExecTimeout(Duration.ofSeconds(3))
-                .suppressKillServer()
-                .setMjpegScreenshotUrl(new URL("http://yolo.com"))
-                .setKeystoreConfig(new KeystoreConfig("path", "password", "keyAlias", "keyPassword"));
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertEquals(Duration.ofSeconds(3), options.getAdbExecTimeout().orElse(null));
-        assertEquals(new URL("http://yolo.com"), options.getMjpegScreenshotUrl().orElse(null));
-        assertEquals("path", options.getKeystoreConfig().orElse(null).getPath());
-        assertEquals("keyAlias", options.getKeystoreConfig().orElse(null).getKeyAlias());
-        assertTrue(options.doesSuppressKillServer().orElse(false));
     }
 }

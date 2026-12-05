@@ -44,6 +44,12 @@ release {
             paths = ['drivers/flutter-integration']
             changelogFile = 'drivers/flutter-integration/CHANGELOG.md'
         }
+        register('uiautomator2-driver') {
+            tagPrefix = 'uiautomator2-driver-v'
+            versionProperty = 'uiautomator2-driver.version'
+            paths = ['drivers/uiautomator2']
+            changelogFile = 'drivers/uiautomator2/CHANGELOG.md'
+        }
         register('espresso-driver') {
             tagPrefix = 'espresso-driver-v'
             versionProperty = 'espresso-driver.version'
@@ -200,9 +206,11 @@ testing {
             dependencies {
                 implementation project(':testkit')
                 // Stand-ins for the drivers of the tests, until the core tests get a generic test driver
-                implementation(project(':espresso-driver')) {
-                    // core is on the classpath already, as classes, not as its jar
-                    exclude group: 'io.appium', module: 'java-client'
+                ['espresso-driver', 'uiautomator2-driver'].each { driver ->
+                    implementation(project(":${driver}")) {
+                        // core is on the classpath already, as classes, not as its jar
+                        exclude group: 'io.appium', module: 'java-client'
+                    }
                 }
             }
             targets.configureEach {
@@ -231,46 +239,6 @@ testing {
                         exclude '**/IOSScreenRecordTest.class'
                         exclude '**/ImagesComparisonTest.class'
                         exclude '**/IOSNativeWebTapSettingTest.class'
-                    }
-                }
-            }
-        }
-
-        e2eAndroidTest(JvmTestSuite) {
-            sources {
-                java {
-                    srcDirs = ['src/e2eAndroidTest/java']
-                }
-            }
-            dependencies {
-                implementation project()
-                implementation project(':testkit')
-                implementation(sourceSets.test.output)
-                implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
-                    exclude group: 'org.seleniumhq.selenium'
-                }
-            }
-
-            targets.configureEach {
-                testTask.configure {
-                    shouldRunAfter(test)
-                    filter {
-                        // The following tests fail and should be reviewed/fixed
-                        exclude '**/AndroidAbilityToUseSupplierTest.class'
-                        exclude '**/AndroidConnectionTest.class'
-                        exclude '**/AndroidContextTest.class'
-                        exclude '**/AndroidDriverTest.class'
-                        exclude '**/AndroidElementTest.class'
-                        exclude '**/AndroidFunctionTest.class'
-                        exclude '**/AndroidSearchingTest.class'
-                        exclude '**/ExecuteCDPCommandTest.class'
-                        exclude '**/ExecuteDriverScriptTest.class'
-                        exclude '**/FingerPrintTest.class'
-                        exclude '**/ImagesComparisonTest.class'
-                        exclude '**/KeyCodeTest.class'
-                        exclude '**/UIAutomator2Test.class'
-                        exclude '**/AndroidPageObjectTest.class'
-                        exclude '**/MobileBrowserCompatibilityTest.class'
                     }
                 }
             }
