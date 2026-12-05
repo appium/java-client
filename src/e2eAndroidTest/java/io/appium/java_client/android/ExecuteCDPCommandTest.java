@@ -18,7 +18,6 @@ package io.appium.java_client.android;
 
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.remote.MobileBrowserType;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactory;
@@ -53,7 +52,7 @@ public class ExecuteCDPCommandTest {
         service.start();
 
         driver = new AndroidDriver(service.getUrl(), new UiAutomator2Options()
-                .withBrowserName(MobileBrowserType.CHROME)
+                .withBrowserName("Chrome")
                 .setDeviceName("Android Emulator"));
         //This time out is set because test can be run on slow Android SDK emulator
         PageFactory.initElements(new AppiumFieldDecorator(driver, ofSeconds(5)), this);

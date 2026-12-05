@@ -17,7 +17,6 @@
 package io.appium.java_client.ios;
 
 import io.appium.java_client.ios.options.XCUITestOptions;
-import io.appium.java_client.remote.MobileBrowserType;
 import org.junit.jupiter.api.BeforeAll;
 
 import java.time.Duration;
@@ -29,7 +28,7 @@ public class BaseSafariTest extends BaseIOSTest {
         startAppiumServer();
 
         XCUITestOptions options = new XCUITestOptions()
-                .withBrowserName(MobileBrowserType.SAFARI)
+                .withBrowserName("Safari")
                 .setDeviceName(DEVICE_NAME)
                 .setPlatformVersion(PLATFORM_VERSION)
                 .setWebviewConnectTimeout(WEBVIEW_CONNECT_TIMEOUT)
