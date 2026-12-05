@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.mac2;
 
-import io.appium.java_client.screenrecording.BaseStartScreenRecordingOptions;
+import io.appium.java_client.drivers.mac2.screenrecording.BaseStartScreenRecordingOptions;
 
 import java.time.Duration;
 import java.util.Collections;

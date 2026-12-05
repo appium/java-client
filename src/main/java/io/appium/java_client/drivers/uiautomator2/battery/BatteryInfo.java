@@ -1,4 +1,4 @@
-package io.appium.java_client.battery;
+package io.appium.java_client.drivers.uiautomator2.battery;
 
 import java.util.Map;
 

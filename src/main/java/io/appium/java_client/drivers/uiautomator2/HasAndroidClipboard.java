@@ -17,8 +17,8 @@
 package io.appium.java_client.drivers.uiautomator2;
 
 import io.appium.java_client.CommandExecutionHelper;
-import io.appium.java_client.clipboard.ClipboardContentType;
-import io.appium.java_client.clipboard.HasClipboard;
+import io.appium.java_client.drivers.uiautomator2.clipboard.ClipboardContentType;
+import io.appium.java_client.drivers.uiautomator2.clipboard.HasClipboard;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

@@ -16,8 +16,8 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.screenrecording.BaseStartScreenRecordingOptions;
-import io.appium.java_client.screenrecording.ScreenRecordingUploadOptions;
+import io.appium.java_client.drivers.xcuitest.screenrecording.BaseStartScreenRecordingOptions;
+import io.appium.java_client.drivers.xcuitest.screenrecording.ScreenRecordingUploadOptions;
 
 import java.time.Duration;
 import java.util.Collections;

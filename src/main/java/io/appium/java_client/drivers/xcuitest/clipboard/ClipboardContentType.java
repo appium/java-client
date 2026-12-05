@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.clipboard;
+package io.appium.java_client.drivers.xcuitest.clipboard;
 
 /**
  * Content types supported by the device clipboard.

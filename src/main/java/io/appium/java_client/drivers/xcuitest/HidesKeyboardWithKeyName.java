@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.drivers.xcuitest;
+
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.HidesKeyboard;
 
 import java.util.List;
 import java.util.Map;

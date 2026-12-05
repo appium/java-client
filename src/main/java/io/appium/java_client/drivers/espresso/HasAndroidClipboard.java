@@ -17,8 +17,8 @@
 package io.appium.java_client.drivers.espresso;
 
 import io.appium.java_client.CommandExecutionHelper;
-import io.appium.java_client.clipboard.ClipboardContentType;
-import io.appium.java_client.clipboard.HasClipboard;
+import io.appium.java_client.drivers.espresso.clipboard.ClipboardContentType;
+import io.appium.java_client.drivers.espresso.clipboard.HasClipboard;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

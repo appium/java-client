@@ -23,7 +23,6 @@ import io.appium.java_client.drivers.uiautomator2.PowerACState;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.wincore.WincoreDriver;
-import io.appium.java_client.drivers.wincore.WincoreStartScreenRecordingOptions;
 import io.appium.java_client.drivers.wincore.options.WincoreOptions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,8 +41,6 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -84,6 +81,12 @@ class ExtensionCommandsOverHttpTest {
             case "POST /session/s1/appium/device/pull_folder":
                 json = "{\"value\":\"" + Base64.getEncoder().encodeToString("data".getBytes(StandardCharsets.UTF_8))
                         + "\"}";
+                break;
+            case "POST /session/s1/appium/start_recording_screen":
+                json = "{\"value\":\"\"}";
+                break;
+            case "GET /session/s1/location":
+                json = "{\"value\":{\"latitude\":1,\"longitude\":2,\"altitude\":3}}";
                 break;
             case "GET /session/s1/contexts":
                 json = "{\"value\":[\"NATIVE_APP\",\"WEBVIEW_1\"]}";
@@ -128,6 +131,17 @@ class ExtensionCommandsOverHttpTest {
     }
 
     @Test
+    void driverRoutesAreRegisteredByTheDriverClass() throws IOException {
+        var driver = new UiAutomator2Driver(url(), new UiAutomator2Options());
+
+        driver.startRecordingScreen();
+        assertEquals("POST /session/s1/appium/start_recording_screen", lastRequest());
+
+        driver.getLocation();
+        assertEquals("GET /session/s1/location", lastRequest());
+    }
+
+    @Test
     void wincoreFilesAreTransferredWithTheDriverCommands() throws IOException {
         var driver = new WincoreDriver(url(), new WincoreOptions());
 
@@ -151,26 +165,6 @@ class ExtensionCommandsOverHttpTest {
 
         driver.launchApp();
         assertEquals("windows: launchApp", lastBody().get("script"));
-    }
-
-    @Test
-    void wincoreScreenRecordingUsesTheVideoFpsParameter() throws IOException {
-        var driver = new WincoreDriver(url(), new WincoreOptions());
-
-        driver.startRecordingScreen(new WincoreStartScreenRecordingOptions().withFps(30));
-
-        assertEquals("POST /session/s1/appium/start_recording_screen", lastRequest());
-        var options = (Map<?, ?>) lastBody().get("options");
-        assertEquals(30, ((Number) options.get("videoFps")).intValue());
-        assertFalse(options.containsKey("fps"));
-    }
-
-    @Test
-    void wincoreDefaultScreenRecordingToleratesTheEmptyResponse() throws IOException {
-        var driver = new WincoreDriver(url(), new WincoreOptions());
-
-        assertNull(driver.startRecordingScreen());
-        assertEquals("POST /session/s1/appium/start_recording_screen", lastRequest());
     }
 
     @Test

@@ -14,21 +14,16 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.battery;
-
-import io.appium.java_client.ExecutesMethod;
+package io.appium.java_client.drivers.espresso.clipboard;
 
 /**
- * Provides access to the battery information of the device under test.
- *
- * @param <T> the platform-specific {@link BatteryInfo} type
+ * Content types supported by the device clipboard.
  */
-public interface HasBattery<T extends BatteryInfo> extends ExecutesMethod {
-
-    /**
-     * Retrieves battery info from the device under test.
-     *
-     * @return BatteryInfo instance, containing the battery information
-     */
-    T getBatteryInfo();
+public enum ClipboardContentType {
+    /** Plain text. */
+    PLAINTEXT,
+    /** An image. */
+    IMAGE,
+    /** A URL. */
+    URL
 }

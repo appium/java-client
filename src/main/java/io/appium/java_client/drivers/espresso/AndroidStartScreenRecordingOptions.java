@@ -16,8 +16,8 @@
 
 package io.appium.java_client.drivers.espresso;
 
-import io.appium.java_client.screenrecording.BaseStartScreenRecordingOptions;
-import io.appium.java_client.screenrecording.ScreenRecordingUploadOptions;
+import io.appium.java_client.drivers.espresso.screenrecording.BaseStartScreenRecordingOptions;
+import io.appium.java_client.drivers.espresso.screenrecording.ScreenRecordingUploadOptions;
 
 import java.time.Duration;
 import java.util.Collections;

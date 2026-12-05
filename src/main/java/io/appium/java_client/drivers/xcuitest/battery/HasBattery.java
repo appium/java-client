@@ -14,26 +14,21 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.drivers.wincore;
+package io.appium.java_client.drivers.xcuitest.battery;
 
-import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
+import io.appium.java_client.ExecutesMethod;
 
-/** Wincore-specific options for stopping a screen recording. */
-public class WincoreStopScreenRecordingOptions extends
-        BaseStopScreenRecordingOptions<WincoreStopScreenRecordingOptions> {
-    /**
-     * Creates a new instance.
-     */
-    public WincoreStopScreenRecordingOptions() {
-    }
+/**
+ * Provides access to the battery information of the device under test.
+ *
+ * @param <T> the platform-specific {@link BatteryInfo} type
+ */
+public interface HasBattery<T extends BatteryInfo> extends ExecutesMethod {
 
     /**
-     * Creates a new options instance.
+     * Retrieves battery info from the device under test.
      *
-     * @return a new {@link WincoreStopScreenRecordingOptions} instance.
+     * @return BatteryInfo instance, containing the battery information
      */
-    public static WincoreStopScreenRecordingOptions stopScreenRecordingOptions() {
-        return new WincoreStopScreenRecordingOptions();
-    }
-
+    T getBatteryInfo();
 }

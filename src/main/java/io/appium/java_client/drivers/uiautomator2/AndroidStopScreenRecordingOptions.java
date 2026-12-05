@@ -16,7 +16,7 @@
 
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.screenrecording.BaseStopScreenRecordingOptions;
+import io.appium.java_client.drivers.uiautomator2.screenrecording.BaseStopScreenRecordingOptions;
 
 /** Android-specific options for stopping a screen recording. */
 public class AndroidStopScreenRecordingOptions extends
