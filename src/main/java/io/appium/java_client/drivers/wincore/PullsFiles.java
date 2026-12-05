@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.drivers.wincore;
+
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

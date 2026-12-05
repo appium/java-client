@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.appmanagement;
+package io.appium.java_client.drivers.xcuitest.appmanagement;
 
 /**
  * Base class for the options of the application termination commands.

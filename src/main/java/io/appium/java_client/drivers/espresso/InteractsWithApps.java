@@ -14,14 +14,16 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.drivers.espresso;
 
-import io.appium.java_client.appmanagement.ApplicationState;
-import io.appium.java_client.appmanagement.BaseActivateApplicationOptions;
-import io.appium.java_client.appmanagement.BaseInstallApplicationOptions;
-import io.appium.java_client.appmanagement.BaseOptions;
-import io.appium.java_client.appmanagement.BaseRemoveApplicationOptions;
-import io.appium.java_client.appmanagement.BaseTerminateApplicationOptions;
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
+import io.appium.java_client.drivers.espresso.appmanagement.ApplicationState;
+import io.appium.java_client.drivers.espresso.appmanagement.BaseActivateApplicationOptions;
+import io.appium.java_client.drivers.espresso.appmanagement.BaseInstallApplicationOptions;
+import io.appium.java_client.drivers.espresso.appmanagement.BaseOptions;
+import io.appium.java_client.drivers.espresso.appmanagement.BaseRemoveApplicationOptions;
+import io.appium.java_client.drivers.espresso.appmanagement.BaseTerminateApplicationOptions;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;

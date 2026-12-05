@@ -20,6 +20,7 @@ import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.AppiumErrorCodes;
 import io.appium.java_client.drivers.uiautomator2.UiAutomator2Commands;
+import io.appium.java_client.drivers.wincore.WincoreCommands;
 import io.appium.java_client.drivers.xcuitest.XCUITestCommands;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpRequest;
@@ -68,7 +69,8 @@ class AppiumWireCodecsTest {
     // The base driver commands plus the driver-owned ones (identical routes in every driver that has them)
     private static Map<String, AppiumCommandInfo> allCommands() {
         var all = new HashMap<>(AppiumCommand.commandRepository);
-        for (var commands : List.of(UiAutomator2Commands.COMMANDS, XCUITestCommands.COMMANDS)) {
+        for (var commands : List.of(
+                UiAutomator2Commands.COMMANDS, XCUITestCommands.COMMANDS, WincoreCommands.COMMANDS)) {
             all.putAll(commands);
         }
         return all;

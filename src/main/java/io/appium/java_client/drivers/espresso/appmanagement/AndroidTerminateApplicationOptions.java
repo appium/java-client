@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.espresso.appmanagement;
 
-import io.appium.java_client.appmanagement.BaseTerminateApplicationOptions;
 
 import java.time.Duration;
 import java.util.Collections;

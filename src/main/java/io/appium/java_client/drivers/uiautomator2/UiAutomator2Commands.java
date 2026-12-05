@@ -36,6 +36,16 @@ public final class UiAutomator2Commands {
     public static final String GET_LOCATION = "getLocation";
     /** The command that sets the device location. */
     public static final String SET_LOCATION = "setLocation";
+    // TODO(Appium 5): the orientation and rotation routes are deprecated in the base driver.
+    // Use /session/:sessionId/appium/device/orientation|rotation once Appium 3.0-3.6 is no longer supported.
+    /** The command that gets the screen orientation. */
+    public static final String GET_SCREEN_ORIENTATION = "getScreenOrientation";
+    /** The command that sets the screen orientation. */
+    public static final String SET_SCREEN_ORIENTATION = "setScreenOrientation";
+    /** The command that gets the screen rotation. */
+    public static final String GET_SCREEN_ROTATION = "getScreenRotation";
+    /** The command that sets the screen rotation. */
+    public static final String SET_SCREEN_ROTATION = "setScreenRotation";
     /** The command that executes a Chrome DevTools Protocol command. */
     public static final String EXECUTE_GOOGLE_CDP_COMMAND = "executeCdp";
 
@@ -47,7 +57,11 @@ public final class UiAutomator2Commands {
             STOP_RECORDING_SCREEN, AppiumCommand.postC("/session/:sessionId/appium/stop_recording_screen"),
             GET_LOCATION, AppiumCommand.getC("/session/:sessionId/location"),
             SET_LOCATION, AppiumCommand.postC("/session/:sessionId/location"),
-            EXECUTE_GOOGLE_CDP_COMMAND, AppiumCommand.postC("/session/:sessionId/goog/cdp/execute"));
+            EXECUTE_GOOGLE_CDP_COMMAND, AppiumCommand.postC("/session/:sessionId/goog/cdp/execute"),
+            GET_SCREEN_ORIENTATION, AppiumCommand.getC("/session/:sessionId/orientation"),
+            SET_SCREEN_ORIENTATION, AppiumCommand.postC("/session/:sessionId/orientation"),
+            GET_SCREEN_ROTATION, AppiumCommand.getC("/session/:sessionId/rotation"),
+            SET_SCREEN_ROTATION, AppiumCommand.postC("/session/:sessionId/rotation"));
 
     private UiAutomator2Commands() {
     }
