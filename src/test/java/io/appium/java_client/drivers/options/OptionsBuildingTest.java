@@ -16,23 +16,23 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.chromium.options.ChromiumOptions;
-import io.appium.java_client.espresso.options.EspressoOptions;
-import io.appium.java_client.espresso.options.localization.AppLocale;
-import io.appium.java_client.espresso.options.server.EspressoBuildConfig;
-import io.appium.java_client.gecko.options.GeckoOptions;
-import io.appium.java_client.gecko.options.Verbosity;
-import io.appium.java_client.mac.options.AppleScriptData;
-import io.appium.java_client.mac.options.Mac2Options;
-import io.appium.java_client.safari.options.SafariOptions;
-import io.appium.java_client.safari.options.WebrtcData;
-import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.uiautomator2.options.signing.KeystoreConfig;
-import io.appium.java_client.wincore.options.PowerShellData;
-import io.appium.java_client.wincore.options.WincoreOptions;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
-import io.appium.java_client.xcuitest.options.other.CommandTimeouts;
-import io.appium.java_client.xcuitest.options.simulator.Permissions;
+import io.appium.java_client.drivers.chromium.options.ChromiumOptions;
+import io.appium.java_client.drivers.espresso.options.EspressoOptions;
+import io.appium.java_client.drivers.espresso.options.localization.AppLocale;
+import io.appium.java_client.drivers.espresso.options.server.EspressoBuildConfig;
+import io.appium.java_client.drivers.gecko.options.GeckoOptions;
+import io.appium.java_client.drivers.gecko.options.Verbosity;
+import io.appium.java_client.drivers.mac2.options.AppleScriptData;
+import io.appium.java_client.drivers.mac2.options.Mac2Options;
+import io.appium.java_client.drivers.safari.options.SafariOptions;
+import io.appium.java_client.drivers.safari.options.WebrtcData;
+import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.drivers.uiautomator2.options.signing.KeystoreConfig;
+import io.appium.java_client.drivers.wincore.options.PowerShellData;
+import io.appium.java_client.drivers.wincore.options.WincoreOptions;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.drivers.xcuitest.options.other.CommandTimeouts;
+import io.appium.java_client.drivers.xcuitest.options.simulator.Permissions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Platform;
 

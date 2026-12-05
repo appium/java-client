@@ -16,9 +16,9 @@
 
 package io.appium.java_client.service.local;
 
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
-import io.appium.java_client.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.utils.TestUtils;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.Test;

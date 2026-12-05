@@ -28,12 +28,12 @@ List<WebElement> someElements;
 # If there is need to use convenient locators for mobile native applications then the following is available:
 
 ```java
-import io.appium.java_client.uiautomator2.AndroidElement;
+import io.appium.java_client.drivers.uiautomator2.AndroidElement;
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.xcuitest.IOSElement;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.IOSElement;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 
 @UiAutomator2FindBy(someStrategy) //for Android UI when Android UI automator is used
 AndroidElement someElement;
@@ -58,8 +58,8 @@ List<IOSElement> someElements;
 
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 
 @UiAutomator2FindBy(someStrategy) 
 @iOSFindBy(someStrategy) 
@@ -75,8 +75,8 @@ List<WebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 
 //the fully cross platform example
@@ -99,8 +99,8 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
@@ -120,8 +120,8 @@ or
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
@@ -145,8 +145,8 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
@@ -170,8 +170,8 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
@@ -196,8 +196,8 @@ or
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
@@ -228,8 +228,8 @@ If the using of _xpath_ is not convenient for some reasons so there are possible
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
@@ -256,8 +256,8 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
@@ -293,8 +293,8 @@ Object fields are populated as below:
 - 
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 
 PageFactory.initElements(new AppiumFieldDecorator(searchContext 
@@ -307,8 +307,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext
 -
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.util.concurrent.TimeUnit;
 
@@ -324,8 +324,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext,
 - 
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.util.concurrent.TimeUnit;
 
@@ -341,8 +341,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext,
 - To change the default `LocatorGroupStrategy` (for example to `LocatorGroupStrategy.ALL_POSSIBLE`) for all fields that do not declare their own `@UiAutomator2HowToUseLocators`/`@XCUITestHowToUseLocators` (supported since Appium Java Client 11.1.0):
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.time.Duration;
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
@@ -363,8 +363,8 @@ If time of the waiting for elements differs from usual (longer, or shorter when 
 
 ```java
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.uiautomator2.pagefactory.*;
-import io.appium.java_client.xcuitest.pagefactory.*;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.*;
+import io.appium.java_client.drivers.xcuitest.pagefactory.*;
 import java.time.temporal.ChronoUnit;
 
 @WithTimeout(timeOut = yourTime, chronoUnit = yourTimeUnit)
@@ -704,8 +704,8 @@ and then
 
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
-  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
+  import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration
@@ -753,8 +753,8 @@ UsersWidget widget;
   
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
-  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
+  import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration
@@ -773,8 +773,8 @@ The workaround:
 
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
-  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
+  import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration

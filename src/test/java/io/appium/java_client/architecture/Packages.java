@@ -20,16 +20,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Package ownership used by the architecture guardrails. Everything under
- * {@code io.appium.java_client} that is not a driver package is core.
+ * Package ownership used by the architecture guardrails. Everything under {@code io.appium.java_client}
+ * except {@code drivers.*} (one module per driver) is core; plugins are checked by their own rules.
  */
 final class Packages {
     static final String ROOT = "io.appium.java_client";
 
-    /** Driver package (first segment under the root) to the module it becomes. */
-    static final Set<String> DRIVERS = Set.of(
-            "uiautomator2", "espresso", "xcuitest", "mac", "wincore", "windows", "flutter", "safari", "gecko",
-            "chromium");
+    /** The package that holds the drivers, one subpackage per driver module. */
+    static final String DRIVERS = "drivers";
 
     /** Sideways edges that stay legal: Flutter extends the UiAutomator2 and XCUITest drivers (becomes module deps). */
     static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES =
@@ -38,13 +36,15 @@ final class Packages {
     private Packages() {
     }
 
-    /** Owner of a fully qualified class name: a driver package name, or "core". */
+    /**
+     * Owner of a fully qualified class name: the driver (its subpackage of {@code drivers}), or "core".
+     */
     static String owner(String className) {
         if (!className.startsWith(ROOT + ".")) {
             return "";
         }
         String[] rest = className.substring(ROOT.length() + 1).split("\\.");
-        // rest[0] is a package segment only when more segments follow (a top-level class is core)
-        return rest.length > 1 && DRIVERS.contains(rest[0]) ? rest[0] : "core";
+        // a driver is a package segment only when a class follows it (drivers.<driver>.<Class>)
+        return rest.length > 2 && DRIVERS.equals(rest[0]) ? rest[1] : "core";
     }
 }

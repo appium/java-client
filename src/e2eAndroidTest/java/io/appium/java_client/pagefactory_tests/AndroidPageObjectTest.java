@@ -16,17 +16,17 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.uiautomator2.BaseAndroidTest;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2By;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindAll;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBys;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.uiautomator2.BaseAndroidTest;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2By;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindAll;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBys;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

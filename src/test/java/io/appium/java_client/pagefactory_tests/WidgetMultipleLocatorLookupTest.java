@@ -16,6 +16,12 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2By;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindAll;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.LocatorGroupStrategy;
 import io.appium.java_client.pagefactory.OverrideWidget;
@@ -32,12 +38,6 @@ import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.pagefactory.ByAll;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2By;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindAll;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;

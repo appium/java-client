@@ -1,0 +1,56 @@
+/*
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package io.appium.java_client.drivers.chromium.options;
+
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
+import io.appium.java_client.remote.options.CapabilityReader;
+import org.openqa.selenium.Capabilities;
+
+import java.util.Optional;
+
+/**
+ * Support for the {@code chromedriverPort} capability: the port the Chrome driver listens on.
+  *
+  * @param <T> the concrete options type, returned for chaining
+ */
+public interface SupportsChromeDrivePortOption<T extends BaseOptions<T>> extends
+        Capabilities, CanSetCapability<T> {
+    /**
+     * Name of the {@code chromedriverPort} capability.
+     */
+    String CHROME_DRIVER_PORT = "chromedriverPort";
+
+    /**
+     * The port to start chromedriver/msedgedriver on. 9515 by default.
+     *
+     * @param port port number in range 0..65535.
+     * @return self instance for chaining.
+     */
+    default T setChromeDriverPort(int port) {
+        return amend(CHROME_DRIVER_PORT, port);
+    }
+
+    /**
+     * Get the number of the port for the chrome driver to listen on.
+     *
+     * @return Chrome driver port value.
+     */
+    default Optional<Integer> getChromeDriverPort() {
+        return new CapabilityReader(this).getInteger(CHROME_DRIVER_PORT);
+    }
+}

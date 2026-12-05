@@ -164,8 +164,8 @@ A specialized MethodCallListener that listens to all method calls on a WebDriver
 - Any elements returned by the driver (e.g., click, isSelected on a WebElement)
 
 ```java
-import io.appium.java_client.xcuitest.XCUITestDriver;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.proxy.ElementAwareWebDriverListener;
 import io.appium.java_client.proxy.Helpers;
 import io.appium.java_client.proxy.MethodCallListener;
