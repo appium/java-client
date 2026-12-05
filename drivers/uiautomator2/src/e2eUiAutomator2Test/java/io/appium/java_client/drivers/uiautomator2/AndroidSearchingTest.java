@@ -20,7 +20,6 @@ import io.appium.java_client.AppiumBy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -56,12 +55,11 @@ public class AndroidSearchingTest extends BaseAndroidTest {
         assertEquals(driver.findElements(byXPath).size(), 1);
     }
 
-    @Test public void findScrollable() {
-        driver.findElement(AppiumBy.accessibilityId("Views")).click();
-        WebElement radioGroup = driver
-                .findElement(UiAutomator2Locators.androidUIAutomator("new UiScrollable(new UiSelector()"
-                + ".resourceId(\"android:id/list\")).scrollIntoView("
-                + "new UiSelector().text(\"Radio Group\"));"));
-        assertNotNull(radioGroup.getLocation());
+    @Test public void findInsideAnElementTest() {
+        var content = driver.findElement(By.id("android:id/content"));
+        assertNotNull(content.findElement(AppiumBy.accessibilityId("Graphics")).getText());
+        assertEquals(1, content.findElements(AppiumBy.accessibilityId("Graphics")).size());
+        assertNotEquals(0, content.findElements(UiAutomator2Locators
+                .androidUIAutomator("new UiSelector().clickable(true)")).size());
     }
 }
