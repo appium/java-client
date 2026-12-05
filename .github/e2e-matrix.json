@@ -14,5 +14,9 @@
   { "platform": "ubuntu-latest", "e2e-tests": "gecko", "task": "e2eGeckoTest", "setup": "none",
     "driver-name": "gecko", "driver-package": "appium-geckodriver" },
   { "platform": "ubuntu-latest", "e2e-tests": "chromium", "task": "e2eChromiumTest", "setup": "none",
-    "driver-name": "chromium", "driver-package": "appium-chromium-driver" }
+    "driver-name": "chromium", "driver-package": "appium-chromium-driver" },
+  { "platform": "ubuntu-latest", "e2e-tests": "storage", "task": "e2eStorageTest", "setup": "none",
+    "plugins": "storage" },
+  { "platform": "ubuntu-latest", "e2e-tests": "execute-driver", "task": "e2eExecuteDriverTest", "setup": "none",
+    "driver-name": "chromium", "driver-package": "appium-chromium-driver", "plugins": "execute-driver" }
 ]

@@ -164,6 +164,7 @@ jobs:
       with:
         driver-name: ${{ matrix.driver-name }}
         driver-package: ${{ matrix.driver-package }}
+        plugins: ${{ matrix.plugins }}
         stable: ${{ matrix.stable }}
         extra-driver-package: ${{ matrix.extra-driver-package }}
 

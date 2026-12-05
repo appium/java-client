@@ -82,7 +82,8 @@ the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json
 | `platform`, `e2e-tests` | The runner and the name of the job (`e2e - <platform> <e2e-tests>`) |
 | `task` | The Gradle task of the suite |
 | `setup` | `android` (runs the task on an emulator), `ios` (Xcode, simulator, prebuilt WebDriverAgent) or `none` (the runner as it is, e.g. for the browser drivers) |
-| `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version) |
+| `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver |
+| `plugins` | The plugins to install in Appium, separated by spaces (`storage`, `execute-driver`) |
 | `stable` | `true` forces the stable Appium server |
 | `extra-driver-package` | A second driver installed from npm (the Flutter driver); the job is skipped if no version supports the stable server |
 | `gradle-args` | Extra Gradle arguments, the shell expands the variables of the workflow |

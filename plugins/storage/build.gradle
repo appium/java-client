@@ -13,3 +13,19 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
     testImplementation project(':testkit')
 }
+
+testing {
+    suites {
+        e2eStorageTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}

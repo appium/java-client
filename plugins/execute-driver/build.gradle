@@ -11,3 +11,20 @@ dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.48'
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
 }
+
+testing {
+    suites {
+        e2eExecuteDriverTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+                implementation project(':chromium-driver')
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}
