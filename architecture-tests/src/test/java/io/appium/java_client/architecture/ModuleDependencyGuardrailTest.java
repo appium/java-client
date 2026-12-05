@@ -40,9 +40,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * (Flutter may also use the UiAutomator2 and XCUITest drivers), and core never depends on them.
  */
 class ModuleDependencyGuardrailTest {
-    private static final String HEADER = "Known dependency violations: <from> -> <to>, top-level classes.\n"
-            + "core -> driver and driver -> other driver edges are removed in Phase 1; this file must end empty.";
-
     private static final Pattern IMPORT = Pattern.compile(
             "^import\\s+(?:static\\s+)?(io\\.appium\\.java_client\\.[\\w.]+);");
 
@@ -63,7 +60,7 @@ class ModuleDependencyGuardrailTest {
             }
         }
         violations.addAll(importViolations());
-        Baseline.verify("dependency-baseline.txt", HEADER, violations,
+        Guardrail.assertNone(violations,
                 "Allowed edges: driver -> core, plugin -> core, flutterintegration -> uiautomator2|xcuitest. "
                         + "Nothing else.");
     }

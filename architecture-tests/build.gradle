@@ -19,8 +19,6 @@ testing {
             }
             targets.configureEach {
                 testTask.configure {
-                    // -Darchitecture.updateBaseline=true regenerates the guardrail baselines
-                    systemProperty 'architecture.updateBaseline', System.getProperty('architecture.updateBaseline', 'false')
                     // the guardrails read the sources, not only the classes
                     inputs.files(checked.collect { rootProject.project(it).fileTree('src/main/java') })
                     inputs.files(rootProject.fileTree('src/test/java'))

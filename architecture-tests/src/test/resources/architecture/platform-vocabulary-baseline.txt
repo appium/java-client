@@ -1,2 +1,0 @@
-# Known platform-vocabulary hits in core sources: <file>: <identifier> x<occurrences>.
-# Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.
