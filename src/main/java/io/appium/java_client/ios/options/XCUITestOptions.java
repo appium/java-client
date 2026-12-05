@@ -267,7 +267,6 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     /** The browser name of Safari. */
     public static final String BROWSER_SAFARI = "Safari";
 
-
     /** Creates options with the default capabilities set. */
     public XCUITestOptions() {
         setCommonOptions();
