@@ -44,6 +44,12 @@ release {
             paths = ['drivers/flutter-integration']
             changelogFile = 'drivers/flutter-integration/CHANGELOG.md'
         }
+        register('espresso-driver') {
+            tagPrefix = 'espresso-driver-v'
+            versionProperty = 'espresso-driver.version'
+            paths = ['drivers/espresso']
+            changelogFile = 'drivers/espresso/CHANGELOG.md'
+        }
         register('safari-driver') {
             tagPrefix = 'safari-driver-v'
             versionProperty = 'safari-driver.version'
@@ -193,6 +199,11 @@ testing {
         test {
             dependencies {
                 implementation project(':testkit')
+                // Stand-ins for the drivers of the tests, until the core tests get a generic test driver
+                implementation(project(':espresso-driver')) {
+                    // core is on the classpath already, as classes, not as its jar
+                    exclude group: 'io.appium', module: 'java-client'
+                }
             }
             targets.configureEach {
                 testTask.configure {
@@ -248,12 +259,10 @@ testing {
                         exclude '**/AndroidAbilityToUseSupplierTest.class'
                         exclude '**/AndroidConnectionTest.class'
                         exclude '**/AndroidContextTest.class'
-                        exclude '**/AndroidDataMatcherTest.class'
                         exclude '**/AndroidDriverTest.class'
                         exclude '**/AndroidElementTest.class'
                         exclude '**/AndroidFunctionTest.class'
                         exclude '**/AndroidSearchingTest.class'
-                        exclude '**/AndroidViewMatcherTest.class'
                         exclude '**/ExecuteCDPCommandTest.class'
                         exclude '**/ExecuteDriverScriptTest.class'
                         exclude '**/FingerPrintTest.class'

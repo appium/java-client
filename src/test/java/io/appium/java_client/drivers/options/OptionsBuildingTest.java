@@ -16,9 +16,6 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.drivers.espresso.options.EspressoOptions;
-import io.appium.java_client.drivers.espresso.options.localization.AppLocale;
-import io.appium.java_client.drivers.espresso.options.server.EspressoBuildConfig;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.uiautomator2.options.signing.KeystoreConfig;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
@@ -30,7 +27,6 @@ import org.openqa.selenium.Platform;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
-import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -80,29 +76,5 @@ public class OptionsBuildingTest {
         assertEquals("path", options.getKeystoreConfig().orElse(null).getPath());
         assertEquals("keyAlias", options.getKeystoreConfig().orElse(null).getKeyAlias());
         assertTrue(options.doesSuppressKillServer().orElse(false));
-    }
-
-    @Test
-    public void canBuildEspressoOptions() {
-        EspressoOptions options = new EspressoOptions();
-        assertEquals(Platform.ANDROID, options.getPlatformName());
-        assertEquals(EspressoOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .forceEspressoRebuild()
-                .setAppLocale(new AppLocale()
-                        .withCountry("CN")
-                        .withLanguage("zh")
-                        .withVariant("hans"))
-                .setEspressoBuildConfig(new EspressoBuildConfig()
-                        .withAdditionalAppDependencies(List.of(
-                                "com.dep1:1.2.3",
-                                "com.dep2:1.2.3"
-                        ))
-            );
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertEquals("CN", options.getAppLocale().orElse(null).getCountry().orElse(null));
-        assertEquals(2, options.getEspressoBuildConfig().orElse(null)
-                .left().getAdditionalAppDependencies().orElse(null).size());
-        assertTrue(options.doesForceEspressoRebuild().orElse(false));
     }
 }

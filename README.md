@@ -157,7 +157,7 @@ that existed in Appium 2 and was removed or deprecated in Appium 3 is not guaran
 Appium java client has dedicated classes to support the following Appium drivers:
 
 - [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.java)
-- [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](src/main/java/io/appium/java_client/drivers/espresso/EspressoDriver.java)
+- [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](drivers/espresso/src/main/java/io/appium/java_client/drivers/espresso/EspressoDriver.java), artifact `io.appium:espresso-driver` ([details](docs/drivers/espresso.md))
 - [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/drivers/xcuitest/XCUITestDriver.java)
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](drivers/wincore/src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java), artifact `io.appium:wincore-driver` ([details](docs/drivers/wincore.md))
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](drivers/safari/src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java), artifact `io.appium:safari-driver` ([details](docs/drivers/safari.md))

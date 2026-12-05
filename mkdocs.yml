@@ -25,6 +25,7 @@ nav:
       - Mac2: drivers/mac2.md
       - Wincore: drivers/wincore.md
       - Flutter Integration: drivers/flutter-integration.md
+      - Espresso: drivers/espresso.md
       - Safari: drivers/safari.md
       - Gecko: drivers/gecko.md
       - Chromium: drivers/chromium.md
