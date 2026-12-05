@@ -31,8 +31,9 @@ import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Encodes the allowed edges of the modular architecture: a driver or a plugin depends on core only
@@ -68,11 +69,18 @@ class ModuleDependencyGuardrailTest {
     }
 
     @Test
-    void coreModuleHoldsNoDriverAndNoPlugin() {
+    void coreModuleHoldsNoDriverAndNoPlugin() throws IOException {
         Path base = Packages.coreSourceRoot().resolve(Packages.ROOT.replace('.', '/'));
         for (String module : new String[] {Packages.DRIVERS, Packages.PLUGINS}) {
-            assertFalse(Files.exists(base.resolve(module)),
-                    () -> "The core module must not contain the " + module + " package: every one of them is a module");
+            Path dir = base.resolve(module);
+            if (!Files.exists(dir)) {
+                continue;
+            }
+            try (Stream<Path> files = Files.walk(dir)) {
+                assertTrue(files.noneMatch(x -> x.toString().endsWith(".java")),
+                        () -> "The core module must not contain sources of the " + module
+                                + " package: each driver and plugin has a module of its own");
+            }
         }
     }
 

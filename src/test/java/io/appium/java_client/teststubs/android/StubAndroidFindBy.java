@@ -39,10 +39,10 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Repeatable(StubAndroidFindBySet.class)
 public @interface StubAndroidFindBy {
     /**
-     * A String that can build an StubAndroid UiSelector or UiScrollable object.
+     * A String that can build a StubAndroid UiSelector or UiScrollable object.
      * Refer to https://developer.android.com/training/testing/ui-automator
      *
-     * @return an StubAndroid UIAutomator string
+     * @return a StubAndroid UIAutomator string
      * @deprecated Google is going to remove {@code UiSelector} and {@code UiScrollable} from the UiAutomator
      *     framework. Use {@link #androidPredicate()} or {@link #androidClassChain()} instead.
      */
@@ -50,18 +50,18 @@ public @interface StubAndroidFindBy {
     String uiAutomator() default "";
 
     /**
-     * It is an StubAndroid class chain locator, available since appium-uiautomator2-driver 10.1.0.
+     * It is a StubAndroid class chain locator, available since appium-uiautomator2-driver 10.1.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/
      *
-     * @return an StubAndroid class chain string
+     * @return a StubAndroid class chain string
      */
     String androidClassChain() default "";
 
     /**
-     * It is an StubAndroid predicate string locator, available since appium-uiautomator2-driver 10.2.0.
+     * It is a StubAndroid predicate string locator, available since appium-uiautomator2-driver 10.2.0.
      * Refer to https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/#predicate-string-strategy
      *
-     * @return an StubAndroid predicate string
+     * @return a StubAndroid predicate string
      */
     String androidPredicate() default "";
 

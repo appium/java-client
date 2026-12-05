@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Pins the routes of the driver commands. Set GOLDEN_UPDATE=1 to regenerate the file.
+ * Pins the routes of the driver commands. Set GOLDEN_UPDATE to regenerate the file.
  */
 class UiAutomator2CommandsTest {
     private static final Path ROUTES = Path.of("src", "test", "resources", "command-routes.txt");
@@ -38,7 +38,7 @@ class UiAutomator2CommandsTest {
                 .map(e -> e.getKey() + " " + e.getValue().getMethod() + " " + e.getValue().getUrl())
                 .sorted()
                 .collect(Collectors.toList());
-        if ("1".equals(System.getenv("GOLDEN_UPDATE"))) {
+        if (System.getenv("GOLDEN_UPDATE") != null) {
             Files.write(ROUTES, actual);
         }
         assertEquals(Files.readAllLines(ROUTES), actual);
