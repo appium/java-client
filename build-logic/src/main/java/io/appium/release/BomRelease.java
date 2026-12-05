@@ -20,12 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * The release of the BOM: it has no commits of its own, so its version follows the units that a run releases. The
- * very first BOM takes the version of the core; later ones bump the last BOM tag by the highest change of a unit
- * (the core's major -> major, any other major or minor, or a new unit -> minor, otherwise patch). A prerelease run
- * counts its own prereleases of the BOM.
- */
+/** The release of the BOM: no commits of its own, its version follows the units of the run (docs/release.md, "BOM"). */
 final class BomRelease {
     static final String UNIT = "bom";
     static final String TAG_PREFIX = "bom-v";
@@ -76,22 +71,34 @@ final class BomRelease {
         }
         switch (channel) {
             case GRADUATE:
-                return lastTag.filter(Version::isPrerelease).map(Version::base);
+                return lastTag.filter(Version::isPrerelease)
+                        .map(last -> max(last.base(), target(lastStableTag, last, released)));
             case BETA:
                 if (lastTag.isEmpty()) {
                     // the first BOM is the version of the core: it needs the core to be in the beta line
                     return core.isPrerelease() ? Optional.of(core) : Optional.empty();
                 }
-                if (lastTag.get().isPrerelease()) {
+                Version target = target(lastStableTag, lastTag.get(), released);
+                // a bigger change than the line of the last prerelease starts a new line, as for the units
+                if (lastTag.get().isPrerelease() && lastTag.get().base().compareTo(target) >= 0) {
                     return Optional.of(lastTag.get().nextPrerelease());
                 }
-                return Optional.of(lastStableTag.orElse(lastTag.get()).bump(highest(released)).firstPrerelease("beta"));
+                return Optional.of(target.firstPrerelease("beta"));
             default:
                 if (lastTag.isPresent() && lastTag.get().isPrerelease()) {
                     throw new IllegalStateException("The last tag of the BOM is a prerelease: graduate it (--graduate)");
                 }
                 return Optional.of(lastTag.map(v -> v.bump(highest(released))).orElse(core));
         }
+    }
+
+    /** The version that the changes of the run call for: the last stable BOM bumped, or the line of the last tag if none. */
+    private static Version target(Optional<Version> lastStableTag, Version lastTag, List<Released> released) {
+        return lastStableTag.map(stable -> stable.bump(highest(released))).orElse(lastTag.base());
+    }
+
+    private static Version max(Version a, Version b) {
+        return a.compareTo(b) >= 0 ? a : b;
     }
 
     private static Version.Bump highest(List<Released> released) {

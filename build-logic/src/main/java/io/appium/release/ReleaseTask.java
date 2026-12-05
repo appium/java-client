@@ -81,10 +81,19 @@ public abstract class ReleaseTask extends DefaultTask {
 
         List<ReleaseConfig> configs = configs();
         for (String name : units) {
-            if (!BomRelease.UNIT.equals(name) && configs.stream().noneMatch(c -> c.unit.equals(name))) {
+            if (configs.stream().noneMatch(c -> c.unit.equals(name))) {
                 throw new GradleException("Unknown unit '" + name + "', known: "
                         + configs.stream().map(c -> c.unit).collect(java.util.stream.Collectors.joining(", ")));
             }
+        }
+        if (channel == Release.Channel.STABLE) {
+            // the units would go out without a BOM to name them
+            new GitRepo(configs.get(0).projectDir).lastTag(BomRelease.TAG_PREFIX)
+                    .filter(t -> Version.parse(t.substring(BomRelease.TAG_PREFIX.length())).isPrerelease())
+                    .ifPresent(t -> {
+                        throw new GradleException("The last tag of the BOM is " + t + ", a prerelease: graduate it "
+                                + "(--graduate on master) before a stable release");
+                    });
         }
         Path outDir = getProject().getLayout().getBuildDirectory().dir("release").get().getAsFile().toPath();
         Files.createDirectories(outDir);
@@ -123,7 +132,7 @@ public abstract class ReleaseTask extends DefaultTask {
             getLogger().lifecycle("{} {} {}\n\n{}", config.unit, r.applied ? "released" : "next release (preview):",
                     r.tag, r.notes);
         }
-        if ((units.isEmpty() || units.contains(BomRelease.UNIT)) && !released.isEmpty()) {
+        if (!released.isEmpty()) {
             releaseBom(configs, released, channel, outDir, summary);
         }
         if (summary.length() > 0) {
@@ -152,13 +161,7 @@ public abstract class ReleaseTask extends DefaultTask {
                 modules.add("io.appium:" + config.unit + ":" + version);
             }
         }
-        Optional<Version> next;
-        try {
-            next = BomRelease.nextVersion(channel, lastTag, lastStable, released, core);
-        } catch (IllegalStateException e) {
-            getLogger().warn("{}: skipped, {}", BomRelease.UNIT, e.getMessage());
-            return;
-        }
+        Optional<Version> next = BomRelease.nextVersion(channel, lastTag, lastStable, released, core);
         if (next.isEmpty()) {
             getLogger().lifecycle("{}: nothing to release", BomRelease.UNIT);
             return;

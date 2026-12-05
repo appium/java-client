@@ -10,16 +10,35 @@ export function modulesOf(pom) {
     .map(([, group, artifact, version]) => ({group, artifact, version}));
 }
 
+const ATTEMPTS = 5;
+const RETRY_DELAY_MS = Number(process.env.RETRY_DELAY_MS || 10_000);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// A transient answer (a timeout, 429, 5xx) is retried; only a 404 means that the module is not there
 async function exists({group, artifact, version}) {
   const url = `${CENTRAL}/${group.replaceAll('.', '/')}/${artifact}/${version}/${artifact}-${version}.pom`;
-  const res = await fetch(url, {method: 'HEAD'});
-  if (res.status === 404) {
-    return false;
+  let failure;
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(url, {method: 'HEAD', signal: AbortSignal.timeout(20_000)});
+      if (res.status === 404) {
+        return false;
+      }
+      if (res.ok) {
+        return true;
+      }
+      failure = `HTTP ${res.status}`;
+      if (res.status < 500 && res.status !== 429) {
+        break;
+      }
+    } catch (e) {
+      failure = e.message;
+    }
+    if (attempt < ATTEMPTS) {
+      await sleep(RETRY_DELAY_MS);
+    }
   }
-  if (!res.ok) {
-    throw new Error(`Cannot query ${url}: HTTP ${res.status}`);
-  }
-  return true;
+  throw new Error(`Cannot query ${url}: ${failure}`);
 }
 
 async function main([pomFile, ...released]) {

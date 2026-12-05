@@ -98,11 +98,13 @@ same run as the units, with the tag `bom-v<version>`; the GitHub release lists i
 
 - The first BOM has the version of the core. Every later one bumps the last `bom-v*` tag by the highest change of a unit in the
   run: a major of the core is a major, a major or minor of any other unit (or a unit that is released for the first time) a
-  minor, anything else a patch. In the beta line the BOM counts its own prereleases (`12.0.0-beta.1`, `-beta.2`, ...), and
+  minor, anything else a patch. In the beta line the BOM counts its own prereleases (`12.0.0-beta.1`, `-beta.2`, ...; a bigger
+  change than its line, e.g. a core major, starts a new one), and
   graduating releases the base of the last one. The first beta BOM needs the core in the same line (release it in the same run).
-- A run without a released unit has no BOM. `--unit=bom` together with units keeps it in a limited run.
-- Before the BOM is deployed, `.github/scripts/check-bom-central.mjs` verifies that every module it names is on Maven Central
-  or published by the same run. If not, the run stops before the deployment: release the missing unit first.
+- A run without a released unit has no BOM; a run that releases any unit (also a limited one) releases a BOM, so every change of a
+  unit is in some BOM. A stable run is refused while the last BOM tag is a prerelease (graduate first).
+- After the release build and before anything is pushed, `.github/scripts/check-bom-central.mjs` verifies that every module the BOM
+  names is on Maven Central or published by the same run. If not, the run stops with nothing tagged: release the missing unit first.
 - A BOM that must be published again goes through the `Publish package` workflow with its tag (`bom-v12.0.0`).
 
 A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was

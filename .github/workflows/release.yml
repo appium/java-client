@@ -106,6 +106,22 @@ jobs:
         if: steps.result.outputs.units != '' && !inputs.dry_run
         run: ./gradlew clean build
 
+      # The BOM names the latest version of every module: the ones of this run are published with it, the others must be on
+      # Central. Checked before the push, so that a missing module stops the run before anything is tagged
+      - name: Check the modules of the BOM
+        if: steps.result.outputs.units != '' && !inputs.dry_run
+        run: |
+          artifacts=()
+          bom_version=""
+          while IFS=$'\t' read -r unit version tag root; do
+            if [ "$root" = "true" ]; then artifacts+=(java-client java-client-selenium-bridge); else artifacts+=("$unit"); fi
+            if [ "$unit" = "bom" ]; then bom_version="$version"; fi
+          done < "$RUNNER_TEMP/release/units.txt"
+          if [ -n "$bom_version" ]; then
+            ./gradlew :bom:generatePomFileForBomPublication -Pbom.version="$bom_version"
+            node .github/scripts/check-bom-central.mjs bom/build/publications/bom/pom-default.xml "${artifacts[@]}"
+          fi
+
       # Atomic: if the branch moved since the checkout, neither the commits nor the tags are pushed
       - name: Push the release commits and the tags
         if: steps.result.outputs.units != '' && !inputs.dry_run
@@ -127,25 +143,18 @@ jobs:
           # unit is one module
           tasks=()
           modules=()
-          artifacts=()
           bom_version=()
           while IFS=$'\t' read -r unit version tag root; do
             if [ "$root" = "true" ]; then
               tasks+=(:publish :selenium-bridge:publish)
               modules+=(: :selenium-bridge)
-              artifacts+=(java-client java-client-selenium-bridge)
             else
               tasks+=(":$unit:publish")
               modules+=(":$unit")
-              artifacts+=("$unit")
             fi
             if [ "$unit" = "bom" ]; then bom_version=("-Pbom.version=$version"); fi
           done < "$RUNNER_TEMP/release/units.txt"
           ./gradlew "${tasks[@]}" "${bom_version[@]}"
-          # The BOM names the latest version of every module: the ones of this run are staged, the others must be there
-          if [ "${#bom_version[@]}" -gt 0 ]; then
-            node .github/scripts/check-bom-central.mjs bom/build/publications/bom/pom-default.xml "${artifacts[@]}"
-          fi
           ./gradlew jreleaserDeploy -PpublishModules="$(IFS=,; echo "${modules[*]}")"
 
       # Created with GITHUB_TOKEN, so it does not trigger publish.yml a second time

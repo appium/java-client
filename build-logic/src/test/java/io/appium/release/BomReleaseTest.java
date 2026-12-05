@@ -106,6 +106,22 @@ class BomReleaseTest {
     }
 
     @Test
+    void aBiggerChangeMidLineStartsANewBetaLine() {
+        // the BOM is at 12.1.0-beta.2 (stable 12.0.0) and the core goes to 13.0.0-beta.1
+        assertEquals(Optional.of(v("13.0.0-beta.1")), BomRelease.nextVersion(Release.Channel.BETA,
+                Optional.of(v("12.1.0-beta.2")), Optional.of(v("12.0.0")), List.of(core("12.0.0", "13.0.0-beta.1")),
+                v("13.0.0-beta.1")));
+        // a patch of a unit stays in the line
+        assertEquals(Optional.of(v("12.1.0-beta.3")), BomRelease.nextVersion(Release.Channel.BETA,
+                Optional.of(v("12.1.0-beta.2")), Optional.of(v("12.0.0")), List.of(unit("1.0.0", "1.0.1-beta.1")),
+                v("12.1.0-beta.2")));
+        // graduating takes the bigger line too
+        assertEquals(Optional.of(v("13.0.0")), BomRelease.nextVersion(Release.Channel.GRADUATE,
+                Optional.of(v("12.1.0-beta.2")), Optional.of(v("12.0.0")), List.of(core("12.0.0", "13.0.0")),
+                v("13.0.0")));
+    }
+
+    @Test
     void graduatingReleasesTheBaseOfThePrerelease() {
         assertEquals(Optional.of(v("12.0.0")), BomRelease.nextVersion(Release.Channel.GRADUATE,
                 Optional.of(v("12.0.0-beta.4")), Optional.empty(), List.of(unit("1.0.0-beta.2", "1.0.0")),
