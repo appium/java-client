@@ -1,8 +1,9 @@
 // Resolves the versions of the Appium server and of a driver to install in e2e jobs.
-// Usage: node resolve-appium-versions.mjs [--stable] [--skip-if-unsupported] <server package> <driver package>
+// Usage: node resolve-appium-versions.mjs [--stable] [--skip-if-unsupported] <server package> [<driver package>]
 // The beta server is used if it is newer than the latest stable one and some driver version supports it,
 // otherwise the latest stable server is used. The driver is the newest version whose `appium` peer range
 // accepts the chosen server (stable only, unless a beta server is used). With --stable the stable server is forced.
+// Without a driver package (a job of a plugin that needs no driver) the latest stable server is the result.
 // If no driver version supports the server, the script fails, unless --skip-if-unsupported is set: then it
 // only reports `supported=false`. The result is written to the step outputs `server`, `driver` and `supported`.
 import {execFile} from 'node:child_process';
@@ -47,10 +48,18 @@ async function main(args) {
   const stableOnly = args.includes('--stable');
   const skipIfUnsupported = args.includes('--skip-if-unsupported');
   const [serverPackage, driverPackage] = args.filter((arg) => !arg.startsWith('--'));
-  if (!serverPackage || !driverPackage) {
+  if (!serverPackage) {
     throw new Error(
-      'Usage: resolve-appium-versions.mjs [--stable] [--skip-if-unsupported] <server package> <driver package>',
+      'Usage: resolve-appium-versions.mjs [--stable] [--skip-if-unsupported] <server package> [<driver package>]',
     );
+  }
+  if (!driverPackage) {
+    const {latest} = await distTags(serverPackage);
+    console.log(`Appium version to install: ${serverPackage}@${latest}`);
+    if (process.env.GITHUB_OUTPUT) {
+      await appendFile(process.env.GITHUB_OUTPUT, `server=${latest}\nsupported=true\n`);
+    }
+    return;
   }
 
   const [{latest, beta}, driverTags, driverVersions] = await Promise.all([

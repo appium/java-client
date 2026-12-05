@@ -6,11 +6,14 @@ description: >-
 
 inputs:
   driver-name:
-    description: The name of the driver in Appium, for example xcuitest
-    required: true
+    description: The name of the driver in Appium, for example xcuitest; empty means no driver, only the server
+    default: ''
   driver-package:
-    description: The npm package of the driver, its peer range picks the version
-    required: true
+    description: The npm package of the driver, its peer range picks the version; empty means no driver
+    default: ''
+  plugins:
+    description: The plugins to install, separated by spaces, for example `storage execute-driver`
+    default: ''
   stable:
     description: "'true' forces the stable server (the Flutter tests)"
     default: ''
@@ -54,9 +57,17 @@ runs:
     run: npm install --location=global appium@${{ steps.versions.outputs.server }}
 
   - name: Install the ${{ inputs.driver-name }} driver
-    if: steps.extra.outputs.supported != 'false'
+    if: inputs.driver-name != '' && steps.extra.outputs.supported != 'false'
     shell: bash
     run: appium driver install ${{ inputs.driver-name }}@${{ steps.versions.outputs.driver }}
+
+  - name: Install the plugins
+    if: inputs.plugins != ''
+    shell: bash
+    run: |
+      for plugin in ${{ inputs.plugins }}; do
+        appium plugin install "$plugin"
+      done
 
   - name: Install ${{ inputs.extra-driver-package }}
     if: inputs.extra-driver-package != '' && steps.extra.outputs.supported != 'false'
