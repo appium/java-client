@@ -13,13 +13,27 @@ import {dirname, join} from 'node:path';
 import {promisify} from 'node:util';
 
 const execFileAsync = promisify(execFile);
-// semver ships with npm, which is always there; no extra install needed
-const semver = createRequire(import.meta.url)(
-  join(dirname(process.execPath), '..', 'lib', 'node_modules', 'npm', 'node_modules', 'semver'),
-);
+// semver ships with npm, which is always there; no extra install needed (the npm folder differs between Unix and Windows)
+const require = createRequire(import.meta.url);
+const nodeDir = dirname(process.execPath);
+const semver = [
+  join(nodeDir, '..', 'lib', 'node_modules', 'npm', 'node_modules', 'semver'),
+  join(nodeDir, 'node_modules', 'npm', 'node_modules', 'semver'),
+]
+  .map((path) => {
+    try {
+      return require(path);
+    } catch {
+      return undefined;
+    }
+  })
+  .find(Boolean);
+if (!semver) {
+  throw new Error('Cannot find the semver package of npm next to node');
+}
 
 async function distTags(pkg) {
-  const {stdout} = await execFileAsync('npm', ['view', pkg, 'dist-tags', '--json']);
+  const {stdout} = await execFileAsync('npm', ['view', pkg, 'dist-tags', '--json'], {shell: process.platform === 'win32'});
   return JSON.parse(stdout);
 }
 
