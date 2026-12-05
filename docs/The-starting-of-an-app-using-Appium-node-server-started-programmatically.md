@@ -172,56 +172,56 @@ clientCapabilities.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY,
 then
 
 ```java
-AndroidDriver<MobileElement> driver =
-new AndroidDriver<>(service, clientCapabilities);
+UiAutomator2Driver<MobileElement> driver =
+new UiAutomator2Driver<>(service, clientCapabilities);
 ```
 
 or
 
 ```java
-AndroidDriver<MobileElement> driver =
-new AndroidDriver<>(builder, clientCapabilities);
+UiAutomator2Driver<MobileElement> driver =
+new UiAutomator2Driver<>(builder, clientCapabilities);
 ```
 
 or
 
 ```java
 service.start();
-AndroidDriver<MobileElement> driver =
-new AndroidDriver<>(service.getUrl(), clientCapabilities);
+UiAutomator2Driver<MobileElement> driver =
+new UiAutomator2Driver<>(service.getUrl(), clientCapabilities);
 ```
 
 # How to create an AppiumDriver instance
 
-Many constructors of [AndroidDriver](http://appium.github.io/java-client/io/appium/java_client/android/AndroidDriver.html)/[XCUITestDriver](http://appium.github.io/java-client/io/appium/java_client/ios/XCUITestDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
+Many constructors of [UiAutomator2Driver](http://appium.github.io/java-client/io/appium/java_client/android/UiAutomator2Driver.html)/[XCUITestDriver](http://appium.github.io/java-client/io/appium/java_client/ios/XCUITestDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
 The list of constructors is below.
 
 ```java
-public AndroidDriver(URL remoteAddress,
+public UiAutomator2Driver(URL remoteAddress,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(URL remoteAddress,
+public UiAutomator2Driver(URL remoteAddress,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(AppiumDriverLocalService service,
+public UiAutomator2Driver(AppiumDriverLocalService service,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(AppiumDriverLocalService service,
+public UiAutomator2Driver(AppiumDriverLocalService service,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(AppiumServiceBuilder builder,
+public UiAutomator2Driver(AppiumServiceBuilder builder,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(AppiumServiceBuilder builder,
+public UiAutomator2Driver(AppiumServiceBuilder builder,
             io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(io.appium.java_client.http.HttpClient.Factory httpClientFactory,
+public UiAutomator2Driver(io.appium.java_client.http.HttpClient.Factory httpClientFactory,
             org.openqa.selenium.Capabilities desiredCapabilities)
 
-public AndroidDriver(org.openqa.selenium.Capabilities desiredCapabilities)
+public UiAutomator2Driver(org.openqa.selenium.Capabilities desiredCapabilities)
 ```
 
 ```java

@@ -148,7 +148,7 @@ that existed in Appium 2 and was removed or deprecated in Appium 3 is not guaran
 
 Appium java client has dedicated classes to support the following Appium drivers:
 
-- [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver) and [Espresso](https://appium.github.io/appium-espresso-driver): [AndroidDriver](src/main/java/io/appium/java_client/android/AndroidDriver.java)
+- [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver) and [Espresso](https://appium.github.io/appium-espresso-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/android/UiAutomator2Driver.java)
 - [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/ios/XCUITestDriver.java)
 - [Windows (deprecated, not supported since Appium 4)](https://github.com/appium/appium-windows-driver): [WindowsDriver](src/main/java/io/appium/java_client/windows/WindowsDriver.java)
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/wincore/WincoreDriver.java)
@@ -204,7 +204,7 @@ using [AppiumServiceBuilder](src/main/java/io/appium/java_client/service/local/A
 UiAutomator2Options options = new UiAutomator2Options()
     .setUdid("123456")
     .setApp("/home/myapp.apk");
-AndroidDriver driver = new AndroidDriver(
+UiAutomator2Driver driver = new UiAutomator2Driver(
     // The default URL in Appium 1 is http://127.0.0.1:4723/wd/hub
     new URI("http://127.0.0.1:4723").toURL(), options
 );

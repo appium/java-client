@@ -19,8 +19,6 @@ package io.appium.java_client.remote;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.MobileCommand;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
@@ -28,6 +26,8 @@ import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
 import io.appium.java_client.plugins.images.ImagesBy;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
@@ -208,10 +208,10 @@ class DriverWireScenariosTest {
     }
 
     private static final class Context {
-        private final AndroidDriver driver;
+        private final UiAutomator2Driver driver;
         private final WebElement element;
 
-        Context(AndroidDriver driver, WebElement element) {
+        Context(UiAutomator2Driver driver, WebElement element) {
             this.driver = driver;
             this.element = element;
         }
@@ -455,14 +455,14 @@ class DriverWireScenariosTest {
         }
     }
 
-    private static AndroidDriver newDriver(FakeTransport transport) {
-        return new AndroidDriver(serverUrl(), transport, new UiAutomator2Options().setDeviceName("emu"));
+    private static UiAutomator2Driver newDriver(FakeTransport transport) {
+        return new UiAutomator2Driver(serverUrl(), transport, new UiAutomator2Options().setDeviceName("emu"));
     }
 
-    private static AndroidDriver newDriver(FakeTransport transport, AppiumClientConfig config) {
+    private static UiAutomator2Driver newDriver(FakeTransport transport, AppiumClientConfig config) {
         var executor = new AppiumCommandExecutor(MobileCommand.commandRepository, null, transport,
                 config.baseUrl(serverUrl()));
-        return new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+        return new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"));
     }
 
     @Test
@@ -498,9 +498,9 @@ class DriverWireScenariosTest {
 
     private static final class Failure {
         private final FakeTransport transport;
-        private final Function<AndroidDriver, Object> action;
+        private final Function<UiAutomator2Driver, Object> action;
 
-        Failure(FakeTransport transport, Function<AndroidDriver, Object> action) {
+        Failure(FakeTransport transport, Function<UiAutomator2Driver, Object> action) {
             this.transport = transport;
             this.action = action;
         }

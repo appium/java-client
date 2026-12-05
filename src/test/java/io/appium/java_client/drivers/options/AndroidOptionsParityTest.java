@@ -16,20 +16,20 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.android.options.EspressoOptions;
-import io.appium.java_client.android.options.UiAutomator2Options;
-import io.appium.java_client.android.options.adb.SupportsAdbListenAllNetworkOption;
-import io.appium.java_client.android.options.adb.SupportsAllowOfflineDevicesOption;
-import io.appium.java_client.android.options.app.SupportsDontStopAppOnResetOption;
-import io.appium.java_client.android.options.app.SupportsForceAppLaunchOption;
-import io.appium.java_client.android.options.app.SupportsShouldTerminateAppOption;
-import io.appium.java_client.android.options.context.SupportsAutoWebviewNameOption;
-import io.appium.java_client.android.options.context.SupportsChromedriverForwardBiDiOption;
-import io.appium.java_client.android.options.context.SupportsChromedriverGrantPermissionsOption;
-import io.appium.java_client.android.options.context.SupportsEnableWebviewDetailsCollectionOption;
-import io.appium.java_client.android.options.localization.SupportsTimeZoneOption;
-import io.appium.java_client.android.options.other.SupportsEnableAccessibilityEventsServiceOption;
-import io.appium.java_client.android.options.server.SupportsSkipSettingsAppReinstallOption;
+import io.appium.java_client.espresso.options.EspressoOptions;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.uiautomator2.options.adb.SupportsAdbListenAllNetworkOption;
+import io.appium.java_client.uiautomator2.options.adb.SupportsAllowOfflineDevicesOption;
+import io.appium.java_client.uiautomator2.options.app.SupportsDontStopAppOnResetOption;
+import io.appium.java_client.uiautomator2.options.app.SupportsForceAppLaunchOption;
+import io.appium.java_client.uiautomator2.options.app.SupportsShouldTerminateAppOption;
+import io.appium.java_client.uiautomator2.options.context.SupportsAutoWebviewNameOption;
+import io.appium.java_client.uiautomator2.options.context.SupportsChromedriverForwardBiDiOption;
+import io.appium.java_client.uiautomator2.options.context.SupportsChromedriverGrantPermissionsOption;
+import io.appium.java_client.uiautomator2.options.context.SupportsEnableWebviewDetailsCollectionOption;
+import io.appium.java_client.uiautomator2.options.localization.SupportsTimeZoneOption;
+import io.appium.java_client.uiautomator2.options.other.SupportsEnableAccessibilityEventsServiceOption;
+import io.appium.java_client.uiautomator2.options.server.SupportsSkipSettingsAppReinstallOption;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.ImmutableCapabilities;
 

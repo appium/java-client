@@ -19,9 +19,9 @@ package io.appium.java_client.selenium;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.remote.AppiumCommandExecutor;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -135,8 +135,8 @@ class SeleniumBridgeTest {
         }
     }
 
-    private AndroidDriver newAppiumDriver() throws IOException {
-        return new AndroidDriver(new URL("http://127.0.0.1:" + server.getAddress().getPort()),
+    private UiAutomator2Driver newAppiumDriver() throws IOException {
+        return new UiAutomator2Driver(new URL("http://127.0.0.1:" + server.getAddress().getPort()),
                 new UiAutomator2Options().setDeviceName("Android Emulator"));
     }
 
@@ -290,7 +290,7 @@ class SeleniumBridgeTest {
         assertTrue(biDiServer.awaitClosedConnections(1, 5, TimeUnit.SECONDS));
     }
 
-    private void assertSessionClosed(AndroidDriver appiumDriver, BridgedRemoteWebDriver seleniumDriver) {
+    private void assertSessionClosed(UiAutomator2Driver appiumDriver, BridgedRemoteWebDriver seleniumDriver) {
         assertEquals(List.of("DELETE /session/s1"), requests);
         assertNull(seleniumDriver.getSessionId());
         assertNull(appiumDriver.getSessionId());
@@ -302,7 +302,7 @@ class SeleniumBridgeTest {
         var config = AppiumClientConfig.defaultConfig()
                 .baseUri(URI.create("http://127.0.0.1:" + server.getAddress().getPort()))
                 .version("HTTP_2");
-        var appiumDriver = new AndroidDriver(config,
+        var appiumDriver = new UiAutomator2Driver(config,
                 new UiAutomator2Options().setDeviceName("Android Emulator"));
         var capturedConfig = new AtomicReference<ClientConfig>();
         var defaultFactory = HttpClient.Factory.createDefault();
@@ -425,7 +425,7 @@ class SeleniumBridgeTest {
         var clientConfig = AppiumClientConfig.defaultConfig()
                 .baseUri(URI.create("http://127.0.0.1:" + server.getAddress().getPort()))
                 .directConnect(true);
-        var appiumDriver = new AndroidDriver(clientConfig,
+        var appiumDriver = new UiAutomator2Driver(clientConfig,
                 new UiAutomator2Options().setDeviceName("Android Emulator"));
         var seleniumDriver = SeleniumBridge.asRemoteWebDriver(appiumDriver);
         try {
