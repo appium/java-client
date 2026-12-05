@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.xcuitest;
 
-import io.appium.java_client.Location;
 import io.appium.java_client.appmanagement.ApplicationState;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.remote.AppiumWebElement;
