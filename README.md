@@ -151,7 +151,6 @@ Appium java client has dedicated classes to support the following Appium drivers
 - [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.java)
 - [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](src/main/java/io/appium/java_client/drivers/espresso/EspressoDriver.java)
 - [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/drivers/xcuitest/XCUITestDriver.java)
-- [Windows (deprecated, not supported since Appium 4)](https://github.com/appium/appium-windows-driver): [WindowsDriver](src/main/java/io/appium/java_client/windows/WindowsDriver.java)
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java)
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java)
 - [Gecko](https://appium.github.io/appium-geckodriver): [GeckoDriver](src/main/java/io/appium/java_client/drivers/gecko/GeckoDriver.java)
