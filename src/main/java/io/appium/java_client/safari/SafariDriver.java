@@ -20,7 +20,7 @@ import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
-import io.appium.java_client.remote.AutomationName;
+import io.appium.java_client.safari.options.SafariOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
@@ -39,7 +39,7 @@ import java.net.URL;
  */
 public class SafariDriver extends AppiumDriver {
     private static final String PLATFORM_NAME = Platform.IOS.toString();
-    private static final String AUTOMATION_NAME = AutomationName.SAFARI;
+    private static final String AUTOMATION_NAME = SafariOptions.AUTOMATION_NAME;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

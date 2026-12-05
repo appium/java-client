@@ -63,26 +63,24 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
     /**
      * Creates a new builder.
      *
-     * @param platform the name of the current platform
-     * @param automation the name of the current automation
+     * @param nativeLocators the page-factory registration of the current driver
      */
-    public DefaultElementByBuilder(String platform, String automation) {
-        this(platform, automation, LocatorGroupStrategy.CHAIN);
+    public DefaultElementByBuilder(NativeLocators nativeLocators) {
+        this(nativeLocators, LocatorGroupStrategy.CHAIN);
     }
 
     /**
      * Creates a new builder with a custom default {@link LocatorGroupStrategy}.
      *
-     * @param platform the name of the current platform
-     * @param automation the name of the current automation
-     * @param defaultLocatorGroupStrategy the default strategy used when {@link HowToUseLocators} is not present
+     * @param nativeLocators the page-factory registration of the current driver
+     * @param defaultLocatorGroupStrategy the default strategy used when the driver's group strategy
+     *                                    annotation is not present
      */
     public DefaultElementByBuilder(
-            String platform,
-            String automation,
+            NativeLocators nativeLocators,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
-        super(platform, automation);
+        super(nativeLocators);
         this.defaultLocatorGroupStrategy = requireNonNull(
                 defaultLocatorGroupStrategy,
                 "Default locator group strategy must not be null"
@@ -172,11 +170,17 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
         return extractWidgetClass(field, pageClass);
     }
 
-    private Optional<HowToUseLocators> findHowToUseLocators(AnnotatedElement annotatedElement) {
-        if (annotatedElement == null) {
+    private Optional<LocatorGroupStrategy> findGroupStrategy(@Nullable AnnotatedElement annotatedElement) {
+        Optional<Class<? extends Annotation>> type = nativeLocators.groupStrategyAnnotation();
+        if (annotatedElement == null || type.isEmpty()) {
             return Optional.empty();
         }
-        HowToUseLocators direct = annotatedElement.getAnnotation(HowToUseLocators.class);
+        return findGroupStrategyAnnotation(annotatedElement, type.get()).map(nativeLocators::groupStrategy);
+    }
+
+    private Optional<Annotation> findGroupStrategyAnnotation(
+            AnnotatedElement annotatedElement, Class<? extends Annotation> type) {
+        Annotation direct = annotatedElement.getAnnotation(type);
         if (direct != null) {
             return Optional.of(direct);
         }
@@ -184,34 +188,34 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
             Field field = (Field) annotatedElement;
             Class<?> widgetClass = resolveWidgetClassForField(field);
             if (widgetClass != null) {
-                HowToUseLocators widgetAnnotation = findClassHowToUseLocators(widgetClass);
+                Annotation widgetAnnotation = findClassAnnotation(widgetClass, type);
                 if (widgetAnnotation != null) {
                     return Optional.of(widgetAnnotation);
                 }
             }
             Class<?> pageClass = currentPageClass != null ? currentPageClass : PageFactory.getCurrentPageClass();
             if (pageClass != null && field.getDeclaringClass().isAssignableFrom(pageClass)) {
-                HowToUseLocators pageAnnotation = findClassHowToUseLocators(pageClass);
+                Annotation pageAnnotation = findClassAnnotation(pageClass, type);
                 if (pageAnnotation != null) {
                     return Optional.of(pageAnnotation);
                 }
             }
-            return Optional.ofNullable(findClassHowToUseLocators(field.getDeclaringClass()));
+            return Optional.ofNullable(findClassAnnotation(field.getDeclaringClass(), type));
         }
         if (annotatedElement instanceof Class<?>) {
-            return Optional.ofNullable(findClassHowToUseLocators((Class<?>) annotatedElement));
+            return Optional.ofNullable(findClassAnnotation((Class<?>) annotatedElement, type));
         }
         return Optional.empty();
     }
 
     @Nullable
-    private static HowToUseLocators findClassHowToUseLocators(@Nullable Class<?> clazz) {
+    private static Annotation findClassAnnotation(@Nullable Class<?> clazz, Class<? extends Annotation> type) {
         for (Class<?> current = clazz; current != null; current = current.getEnclosingClass()) {
-            HowToUseLocators annotation = current.getAnnotation(HowToUseLocators.class);
+            Annotation annotation = current.getAnnotation(type);
             if (annotation != null) {
                 return annotation;
             }
-            HowToUseLocators interfaceAnnotation = findInterfaceHowToUseLocators(current);
+            Annotation interfaceAnnotation = findInterfaceAnnotation(current, type);
             if (interfaceAnnotation != null) {
                 return interfaceAnnotation;
             }
@@ -220,11 +224,11 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
     }
 
     @Nullable
-    private static HowToUseLocators findInterfaceHowToUseLocators(@Nullable Class<?> clazz) {
+    private static Annotation findInterfaceAnnotation(@Nullable Class<?> clazz, Class<? extends Annotation> type) {
         for (Class<?> current = clazz; current != null && !Object.class.equals(current);
                 current = current.getSuperclass()) {
             for (Class<?> iface : current.getInterfaces()) {
-                HowToUseLocators annotation = findOnInterfaceHierarchy(iface);
+                Annotation annotation = findOnInterfaceHierarchy(iface, type);
                 if (annotation != null) {
                     return annotation;
                 }
@@ -234,13 +238,13 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
     }
 
     @Nullable
-    private static HowToUseLocators findOnInterfaceHierarchy(Class<?> iface) {
-        HowToUseLocators direct = iface.getAnnotation(HowToUseLocators.class);
+    private static Annotation findOnInterfaceHierarchy(Class<?> iface, Class<? extends Annotation> type) {
+        Annotation direct = iface.getAnnotation(type);
         if (direct != null) {
             return direct;
         }
         for (Class<?> parentIface : iface.getInterfaces()) {
-            HowToUseLocators parentAnnotation = findOnInterfaceHierarchy(parentIface);
+            Annotation parentAnnotation = findOnInterfaceHierarchy(parentIface, type);
             if (parentAnnotation != null) {
                 return parentAnnotation;
             }
@@ -250,28 +254,14 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
 
     @Override
     protected By buildMobileNativeBy() {
-        AnnotatedElement annotatedElement = annotatedElementContainer.getAnnotated();
-        Optional<HowToUseLocators> howToUseLocatorsOptional = findHowToUseLocators(annotatedElement);
-
-        if (isAndroid()) {
-            return buildMobileBy(
-                    howToUseLocatorsOptional
-                            .map(HowToUseLocators::androidAutomation)
-                            .orElse(defaultLocatorGroupStrategy),
-                    getBys(AndroidFindBy.class, AndroidFindBys.class, AndroidFindAll.class)
-            );
+        Optional<Class<? extends Annotation>> single = nativeLocators.singleLocator();
+        if (single.isEmpty()) {
+            return null;
         }
-
-        if (isIOSXcuit() || isIOS() || isTvOS()) {
-            return buildMobileBy(
-                    howToUseLocatorsOptional
-                            .map(HowToUseLocators::iOSXCUITAutomation)
-                            .orElse(defaultLocatorGroupStrategy),
-                    getBys(iOSXCUITFindBy.class, iOSXCUITFindBys.class, iOSXCUITFindAll.class)
-            );
-        }
-
-        return null;
+        LocatorGroupStrategy strategy = findGroupStrategy(annotatedElementContainer.getAnnotated())
+                .orElse(defaultLocatorGroupStrategy);
+        return buildMobileBy(strategy, getBys(single.get(), nativeLocators.chainedLocator().orElseThrow(),
+                nativeLocators.allLocator().orElseThrow()));
     }
 
     @Override

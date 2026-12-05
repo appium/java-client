@@ -21,21 +21,22 @@ import io.appium.java_client.HasBrowserCheck;
 import io.appium.java_client.events.stubs.EmptyWebDriver;
 import io.appium.java_client.events.stubs.StubWebElement;
 import io.appium.java_client.internal.ElementHelpers;
-import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.ElementListInterceptor;
+import io.appium.java_client.pagefactory.HasNativeLocators;
+import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.SearchingWidgetRoot;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility;
 import io.appium.java_client.remote.AppiumWebElement;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByChained;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
@@ -80,29 +81,29 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SeleniumDecoratorCompatibilityTest {
-    @AndroidFindBy(id = "some_id")
+    @UiAutomator2FindBy(id = "some_id")
     private WebElement element;
 
-    @AndroidFindBy(accessibility = "acc_id")
+    @UiAutomator2FindBy(accessibility = "acc_id")
     private AppiumWebElement appiumElement;
 
-    @AndroidFindBy(id = "some_id")
+    @UiAutomator2FindBy(id = "some_id")
     private AppiumWebElement sameAppiumElement;
 
-    @AndroidFindBy(id = "list_id")
+    @UiAutomator2FindBy(id = "list_id")
     private List<AppiumWebElement> appiumElements;
 
-    @AndroidFindBy(id = "list_id")
+    @UiAutomator2FindBy(id = "list_id")
     private List<WebElement> webElements;
 
     @CacheLookup
-    @AndroidFindBy(id = "list_id")
+    @UiAutomator2FindBy(id = "list_id")
     private List<AppiumWebElement> cachedAppiumElements;
 
-    @AndroidFindBy(id = "widget_root")
+    @UiAutomator2FindBy(id = "widget_root")
     private SampleWidget widget;
 
-    @AndroidFindBy(id = "widget_list")
+    @UiAutomator2FindBy(id = "widget_list")
     private List<SampleWidget> widgets;
 
     @Test
@@ -219,11 +220,11 @@ public class SeleniumDecoratorCompatibilityTest {
     }
 
     @Test
-    public void readsCapabilitiesInSinglePassAndPreservesContentTypeSemantics() {
+    public void doesNotReadCapabilitiesAndPreservesContentTypeSemantics() {
         CountingDriver innerDriver = new CountingDriver();
         CountingCapabilitiesWrapper capsWrapper = new CountingCapabilitiesWrapper(innerDriver);
         PageFactory.initElements(new AppiumFieldDecorator(capsWrapper), this);
-        assertEquals(2, capsWrapper.capabilitiesReads);
+        assertEquals(0, capsWrapper.capabilitiesReads);
 
         CountingContextDriver webViewDriver = new CountingContextDriver("WEBVIEW_1", null);
         WebDriver decoratedWebView = new EventFiringDecorator<>(new CountingListener()).decorate(webViewDriver);
@@ -364,7 +365,7 @@ public class SeleniumDecoratorCompatibilityTest {
     }
 
     public static class SampleWidget extends Widget {
-        @AndroidFindBy(id = "child_id")
+        @UiAutomator2FindBy(id = "child_id")
         private WebElement child;
 
         protected SampleWidget(WebElement element) {
@@ -376,15 +377,21 @@ public class SeleniumDecoratorCompatibilityTest {
         }
     }
 
-    public static class CountingDriver extends EmptyWebDriver implements HasBrowserCheck {
+    public static class CountingDriver extends EmptyWebDriver implements HasBrowserCheck, HasNativeLocators {
+
+        @Override
+        public NativeLocators nativeLocators() {
+            return UiAutomator2PageFactory.LOCATORS;
+        }
+
         private final CountingElement element = new CountingElement();
         private final List<By> usedLocators = new ArrayList<>();
 
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, MobilePlatform.ANDROID,
-                    AUTOMATION_NAME_OPTION, AutomationName.ANDROID_UIAUTOMATOR2
+                    CapabilityType.PLATFORM_NAME, "Android",
+                    AUTOMATION_NAME_OPTION, "UIAutomator2"
             );
         }
 
@@ -545,15 +552,21 @@ public class SeleniumDecoratorCompatibilityTest {
         }
     }
 
-    public static class AppiumElementDriver extends BaseWebDriverStub implements HasBrowserCheck {
+    public static class AppiumElementDriver extends BaseWebDriverStub implements HasBrowserCheck, HasNativeLocators {
+
+        @Override
+        public NativeLocators nativeLocators() {
+            return UiAutomator2PageFactory.LOCATORS;
+        }
+
         private final StubAppiumWebElement primaryElement = new StubAppiumWebElement("appium-el-1");
         private final StubAppiumWebElement secondaryElement = new StubAppiumWebElement("appium-el-2");
 
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, MobilePlatform.ANDROID,
-                    AUTOMATION_NAME_OPTION, AutomationName.ANDROID_UIAUTOMATOR2
+                    CapabilityType.PLATFORM_NAME, "Android",
+                    AUTOMATION_NAME_OPTION, "UIAutomator2"
             );
         }
 
@@ -704,8 +717,8 @@ public class SeleniumDecoratorCompatibilityTest {
         public Capabilities getCapabilities() {
             capabilitiesReads++;
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, MobilePlatform.ANDROID,
-                    AUTOMATION_NAME_OPTION, AutomationName.ANDROID_UIAUTOMATOR2
+                    CapabilityType.PLATFORM_NAME, "Android",
+                    AUTOMATION_NAME_OPTION, "UIAutomator2"
             );
         }
     }

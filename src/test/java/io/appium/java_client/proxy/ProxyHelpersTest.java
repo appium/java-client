@@ -16,11 +16,11 @@
 
 package io.appium.java_client.proxy;
 
-import io.appium.java_client.ios.IOSDriver;
-import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.remote.AppiumRemoteWebDriver;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.UnreachableBrowserException;
+import io.appium.java_client.xcuitest.XCUITestDriver;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
@@ -54,7 +54,7 @@ class ProxyHelpersTest {
         assertThrows(AbstractMethodError.class, proxy::run);
     }
 
-    public static class FakeIOSDriver extends IOSDriver {
+    public static class FakeIOSDriver extends XCUITestDriver {
         public FakeIOSDriver(URL url, Capabilities caps) {
             super(url, caps);
         }

@@ -16,12 +16,10 @@
 
 package io.appium.java_client.service.local;
 
-import io.appium.java_client.ios.BaseIOSTest;
-import io.appium.java_client.ios.IOSDriver;
-import io.appium.java_client.ios.options.XCUITestOptions;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
+import io.appium.java_client.xcuitest.BaseIOSTest;
+import io.appium.java_client.xcuitest.XCUITestDriver;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -47,11 +45,11 @@ class StartingAppLocallyIosTest {
                 .setDeviceName(BaseIOSTest.DEVICE_NAME)
                 .setApp(appUrl)
                 .setWdaLaunchTimeout(BaseIOSTest.WDA_LAUNCH_TIMEOUT);
-        IOSDriver driver = new IOSDriver(options);
+        XCUITestDriver driver = new XCUITestDriver(options);
         try {
             XCUITestOptions caps = new XCUITestOptions(driver.getCapabilities());
 
-            assertEquals(AutomationName.IOS_XCUI_TEST, caps.getAutomationName().orElse(null));
+            assertEquals(XCUITestOptions.AUTOMATION_NAME, caps.getAutomationName().orElse(null));
             assertEquals(Platform.IOS, caps.getPlatformName());
             assertNotNull(caps.getDeviceName().orElse(null));
             assertEquals(BaseIOSTest.PLATFORM_VERSION, caps.getPlatformVersion().orElse(null));
@@ -74,11 +72,11 @@ class StartingAppLocallyIosTest {
                 .withArgument(GeneralServerFlag.SESSION_OVERRIDE)
                 .withTimeout(BaseIOSTest.SERVER_START_TIMEOUT);
 
-        IOSDriver driver = new IOSDriver(builder, options);
+        XCUITestDriver driver = new XCUITestDriver(builder, options);
         try {
             Capabilities caps = driver.getCapabilities();
             assertTrue(Objects.requireNonNull(caps.getCapability(PLATFORM_NAME))
-                    .toString().equalsIgnoreCase(MobilePlatform.IOS));
+                    .toString().equalsIgnoreCase("iOS"));
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
         } finally {
             driver.quit();
@@ -101,7 +99,7 @@ class StartingAppLocallyIosTest {
                 .withTimeout(BaseIOSTest.SERVER_START_TIMEOUT)
                 .withCapabilities(serverOptions);
 
-        IOSDriver driver = new IOSDriver(builder, clientOptions);
+        XCUITestDriver driver = new XCUITestDriver(builder, clientOptions);
         try {
             XCUITestOptions caps = new XCUITestOptions(driver.getCapabilities());
             assertEquals(Platform.IOS, caps.getPlatformName());

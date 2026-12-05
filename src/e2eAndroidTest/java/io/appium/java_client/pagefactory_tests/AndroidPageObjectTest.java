@@ -16,17 +16,17 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.android.BaseAndroidTest;
-import io.appium.java_client.pagefactory.AndroidBy;
-import io.appium.java_client.pagefactory.AndroidFindAll;
-import io.appium.java_client.pagefactory.AndroidFindBy;
-import io.appium.java_client.pagefactory.AndroidFindBys;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.pagefactory.HowToUseLocators;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.uiautomator2.BaseAndroidTest;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2By;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindAll;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBys;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -55,90 +55,90 @@ public class AndroidPageObjectTest extends BaseAndroidTest {
     @FindBy(className = "android.widget.TextView")
     private List<WebElement> textVieWs;
 
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private List<WebElement> androidTextViews;
 
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private List<WebElement> androidOriOsTextViews;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private List<WebElement> androidUIAutomatorViews;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private List<WebElement> mobileElementViews;
 
     @FindBy(className = "android.widget.TextView")
     private List<WebElement> mobiletextVieWs;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private List<AppiumWebElement> remoteElementViews;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private List<WebElement> chainElementViews;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private List<WebElement> chainAndroidOrIOSUIAutomatorViews;
 
     @FindBy(id = "android:id/text1")
     private WebElement textView;
 
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private WebElement androidTextView;
 
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private WebElement androidOriOsTextView;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private WebElement androidUIAutomatorView;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private WebElement mobileElementView;
 
     @FindBy(className = "android.widget.TextView")
     private WebElement mobiletextVieW;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/text1\")")
     private AppiumWebElement remotetextVieW;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(className = "android.widget.TextView")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(className = "android.widget.TextView")
     private WebElement chainElementView;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private WebElement chainAndroidOrIOSUIAutomatorView;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private WebElement androidElementView;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private List<WebElement> androidElementViews;
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/Fakecontent\")")
-    @AndroidFindBy(id = "android:id/Faketext1")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/Fakecontent\")")
+    @UiAutomator2FindBy(id = "android:id/Faketext1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
     //by this locator element is found
-    @AndroidFindBy(id = "android:id/FakeId")
+    @UiAutomator2FindBy(id = "android:id/FakeId")
     private List<WebElement> findAllElementViews;
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/Fakecontent\")")
-    @AndroidFindBy(id = "android:id/Faketext1")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/Fakecontent\")")
+    @UiAutomator2FindBy(id = "android:id/Faketext1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
     //by this locator element is found
-    @AndroidFindBy(id = "android:id/FakeId")
+    @UiAutomator2FindBy(id = "android:id/FakeId")
     private WebElement findAllElementView;
 
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private WebElement textAndroidId;
 
     @FindBy(css = "e.e1.e2")
@@ -161,69 +161,69 @@ public class AndroidPageObjectTest extends BaseAndroidTest {
     @FindBy(className = "android.widget.TextView")
     private WebElement cached;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/Faketext1")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/Faketext1")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private WebElement elementFoundByInvalidChainedSelector;
 
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
-    @AndroidFindBy(id = "android:id/Faketext1")
-    @AndroidFindBy(id = "android:id/text1")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")
+    @UiAutomator2FindBy(id = "android:id/Faketext1")
+    @UiAutomator2FindBy(id = "android:id/text1")
     private List<WebElement> elementsFoundByInvalidChainedSelector;
 
-    @AndroidFindBy(id = "android:id/text1", priority = 2)
-    @AndroidFindAll(value = {
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")"),
-        @AndroidBy(id = "android:id/fakeId")}, priority = 1)
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(id = "android:id/text1", priority = 2)
+    @UiAutomator2FindAll(value = {
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")"),
+        @UiAutomator2By(id = "android:id/fakeId")}, priority = 1)
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
     private WebElement androidElementViewFoundByMixedSearching;
 
-    @AndroidFindBy(id = "android:id/text1", priority = 2)
-    @AndroidFindAll(value = {
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")"),
-        @AndroidBy(id = "android:id/fakeId")}, priority = 1)
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
+    @UiAutomator2FindBy(id = "android:id/text1", priority = 2)
+    @UiAutomator2FindAll(value = {
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")"),
+        @UiAutomator2By(id = "android:id/fakeId")}, priority = 1)
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")")
     private List<WebElement> androidElementsViewFoundByMixedSearching;
 
-    @AndroidFindBys({
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
-        @AndroidBy(className = "android.widget.FrameLayout")})
-    @AndroidFindBys({@AndroidBy(id = "android:id/text1", priority = 1),
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")})
+    @UiAutomator2FindBys({
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
+        @UiAutomator2By(className = "android.widget.FrameLayout")})
+    @UiAutomator2FindBys({@UiAutomator2By(id = "android:id/text1", priority = 1),
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")})
     private WebElement androidElementViewFoundByMixedSearching2;
 
-    @AndroidFindBys({
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
-        @AndroidBy(className = "android.widget.FrameLayout")})
-    @AndroidFindBys({
-        @AndroidBy(id = "android:id/text1", priority = 1),
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")})
+    @UiAutomator2FindBys({
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
+        @UiAutomator2By(className = "android.widget.FrameLayout")})
+    @UiAutomator2FindBys({
+        @UiAutomator2By(id = "android:id/text1", priority = 1),
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")")})
     private List<WebElement> androidElementsViewFoundByMixedSearching2;
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-    @AndroidFindBy(id = "android:id/fakeId1")
-    @AndroidFindBy(id = "android:id/fakeId2", priority = 1)
-    @AndroidFindBys(value = {
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
-        @AndroidBy(id = "android:id/text1", priority = 3),
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")", priority = 2),
-        @AndroidBy(className = "android.widget.FrameLayout")}, priority = 2)
-    @AndroidFindBy(id = "android:id/fakeId3", priority = 3)
-    @AndroidFindBy(id = "android:id/fakeId4", priority = 4)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @UiAutomator2FindBy(id = "android:id/fakeId1")
+    @UiAutomator2FindBy(id = "android:id/fakeId2", priority = 1)
+    @UiAutomator2FindBys(value = {
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
+        @UiAutomator2By(id = "android:id/text1", priority = 3),
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")", priority = 2),
+        @UiAutomator2By(className = "android.widget.FrameLayout")}, priority = 2)
+    @UiAutomator2FindBy(id = "android:id/fakeId3", priority = 3)
+    @UiAutomator2FindBy(id = "android:id/fakeId4", priority = 4)
     private WebElement androidElementViewFoundByMixedSearching3;
 
-    @HowToUseLocators(androidAutomation = ALL_POSSIBLE)
-    @AndroidFindBy(id = "android:id/fakeId1")
-    @AndroidFindBy(id = "android:id/fakeId2", priority = 1)
-    @AndroidFindBys(value = {
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
-        @AndroidBy(id = "android:id/text1", priority = 3),
-        @AndroidBy(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")", priority = 2),
-        @AndroidBy(className = "android.widget.FrameLayout")}, priority = 2)
-    @AndroidFindBy(id = "android:id/fakeId3", priority = 3)
-    @AndroidFindBy(id = "android:id/fakeId4", priority = 4)
+    @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
+    @UiAutomator2FindBy(id = "android:id/fakeId1")
+    @UiAutomator2FindBy(id = "android:id/fakeId2", priority = 1)
+    @UiAutomator2FindBys(value = {
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/content\")", priority = 1),
+        @UiAutomator2By(id = "android:id/text1", priority = 3),
+        @UiAutomator2By(uiAutomator = "new UiSelector().resourceId(\"android:id/list\")", priority = 2),
+        @UiAutomator2By(className = "android.widget.FrameLayout")}, priority = 2)
+    @UiAutomator2FindBy(id = "android:id/fakeId3", priority = 3)
+    @UiAutomator2FindBy(id = "android:id/fakeId4", priority = 4)
     private List<WebElement> androidElementsViewFoundByMixedSearching3;
 
     /**

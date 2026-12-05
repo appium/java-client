@@ -1,13 +1,12 @@
 package io.appium.java_client.flutter;
 
-import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.flutter.options.SupportsFlutterElementWaitTimeoutOption;
 import io.appium.java_client.flutter.options.SupportsFlutterEnableMockCamera;
 import io.appium.java_client.flutter.options.SupportsFlutterServerLaunchTimeoutOption;
 import io.appium.java_client.flutter.options.SupportsFlutterSystemPortOption;
-import io.appium.java_client.ios.options.XCUITestOptions;
-import io.appium.java_client.remote.AutomationName;
 import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;
@@ -23,6 +22,8 @@ public class FlutterDriverOptions extends BaseOptions<FlutterDriverOptions> impl
         SupportsFlutterServerLaunchTimeoutOption<FlutterDriverOptions>,
         SupportsFlutterElementWaitTimeoutOption<FlutterDriverOptions>,
         SupportsFlutterEnableMockCamera<FlutterDriverOptions> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "FlutterIntegration";
 
     /**
      * Creates a new instance with the default Flutter driver options.
@@ -76,6 +77,6 @@ public class FlutterDriverOptions extends BaseOptions<FlutterDriverOptions> impl
     }
 
     private FlutterDriverOptions setDefaultOptions(FlutterDriverOptions flutterDriverOptions) {
-        return flutterDriverOptions.setAutomationName(AutomationName.FLUTTER_INTEGRATION);
+        return flutterDriverOptions.setAutomationName(AUTOMATION_NAME);
     }
 }

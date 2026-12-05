@@ -1,6 +1,6 @@
 # Standard Selectors
 
-## AndroidFindBy / iOSXCUITFindBy / WindowsFindBy
+## UiAutomator2FindBy / XCUITestFindBy / WindowsFindBy
 
 # Advanced Selectors
 
@@ -58,9 +58,9 @@ though, you [need to be careful](https://stackoverflow.com/q/14116217).
 'text with "some" \'quote\' marks'
 ```
 ```java
-// When defining a iOSXCUITFindBy annotation, you'll be constrained by the
+// When defining a XCUITestFindBy annotation, you'll be constrained by the
 // Java string-quoting rules too.
-@iOSXCUITFindBy(iOSClassChain = "**/SomeElement[`'text with \"some\" \\\'quote\\\' marks'`]")
+@XCUITestFindBy(iOSClassChain = "**/SomeElement[`'text with \"some\" \\\'quote\\\' marks'`]")
 ```
 
 ### External References
@@ -72,42 +72,42 @@ to learn more about the general concept.
 
 ```java
 // Selector for image elements
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeImage")
 
 // Selector for the first image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[1]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeImage[1]")
 // Selector for the second image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[2]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeImage[2]")
 // Selector for the last image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[-1]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeImage[-1]")
 // Selector for the penultimate image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[-2]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeImage[-2]")
 
 // Selector for every cell with the name 'Foo' (single quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`]")
 // Selector for every cell with the name "Foo" (double quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == \"Foo\"`]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == \"Foo\"`]")
 
 // Selector for every cell with a name that starts with 'Foo' (single quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH 'Foo'`]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH 'Foo'`]")
 // Selector for every cell with a name that starts with "Foo" (double quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"Foo\"`]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"Foo\"`]")
 
 // Selector for every cell with a name that starts with "it's not"
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"it's not\"`]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"it's not\"`]")
 
 // Selector that'll match every top-level element on screen
-@iOSXCUITFindBy(iOSClassChain = "*")
+@XCUITestFindBy(iOSClassChain = "*")
 // Selector that'll match every leaf element on screen (watch out: this can be SLOW)
-@iOSXCUITFindBy(iOSClassChain = "**/*")
+@XCUITestFindBy(iOSClassChain = "**/*")
 
 // You can place an index after a predicate: the following finds the last image element with name 'Foo'
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`][-1]")
+@XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`][-1]")
 ```
 
 ## Android's Predicate String and Class Chain Queries
 
-Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
+Available when using [UiAutomator2By](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/pagefactory/UiAutomator2By.java) and [UiAutomator2FindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/pagefactory/UiAutomator2FindBy.java) with
 [appium-uiautomator2-driver](https://github.com/appium/appium-uiautomator2-driver) 10.1.0 (class chain)
 and 10.2.0 (predicate string) or newer. They are evaluated directly on the accessibility tree, are about as fast as
 `UiSelector` and faster than XPath, and replace the deprecated [uiAutomator](#androids-uiautomator-string-deprecated) strategy.
@@ -116,14 +116,14 @@ guide for the syntax.
 
 ```java
 // A predicate string finds the elements that satisfy it:
-@AndroidFindBy(androidPredicate = "text == 'Hello World'")
-@AndroidFindBy(androidPredicate = "class == 'android.widget.Button' AND enabled == true")
-@AndroidFindBy(androidPredicate = "text CONTAINS[c] 'hello' OR content-desc BEGINSWITH 'menu'")
+@UiAutomator2FindBy(androidPredicate = "text == 'Hello World'")
+@UiAutomator2FindBy(androidPredicate = "class == 'android.widget.Button' AND enabled == true")
+@UiAutomator2FindBy(androidPredicate = "text CONTAINS[c] 'hello' OR content-desc BEGINSWITH 'menu'")
 
 // A class chain can also address the parent, the descendants and the position of the elements:
-@AndroidFindBy(androidClassChain = "**/android.widget.TextView[`text == 'Hello World'`]")
-@AndroidFindBy(androidClassChain = "**/android.widget.ListView/android.widget.TextView[2]")
-@AndroidFindBy(androidClassChain = "**/android.widget.LinearLayout[$text == 'Settings'$]")
+@UiAutomator2FindBy(androidClassChain = "**/android.widget.TextView[`text == 'Hello World'`]")
+@UiAutomator2FindBy(androidClassChain = "**/android.widget.ListView/android.widget.TextView[2]")
+@UiAutomator2FindBy(androidClassChain = "**/android.widget.LinearLayout[$text == 'Settings'$]")
 ```
 
 The same locators are available as `AppiumBy.androidPredicateString` and `AppiumBy.androidClassChain`.
@@ -136,7 +136,7 @@ this strategy is going to stop working. Use the predicate string and class chain
 [Migrating from UiScrollable and UiSelector](https://appium.github.io/appium-uiautomator2-driver/latest/guides/migrating-from-uiscrollable/)
 for the equivalents.
 
-Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
+Available when using [UiAutomator2By](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/pagefactory/UiAutomator2By.java) and [UiAutomator2FindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/android/pagefactory/UiAutomator2FindBy.java) with
 [appium-uiautomator2-server](https://github.com/appium/appium-uiautomator2-server). This
 string will be used by the server to construct a UiSelector or UiScrollable object.
 
@@ -155,23 +155,23 @@ Here are some ways you could configure a UiSelector in your project:
 
 ```java
 // Create a selector that looks for the text "Hello World":
-@AndroidFindBy(uiAutomator = "new UiSelector().text(\"Hello World\")")
+@UiAutomator2FindBy(uiAutomator = "new UiSelector().text(\"Hello World\")")
 
 // Create a selector that tries to find an ImageView:
-@AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.ImageView\")")
+@UiAutomator2FindBy(uiAutomator = "new UiSelector().className(\"android.widget.ImageView\")")
 
 // Create a selector that matches resource ids against a regular expression:
 private static final String looksLikeAPage = "page_number_\d*";
-@AndroidFindBy(uiAutomator = "new UiSelector().resourceIdMatches(\"" + looksLikeAPage + "\")")
+@UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceIdMatches(\"" + looksLikeAPage + "\")")
 
 // The agent also supports some abbreviated forms - all 3 of the below
 // strings are equivalent.
-@AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\")")
-@AndroidFindBy(uiAutomator = "UiSelector().className(\"android.widget.EditText\")")
-@AndroidFindBy(uiAutomator = ".className(\"android.widget.EditText\")")
+@UiAutomator2FindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\")")
+@UiAutomator2FindBy(uiAutomator = "UiSelector().className(\"android.widget.EditText\")")
+@UiAutomator2FindBy(uiAutomator = ".className(\"android.widget.EditText\")")
 
 // You can connect up conditions to search for multiple things at once
-@AndroidFindBy(uiAutomator = ".resourceId(\"android:id/list\").classNameMatches(\"\.*RecyclerView\").index(3)")
+@UiAutomator2FindBy(uiAutomator = ".resourceId(\"android:id/list\").classNameMatches(\"\.*RecyclerView\").index(3)")
 ```
 
 ..and here are some that create UiScrollable objects:
@@ -181,9 +181,9 @@ private static final String ourImageSelector = ".className(\"android.widget.Imag
 private static final String ourListSelector = ".className(\"android.widget.ListView\")";
 
 // Create a scrollable associated with a list (by itself, this doesn't do anything useful...)
-@AndroidFindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ")")
+@UiAutomator2FindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ")")
 
 // Create a scrollable that scrolls forward along a list until it finds an ImageView:
-@AndroidFindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ").scrollIntoView(" + ourImageSelector + ")")
+@UiAutomator2FindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ").scrollIntoView(" + ourImageSelector + ")")
 
 ```

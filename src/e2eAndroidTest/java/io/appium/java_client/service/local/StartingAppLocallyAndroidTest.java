@@ -16,11 +16,9 @@
 
 package io.appium.java_client.service.local;
 
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.utils.TestUtils;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.Test;
@@ -41,17 +39,17 @@ class StartingAppLocallyAndroidTest {
 
     @Test
     void startingAndroidAppWithCapabilitiesOnlyTest() {
-        AndroidDriver driver = new AndroidDriver(new UiAutomator2Options()
+        UiAutomator2Driver driver = new UiAutomator2Driver(new UiAutomator2Options()
                 .setDeviceName("Android Emulator")
                 .autoGrantPermissions()
                 .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL));
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
-            assertEquals(AutomationName.ANDROID_UIAUTOMATOR2, caps.getCapability(AUTOMATION_NAME_OPTION));
+            assertEquals(UiAutomator2Options.AUTOMATION_NAME, caps.getCapability(AUTOMATION_NAME_OPTION));
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
             assertEquals(TestUtils.ANDROID_APIDEMOS_APK_URL, caps.getCapability(APP_OPTION));
         } finally {
@@ -64,14 +62,14 @@ class StartingAppLocallyAndroidTest {
         AppiumServiceBuilder builder = new AppiumServiceBuilder()
                 .withArgument(GeneralServerFlag.SESSION_OVERRIDE);
 
-        AndroidDriver driver = new AndroidDriver(builder, new UiAutomator2Options()
+        UiAutomator2Driver driver = new UiAutomator2Driver(builder, new UiAutomator2Options()
                 .setDeviceName("Android Emulator")
                 .autoGrantPermissions()
                 .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL));
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));
@@ -101,11 +99,11 @@ class StartingAppLocallyAndroidTest {
                 .setAppPackage("io.appium.android.apis")
                 .setAppActivity(".view.WebView1");
 
-        AndroidDriver driver = new AndroidDriver(builder, clientOptions);
+        UiAutomator2Driver driver = new UiAutomator2Driver(builder, clientOptions);
         try {
             Capabilities caps = driver.getCapabilities();
 
-            assertTrue(MobilePlatform.ANDROID.equalsIgnoreCase(
+            assertTrue("Android".equalsIgnoreCase(
                     String.valueOf(caps.getCapability(PLATFORM_NAME)))
             );
             assertNotNull(caps.getCapability(DEVICE_NAME_OPTION));

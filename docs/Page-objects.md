@@ -28,15 +28,17 @@ List<WebElement> someElements;
 # If there is need to use convenient locators for mobile native applications then the following is available:
 
 ```java
-import io.appium.java_client.android.AndroidElement;
+import io.appium.java_client.uiautomator2.AndroidElement;
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
-import io.appium.java_client.ios.IOSElement;
+import io.appium.java_client.xcuitest.IOSElement;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 
-@AndroidFindBy(someStrategy) //for Android UI when Android UI automator is used
+@UiAutomator2FindBy(someStrategy) //for Android UI when Android UI automator is used
 AndroidElement someElement;
 
-@AndroidFindBy(someStrategy) //for Android UI when Android UI automator is used
+@UiAutomator2FindBy(someStrategy) //for Android UI when Android UI automator is used
 List<AndroidElement> someElements;
 
 @SelendroidFindBy(someStrategy) //for Android UI when Selendroid automation is used
@@ -56,12 +58,14 @@ List<IOSElement> someElements;
 
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 
-@AndroidFindBy(someStrategy) 
+@UiAutomator2FindBy(someStrategy) 
 @iOSFindBy(someStrategy) 
 WebElement someElement;
 
-@AndroidFindBy(someStrategy) //for the crossplatform mobile native
+@UiAutomator2FindBy(someStrategy) //for the crossplatform mobile native
 @iOSFindBy(someStrategy) //testing
 List<WebElement> someElements;
 ```
@@ -71,17 +75,19 @@ List<WebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 
 //the fully cross platform example
 @FindBy(someStrategy) //for browser or web view html UI
-@AndroidFindBy(someStrategy) //for Android native UI 
+@UiAutomator2FindBy(someStrategy) //for Android native UI 
 @iOSFindBy(someStrategy)  //for iOS native UI 
 RemoteWebElement someElement;
 
 //the fully cross platform example
 @FindBy(someStrategy)
-@AndroidFindBy(someStrategy) //for Android native UI 
+@UiAutomator2FindBy(someStrategy) //for Android native UI 
 @iOSFindBy(someStrategy)  //for iOS native UI 
 List<RemoteWebElement> someElements;
 ```
@@ -93,16 +99,18 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
@@ -112,20 +120,22 @@ or
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.CHAIN;
 
-@HowToUseLocators(androidAutomation = CHAIN, iOSAutomation = CHAIN)
+@UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(CHAIN)
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
-@HowToUseLocators(androidAutomation = CHAIN, iOSAutomation = CHAIN)
+@UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(CHAIN)
 @FindBys({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
@@ -135,20 +145,22 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
 
-@HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSAutomation = ALL_POSSIBLE)
+@UiAutomator2HowToUseLocators(ALL_POSSIBLE) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2) 
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) 
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
-@HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSAutomation = ALL_POSSIBLE)
+@UiAutomator2HowToUseLocators(ALL_POSSIBLE) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ```
@@ -158,21 +170,23 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.CHAIN;
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
 
-@HowToUseLocators(androidAutomation = CHAIN, iOSAutomation = ALL_POSSIBLE)
+@UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2) 
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) 
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
-@HowToUseLocators(androidAutomation = CHAIN, iOSAutomation = ALL_POSSIBLE)
+@UiAutomator2HowToUseLocators(CHAIN) @XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2)
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2)
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
 ``` 
@@ -182,21 +196,23 @@ or
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindAll;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
 
-@HowToUseLocators(iOSAutomation = ALL_POSSIBLE)
+@XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll{@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2) //this is the chain 
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) //this is the chain 
 //by default
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2) 
 RemoteWebElement someElement;
 
-@HowToUseLocators(iOSAutomation = ALL_POSSIBLE)
+@XCUITestHowToUseLocators(ALL_POSSIBLE)
 @FindAll({@FindBy(someStrategy1), @FindBy(someStrategy2)}) 
-@AndroidFindBy(someStrategy1) @AndroidFindBy(someStrategy2) //this is the chain 
+@UiAutomator2FindBy(someStrategy1) @UiAutomator2FindBy(someStrategy2) //this is the chain 
 //by default
 @iOSFindBy(someStrategy1) @iOSFindBy(someStrategy2)
 List<RemoteWebElement> someElements;
@@ -212,6 +228,8 @@ If the using of _xpath_ is not convenient for some reasons so there are possible
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
@@ -238,13 +256,15 @@ List<RemoteWebElement> someElements;
 ```java
 import org.openqa.selenium.remote.RemoteWebElement;
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.FindBy;
 
 //it is not necessary to define priorities at this case. But it can manage the searching.
 //The lower number means the higher priority.
 //The default value is 0 (the highest priority)
-@HowToUseLocators(iOSAutomation = ALL_POSSIBLE)
+@XCUITestHowToUseLocators(ALL_POSSIBLE)
 @iOSFindBy(someStrategy1)
 @iOSFindBys(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
 // contains the searching by chained locator as one of all possible variants
@@ -254,7 +274,7 @@ RemoteWebElement someElement;
 
 
 
-@HowToUseLocators(iOSAutomation = ALL_POSSIBLE)
+@XCUITestHowToUseLocators(ALL_POSSIBLE)
 @iOSFindBy(someStrategy1)
 @iOSFindBys(value = {@iOSBy(subloctor1), @iOSBy(subloctor1)}, priority = 1) //it means that the searching by all possible locators
 // contains the searching by chained locator as one of all possible variants
@@ -265,11 +285,16 @@ List<RemoteWebElement> someElements;
 
 # Appium Java client is integrated with Selenium PageFactory by AppiumFieldDecorator. 
 
+The native locator annotations (`@UiAutomator2FindBy`, `@XCUITestFindBy`, ...), the widget override and `LocatorGroupStrategy` annotations belong to the driver. `AppiumFieldDecorator` takes them from the driver that implements `HasNativeLocators` (`UiAutomator2Driver`, `EspressoDriver`, `XCUITestDriver` and `WincoreDriver` do; each has its own annotation family, for example `@EspressoFindBy`). A custom driver returns its own `NativeLocators` (annotations and locator strategies), or you pass them explicitly: `new AppiumFieldDecorator(context, duration, strategy, nativeLocators)`.
+
+
 Object fields are populated as below: 
 
 - 
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 
 PageFactory.initElements(new AppiumFieldDecorator(searchContext 
@@ -282,6 +307,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext
 -
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.util.concurrent.TimeUnit;
 
@@ -297,6 +324,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext,
 - 
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.util.concurrent.TimeUnit;
 
@@ -309,9 +338,11 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext,
 );
 ```
 
-- To change the default `LocatorGroupStrategy` (for example to `LocatorGroupStrategy.ALL_POSSIBLE`) for all fields that do not declare their own `@HowToUseLocators` (supported since Appium Java Client 11.1.0):
+- To change the default `LocatorGroupStrategy` (for example to `LocatorGroupStrategy.ALL_POSSIBLE`) for all fields that do not declare their own `@UiAutomator2HowToUseLocators`/`@XCUITestHowToUseLocators` (supported since Appium Java Client 11.1.0):
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import io.appium.java_client.support.PageFactory;
 import java.time.Duration;
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
@@ -326,12 +357,14 @@ PageFactory.initElements(
     pageObject
 );
 ```
-You can also annotate a page object or `Widget` class (or a superclass, enclosing class, or interface) with `@HowToUseLocators(androidAutomation = ALL_POSSIBLE, iOSXCUITAutomation = ALL_POSSIBLE)` (supported since Appium Java Client 11.1.0). Precedence order is: field-level `@HowToUseLocators` > widget class `@HowToUseLocators` > page/declaring class `@HowToUseLocators` (including superclasses, interfaces, and enclosing classes) > the `defaultLocatorGroupStrategy` passed to `AppiumFieldDecorator` > `LocatorGroupStrategy.CHAIN`. Note that `@HowToUseLocators` attributes default to `LocatorGroupStrategy.CHAIN`, so when `@HowToUseLocators` is present on a field or class, any platform attribute not explicitly specified in that annotation resolves to `CHAIN`.
+You can also annotate a page object or `Widget` class (or a superclass, enclosing class, or interface) with `@UiAutomator2HowToUseLocators(ALL_POSSIBLE)` or `@XCUITestHowToUseLocators(ALL_POSSIBLE)`. Precedence order is: field-level annotation > widget class annotation > page/declaring class annotation (including superclasses, interfaces, and enclosing classes) > the `defaultLocatorGroupStrategy` passed to `AppiumFieldDecorator` > `LocatorGroupStrategy.CHAIN`. Each driver has its own annotation, so the strategy of one platform does not affect the others.
 
 If time of the waiting for elements differs from usual (longer, or shorter when element is needed only for quick checkings/assertions) then 
 
 ```java
 import io.appium.java_client.pagefactory.*;
+import io.appium.java_client.uiautomator2.pagefactory.*;
+import io.appium.java_client.xcuitest.pagefactory.*;
 import java.time.temporal.ChronoUnit;
 
 @WithTimeout(timeOut = yourTime, chronoUnit = yourTimeUnit)
@@ -432,7 +465,7 @@ So, now page object looks
 ```java
 public class RottenTomatoesScreen {
 
-     @AndroidFindBy(a locator which convenient to find a single movie-root - element)
+     @UiAutomator2FindBy(a locator which convenient to find a single movie-root - element)
      private List<Movie> movies;
 
       //element declaration goes on 
@@ -455,7 +488,7 @@ public class RottenTomatoesScreen {
 Then
 ```java
 //the class is annotated !!!
-@AndroidFindBy(a locator which convenient to find a single movie-root - element)
+@UiAutomator2FindBy(a locator which convenient to find a single movie-root - element)
 public class Movie extends Widget{
 ...
 }
@@ -600,17 +633,17 @@ If there is no special details of interaction with an application browser versio
 
 ```java
 @FindBy(relevant locator for browser/webview html or by default) 
-@AndroidFindBy(relevant locator for Android UI automator)
+@UiAutomator2FindBy(relevant locator for Android UI automator)
 @iOSFindBy(relevant locator for iOS UI automation)
 public class UsersWidget extends Widget {
 
   @FindBy(relevant locator for browser/webview html or by default) 
-  @AndroidFindBy(relevant locator for Android UI automator)
+  @UiAutomator2FindBy(relevant locator for Android UI automator)
   @iOSFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement1;
 
   @FindBy(relevant locator for browser/webview html or by default) 
-  @AndroidFindBy(relevant locator for Android UI automator)
+  @UiAutomator2FindBy(relevant locator for Android UI automator)
   @iOSFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement2;
 
@@ -619,7 +652,7 @@ public class UsersWidget extends Widget {
   @FindBy(relevant locator for browser/webview html or by default) 
   //overrides an Android UI automator
   //locator declared in the used class
-  @AndroidFindBy(relevant locator for Android UI automator) 
+  @UiAutomator2FindBy(relevant locator for Android UI automator) 
   //overrides an iOS UI automation
   //locator declared in the using class 
   @iOSFindBy(relevant locator for iOS UI automation)   
@@ -651,7 +684,7 @@ public class UsersWidgetForHtml extends DefaultAbstractUsersWidget {
 and 
 
 ```java
-@AndroidFindBy(locator)
+@UiAutomator2FindBy(locator)
 public class UsersWidgetForAndroid extends DefaultAbstractUsersWidget {
 
 }
@@ -671,12 +704,14 @@ and then
 
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
+  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration
-  @OverrideWidget(html = UsersWidgetForHtml.class, 
-  androidUIAutomator = UsersWidgetForAndroid.class, 
-  iOSUIAutomation = UsersWidgetForIOS .class)
+  @OverrideWidget(html = UsersWidgetForHtml.class)
+  @UiAutomator2OverrideWidget(UsersWidgetForAndroid.class)
+  @XCUITestOverrideWidget(UsersWidgetForIOS .class)
   DefaultAbstractUsersWidget widget;
 
   //below is the other field/method declaration
@@ -691,7 +726,7 @@ This use case has some restrictions;
 ```java
   //above is the other field declaration
 
-  @OverrideWidget(iOSUIAutomation = UsersWidgetForIOS .class)
+  @XCUITestOverrideWidget(UsersWidgetForIOS .class)
   DefaultUsersWidget widget; //lets assume that there are differences of 
   //interaction with iOS and by default we use DefaultUsersWidget.
   //Then DefaultUsersWidget should not be abstract too.
@@ -700,7 +735,7 @@ This use case has some restrictions;
   //below is the other field/method declaration
 ```
 
-The field may be an interface implemented by those classes. Each class named by `@OverrideWidget` must extend `Widget` and implement the interface. The interface must be public. Creation succeeds when this library's class loader can see that interface, or when the interface's class loader can see this library. A package-private or protected interface, and loaders that cannot see either way, fail with `IllegalArgumentException` instead of a linkage error. A content type that is left as the default cannot be instantiated, so name a class for every content type the field is used with:
+The field may be an interface implemented by those classes. Each class named by `@OverrideWidget` or by the override annotation of a driver must extend `Widget` and implement the interface. The interface must be public. Creation succeeds when this library's class loader can see that interface, or when the interface's class loader can see this library. A package-private or protected interface, and loaders that cannot see either way, fail with `IllegalArgumentException` instead of a linkage error. A content type that is left as the default cannot be instantiated, so name a class for every content type the field is used with:
 
 ```java
 public interface UsersWidget {
@@ -708,9 +743,9 @@ public interface UsersWidget {
 }
 
 @FindBy(id = "users")
-@OverrideWidget(html = HtmlUsersWidget.class,
-        androidUIAutomator = AndroidUsersWidget.class,
-        iOSXCUITAutomation = IosUsersWidget.class)
+@OverrideWidget(html = HtmlUsersWidget.class)
+  @UiAutomator2OverrideWidget(AndroidUsersWidget.class)
+  @XCUITestOverrideWidget(IosUsersWidget.class)
 UsersWidget widget;
 ```
 
@@ -718,12 +753,14 @@ UsersWidget widget;
   
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
+  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration
-  @OverrideWidget(html = UsersWidgetForHtml.class, 
-  androidUIAutomator = UsersWidgetForAndroid.class, 
-  iOSUIAutomation = UsersWidgetForIOS .class)
+  @OverrideWidget(html = UsersWidgetForHtml.class)
+  @UiAutomator2OverrideWidget(UsersWidgetForAndroid.class)
+  @XCUITestOverrideWidget(UsersWidgetForIOS .class)
   DefaultAbstractUsersWidget widget;
 
   //below is the other field/method declaration
@@ -736,12 +773,14 @@ The workaround:
 
 ```java
   import io.appium.java_client.pagefactory.OverrideWidget;
+  import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+  import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
   ...
   
   //above is the other field declaration
-  @OverrideWidget(html = UsersWidgetForHtml.class, 
-  androidUIAutomator = UsersWidgetForAndroid.class, 
-  iOSUIAutomation = UsersWidgetForIOS .class)
+  @OverrideWidget(html = UsersWidgetForHtml.class)
+  @UiAutomator2OverrideWidget(UsersWidgetForAndroid.class)
+  @XCUITestOverrideWidget(UsersWidgetForIOS .class)
   DefaultAbstractUsersWidget widget;
 
   //below is the other field/method declaration
@@ -796,7 +835,7 @@ public class DataTestIdBuilder extends AbstractFindByBuilder<DataTestId> {
 
 ### Combining and overriding annotations
 
-- A `@PageFactoryFinder` annotation supplies the HTML/default locator (`ContentType.HTML_OR_DEFAULT`), so it can be combined on the same field or widget class with mobile native annotations such as `@AndroidFindBy` or `@iOSXCUITFindBy`.
+- A `@PageFactoryFinder` annotation supplies the HTML/default locator (`ContentType.HTML_OR_DEFAULT`), so it can be combined on the same field or widget class with mobile native annotations such as `@UiAutomator2FindBy` or `@XCUITestFindBy`.
 - Combining multiple HTML/default finder annotations (`@FindBy`, `@FindBys`, `@FindAll`, or any `@PageFactoryFinder` annotation) on the same field throws `IllegalArgumentException`. On a `Widget` class, declaring multiple default finder annotations resolves deterministically in priority order (`@FindBy` > `@FindBys` > `@FindAll` > custom `@PageFactoryFinder` annotations sorted by annotation class name), continuing to the next finder if a builder returns `null`.
 - On `Widget` classes, finders declared directly on a subclass override superclass finders (including `@Inherited` custom annotations) instead of conflicting with them. Inherited custom finders from a base widget are used when the subclass declares no finder annotation of its own.
 

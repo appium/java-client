@@ -16,15 +16,15 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.android.AndroidDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
-import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,15 +42,15 @@ public class MobileBrowserCompatibilityTest {
 
     private AppiumDriverLocalService service;
 
-    @AndroidFindBy(className = "someClass")
-    @AndroidFindBy(xpath = "//someTag")
+    @UiAutomator2FindBy(className = "someClass")
+    @UiAutomator2FindBy(xpath = "//someTag")
     private AppiumWebElement btnG; //this element should be found by id = 'btnG' or name = 'btnG'
 
     @FindBy(name = "q")
-    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/someId\")")
+    @UiAutomator2FindBy(uiAutomator = "new UiSelector().resourceId(\"android:id/someId\")")
     private WebElement searchTextField;
 
-    @AndroidFindBy(className = "someClass")
+    @UiAutomator2FindBy(className = "someClass")
     @FindBys({@FindBy(className = "r"), @FindBy(tagName = "a")})
     private List<WebElement> foundLinks;
 
@@ -65,7 +65,7 @@ public class MobileBrowserCompatibilityTest {
         UiAutomator2Options options = new UiAutomator2Options()
                 .withBrowserName(UiAutomator2Options.BROWSER_DEFAULT)
                 .setDeviceName("Android Emulator");
-        driver = new AndroidDriver(service.getUrl(), options);
+        driver = new UiAutomator2Driver(service.getUrl(), options);
         //This time out is set because test can be run on slow Android SDK emulator
         PageFactory.initElements(new AppiumFieldDecorator(driver, ofSeconds(5)), this);
     }

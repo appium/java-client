@@ -16,10 +16,10 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.android.AndroidSetting;
-import io.appium.java_client.ios.IOSSetting;
 import io.appium.java_client.plugins.images.ImagesSetting;
 import io.appium.java_client.remote.Response;
+import io.appium.java_client.uiautomator2.AndroidSetting;
+import io.appium.java_client.xcuitest.XCUITestSetting;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumMap;
@@ -52,7 +52,7 @@ class HasSettingsTest {
     @Test
     void settingsOfDifferentOwnersExposeTheServerName() {
         assertEquals("waitForIdleTimeout", AndroidSetting.WAIT_FOR_IDLE_TIMEOUT.getName());
-        assertEquals("nativeWebTap", IOSSetting.NATIVE_WEB_TAP.getName());
+        assertEquals("nativeWebTap", XCUITestSetting.NATIVE_WEB_TAP.getName());
         assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.getName());
         assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.toString());
     }
@@ -69,9 +69,9 @@ class HasSettingsTest {
     @Test
     void setsSettingsFromAnEnumMapOfAnyImplementation() {
         RecordingDriver driver = new RecordingDriver();
-        EnumMap<IOSSetting, Object> settings = new EnumMap<>(IOSSetting.class);
-        settings.put(IOSSetting.NATIVE_WEB_TAP, true);
-        settings.put(IOSSetting.MJPEG_SERVER_FRAMERATE, 10);
+        EnumMap<XCUITestSetting, Object> settings = new EnumMap<>(XCUITestSetting.class);
+        settings.put(XCUITestSetting.NATIVE_WEB_TAP, true);
+        settings.put(XCUITestSetting.MJPEG_SERVER_FRAMERATE, 10);
         driver.setSettings(settings);
 
         Map<String, Object> expected = new LinkedHashMap<>();
@@ -102,7 +102,7 @@ class HasSettingsTest {
         Map<Setting, Object> settings = new LinkedHashMap<>();
         // different keys with the same server-side name
         settings.put(AndroidSetting.SHOULD_USE_COMPACT_RESPONSES, true);
-        settings.put(IOSSetting.SHOULD_USE_COMPACT_RESPONSES, false);
+        settings.put(XCUITestSetting.SHOULD_USE_COMPACT_RESPONSES, false);
 
         assertThrows(IllegalArgumentException.class, () -> new RecordingDriver().applySettings(settings));
     }

@@ -18,7 +18,7 @@ package io.appium.java_client;
 
 /**
  * An Appium setting that can be set and toggled during a test session. Drivers and plugins
- * implement it with their own enums, for example {@code AndroidSetting}, {@code IOSSetting} or
+ * implement it with their own enums, for example {@code AndroidSetting}, {@code XCUITestSetting} or
  * {@code ImagesSetting}.
  * <br>
  * <a href="https://appium.io/docs/en/advanced-concepts/settings/">

@@ -42,7 +42,7 @@ decorate the original WebDriver instance with this decorator and use the new Web
 created by the decorator instead of the original one: 
 
 ```java
-WebDriver original = new AndroidDriver(); 
+WebDriver original = new UiAutomator2Driver(); 
 // it is expected that MyListener class implements WebDriverListener
 // interface or its descendant
 WebDriverListener listener = new MyListener(); 
@@ -85,7 +85,7 @@ because it can only use interface types for decorator objects. For example, the 
 work:
 
 ```java
-IOSDriver driver = new IOSDriver(new URL("http://doesnot.matter/"), new ImmutableCapabilities())
+XCUITestDriver driver = new XCUITestDriver(new URL("http://doesnot.matter/"), new ImmutableCapabilities())
 {
     @Override
     protected void startSession(Capabilities capabilities)
@@ -96,11 +96,11 @@ IOSDriver driver = new IOSDriver(new URL("http://doesnot.matter/"), new Immutabl
 WebDriverListener webDriverListener = new WebDriverListener()
 {
 };
-IOSDriver decoratedDriver = (IOSDriver) new EventFiringDecorator(IOSDriver.class, webDriverListener).decorate(
+XCUITestDriver decoratedDriver = (XCUITestDriver) new EventFiringDecorator(XCUITestDriver.class, webDriverListener).decorate(
         driver);
 ```
 
-The last line throws `ClassCastException` because `decoratedDriver` is of type `IOSDriver`, 
+The last line throws `ClassCastException` because `decoratedDriver` is of type `XCUITestDriver`, 
 which is a class rather than an interface. 
 See the issue [#1694](https://github.com/appium/java-client/issues/1694) for more
 details. In order to workaround this limitation a special proxy implementation has been created,
@@ -132,8 +132,8 @@ MethodCallListener listener = new MethodCallListener() {
     }
 };
 
-IOSDriver decoratedDriver = createProxy(
-        IOSDriver.class,
+XCUITestDriver decoratedDriver = createProxy(
+        XCUITestDriver.class,
         new Object[] {new URL("http://localhost:4723/"), new XCUITestOptions()},
         new Class[] {URL.class, Capabilities.class},
         listener
@@ -164,8 +164,8 @@ A specialized MethodCallListener that listens to all method calls on a WebDriver
 - Any elements returned by the driver (e.g., click, isSelected on a WebElement)
 
 ```java
-import io.appium.java_client.ios.IOSDriver;
-import io.appium.java_client.ios.options.XCUITestOptions;
+import io.appium.java_client.xcuitest.XCUITestDriver;
+import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.proxy.ElementAwareWebDriverListener;
 import io.appium.java_client.proxy.Helpers;
 import io.appium.java_client.proxy.MethodCallListener;
@@ -182,8 +182,8 @@ var listener = new ElementAwareWebDriverListener() {
     }
 };
 
-IOSDriver<?> decoratedDriver = createProxy(
-        IOSDriver.class,
+XCUITestDriver<?> decoratedDriver = createProxy(
+        XCUITestDriver.class,
         new Object[]{new URL("http://localhost:4723/"), new XCUITestOptions()},
         new Class[]{URL.class, Capabilities.class},
         listener

@@ -16,8 +16,6 @@
 
 package io.appium.java_client.wincore.options;
 
-import io.appium.java_client.remote.AutomationName;
-import io.appium.java_client.remote.MobilePlatform;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
 import io.appium.java_client.remote.options.SupportsDeviceNameOption;
@@ -59,6 +57,10 @@ public class WincoreOptions extends BaseOptions<WincoreOptions> implements
         SupportsPerfMetricsOption<WincoreOptions>,
         SupportsPrerunOption<WincoreOptions, PowerShellData>,
         SupportsPostrunOption<WincoreOptions, PowerShellData> {
+    /** The automation name of the driver. */
+    public static final String AUTOMATION_NAME = "Wincore";
+    private static final String PLATFORM_NAME = "Windows";
+
     /** Creates options with the default capabilities set. */
     public WincoreOptions() {
         setCommonOptions();
@@ -85,8 +87,8 @@ public class WincoreOptions extends BaseOptions<WincoreOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.WINDOWS);
-        setAutomationName(AutomationName.WINCORE);
+        setPlatformName(PLATFORM_NAME);
+        setAutomationName(AUTOMATION_NAME);
     }
 
     /**

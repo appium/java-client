@@ -31,26 +31,24 @@ public class WidgetByBuilder extends DefaultElementByBuilder {
     /**
      * Creates a new builder.
      *
-     * @param platform the name of the current platform
-     * @param automation the name of the current automation
+     * @param nativeLocators the page-factory registration of the current driver
      */
-    public WidgetByBuilder(String platform, String automation) {
-        super(platform, automation);
+    public WidgetByBuilder(NativeLocators nativeLocators) {
+        super(nativeLocators);
     }
 
     /**
      * Creates a new builder with a custom default {@link LocatorGroupStrategy}.
      *
-     * @param platform the name of the current platform
-     * @param automation the name of the current automation
-     * @param defaultLocatorGroupStrategy the default strategy used when {@link HowToUseLocators} is not present
+     * @param nativeLocators the page-factory registration of the current driver
+     * @param defaultLocatorGroupStrategy the default strategy used when the driver's group strategy
+     *                                    annotation is not present
      */
     public WidgetByBuilder(
-            String platform,
-            String automation,
+            NativeLocators nativeLocators,
             LocatorGroupStrategy defaultLocatorGroupStrategy
     ) {
-        super(platform, automation, defaultLocatorGroupStrategy);
+        super(nativeLocators, defaultLocatorGroupStrategy);
     }
 
     private By getByFromDeclaredClass(WhatIsNeeded whatIsNeeded) {
@@ -72,7 +70,7 @@ public class WidgetByBuilder extends DefaultElementByBuilder {
             if (whatIsNeeded.equals(WhatIsNeeded.DEFAULT_OR_HTML)) {
                 convenientClass = getDefaultOrHTMLWidgetClass(declaredClass, field);
             } else {
-                convenientClass = getMobileNativeWidgetClass(declaredClass, field, platform);
+                convenientClass = getMobileNativeWidgetClass(declaredClass, field, nativeLocators);
             }
 
             while (result == null && convenientClass != null && !convenientClass.equals(Object.class)) {

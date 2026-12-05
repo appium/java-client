@@ -16,10 +16,10 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
+import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -55,7 +55,7 @@ public class MissingElementLookupTest {
         }
     }
 
-    @AndroidFindBy(accessibility = "Not Exists")
+    @UiAutomator2FindBy(accessibility = "Not Exists")
     private WebElement missingElement;
 
     @Test
