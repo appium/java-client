@@ -14,12 +14,10 @@ dependencies {
 
 testing {
     suites {
-        // Not run by ci.yml yet: its two tests failed and were excluded from e2eUiAutomator2Test
         e2eEspressoTest(JvmTestSuite) {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
-                implementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
             }
 
             targets.configureEach {
