@@ -55,6 +55,15 @@
         <loc>https://appium.github.io/java-client/beta/environment/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/plugins/execute-driver/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/plugins/images/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/plugins/storage/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/release/</loc>
       </url>
       <url>
