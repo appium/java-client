@@ -17,9 +17,19 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
-import io.appium.java_client.pagefactory.bys.ContentMappedBy;
-import io.appium.java_client.pagefactory.bys.ContentType;
-import io.appium.java_client.pagefactory.locator.CacheableLocator;
+import io.appium.java_client.annotations.Internal;
+import io.appium.java_client.internal.pagefactory.AppiumElementLocatorFactory;
+import io.appium.java_client.internal.pagefactory.DefaultElementByBuilder;
+import io.appium.java_client.internal.pagefactory.ElementInterceptor;
+import io.appium.java_client.internal.pagefactory.ElementListInterceptor;
+import io.appium.java_client.internal.pagefactory.OverrideWidgetReader;
+import io.appium.java_client.internal.pagefactory.WidgetByBuilder;
+import io.appium.java_client.internal.pagefactory.WidgetConstructorUtil;
+import io.appium.java_client.internal.pagefactory.WidgetInterceptor;
+import io.appium.java_client.internal.pagefactory.WidgetListInterceptor;
+import io.appium.java_client.internal.pagefactory.bys.ContentMappedBy;
+import io.appium.java_client.internal.pagefactory.bys.ContentType;
+import io.appium.java_client.internal.pagefactory.locator.CacheableLocator;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
@@ -49,9 +59,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
-import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
+import static io.appium.java_client.internal.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
+import static io.appium.java_client.internal.pagefactory.utils.ProxyFactory.getEnhancedProxy;
+import static io.appium.java_client.internal.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
 import static java.time.Duration.ofSeconds;
 import static java.util.Objects.requireNonNull;
 
@@ -89,7 +99,13 @@ public class AppiumFieldDecorator implements FieldDecorator {
     private final Duration duration;
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
 
-    static LocatorGroupStrategy currentDefaultStrategy() {
+    /**
+     * For the library internals only.
+     *
+     * @return the result
+     */
+    @Internal
+    public static LocatorGroupStrategy currentDefaultStrategy() {
         return CURRENT_DEFAULT_STRATEGY.get();
     }
 
@@ -195,11 +211,20 @@ public class AppiumFieldDecorator implements FieldDecorator {
      *                          {@link Widget} or some other user's extension/implementation.
      * @param duration is a desired duration of the waiting for an element presence.
      */
-    AppiumFieldDecorator(WeakReference<SearchContext> contextReference, Duration duration) {
+    @Internal
+    public AppiumFieldDecorator(WeakReference<SearchContext> contextReference, Duration duration) {
         this(contextReference, duration, currentDefaultStrategy());
     }
 
-    AppiumFieldDecorator(
+    /**
+     * For the library internals only.
+     *
+     * @param contextReference the value
+     * @param duration the value
+     * @param defaultLocatorGroupStrategy the value
+     */
+    @Internal
+    public AppiumFieldDecorator(
             WeakReference<SearchContext> contextReference,
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy
@@ -207,7 +232,16 @@ public class AppiumFieldDecorator implements FieldDecorator {
         this(contextReference, duration, defaultLocatorGroupStrategy, null);
     }
 
-    AppiumFieldDecorator(
+    /**
+     * For the library internals only.
+     *
+     * @param contextReference the value
+     * @param duration the value
+     * @param defaultLocatorGroupStrategy the value
+     * @param explicitNativeLocators the value
+     */
+    @Internal
+    public AppiumFieldDecorator(
             WeakReference<SearchContext> contextReference,
             Duration duration,
             LocatorGroupStrategy defaultLocatorGroupStrategy,
@@ -351,13 +385,28 @@ public class AppiumFieldDecorator implements FieldDecorator {
         }
     }
 
+    /**
+     * For the library internals only.
+     *
+     * @param field the value
+     * @return the result
+     */
     @Nullable
-    static Class<? extends Widget> extractWidgetClass(Field field) {
+    @Internal
+    public static Class<? extends Widget> extractWidgetClass(Field field) {
         return extractWidgetClass(field, PageFactory.getCurrentPageClass());
     }
 
+    /**
+     * For the library internals only.
+     *
+     * @param field the value
+     * @param pageClass the value
+     * @return the result
+     */
     @Nullable
-    static Class<? extends Widget> extractWidgetClass(Field field, @Nullable Class<?> pageClass) {
+    @Internal
+    public static Class<? extends Widget> extractWidgetClass(Field field, @Nullable Class<?> pageClass) {
         return resolveWidgetClass(
                 field,
                 ElementFieldDecorator.resolveSingleFieldClasses(field, pageClass),
@@ -390,7 +439,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
      * @return the widget class or interface, or null
      */
     @Nullable
-    static Class<?> declaredWidgetType(Field field) {
+    @Internal
+    public static Class<?> declaredWidgetType(Field field) {
         Class<?> pageClass = PageFactory.getCurrentPageClass();
         return declaredWidgetType(
                 field,

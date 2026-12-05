@@ -2119,6 +2119,30 @@ recipeList:
       fullyQualifiedTypeName: io.appium.java_client.ios.options.other.SupportsLaunchWithIdbOption
   - org.openrewrite.java.search.FindTypes:
       fullyQualifiedTypeName: io.appium.java_client.ios.options.simulator.SupportsCalendarAccessAuthorizedOption
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.bys..*
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.interceptors..*
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.locator..*
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.utils..*
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.AppiumElementLocatorFactory
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.DefaultElementByBuilder
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.ElementInterceptor
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.ElementListInterceptor
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.SearchingWidgetRoot
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.WidgetByBuilder
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.WidgetInterceptor
+  - org.openrewrite.java.search.FindTypes:
+      fullyQualifiedTypeName: io.appium.java_client.pagefactory.WidgetListInterceptor
   - org.openrewrite.java.search.FindFields:
       fullyQualifiedTypeName: io.appium.java_client.service.local.flags.GeneralServerFlag
       fieldName: SHELL

@@ -26,7 +26,7 @@ import org.openqa.selenium.WrapsElement;
 
 import java.util.List;
 
-import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackWebDriverFromSearchContext;
+import static io.appium.java_client.internal.pagefactory.utils.WebDriverUnpackUtility.unpackWebDriverFromSearchContext;
 
 /**
  * It is the Appium-specific extension of the Page Object design pattern. It allows user

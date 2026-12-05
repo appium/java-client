@@ -29,11 +29,11 @@ import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindAll;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBys;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
+import io.appium.java_client.internal.pagefactory.bys.ContentMappedBy;
+import io.appium.java_client.internal.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.WithTimeout;
-import io.appium.java_client.pagefactory.bys.ContentMappedBy;
-import io.appium.java_client.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.remote.SupportsContextSwitching;
@@ -53,9 +53,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static io.appium.java_client.internal.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
+import static io.appium.java_client.internal.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
-import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
-import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static io.appium.java_client.support.PageFactory.initElements;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -397,7 +397,7 @@ public class ByFieldDecorationTest {
 
     @Test
     public void explicitUseContentIsHonoredWithoutExtraContextChecksOrHashCodeMutation() {
-        Map<io.appium.java_client.pagefactory.bys.ContentType, By> locatorMap = Map.of(
+        Map<io.appium.java_client.internal.pagefactory.bys.ContentType, By> locatorMap = Map.of(
                 HTML_OR_DEFAULT, By.id("web_target"),
                 NATIVE_SPECIFIC, AppiumBy.id("native_target")
         );

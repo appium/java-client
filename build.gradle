@@ -124,6 +124,7 @@ checkstyle {
 javadoc {
     options.addStringOption('encoding', 'UTF-8')
     options.addBooleanOption('Xwerror', true)
+    exclude "io/appium/java_client/internal/**"
 }
 
 ext.configureCommonPom = { MavenPom pom ->
