@@ -38,6 +38,24 @@ release {
             paths = ['drivers/wincore']
             changelogFile = 'drivers/wincore/CHANGELOG.md'
         }
+        register('safari-driver') {
+            tagPrefix = 'safari-driver-v'
+            versionProperty = 'safari-driver.version'
+            paths = ['drivers/safari']
+            changelogFile = 'drivers/safari/CHANGELOG.md'
+        }
+        register('gecko-driver') {
+            tagPrefix = 'gecko-driver-v'
+            versionProperty = 'gecko-driver.version'
+            paths = ['drivers/gecko']
+            changelogFile = 'drivers/gecko/CHANGELOG.md'
+        }
+        register('chromium-driver') {
+            tagPrefix = 'chromium-driver-v'
+            versionProperty = 'chromium-driver.version'
+            paths = ['drivers/chromium']
+            changelogFile = 'drivers/chromium/CHANGELOG.md'
+        }
     }
 }
 

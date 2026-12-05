@@ -16,14 +16,9 @@
 
 package io.appium.java_client.drivers.options;
 
-import io.appium.java_client.drivers.chromium.options.ChromiumOptions;
 import io.appium.java_client.drivers.espresso.options.EspressoOptions;
 import io.appium.java_client.drivers.espresso.options.localization.AppLocale;
 import io.appium.java_client.drivers.espresso.options.server.EspressoBuildConfig;
-import io.appium.java_client.drivers.gecko.options.GeckoOptions;
-import io.appium.java_client.drivers.gecko.options.Verbosity;
-import io.appium.java_client.drivers.safari.options.SafariOptions;
-import io.appium.java_client.drivers.safari.options.WebrtcData;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.uiautomator2.options.signing.KeystoreConfig;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
@@ -39,7 +34,6 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -110,70 +104,5 @@ public class OptionsBuildingTest {
         assertEquals(2, options.getEspressoBuildConfig().orElse(null)
                 .left().getAdditionalAppDependencies().orElse(null).size());
         assertTrue(options.doesForceEspressoRebuild().orElse(false));
-    }
-
-    @Test
-    public void canBuildGeckoOptions() {
-        GeckoOptions options = new GeckoOptions();
-        options.setPlatformName(Platform.MAC.toString());
-        assertEquals(Platform.MAC, options.getPlatformName());
-        assertEquals(GeckoOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .setVerbosity(Verbosity.TRACE)
-                .setMozFirefoxOptions(Map.of(
-                        "profile", "yolo"
-                ));
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertEquals(Verbosity.TRACE, options.getVerbosity().orElse(null));
-        assertEquals("yolo", options.getMozFirefoxOptions().orElse(null)
-                .get("profile"));
-    }
-
-    @Test
-    public void canBuildSafariOptions() {
-        SafariOptions options = new SafariOptions();
-        assertEquals(Platform.IOS, options.getPlatformName());
-        assertEquals(SafariOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .safariUseSimulator()
-                .setWebkitWebrtc(new WebrtcData()
-                        .withDisableIceCandidateFiltering(true)
-                        .withDisableInsecureMediaCapture(true)
-            );
-        assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
-        assertTrue(options.doesSafariUseSimulator().orElse(false));
-        assertTrue(options.getWebkitWebrtc().orElse(null)
-                .doesDisableIceCandidateFiltering().orElse(false));
-        assertTrue(options.getWebkitWebrtc().orElse(null)
-                .doesDisableInsecureMediaCapture().orElse(false));
-    }
-
-    @Test
-    public void canBuildChromiumOptions() {
-        // Given
-        // When
-        ChromiumOptions options = new ChromiumOptions();
-
-        options.setNewCommandTimeout(Duration.ofSeconds(10))
-                .setPlatformName(Platform.MAC.name())
-                .withBrowserName("Chrome")
-                .setAutodownloadEnabled(true)
-                .setBuildCheckDisabled(true)
-                .setChromeDriverPort(5485)
-                .setExecutable("/absolute/executable/path")
-                .setLogPath("/wonderful/log/path")
-                .setVerbose(true);
-
-        // Then
-        assertEquals(ChromiumOptions.AUTOMATION_NAME, options.getAutomationName().orElse(null));
-        assertEquals("Chrome", options.getBrowserName());
-        assertTrue(options.isAutodownloadEnabled().orElse(null));
-        assertTrue(options.isBuildCheckDisabled().orElse(null));
-        assertEquals(5485, options.getChromeDriverPort().orElse(null));
-        assertFalse(options.getExecutableDir().isPresent());
-        assertEquals("/absolute/executable/path", options.getExecutable().orElse(null));
-        assertEquals("/wonderful/log/path", options.getLogPath().orElse(null));
-        assertFalse(options.isUseSystemExecutable().isPresent());
-        assertTrue(options.isVerbose().orElse(null));
     }
 }
