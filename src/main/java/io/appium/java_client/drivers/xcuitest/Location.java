@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.drivers.xcuitest;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

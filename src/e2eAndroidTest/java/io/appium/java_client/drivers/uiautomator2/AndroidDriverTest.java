@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.Location;
 import io.appium.java_client.appmanagement.ApplicationState;
 import org.apache.commons.io.FileUtils;
 import org.hamcrest.Matchers;
