@@ -19,7 +19,7 @@ package io.appium.java_client.drivers.espresso;
 import io.appium.java_client.drivers.espresso.options.EspressoOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServerHasNotBeenStartedLocallyException;
-import io.appium.java_client.utils.TestUtils;
+import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 

@@ -163,6 +163,7 @@ Appium java client has dedicated classes to support the following Appium drivers
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](drivers/safari/src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java), artifact `io.appium:safari-driver` ([details](docs/drivers/safari.md))
 - [Gecko](https://appium.github.io/appium-geckodriver): [GeckoDriver](drivers/gecko/src/main/java/io/appium/java_client/drivers/gecko/GeckoDriver.java), artifact `io.appium:gecko-driver` ([details](docs/drivers/gecko.md))
 - [Chromium](https://appium.github.io/appium-chromium-driver): [ChromiumDriver](drivers/chromium/src/main/java/io/appium/java_client/drivers/chromium/ChromiumDriver.java), artifact `io.appium:chromium-driver` ([details](docs/drivers/chromium.md))
+- [Flutter Integration](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver): [FlutterAndroidDriver](drivers/flutter-integration/src/main/java/io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.java) and [FlutterIOSDriver](drivers/flutter-integration/src/main/java/io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.java), artifact `io.appium:flutter-integration-driver` ([details](docs/drivers/flutter-integration.md))
 - [Mac2](https://appium.github.io/appium-mac2-driver): [Mac2Driver](drivers/mac2/src/main/java/io/appium/java_client/drivers/mac2/Mac2Driver.java), artifact `io.appium:mac2-driver` ([details](docs/drivers/mac2.md))
 
 To automate other platforms that are not listed above you could use

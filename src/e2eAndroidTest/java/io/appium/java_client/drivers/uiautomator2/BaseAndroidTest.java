@@ -19,7 +19,7 @@ package io.appium.java_client.drivers.uiautomator2;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
-import io.appium.java_client.utils.TestUtils;
+import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 

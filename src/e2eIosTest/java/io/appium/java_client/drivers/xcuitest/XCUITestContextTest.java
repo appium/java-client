@@ -17,7 +17,7 @@
 package io.appium.java_client.drivers.xcuitest;
 
 import io.appium.java_client.contexts.NoSuchContextException;
-import io.appium.java_client.utils.TestUtils;
+import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 

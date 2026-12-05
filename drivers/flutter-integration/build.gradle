@@ -1,0 +1,32 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Flutter Integration driver'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.flutterintegration')
+
+dependencies {
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    testImplementation project(':testkit')
+}
+
+testing {
+    suites {
+        e2eFlutterTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+                implementation project(':testkit')
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                    systemProperties project.properties.subMap(['platform', 'flutterApp'])
+                }
+            }
+        }
+    }
+}
