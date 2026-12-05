@@ -14,6 +14,11 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.LocatorGroupStrategy;
@@ -24,11 +29,6 @@ import io.appium.java_client.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.support.pagefactory.ByAll;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

@@ -1,12 +1,12 @@
 package io.appium.java_client.pagefactory_tests.widget.tests;
 
 import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
+import io.appium.java_client.drivers.wincore.pagefactory.WincorePageFactory;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestPageFactory;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.Response;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
-import io.appium.java_client.wincore.pagefactory.WincorePageFactory;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestPageFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Cookie;

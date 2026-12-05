@@ -16,10 +16,10 @@
 
 package io.appium.java_client.service.local;
 
+import io.appium.java_client.drivers.xcuitest.BaseIOSTest;
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
-import io.appium.java_client.xcuitest.BaseIOSTest;
-import io.appium.java_client.xcuitest.XCUITestDriver;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;

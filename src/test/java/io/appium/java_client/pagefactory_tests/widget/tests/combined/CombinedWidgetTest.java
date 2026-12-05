@@ -1,13 +1,13 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractApp;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.DefaultStubWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.android.DefaultAndroidWidget;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;

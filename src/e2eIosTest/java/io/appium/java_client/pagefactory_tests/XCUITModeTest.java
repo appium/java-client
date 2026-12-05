@@ -16,11 +16,11 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.xcuitest.AppIOSTest;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.xcuitest.AppIOSTest;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;

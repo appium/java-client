@@ -16,7 +16,7 @@
 
 package io.appium.java_client.selenium;
 
-import io.appium.java_client.xcuitest.AppIOSTest;
+import io.appium.java_client.drivers.xcuitest.AppIOSTest;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.bidi.log.LogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;

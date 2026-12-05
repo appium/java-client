@@ -1,6 +1,8 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.Widget;
@@ -14,8 +16,6 @@ import io.appium.java_client.support.AbstractFindByBuilder;
 import io.appium.java_client.support.FindAll;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactoryFinder;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;

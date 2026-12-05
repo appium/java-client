@@ -1,8 +1,8 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.ios;
 
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.ExtendedApp;
 import io.appium.java_client.pagefactory_tests.widget.tests.combined.DefaultIosXCUITWidget;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
 
 import java.util.List;
 
@@ -21,35 +21,35 @@ public class IosApp implements ExtendedApp {
     private List<DefaultIosXCUITWidget> multipleIosWidgets;
 
     /**
-     * This class is annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * This class is annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * This field was added to check that locator is created correctly according to current platform
      * and current automation.
      */
     private AnnotatedIosWidget singleAnnotatedIosWidget;
 
     /**
-     * This class is annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * This class is annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * This field was added to check that locator is created correctly according to current platform
      * and current automation.
      */
     private List<AnnotatedIosWidget> multipleIosIosWidgets;
 
     /**
-     * This class is not annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * This class is not annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * But the superclass is annotated by these annotations. This field was added to check that locator is
      * created correctly according to current platform and current automation.
      */
     private ExtendedIosWidget singleExtendedIosWidget;
 
     /**
-     * This class is not annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * This class is not annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * But the superclass is annotated by these annotations. This field was added to check that locator is
      * created correctly according to current platform and current automation.
      */
     private List<ExtendedIosWidget> multipleExtendedIosWidgets;
 
     /**
-     * The superclass is annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * The superclass is annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * However there is the field which is annotated by this annotations.
      * This field was added to check that locator is
      * created correctly according to current platform and current automation and
@@ -59,7 +59,7 @@ public class IosApp implements ExtendedApp {
     private ExtendedIosWidget singleOverriddenIosWidget;
 
     /**
-     * The superclass is annotated by {@link io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy}.
+     * The superclass is annotated by {@link io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy}.
      * However there is the field which is annotated by this annotations.
      * This field was added to check that locator is
      * created correctly according to current platform and current automation and

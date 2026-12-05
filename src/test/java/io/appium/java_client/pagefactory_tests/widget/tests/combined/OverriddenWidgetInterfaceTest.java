@@ -1,5 +1,9 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.Widget;
@@ -8,10 +12,6 @@ import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDrive
 import io.appium.java_client.proxy.HasMethodCallListeners;
 import io.appium.java_client.proxy.MethodCallListener;
 import io.appium.java_client.support.FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestOverrideWidget;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
