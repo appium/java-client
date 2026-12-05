@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote.options;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.Capabilities;
 
 /**
@@ -23,6 +24,7 @@ import org.openqa.selenium.Capabilities;
   *
   * @param <T> the concrete options type, returned for chaining
  */
+@ExtensionApi
 public interface SupportsBrowserVersionOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**

@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -25,6 +26,7 @@ import java.util.Objects;
 /**
  * A command to execute in a session.
  */
+@ExtensionApi
 public class Command {
     private final @Nullable SessionId sessionId;
     private final CommandPayload payload;

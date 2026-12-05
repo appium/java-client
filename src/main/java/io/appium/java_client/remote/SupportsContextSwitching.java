@@ -19,6 +19,7 @@ package io.appium.java_client.remote;
 import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.ExecutesMethod;
 import io.appium.java_client.NoSuchContextException;
+import io.appium.java_client.annotations.ExtensionApi;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
@@ -31,6 +32,7 @@ import java.util.Set;
 import static java.util.Objects.requireNonNull;
 
 /** Provides the ability to switch between native and web contexts. */
+@ExtensionApi
 public interface SupportsContextSwitching extends WebDriver, ExecutesMethod {
     /**
      * Switches to the given context.
