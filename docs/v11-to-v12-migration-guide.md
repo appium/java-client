@@ -96,7 +96,7 @@ files: add the dependency of every driver you use (the artifact brings `java-cli
 | Chromium | `io.appium:chromium-driver` | [Chromium driver](drivers/chromium.md) |
 
 The other driver (XCUITest) is still in `io.appium:java-client` and moves the
-same way before the release. Replace this table by the full list when they do.
+same way before the release. Replace this table by the full list when it does.
 
 Subpackages move with their driver (`options.*`, `pagefactory`, `nativekey`, ...). The names that contained "iOS" follow
 the driver: `IOSSetting` is `XCUITestSetting`, `HasIOSSettings` is `HasXCUITestSettings`, `HasIOSClipboard` is
