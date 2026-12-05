@@ -49,7 +49,7 @@ when the TC or the reviewers change.
   Commits are ignored.
 - `deprecate ...` titles get their own `DEPRECATION` section whatever the commit type, so use that wording.
 - To preview locally: `./gradlew release --preview` (the same checks, nothing is changed).
-- The first release of a new major needs a breaking commit (`feat!:` or a `BREAKING CHANGE:` footer).
+- The first release of a new major needs a breaking commit (a commit type with `!`, e.g. `feat!:`, or a `BREAKING CHANGE:` footer).
 - The release commit is `chore(release): <unit> <version>`; commits of that kind are never counted as changes.
 
 ### Beta releases
