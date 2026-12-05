@@ -64,7 +64,8 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
     private WebElement elementUntilWidgetCreated;
 
     /**
-     * Creates a new interceptor.
+     * Creates a new interceptor. The native locators of the nested widgets are taken from the driver
+     * ({@link HasNativeLocators}).
      *
      * @param locator the locator of the widget element
      * @param driverReference the reference to the driver

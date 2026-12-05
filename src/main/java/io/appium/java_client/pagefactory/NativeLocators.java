@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.pagefactory.bys.builder.AppiumByBuilder;
 import org.openqa.selenium.By;
 
 import java.lang.annotation.Annotation;
@@ -193,7 +194,11 @@ public final class NativeLocators {
          * @return self
          */
         public Builder strategy(String member, Function<String, By> factory) {
-            strategies.put(requireNonNull(member), requireNonNull(factory));
+            if (AppiumByBuilder.commonStrategyNames().contains(requireNonNull(member))) {
+                throw new IllegalArgumentException(
+                        String.format("'%s' is a common locator strategy, a driver cannot redefine it", member));
+            }
+            strategies.put(member, requireNonNull(factory));
             return this;
         }
 

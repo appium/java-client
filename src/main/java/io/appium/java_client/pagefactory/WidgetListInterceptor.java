@@ -52,7 +52,8 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
     private final List<WeakReference<WebElement>> cachedElementReferences = new ArrayList<>();
 
     /**
-     * Creates a new interceptor.
+     * Creates a new interceptor. The native locators of the nested widgets are taken from the driver
+     * ({@link HasNativeLocators}).
      *
      * @param locator the locator of the widget elements
      * @param driver the reference to the driver

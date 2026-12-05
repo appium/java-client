@@ -30,10 +30,12 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -73,12 +75,6 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
     protected AppiumByBuilder(NativeLocators nativeLocators) {
         this.annotatedElementContainer = new AnnotatedElementContainer();
         this.nativeLocators = Objects.requireNonNull(nativeLocators);
-        nativeLocators.strategyNames().forEach(name -> {
-            if (COMMON_STRATEGIES.containsKey(name)) {
-                throw new IllegalArgumentException(
-                        String.format("'%s' is a common locator strategy, a driver cannot redefine it", name));
-            }
-        });
     }
 
     private static final Map<String, Function<String, By>> COMMON_STRATEGIES = new LinkedHashMap<>();
@@ -92,6 +88,15 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
         COMMON_STRATEGIES.put("xpath", By::xpath);
         COMMON_STRATEGIES.put("linkText", By::linkText);
         COMMON_STRATEGIES.put("partialLinkText", By::partialLinkText);
+    }
+
+    /**
+     * The names of the locator strategies every driver has, so a registration cannot redefine them.
+     *
+     * @return the strategy names
+     */
+    public static Set<String> commonStrategyNames() {
+        return Collections.unmodifiableSet(COMMON_STRATEGIES.keySet());
     }
 
     private static List<String> getMethodNames(Method[] methods) {

@@ -1,6 +1,6 @@
 # Standard Selectors
 
-## UiAutomator2FindBy / XCUITestFindBy / WindowsFindBy
+## UiAutomator2FindBy / EspressoFindBy / XCUITestFindBy
 
 # Advanced Selectors
 
