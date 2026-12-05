@@ -1,0 +1,2083 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Java language bindings for writing Appium tests">
+      
+      
+      
+        <link rel="canonical" href="https://appium.github.io/java-client/beta/v10-to-v11-migration-guide/">
+      
+      
+      
+      
+        <link rel="prev" href="../v11-to-v12-migration-guide/">
+      
+      
+        <link rel="next" href="../v9-to-v10-migration-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>v10 to v11 - Appium Java Client</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Appium Java Client" class="md-header__button md-logo" aria-label="Appium Java Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Appium Java Client
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              v10 to v11
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.5 2c-1.79 1.15-3 3.18-3 5.5s1.21 4.35 3.03 5.5C4.46 13 2 10.54 2 7.5A5.5 5.5 0 0 1 7.5 2m11.57 1.5 1.43 1.43L4.93 20.5 3.5 19.07zm-6.18 2.43L11.41 5 9.97 6l.42-1.7L9 3.24l1.75-.12.58-1.65L12 3.1l1.73.03-1.35 1.13zm-3.3 3.61-1.16-.73-1.12.78.34-1.32-1.09-.83 1.36-.09.45-1.29.51 1.27 1.36.03-1.05.87zM19 13.5a5.5 5.5 0 0 1-5.5 5.5c-1.22 0-2.35-.4-3.26-1.07l7.69-7.69c.67.91 1.07 2.04 1.07 3.26m-4.4 6.58 2.77-1.15-.24 3.35zm4.33-2.7 1.15-2.77 2.2 2.54zm1.15-4.96-1.14-2.78 3.34.24zM9.63 18.93l2.77 1.15-2.53 2.19z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/appium/java-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    appium/java-client
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Page-objects/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../environment/" class="md-tabs__link">
+          
+  
+  Troubleshooting
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../v11-to-v12-migration-guide/" class="md-tabs__link">
+          
+  
+  Migration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Note-for-developers/" class="md-tabs__link">
+          
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Appium Java Client" class="md-nav__button md-logo" aria-label="Appium Java Client" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Appium Java Client
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/appium/java-client" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    appium/java-client
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Page-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Page objects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Advanced-By/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Advanced By locators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../The-event_firing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Event listeners
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../The-starting-of-an-app-using-Appium-node-server-started-programmatically/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Local Appium server
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selenium-bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Selenium interoperability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transitive-dependencies-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transitive dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Troubleshooting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Environment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Migration
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Migration
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v11-to-v12-migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v11 to v12
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v10 to v11
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v10 to v11
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#migration-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Migration steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automated migration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-moved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What moved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-needs-a-manual-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What needs a manual change
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Details
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-appium-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Appium server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-removed-deprecated-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The removed deprecated commands
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appiumdriver-is-not-a-remotewebdriver-anymore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>AppiumDriver</code> is not a <code>RemoteWebDriver</code> anymore
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-http-client-is-maintained-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The HTTP client is maintained in this project
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-local-server-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The local server service
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page-objects-and-waits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page objects and waits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#touch-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Touch actions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bidi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BiDi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v9-to-v10-migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v9 to v10
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v8-to-v9-migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v8 to v9
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../v7-to-v8-migration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  v7 to v8
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributing
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Note-for-developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../How-to-report-an-issue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reporting an issue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../How-to-propose-a-PR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Proposing a PR
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release procedure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#migration-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Migration steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automated-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Automated migration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-moved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What moved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-needs-a-manual-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What needs a manual change
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Details
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-appium-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Appium server
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-removed-deprecated-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The removed deprecated commands
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appiumdriver-is-not-a-remotewebdriver-anymore" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>AppiumDriver</code> is not a <code>RemoteWebDriver</code> anymore
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-http-client-is-maintained-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The HTTP client is maintained in this project
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-local-server-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The local server service
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page-objects-and-waits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Page objects and waits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#touch-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Touch actions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bidi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        BiDi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../v11-to-v12-migration-guide/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Migration
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/appium/java-client/edit/master/docs/v10-to-v11-migration-guide.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+
+
+  <h1>v10 to v11</h1>
+
+<p>This is the list of main changes between major versions 10 and 11 of Appium
+java client. This list should help you to successfully migrate your
+existing automated tests codebase.</p>
+<p>The main theme of this release is that Appium java client depends on <code>selenium-api</code> only. The rest of
+Selenium (<code>selenium-remote-driver</code>, <code>selenium-http</code>, <code>selenium-json</code>, <code>selenium-os</code>, <code>selenium-support</code>)
+is not a dependency anymore. The parts of it that the client needs are now maintained in this project,
+so changes in the browser oriented parts of Selenium cannot break Appium sessions anymore.
+See <a href="../transitive-dependencies-management/">Transitive dependencies management</a> for details.</p>
+<p>The minimum supported Appium server version is now Appium 3, and the deprecated APIs that were kept for the older
+servers are removed.</p>
+<p>For Appium 3 and newer servers nothing changes on the wire: the requests sent to the server, the capabilities and
+the options classes, the driver classes and their methods, and the exceptions thrown for server errors are the
+same as in v10. What you need to adapt are the imports, the few places where your code relied on Selenium
+classes that the client does not extend or expose anymore, and the usages of the removed deprecated APIs.</p>
+<h2 id="migration-steps">Migration steps<a class="headerlink" href="#migration-steps" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Update the client to <code>11.x</code> and Selenium to <code>4.50.0</code> or newer. Selenium versions below 4.50.0 won't work with
+Appium java client 11+. Check the <a href="https://github.com/appium/java-client#compatibility-matrix">Compatibility Matrix</a> for more details.
+Use Appium server 3 or newer and the drivers and plugins that are compatible with it, see
+<a href="#the-appium-server">the Appium server</a>.</li>
+<li>Declare the Selenium modules your own code uses. They are not brought by the client anymore:
+<code>selenium-support</code> (<code>WebDriverWait</code>, <code>ExpectedConditions</code>, <code>Select</code>, <code>EventFiringDecorator</code>, ...),
+<code>selenium-remote-driver</code> (<code>RemoteWebDriver</code>, <code>Augmenter</code>, ...), browser drivers (<code>ChromeOptions</code>, ...).</li>
+<li>Run the <a href="#automated-migration">OpenRewrite recipe</a>, it fixes most of the imports.</li>
+<li>Fix what is left of the compilation errors using the <a href="#what-moved">tables</a> below.</li>
+<li>If you need <code>RemoteWebDriver</code> or Selenium BiDi modules, add the optional
+<code>io.appium:java-client-selenium-bridge</code> artifact, see <a href="../selenium-bridge/">Selenium interoperability</a>.</li>
+</ol>
+<h2 id="automated-migration">Automated migration<a class="headerlink" href="#automated-migration" title="Permanent link">&para;</a></h2>
+<p>The <a href="../openrewrite/migrate-to-v11.yml">recipe file</a> is a declarative <a href="https://docs.openrewrite.org">OpenRewrite</a>
+recipe. Run it <strong>before</strong> changing the client version, while the v10 types are still on the classpath.
+Save the file as <code>rewrite.yml</code> in the root of your project and run:</p>
+<p>Maven</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mvn<span class="w"> </span>-U<span class="w"> </span>org.openrewrite.maven:rewrite-maven-plugin:run<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-Drewrite.activeRecipes<span class="o">=</span>io.appium.java_client.MigrateToV11
+</span></code></pre></div>
+<p>Gradle</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>plugins {
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    id 'org.openrewrite.rewrite' version '7.39.0'
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>}
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>rewrite {
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    activeRecipe('io.appium.java_client.MigrateToV11')
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>}
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./gradlew<span class="w"> </span>rewriteRun
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>io.appium.java_client.MigrateToV11</code></td>
+<td>Moves the types listed in the <a href="#what-moved">first table</a> to their new packages.</td>
+</tr>
+<tr>
+<td><code>io.appium.java_client.MigrateToV11PageObjectAnnotations</code></td>
+<td>Optional. Switches <code>@FindBy</code>, <code>@FindBys</code>, <code>@FindAll</code>, <code>@CacheLookup</code> and <code>How</code> to the Appium ones. Skip it if the same code also uses the Selenium <code>PageFactory</code>.</td>
+</tr>
+<tr>
+<td><code>io.appium.java_client.FindV11Breakages</code></td>
+<td>Marks the usages that have no automatic replacement (<code>RemoteWebDriver</code>, <code>HasBiDi</code>, <code>BiDi</code>, <code>DriverService</code>, touch actions, <code>AppiumFunction</code>, the mobile command helpers) with <code>/*~~&gt;*/</code>. Search for <code>MobileCommand</code> yourself, as only some of its constants are removed.</td>
+</tr>
+</tbody>
+</table>
+<p>Several recipes can be activated at once, separated with commas. The recipe does not touch your build files
+and does not rewrite casts to <code>RemoteWebDriver</code>. Review the result before committing it. If the same codebase
+also automates browsers, check the changes of <code>RemoteWebElement</code>, as the recipe replaces every usage of it.</p>
+<h2 id="what-moved">What moved<a class="headerlink" href="#what-moved" title="Permanent link">&para;</a></h2>
+<p>These types are covered by the recipe. The names stay the same, only the package changes.</p>
+<table>
+<thead>
+<tr>
+<th>v10 (Selenium)</th>
+<th>v11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.openqa.selenium.remote.{SessionId, Response, Command, CommandPayload, DriverCommand, ExecuteMethod, CommandExecutor, ErrorHandler, ErrorCodes, ScreenshotException, UnreachableBrowserException}</code></td>
+<td><code>io.appium.java_client.remote.*</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.remote.CapabilityType</code></td>
+<td><code>io.appium.java_client.remote.CapabilityType</code> (<code>PLATFORM_NAME</code> and <code>BROWSER_NAME</code> only)</td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.remote.RemoteWebElement</code></td>
+<td><code>io.appium.java_client.remote.AppiumWebElement</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.remote.HttpCommandExecutor</code></td>
+<td><code>io.appium.java_client.remote.AppiumCommandExecutor</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.remote.CommandInfo</code></td>
+<td><code>io.appium.java_client.AppiumCommandInfo</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.remote.http.{ClientConfig, HttpClient, HttpRequest, HttpResponse, HttpMethod, HttpHandler, HttpHeader, HttpMessage, Filter, Contents, WebSocket, Message, TextMessage, BinaryMessage, CloseMessage, ConnectionFailedException}</code></td>
+<td><code>io.appium.java_client.http.*</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.support.{PageFactory}</code> and <code>org.openqa.selenium.support.pagefactory.{ElementLocator, ElementLocatorFactory, FieldDecorator, DefaultFieldDecorator, AbstractAnnotations, ByAll}</code></td>
+<td><code>io.appium.java_client.support.*</code> and <code>io.appium.java_client.support.pagefactory.*</code></td>
+</tr>
+<tr>
+<td><code>org.openqa.selenium.support.{FindBy, FindBys, FindAll, CacheLookup, How}</code> (optional, the Selenium ones keep working while <code>selenium-support</code> is available)</td>
+<td><code>io.appium.java_client.support.*</code></td>
+</tr>
+<tr>
+<td><code>io.appium.java_client.functions.ExpectedCondition</code></td>
+<td><code>org.openqa.selenium.support.ui.ExpectedCondition</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-needs-a-manual-change">What needs a manual change<a class="headerlink" href="#what-needs-a-manual-change" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>v10</th>
+<th>v11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AppiumDriver</code> is a <code>RemoteWebDriver</code>; casts to it, <code>Augmenter</code>, <code>RemoteWebDriver</code> parameters</td>
+<td><code>AppiumDriver</code> extends <code>AppiumRemoteWebDriver</code>. Type against <code>WebDriver</code>, or use <code>SeleniumBridge.asRemoteWebDriver(driver)</code> from the <a href="../selenium-bridge/">bridge</a>.</td>
+</tr>
+<tr>
+<td><code>HasBiDi</code>, <code>driver.getBiDi()</code>, <code>driver.maybeGetBiDi()</code></td>
+<td>Removed. Use the Selenium BiDi modules through the <a href="../selenium-bridge/">bridge</a>. The <code>webSocketUrl</code> capability of the session is still available.</td>
+</tr>
+<tr>
+<td><code>new ErrorHandler(codes, true)</code></td>
+<td><code>new ErrorHandler(codes)</code></td>
+</tr>
+<tr>
+<td><code>new AppiumDriver(HttpCommandExecutor, caps)</code> and the same for the platform drivers</td>
+<td><code>new AppiumDriver(AppiumCommandExecutor, caps)</code></td>
+</tr>
+<tr>
+<td><code>new AndroidDriver(ClientConfig, caps)</code>, same for the other drivers</td>
+<td><code>new AndroidDriver(AppiumClientConfig, caps)</code>, create it with <code>AppiumClientConfig.defaultConfig()</code> or <code>AppiumClientConfig.fromClientConfig(clientConfig)</code></td>
+</tr>
+<tr>
+<td><code>ClientConfig.defaultConfig()</code></td>
+<td><code>ClientConfig</code> is an interface now, use <code>AppiumClientConfig.defaultConfig()</code></td>
+</tr>
+<tr>
+<td><code>driver.getClientConfig()</code></td>
+<td><code>((AppiumCommandExecutor) driver.getCommandExecutor()).getAppiumClientConfig()</code></td>
+</tr>
+<tr>
+<td><code>AppiumCommandExecutor#setPrivateFieldValue</code>, the public <code>client</code> field</td>
+<td>Removed, use <code>getClient()</code></td>
+</tr>
+<tr>
+<td><code>AppiumDriverLocalService</code>/<code>AppiumServiceBuilder</code> as <code>DriverService</code>/<code>DriverService.Builder</code></td>
+<td>They are standalone classes now. <code>getExecutable</code>, <code>setExecutable</code>, <code>sendOutputTo</code>, <code>getDriverProperty</code>, <code>getDriverEnvironmentVariable</code>, <code>score</code> and <code>withLogOutput</code> are removed.</td>
+</tr>
+<tr>
+<td><code>TouchAction</code>, <code>MultiTouchAction</code>, <code>PerformsTouchActions</code>, <code>AndroidTouchAction</code>, <code>IOSTouchAction</code>, <code>io.appium.java_client.touch.*</code>, <code>functions.ActionSupplier</code></td>
+<td>Removed. Use <a href="#touch-actions">W3C Actions</a> or the <code>mobile:</code> gesture commands.</td>
+</tr>
+<tr>
+<td><code>PageFactory.initElements(driver, page)</code> (the shortcut that takes a <code>WebDriver</code>)</td>
+<td>Removed. Use <code>PageFactory.initElements(new AppiumFieldDecorator(driver), page)</code>.</td>
+</tr>
+<tr>
+<td><code>Wait</code>/<code>FluentWait</code>/<code>Sleeper</code> of Selenium used with <code>AppiumFluentWait</code></td>
+<td><code>AppiumFluentWait</code> extends <code>io.appium.java_client.support.ui.FluentWait</code>. Change the declared type to <code>AppiumFluentWait</code> (or <code>var</code>), or to <code>io.appium.java_client.support.ui.Wait</code>.</td>
+</tr>
+<tr>
+<td><code>AppiumFunction</code>, <code>MobileCommand.prepareArguments</code></td>
+<td>Removed. Use <code>java.util.function.Function</code> and a <code>Map</code>. <code>Function#compose</code> and <code>Function#andThen</code> pass <code>null</code> on, while the <code>AppiumFunction</code> ones skipped the next step, so the steps of a <code>FluentWait</code> chain must handle <code>null</code> themselves.</td>
+</tr>
+<tr>
+<td><code>AndroidMobileCommandHelper</code>, <code>IOSMobileCommandHelper</code>, the deprecated <code>MobileCommand</code> constants and <code>*Command</code> methods</td>
+<td>Removed. Send the <code>mobile:</code> extension with <code>executeScript</code>, see <a href="#the-removed-deprecated-commands">the removed commands</a>.</td>
+</tr>
+<tr>
+<td><code>CanRememberExtensionPresence</code>, <code>AppiumDriver#assertExtensionExists</code>, <code>AppiumDriver#markExtensionAbsence</code></td>
+<td>Removed, the fallbacks that needed them are removed.</td>
+</tr>
+<tr>
+<td><code>AppiumProtocolHandshake</code>, <code>AppiumNewSessionCommandPayload</code></td>
+<td>Removed</td>
+</tr>
+<tr>
+<td><code>RemoteWebDriver</code> and <code>RemoteWebElement</code> features that Appium servers do not serve: downloads, file upload and <code>FileDetector</code>, web storage, DevTools, tracing, <code>fireSessionEvent</code>, <code>setLogLevel</code>, <code>RemoteWebDriver.builder()</code></td>
+<td>Not available. Shadow roots, virtual authenticators, federated credential management and <code>manage().logs()</code> keep working.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h2>
+<h3 id="the-appium-server">The Appium server<a class="headerlink" href="#the-appium-server" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The minimum supported Appium server version is Appium 3. Only the drivers and plugins that are compatible with
+Appium 3 or newer are supported.</li>
+<li>A major release of the client guarantees support only for the Appium server API of the major server version that
+is current at the time of the release and of the previous major version. Endpoints and commands that were removed or
+deprecated in the server earlier may not be supported anymore. Check the
+<a href="https://appium.io/docs/en/latest/guides/migrating-2-to-3/">Appium 2 to 3 migration guide</a> for the endpoints that
+Appium 3 removed.</li>
+</ul>
+<h3 id="the-removed-deprecated-commands">The removed deprecated commands<a class="headerlink" href="#the-removed-deprecated-commands" title="Permanent link">&para;</a></h3>
+<p>The driver interfaces (<code>InteractsWithApps</code>, <code>LocksDevice</code>, <code>PullsFiles</code>, <code>PushesFiles</code>, <code>HidesKeyboard</code>,
+<code>HasClipboard</code>, <code>PressesKey</code>, <code>StartsActivity</code>, ...) used to call the legacy command when the server did not have the
+<code>mobile:</code> extension. They call the <code>mobile:</code> extensions only now, so <code>driver.installApp(...)</code>, <code>driver.lockDevice()</code>
+and the other API methods need no change, but <code>UnsupportedCommandException</code> and <code>InvalidArgumentException</code> of the
+server are not swallowed anymore. If your code sends the legacy commands with <code>MobileCommand</code>, switch to the extensions.
+The arguments of the extensions differ from the ones of the legacy commands, check the documentation of the drivers.</p>
+<table>
+<thead>
+<tr>
+<th>Removed (<code>MobileCommand</code> constants and <code>*Command</code> helpers)</th>
+<th>Use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RESET</code></td>
+<td><code>mobile: clearApp</code>, then <code>mobile: activateApp</code></td>
+</tr>
+<tr>
+<td><code>LAUNCH_APP</code>, <code>CLOSE_APP</code></td>
+<td><code>mobile: activateApp</code> or <code>mobile: launchApp</code> (iOS), <code>mobile: terminateApp</code></td>
+</tr>
+<tr>
+<td><code>RUN_APP_IN_BACKGROUND</code>, <code>GET_STRINGS</code></td>
+<td><code>mobile: backgroundApp</code>, <code>mobile: getAppStrings</code></td>
+</tr>
+<tr>
+<td><code>IS_APP_INSTALLED</code>, <code>INSTALL_APP</code>, <code>ACTIVATE_APP</code>, <code>QUERY_APP_STATE</code>, <code>TERMINATE_APP</code>, <code>REMOVE_APP</code></td>
+<td><code>mobile: isAppInstalled</code>, <code>installApp</code>, <code>activateApp</code>, <code>queryAppState</code>, <code>terminateApp</code>, <code>removeApp</code></td>
+</tr>
+<tr>
+<td><code>GET_CLIPBOARD</code>, <code>SET_CLIPBOARD</code></td>
+<td><code>mobile: getClipboard</code>, <code>mobile: setClipboard</code></td>
+</tr>
+<tr>
+<td><code>HIDE_KEYBOARD</code>, <code>IS_KEYBOARD_SHOWN</code>, <code>hideKeyboardCommand</code>, <code>isKeyboardShownCommand</code></td>
+<td><code>mobile: hideKeyboard</code>, <code>mobile: isKeyboardShown</code></td>
+</tr>
+<tr>
+<td><code>LOCK</code>, <code>UNLOCK</code>, <code>IS_LOCKED</code>, <code>lockDeviceCommand</code>, <code>unlockDeviceCommand</code>, <code>getIsDeviceLockedCommand</code></td>
+<td><code>mobile: lock</code>, <code>mobile: unlock</code>, <code>mobile: isLocked</code></td>
+</tr>
+<tr>
+<td><code>GET_DEVICE_TIME</code></td>
+<td><code>mobile: getDeviceTime</code></td>
+</tr>
+<tr>
+<td><code>pushFileCommand</code></td>
+<td><code>mobile: pushFile</code>. <code>PULL_FILE</code>, <code>PULL_FOLDER</code> and <code>PUSH_FILE</code> stay, they are public now.</td>
+</tr>
+<tr>
+<td><code>SHAKE</code>, <code>TOUCH_ID</code>, <code>TOUCH_ID_ENROLLMENT</code> (iOS)</td>
+<td><code>mobile: shake</code>, <code>mobile: sendBiometricMatch</code>, <code>mobile: enrollBiometric</code></td>
+</tr>
+<tr>
+<td><code>PRESS_KEY_CODE</code>, <code>LONG_PRESS_KEY_CODE</code>, <code>pressKeyCodeCommand</code>, <code>longPressKeyCodeCommand</code> (Android)</td>
+<td><code>mobile: pressKey</code></td>
+</tr>
+<tr>
+<td><code>CURRENT_ACTIVITY</code>, <code>GET_CURRENT_PACKAGE</code>, <code>START_ACTIVITY</code> (Android)</td>
+<td><code>mobile: getCurrentActivity</code>, <code>mobile: getCurrentPackage</code>, <code>mobile: startActivity</code></td>
+</tr>
+<tr>
+<td><code>GET_DISPLAY_DENSITY</code>, <code>GET_SYSTEM_BARS</code>, <code>OPEN_NOTIFICATIONS</code> (Android)</td>
+<td><code>mobile: getDisplayDensity</code>, <code>mobile: getSystemBars</code>, <code>mobile: openNotifications</code></td>
+</tr>
+<tr>
+<td><code>GET_NETWORK_CONNECTION</code>, <code>SET_NETWORK_CONNECTION</code>, <code>TOGGLE_WIFI</code>, <code>TOGGLE_DATA</code>, <code>TOGGLE_AIRPLANE_MODE</code> (Android)</td>
+<td><code>mobile: getConnectivity</code>, <code>mobile: setConnectivity</code></td>
+</tr>
+<tr>
+<td><code>TOGGLE_LOCATION_SERVICES</code>, <code>FINGER_PRINT</code> (Android)</td>
+<td><code>mobile: toggleGps</code>, <code>mobile: fingerprint</code></td>
+</tr>
+<tr>
+<td><code>SEND_SMS</code>, <code>GSM_CALL</code>, <code>GSM_SIGNAL</code>, <code>GSM_VOICE</code>, <code>NETWORK_SPEED</code>, <code>POWER_CAPACITY</code>, <code>POWER_AC_STATE</code> (Android emulator)</td>
+<td><code>mobile: sendSms</code>, <code>gsmCall</code>, <code>gsmSignal</code>, <code>gsmVoice</code>, <code>networkSpeed</code>, <code>powerCapacity</code>, <code>powerAc</code></td>
+</tr>
+<tr>
+<td><code>GET_PERFORMANCE_DATA</code>, <code>GET_SUPPORTED_PERFORMANCE_DATA_TYPES</code> (Android)</td>
+<td><code>mobile: getPerformanceData</code>, <code>mobile: getPerformanceDataTypes</code></td>
+</tr>
+<tr>
+<td><code>SET_VALUE</code>, <code>REPLACE_VALUE</code> (Android)</td>
+<td>W3C <code>sendKeys</code>, <code>mobile: replaceElementValue</code></td>
+</tr>
+<tr>
+<td><code>END_TEST_COVERAGE</code></td>
+<td>No replacement, <code>mobile: shell</code> can run the instrumentation command</td>
+</tr>
+</tbody>
+</table>
+<p><code>setPowerAC</code> requested <code>mobile: powerAC</code>, which the driver does not register (it is <code>mobile: powerAc</code>), so it always used
+the legacy command. It requests the right extension now.</p>
+<p><code>WindowsDriver#launchApp</code> and <code>WindowsDriver#closeApp</code> send <code>windows: launchApp</code> and <code>windows: closeApp</code>. The Windows driver
+has no extensions to transfer files, so <code>WindowsDriver</code> keeps sending the driver commands for <code>pullFile</code>, <code>pullFolder</code> and
+<code>pushFile</code>.</p>
+<h3 id="appiumdriver-is-not-a-remotewebdriver-anymore"><code>AppiumDriver</code> is not a <code>RemoteWebDriver</code> anymore<a class="headerlink" href="#appiumdriver-is-not-a-remotewebdriver-anymore" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>AppiumDriver</code> extends <code>io.appium.java_client.remote.AppiumRemoteWebDriver</code>, and the elements it returns
+are <code>io.appium.java_client.remote.AppiumWebElement</code>. Both implement <code>WebDriver</code> and <code>WebElement</code> from
+<code>selenium-api</code>, so code that is typed against the interfaces does not need any change.</li>
+<li><code>AppiumCommandExecutor</code> does not extend <code>HttpCommandExecutor</code> anymore. Its constructors accept
+<code>AppiumCommandInfo</code> maps, and <code>AppiumDriverLocalService</code> instead of <code>DriverService</code>.</li>
+<li><code>AppiumW3CHttpCommandCodec</code> does not extend the Selenium W3C codec anymore, and <code>ErrorCodesMobile</code> extends
+<code>io.appium.java_client.remote.ErrorCodes</code>.</li>
+</ul>
+<h3 id="the-http-client-is-maintained-in-this-project">The HTTP client is maintained in this project<a class="headerlink" href="#the-http-client-is-maintained-in-this-project" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Custom HTTP clients and filters must implement the new <code>HttpClient</code>, <code>Filter</code> and <code>HttpHandler</code> interfaces,
+which have the same shape as the Selenium ones. The default implementation is based on <code>java.net.http</code>, as before.
+The Selenium client implementations (Netty, OkHttp) do not plug in anymore.</li>
+<li><code>AppiumClientConfig</code> does not extend the Selenium <code>ClientConfig</code> anymore. The instances are immutable, and the
+methods that change a setting return a new instance, as before.</li>
+<li><code>AppiumClientConfig#withFilter</code> keeps the Appium user agent and idempotency filters, and the WebSocket timeout
+is not reset to the default anymore when other settings are changed.</li>
+<li><code>AppiumClientConfig.directConnect</code>, the default timeouts and the default HTTP version are not changed.</li>
+</ul>
+<h3 id="the-local-server-service">The local server service<a class="headerlink" href="#the-local-server-service" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>AppiumDriverLocalService#close</code> stops the server.</li>
+<li>A server that fails to start now always throws <code>AppiumServerHasNotBeenStartedLocallyException</code>.</li>
+</ul>
+<h3 id="page-objects-and-waits">Page objects and waits<a class="headerlink" href="#page-objects-and-waits" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The page factory and <code>FluentWait</code> engine is now <code>io.appium.java_client.support</code>. Page objects that use the
+Selenium <code>@FindBy</code>, <code>@FindBys</code>, <code>@FindAll</code> and <code>@CacheLookup</code> annotations keep working if <code>selenium-support</code>
+is available, but it is recommended to switch to the annotations from <code>io.appium.java_client.support</code>.
+See <a href="../Page-objects/">Page objects</a>.</li>
+</ul>
+<h3 id="touch-actions">Touch actions<a class="headerlink" href="#touch-actions" title="Permanent link">&para;</a></h3>
+<p>The deprecated touch actions API is removed. A tap with W3C Actions:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">finger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PointerInput</span><span class="p">(</span><span class="n">PointerInput</span><span class="p">.</span><span class="na">Kind</span><span class="p">.</span><span class="na">TOUCH</span><span class="p">,</span><span class="w"> </span><span class="s">"finger"</span><span class="p">);</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">var</span><span class="w"> </span><span class="n">tap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Sequence</span><span class="p">(</span><span class="n">finger</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">finger</span><span class="p">.</span><span class="na">createPointerMove</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ZERO</span><span class="p">,</span><span class="w"> </span><span class="n">PointerInput</span><span class="p">.</span><span class="na">Origin</span><span class="p">.</span><span class="na">viewport</span><span class="p">(),</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">finger</span><span class="p">.</span><span class="na">createPointerDown</span><span class="p">(</span><span class="n">PointerInput</span><span class="p">.</span><span class="na">MouseButton</span><span class="p">.</span><span class="na">LEFT</span><span class="p">.</span><span class="na">asArg</span><span class="p">()))</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="p">.</span><span class="na">addAction</span><span class="p">(</span><span class="n">finger</span><span class="p">.</span><span class="na">createPointerUp</span><span class="p">(</span><span class="n">PointerInput</span><span class="p">.</span><span class="na">MouseButton</span><span class="p">.</span><span class="na">LEFT</span><span class="p">.</span><span class="na">asArg</span><span class="p">()));</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">driver</span><span class="p">.</span><span class="na">perform</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">tap</span><span class="p">));</span>
+</span></code></pre></div>
+<p>The gestures can also be performed with the commands of the Appium drivers, for example
+<code>driver.executeScript("mobile: clickGesture", Map.of("x", x, "y", y))</code> for UiAutomator2 and
+<code>driver.executeScript("mobile: tap", Map.of("x", x, "y", y))</code> for XCUITest. See the driver documentation
+for the full list of the gesture commands.</p>
+<h3 id="bidi">BiDi<a class="headerlink" href="#bidi" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>AppiumDriver</code> does not implement <code>HasBiDi</code> anymore and the <code>getBiDi</code> and <code>maybeGetBiDi</code> methods are removed.
+Selenium deprecated them for removal and changed the BiDi API in an incompatible way in the recent releases.</li>
+<li>To use the Selenium BiDi modules (for example <code>LogInspector</code>), add the <code>io.appium:java-client-selenium-bridge</code>
+artifact and wrap the driver with <code>SeleniumBridge.asRemoteWebDriver(driver)</code>. See
+<a href="../selenium-bridge/">Selenium interoperability</a>.</li>
+</ul>
+<h3 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The runtime classpath of the client is <code>selenium-api</code>, Gson, ByteBuddy, SLF4J API and JSpecify. Guava,
+OpenTelemetry, <code>selenium-manager</code>, <code>selenium-remote-driver</code>, <code>selenium-http</code>, <code>selenium-json</code> and <code>selenium-os</code>
+are not brought transitively anymore. Declare the ones your code uses.</li>
+<li>Pinning Selenium: only <code>selenium-api</code> has to be pinned, see
+<a href="../transitive-dependencies-management/">Transitive dependencies management</a>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Apache-2.0 licensed
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.action.edit","content.code.annotate","content.code.copy","navigation.indexes","navigation.path","navigation.sections","navigation.tabs","navigation.top","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
