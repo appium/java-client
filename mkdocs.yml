@@ -24,6 +24,9 @@ nav:
   - Drivers:
       - Mac2: drivers/mac2.md
       - Wincore: drivers/wincore.md
+      - Safari: drivers/safari.md
+      - Gecko: drivers/gecko.md
+      - Chromium: drivers/chromium.md
   - Troubleshooting:
       - Environment: environment.md
   - Migration:
