@@ -1,14 +1,14 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.support.FindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaOverrideWidget;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaOverrideWidget;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -25,10 +25,10 @@ class AbstractWidgetMethodTest {
 
     static Stream<Arguments> drivers() {
         return Stream.of(
-                Arguments.of(new AbstractStubWebDriver.StubAndroidDriver(), "android"),
-                Arguments.of(new AbstractStubWebDriver.StubIOSXCUITDriver(), "ios"),
+                Arguments.of(new AbstractStubWebDriver.StubAlphaDriver(), "alpha"),
+                Arguments.of(new AbstractStubWebDriver.StubBetaDriver(), "beta"),
                 Arguments.of(new AbstractStubWebDriver.StubBrowserDriver(), "html"),
-                Arguments.of(new AbstractStubWebDriver.StubAndroidBrowserOrWebViewDriver(), "html")
+                Arguments.of(new AbstractStubWebDriver.StubAlphaBrowserOrWebViewDriver(), "html")
         );
     }
 
@@ -45,14 +45,14 @@ class AbstractWidgetMethodTest {
 
     static class Page {
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private AbstractActionWidget widget;
 
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private List<AbstractActionWidget> widgets;
     }
@@ -65,27 +65,27 @@ class AbstractWidgetMethodTest {
         public abstract String platformAction();
     }
 
-    @UiAutomator2FindBy(uiAutomator = "widget")
-    public static class AndroidWidget extends AbstractActionWidget {
-        protected AndroidWidget(WebElement element) {
+    @StubAlphaFindBy(alphaQuery = "widget")
+    public static class AlphaWidget extends AbstractActionWidget {
+        protected AlphaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String platformAction() {
-            return "android";
+            return "alpha";
         }
     }
 
-    @XCUITestFindBy(iOSNsPredicate = "widget")
-    public static class IosWidget extends AbstractActionWidget {
-        protected IosWidget(WebElement element) {
+    @StubBetaFindBy(betaPredicate = "widget")
+    public static class BetaWidget extends AbstractActionWidget {
+        protected BetaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String platformAction() {
-            return "ios";
+            return "beta";
         }
     }
 

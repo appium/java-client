@@ -32,9 +32,9 @@
           "capabilities": {
             "firstMatch": [
               {
-                "appium:automationName": "UIAutomator2",
+                "appium:automationName": "Alpha",
                 "appium:deviceName": "emu",
-                "platformName": "ANDROID"
+                "platformName": "Alpha"
               }
             ]
           }

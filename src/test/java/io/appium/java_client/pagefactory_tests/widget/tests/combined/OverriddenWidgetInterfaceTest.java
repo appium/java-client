@@ -1,9 +1,5 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.internal.pagefactory.WidgetInterceptor;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
@@ -12,6 +8,10 @@ import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDrive
 import io.appium.java_client.proxy.HasMethodCallListeners;
 import io.appium.java_client.proxy.MethodCallListener;
 import io.appium.java_client.support.FindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaOverrideWidget;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaOverrideWidget;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -35,10 +35,10 @@ class OverriddenWidgetInterfaceTest {
 
     static Stream<Arguments> drivers() {
         return Stream.of(
-                Arguments.of(new AbstractStubWebDriver.StubAndroidDriver(), "android"),
-                Arguments.of(new AbstractStubWebDriver.StubIOSXCUITDriver(), "ios"),
+                Arguments.of(new AbstractStubWebDriver.StubAlphaDriver(), "alpha"),
+                Arguments.of(new AbstractStubWebDriver.StubBetaDriver(), "beta"),
                 Arguments.of(new AbstractStubWebDriver.StubBrowserDriver(), "html"),
-                Arguments.of(new AbstractStubWebDriver.StubAndroidBrowserOrWebViewDriver(), "html")
+                Arguments.of(new AbstractStubWebDriver.StubAlphaBrowserOrWebViewDriver(), "html")
         );
     }
 
@@ -57,16 +57,16 @@ class OverriddenWidgetInterfaceTest {
     @Test
     void defaultMethodNotOverriddenRunsOnTheRealWidgetForSingleAndList() {
         var page = new Page();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
-        assertEquals("AndroidWidget:android", page.widget.described());
-        assertEquals("AndroidWidget:android", page.widgets.get(0).described());
+        assertEquals("AlphaWidget:alpha", page.widget.described());
+        assertEquals("AlphaWidget:alpha", page.widgets.get(0).described());
     }
 
     @Test
     void singleFieldObjectMethodsUseTheLocatorAndProxyIdentity() {
         var page = new Page();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
         assertTrue(page.widget.toString().contains("Located by"));
         assertTrue(page.widget.equals(page.widget));
@@ -77,7 +77,7 @@ class OverriddenWidgetInterfaceTest {
     @Test
     void listItemObjectMethodsAreDispatchedToTheWidget() {
         var page = new IdentityPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
         IdentityContract item = page.widgets.get(0);
 
         assertEquals("id-widget", item.toString());
@@ -89,17 +89,17 @@ class OverriddenWidgetInterfaceTest {
     @Test
     void listItemWorksAfterItsWeakElementReferenceIsCleared() throws Exception {
         var page = new Page();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
         ActionWidget item = page.widgets.get(0);
         clearWeakElementReference(item);
 
-        assertEquals("android", item.platformAction());
+        assertEquals("alpha", item.platformAction());
     }
 
     @Test
     void nestedFindByOnTheConcreteWidgetIsInitialized() {
         var page = new NestedPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
         assertTrue(page.widget.labelText().contains("label"));
     }
@@ -110,7 +110,7 @@ class OverriddenWidgetInterfaceTest {
 
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,
-                () -> initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page)
+                () -> initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page)
         );
         assertTrue(error.getMessage().contains("public"));
         assertNull(error.getCause());
@@ -126,26 +126,26 @@ class OverriddenWidgetInterfaceTest {
     @Test
     void usesLocatorDeclaredOnThePlatformWidgetClass() {
         var page = new ClassLocatedPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
-        assertEquals("android", page.widget.platformAction());
-        assertTrue(page.widget.toString().contains("android-root"));
+        assertEquals("alpha", page.widget.platformAction());
+        assertTrue(page.widget.toString().contains("alpha-root"));
         assertEquals(2, page.widgets.size());
-        page.widgets.forEach(widget -> assertEquals("android", widget.platformAction()));
+        page.widgets.forEach(widget -> assertEquals("alpha", widget.platformAction()));
     }
 
     @Test
     void allowsPartialOverrideForTheCurrentContent() {
-        var page = new IosOnlyPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubIOSXCUITDriver()), page);
+        var page = new BetaOnlyPage();
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubBetaDriver()), page);
 
-        assertEquals("ios", page.widget.platformAction());
+        assertEquals("beta", page.widget.platformAction());
     }
 
     @Test
     void missingContentOverrideFailsWhenThatContentIsUsed() {
-        var page = new IosOnlyPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        var page = new BetaOnlyPage();
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
         InstantiationException error = assertThrows(InstantiationException.class, () -> page.widget.platformAction());
         assertTrue(error.getMessage().contains("NATIVE_SPECIFIC"));
@@ -157,7 +157,7 @@ class OverriddenWidgetInterfaceTest {
 
         IllegalArgumentException error = assertThrows(
                 IllegalArgumentException.class,
-                () -> initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page)
+                () -> initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page)
         );
         assertTrue(error.getCause().getMessage().contains("is not assignable from"));
     }
@@ -165,47 +165,47 @@ class OverriddenWidgetInterfaceTest {
     @Test
     void leavesUnannotatedInterfaceFieldUnset() {
         var page = new PlainPage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
         assertNull(page.untouched);
     }
 
     static class Page {
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
 
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private List<ActionWidget> widgets;
     }
 
     static class ClassLocatedPage {
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         private ActionWidget widget;
 
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(AndroidWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(AlphaWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         private List<ActionWidget> widgets;
     }
 
-    static class IosOnlyPage {
-        @XCUITestOverrideWidget(IosWidget.class)
+    static class BetaOnlyPage {
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
     }
 
     static class MismatchedPage {
         @OverrideWidget(html = HtmlWidget.class)
-        @UiAutomator2OverrideWidget(UnrelatedWidget.class)
-        @XCUITestOverrideWidget(IosWidget.class)
+        @StubAlphaOverrideWidget(UnrelatedWidget.class)
+        @StubBetaOverrideWidget(BetaWidget.class)
         @FindBy(id = "widget")
         private ActionWidget widget;
     }
@@ -216,23 +216,23 @@ class OverriddenWidgetInterfaceTest {
 
     static class IdentityPage {
         @OverrideWidget(html = IdentityHtmlWidget.class)
-        @UiAutomator2OverrideWidget(IdentityAndroidWidget.class)
-        @XCUITestOverrideWidget(IdentityIosWidget.class)
+        @StubAlphaOverrideWidget(IdentityAlphaWidget.class)
+        @StubBetaOverrideWidget(IdentityBetaWidget.class)
         @FindBy(id = "widget")
         private List<IdentityContract> widgets;
     }
 
     static class NestedPage {
         @OverrideWidget(html = NestedHtmlWidget.class)
-        @UiAutomator2OverrideWidget(NestedAndroidWidget.class)
-        @XCUITestOverrideWidget(NestedIosWidget.class)
+        @StubAlphaOverrideWidget(NestedAlphaWidget.class)
+        @StubBetaOverrideWidget(NestedBetaWidget.class)
         private NestedContract widget;
     }
 
     static class HiddenPage {
         @OverrideWidget(html = HiddenWidget.class)
-        @UiAutomator2OverrideWidget(HiddenWidget.class)
-        @XCUITestOverrideWidget(HiddenWidget.class)
+        @StubAlphaOverrideWidget(HiddenWidget.class)
+        @StubBetaOverrideWidget(HiddenWidget.class)
         @FindBy(id = "widget")
         private PackagePrivateWidget widget;
     }
@@ -260,37 +260,37 @@ class OverriddenWidgetInterfaceTest {
         String labelText();
     }
 
-    @UiAutomator2FindBy(uiAutomator = "android-root")
-    public static class AndroidWidget extends Widget implements ActionWidget {
-        protected AndroidWidget(WebElement element) {
+    @StubAlphaFindBy(alphaQuery = "alpha-root")
+    public static class AlphaWidget extends Widget implements ActionWidget {
+        protected AlphaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String platformAction() {
-            return "android";
+            return "alpha";
         }
 
         @Override
         public String title() {
-            return "android-title";
+            return "alpha-title";
         }
     }
 
-    @XCUITestFindBy(iOSNsPredicate = "ios-root")
-    public static class IosWidget extends Widget implements ActionWidget {
-        protected IosWidget(WebElement element) {
+    @StubBetaFindBy(betaPredicate = "beta-root")
+    public static class BetaWidget extends Widget implements ActionWidget {
+        protected BetaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String platformAction() {
-            return "ios";
+            return "beta";
         }
 
         @Override
         public String title() {
-            return "ios-title";
+            return "beta-title";
         }
     }
 
@@ -316,14 +316,14 @@ class OverriddenWidgetInterfaceTest {
         }
     }
 
-    public static class IdentityAndroidWidget extends Widget implements IdentityContract {
-        protected IdentityAndroidWidget(WebElement element) {
+    public static class IdentityAlphaWidget extends Widget implements IdentityContract {
+        protected IdentityAlphaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String platformAction() {
-            return "android";
+            return "alpha";
         }
 
         @Override
@@ -342,24 +342,24 @@ class OverriddenWidgetInterfaceTest {
         }
     }
 
-    public static class IdentityIosWidget extends IdentityAndroidWidget {
-        protected IdentityIosWidget(WebElement element) {
+    public static class IdentityBetaWidget extends IdentityAlphaWidget {
+        protected IdentityBetaWidget(WebElement element) {
             super(element);
         }
     }
 
-    public static class IdentityHtmlWidget extends IdentityAndroidWidget {
+    public static class IdentityHtmlWidget extends IdentityAlphaWidget {
         protected IdentityHtmlWidget(WebElement element) {
             super(element);
         }
     }
 
-    @UiAutomator2FindBy(uiAutomator = "android-root")
-    public static class NestedAndroidWidget extends Widget implements NestedContract {
+    @StubAlphaFindBy(alphaQuery = "alpha-root")
+    public static class NestedAlphaWidget extends Widget implements NestedContract {
         @FindBy(id = "label")
         private WebElement label;
 
-        protected NestedAndroidWidget(WebElement element) {
+        protected NestedAlphaWidget(WebElement element) {
             super(element);
         }
 
@@ -369,14 +369,14 @@ class OverriddenWidgetInterfaceTest {
         }
     }
 
-    public static class NestedIosWidget extends Widget implements NestedContract {
-        protected NestedIosWidget(WebElement element) {
+    public static class NestedBetaWidget extends Widget implements NestedContract {
+        protected NestedBetaWidget(WebElement element) {
             super(element);
         }
 
         @Override
         public String labelText() {
-            return "ios";
+            return "beta";
         }
     }
 

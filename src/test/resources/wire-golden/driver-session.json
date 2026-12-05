@@ -12,9 +12,9 @@
         "capabilities": {
           "firstMatch": [
             {
-              "appium:automationName": "UIAutomator2",
+              "appium:automationName": "Alpha",
               "appium:deviceName": "emu",
-              "platformName": "ANDROID"
+              "platformName": "Alpha"
             }
           ]
         }
@@ -24,8 +24,8 @@
   ],
   "sessionId": "s1",
   "capabilities": {
-    "appium:automationName": "String:UiAutomator2",
+    "appium:automationName": "String:Alpha",
     "appium:width": "Long:1080",
-    "platformName": "enum:ANDROID"
+    "platformName": "String:Alpha"
   }
 }

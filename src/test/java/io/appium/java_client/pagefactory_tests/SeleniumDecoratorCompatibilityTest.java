@@ -19,8 +19,6 @@ package io.appium.java_client.pagefactory_tests;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.contexts.SupportsContextSwitching;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.events.stubs.EmptyWebDriver;
 import io.appium.java_client.events.stubs.StubWebElement;
 import io.appium.java_client.internal.ElementHelpers;
@@ -37,6 +35,8 @@ import io.appium.java_client.remote.Response;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByChained;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
@@ -81,29 +81,29 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SeleniumDecoratorCompatibilityTest {
-    @UiAutomator2FindBy(id = "some_id")
+    @StubAlphaFindBy(id = "some_id")
     private WebElement element;
 
-    @UiAutomator2FindBy(accessibility = "acc_id")
+    @StubAlphaFindBy(accessibility = "acc_id")
     private AppiumWebElement appiumElement;
 
-    @UiAutomator2FindBy(id = "some_id")
+    @StubAlphaFindBy(id = "some_id")
     private AppiumWebElement sameAppiumElement;
 
-    @UiAutomator2FindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<AppiumWebElement> appiumElements;
 
-    @UiAutomator2FindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<WebElement> webElements;
 
     @CacheLookup
-    @UiAutomator2FindBy(id = "list_id")
+    @StubAlphaFindBy(id = "list_id")
     private List<AppiumWebElement> cachedAppiumElements;
 
-    @UiAutomator2FindBy(id = "widget_root")
+    @StubAlphaFindBy(id = "widget_root")
     private SampleWidget widget;
 
-    @UiAutomator2FindBy(id = "widget_list")
+    @StubAlphaFindBy(id = "widget_list")
     private List<SampleWidget> widgets;
 
     @Test
@@ -365,7 +365,7 @@ public class SeleniumDecoratorCompatibilityTest {
     }
 
     public static class SampleWidget extends Widget {
-        @UiAutomator2FindBy(id = "child_id")
+        @StubAlphaFindBy(id = "child_id")
         private WebElement child;
 
         protected SampleWidget(WebElement element) {
@@ -381,7 +381,7 @@ public class SeleniumDecoratorCompatibilityTest {
 
         @Override
         public NativeLocators nativeLocators() {
-            return UiAutomator2PageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         private final CountingElement element = new CountingElement();
@@ -390,8 +390,8 @@ public class SeleniumDecoratorCompatibilityTest {
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
 
@@ -556,7 +556,7 @@ public class SeleniumDecoratorCompatibilityTest {
 
         @Override
         public NativeLocators nativeLocators() {
-            return UiAutomator2PageFactory.LOCATORS;
+            return StubAlphaPageFactory.LOCATORS;
         }
 
         private final StubAppiumWebElement primaryElement = new StubAppiumWebElement("appium-el-1");
@@ -565,8 +565,8 @@ public class SeleniumDecoratorCompatibilityTest {
         @Override
         public Capabilities getCapabilities() {
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
 
@@ -717,8 +717,8 @@ public class SeleniumDecoratorCompatibilityTest {
         public Capabilities getCapabilities() {
             capabilitiesReads++;
             return new ImmutableCapabilities(
-                    CapabilityType.PLATFORM_NAME, "Android",
-                    AUTOMATION_NAME_OPTION, "UIAutomator2"
+                    CapabilityType.PLATFORM_NAME, "Alpha",
+                    AUTOMATION_NAME_OPTION, "Alpha"
             );
         }
     }

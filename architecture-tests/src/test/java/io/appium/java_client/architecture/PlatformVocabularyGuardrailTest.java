@@ -28,6 +28,8 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Core must not name a platform, driver or browser in imports, identifiers or string literals
@@ -37,6 +39,8 @@ class PlatformVocabularyGuardrailTest {
     private static final String HEADER = "Known platform-vocabulary hits in core sources:"
             + " <file>: <identifier> x<occurrences>.\n"
             + "Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.";
+    private static final String TESTS_HEADER = "Known platform-vocabulary hits in the test sources of core:"
+            + " <file>: <identifier> x<occurrences>.\nThis file must stay empty.";
     // The host OS name (Windows quoting) is not a driver platform; the Windows driver is covered by wincore
     // "ios" needs boundaries ("scenarios"): not after a letter (or camel-cased IOS), not before a lowercase one
     private static final Pattern VOCABULARY = Pattern.compile(
@@ -56,6 +60,21 @@ class PlatformVocabularyGuardrailTest {
         counts.forEach((hit, count) -> hits.add(hit + " x" + count));
         Baseline.verify("platform-vocabulary-baseline.txt", HEADER, hits,
                 "Core must pass the test: could a driver for a platform that does not exist implement this unchanged?");
+    }
+
+    @Test
+    void coreTestsDoNotNameAPlatform() throws IOException {
+        Path root = Packages.coreTestSourceRoot();
+        Map<String, Integer> counts = new TreeMap<>();
+        try (Stream<Path> files = Files.walk(root)) {
+            for (Path file : files.filter(x -> x.toString().endsWith(".java")).collect(Collectors.toList())) {
+                collect(root.relativize(file).toString().replace('\\', '/'), read(file), counts);
+            }
+        }
+        Set<String> hits = new TreeSet<>();
+        counts.forEach((hit, count) -> hits.add(hit + " x" + count));
+        Baseline.verify("platform-vocabulary-tests-baseline.txt", TESTS_HEADER, hits,
+                "The tests of core use neutral stand-ins (teststubs); what a driver adds is tested in its module.");
     }
 
     private static String read(Path file) {

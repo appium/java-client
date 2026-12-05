@@ -1,0 +1,2 @@
+# Known platform-vocabulary hits in the test sources of core: <file>: <identifier> x<occurrences>.
+# This file must stay empty.

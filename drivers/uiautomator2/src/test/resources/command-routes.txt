@@ -1,0 +1,9 @@
+executeCdp POST /session/:sessionId/goog/cdp/execute
+getLocation GET /session/:sessionId/location
+getScreenOrientation GET /session/:sessionId/orientation
+getScreenRotation GET /session/:sessionId/rotation
+setLocation POST /session/:sessionId/location
+setScreenOrientation POST /session/:sessionId/orientation
+setScreenRotation POST /session/:sessionId/rotation
+startRecordingScreen POST /session/:sessionId/appium/start_recording_screen
+stopRecordingScreen POST /session/:sessionId/appium/stop_recording_screen

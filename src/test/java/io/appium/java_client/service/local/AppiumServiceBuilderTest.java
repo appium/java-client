@@ -94,12 +94,12 @@ class AppiumServiceBuilderTest {
     @Test
     void passesDriverAndPluginArguments() throws IOException {
         var args = newBuilder().usingPort(4888).withIPAddress("127.0.0.1")
-                .withDriverArgument("xcuitest", "webdriveragent-port", "8200")
+                .withDriverArgument("testdriver", "webdriveragent-port", "8200")
                 .withPluginArgument("images", "some-flag")
                 .createArgs();
 
         assertTrue(args.contains("--plugin-images-some-flag"));
-        assertEquals(args.indexOf("--driver-xcuitest-webdriveragent-port") + 1, args.indexOf("8200"));
+        assertEquals(args.indexOf("--driver-testdriver-webdriveragent-port") + 1, args.indexOf("8200"));
     }
 
     @Test
@@ -107,8 +107,8 @@ class AppiumServiceBuilderTest {
         var builder = newBuilder();
 
         assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument(" ", "flag"));
-        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcuitest", "--flag"));
-        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcuitest", " --flag"));
+        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("testdriver", "--flag"));
+        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("testdriver", " --flag"));
         assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("-x", "flag"));
         assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcu itest", "flag"));
         assertThrows(IllegalArgumentException.class, () -> builder.withPluginArgument("images", ""));

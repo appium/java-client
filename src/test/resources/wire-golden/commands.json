@@ -125,14 +125,6 @@
     },
     "body": {}
   },
-  "executeCdp": {
-    "method": "POST",
-    "uri": "/session/test-session/goog/cdp/execute",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "executeScript": {
     "method": "POST",
     "uri": "/session/test-session/execute/sync",
@@ -416,14 +408,6 @@
     },
     "body": null
   },
-  "getLocation": {
-    "method": "GET",
-    "uri": "/session/test-session/location",
-    "headers": {
-      "cache-control": "no-cache"
-    },
-    "body": null
-  },
   "getLog": {
     "method": "POST",
     "uri": "/session/test-session/se/log",
@@ -443,22 +427,6 @@
   "getPageSource": {
     "method": "GET",
     "uri": "/session/test-session/source",
-    "headers": {
-      "cache-control": "no-cache"
-    },
-    "body": null
-  },
-  "getScreenOrientation": {
-    "method": "GET",
-    "uri": "/session/test-session/orientation",
-    "headers": {
-      "cache-control": "no-cache"
-    },
-    "body": null
-  },
-  "getScreenRotation": {
-    "method": "GET",
-    "uri": "/session/test-session/rotation",
     "headers": {
       "cache-control": "no-cache"
     },
@@ -689,30 +657,6 @@
     },
     "body": {}
   },
-  "setLocation": {
-    "method": "POST",
-    "uri": "/session/test-session/location",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
-  "setScreenOrientation": {
-    "method": "POST",
-    "uri": "/session/test-session/orientation",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
-  "setScreenRotation": {
-    "method": "POST",
-    "uri": "/session/test-session/rotation",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "setScriptTimeout": {
     "method": "POST",
     "uri": "/session/test-session/timeouts/async_script",
@@ -755,14 +699,6 @@
     },
     "body": {}
   },
-  "startRecordingScreen": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/start_recording_screen",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "status": {
     "method": "GET",
     "uri": "/status",
@@ -770,14 +706,6 @@
       "cache-control": "no-cache"
     },
     "body": null
-  },
-  "stopRecordingScreen": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/stop_recording_screen",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
   },
   "submitElement": "unsupported",
   "switchToContext": {

@@ -18,18 +18,6 @@ package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.contexts.SupportsContextSwitching;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2By;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindAll;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBys;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
-import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindAll;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBys;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.internal.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.internal.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
@@ -43,6 +31,17 @@ import io.appium.java_client.support.FindAll;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.pagefactory.ByAll;
+import io.appium.java_client.teststubs.StubLocators;
+import io.appium.java_client.teststubs.alpha.StubAlphaBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindAll;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBys;
+import io.appium.java_client.teststubs.alpha.StubAlphaHowToUseLocators;
+import io.appium.java_client.teststubs.beta.StubBetaBy;
+import io.appium.java_client.teststubs.beta.StubBetaFindAll;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaFindBys;
+import io.appium.java_client.teststubs.beta.StubBetaHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -100,8 +99,8 @@ public class ByFieldDecorationTest {
         }
     }
 
-    private static class ContextSwitchingAndroidDriver
-            extends AbstractStubWebDriver.StubAndroidDriver
+    private static class ContextSwitchingAlphaDriver
+            extends AbstractStubWebDriver.StubAlphaDriver
             implements SupportsContextSwitching, ByRecorder {
         private final List<By> recordedBys = new ArrayList<>();
         private String currentContext = "NATIVE_APP";
@@ -156,8 +155,8 @@ public class ByFieldDecorationTest {
         }
     }
 
-    private static class RecordingIOSDriver
-            extends AbstractStubWebDriver.StubIOSXCUITDriver
+    private static class RecordingBETADriver
+            extends AbstractStubWebDriver.StubBetaDriver
             implements ByRecorder {
         private final List<By> recordedBys = new ArrayList<>();
 
@@ -196,60 +195,60 @@ public class ByFieldDecorationTest {
     }
 
     public static class CrossPlatformByPage {
-        @UiAutomator2FindBy(id = "something_android")
-        @XCUITestFindBy(accessibility = "something_ios")
+        @StubAlphaFindBy(id = "something_alpha")
+        @StubBetaFindBy(accessibility = "something_beta")
         private By somethingBy;
 
-        @UiAutomator2FindBy(id = "appium_android")
-        @XCUITestFindBy(accessibility = "appium_ios")
+        @StubAlphaFindBy(id = "appium_alpha")
+        @StubBetaFindBy(accessibility = "appium_beta")
         private AppiumBy somethingAppiumBy;
 
-        @UiAutomator2FindBy(androidClassChain = "**/*[`text == 'chain_android'`]")
-        @XCUITestFindBy(iOSClassChain = "**/XCUIElementTypeButton")
+        @StubAlphaFindBy(alphaClassChain = "**/*[`text == 'chain_alpha'`]")
+        @StubBetaFindBy(betaClassChain = "**/XCUIElementTypeButton")
         private AppiumBy classChainAppiumBy;
 
-        @UiAutomator2FindBy(androidPredicate = "text == 'predicate_android'")
-        @XCUITestFindBy(iOSNsPredicate = "name == 'predicate_ios'")
+        @StubAlphaFindBy(alphaPredicate = "text == 'predicate_alpha'")
+        @StubBetaFindBy(betaPredicate = "name == 'predicate_beta'")
         private AppiumBy predicateAppiumBy;
 
         @FindBy(id = "web_only")
-        @UiAutomator2FindBy(id = "native_android")
-        @XCUITestFindBy(accessibility = "native_ios")
+        @StubAlphaFindBy(id = "native_alpha")
+        @StubBetaFindBy(accessibility = "native_beta")
         private By hybridBy;
 
         @FindBy(css = ".web-button")
         private By webFallbackBy;
 
-        @UiAutomator2FindBy(id = "chain1")
-        @UiAutomator2FindBy(id = "chain2")
-        @XCUITestFindBy(id = "chain1")
-        @XCUITestFindBy(id = "chain2")
+        @StubAlphaFindBy(id = "chain1")
+        @StubAlphaFindBy(id = "chain2")
+        @StubBetaFindBy(id = "chain1")
+        @StubBetaFindBy(id = "chain2")
         private ByChained multiLocatorBy;
 
-        @UiAutomator2HowToUseLocators(ALL_POSSIBLE)
-        @XCUITestHowToUseLocators(ALL_POSSIBLE)
-        @UiAutomator2FindBy(id = "any1")
-        @UiAutomator2FindBy(id = "any2")
-        @XCUITestFindBy(id = "any1")
-        @XCUITestFindBy(id = "any2")
+        @StubAlphaHowToUseLocators(ALL_POSSIBLE)
+        @StubBetaHowToUseLocators(ALL_POSSIBLE)
+        @StubAlphaFindBy(id = "any1")
+        @StubAlphaFindBy(id = "any2")
+        @StubBetaFindBy(id = "any1")
+        @StubBetaFindBy(id = "any2")
         private ByAll allPossibleBy;
 
-        @UiAutomator2FindBys({@UiAutomator2By(id = "parent"), @UiAutomator2By(id = "child")})
-        @XCUITestFindBys({@XCUITestBy(id = "parent"), @XCUITestBy(id = "child")})
+        @StubAlphaFindBys({@StubAlphaBy(id = "parent"), @StubAlphaBy(id = "child")})
+        @StubBetaFindBys({@StubBetaBy(id = "parent"), @StubBetaBy(id = "child")})
         private ByChained findBysField;
 
-        @UiAutomator2FindAll({@UiAutomator2By(id = "opt1"), @UiAutomator2By(id = "opt2")})
-        @XCUITestFindAll({@XCUITestBy(id = "opt1"), @XCUITestBy(id = "opt2")})
+        @StubAlphaFindAll({@StubAlphaBy(id = "opt1"), @StubAlphaBy(id = "opt2")})
+        @StubBetaFindAll({@StubBetaBy(id = "opt1"), @StubBetaBy(id = "opt2")})
         private ByAll findAllField;
 
         @FindBy(id = "mapped_web")
-        @UiAutomator2FindBy(id = "mapped_android")
+        @StubAlphaFindBy(id = "mapped_alpha")
         private ContentMappedBy contentMappedBy;
 
         private ContentMappedBy unannotatedContentMappedBy;
 
         @FindBy(id = "ignored_mapped_web")
-        @UiAutomator2FindBy(id = "ignored_mapped_native")
+        @StubAlphaFindBy(id = "ignored_mapped_native")
         private ContentMappedBy preInitializedContentMappedBy = new ContentMappedBy(Map.of(
                 HTML_OR_DEFAULT, By.id("preset_mapped_web"),
                 NATIVE_SPECIFIC, AppiumBy.id("preset_mapped_native")
@@ -258,11 +257,11 @@ public class ByFieldDecorationTest {
         @CacheLookup
         @WithTimeout(time = 5, chronoUnit = ChronoUnit.SECONDS)
         @FindBy(id = "cached_web")
-        @UiAutomator2FindBy(id = "cached_android")
+        @StubAlphaFindBy(id = "cached_alpha")
         private By cachedAndTimedBy;
 
-        @UiAutomator2FindBy(id = "widget_root")
-        @XCUITestFindBy(id = "widget_root")
+        @StubAlphaFindBy(id = "widget_root")
+        @StubBetaFindBy(id = "widget_root")
         private ByHoldingWidget widget;
 
         @FindBy(id = "ignored_final")
@@ -272,16 +271,16 @@ public class ByFieldDecorationTest {
         private static By staticAnnotatedBy = By.id("static_id");
 
         @FindBy(id = "ignored_pre_initialized")
-        @UiAutomator2FindBy(id = "ignored_pre_initialized_android")
-        @XCUITestFindBy(accessibility = "ignored_pre_initialized_ios")
+        @StubAlphaFindBy(id = "ignored_pre_initialized_alpha")
+        @StubBetaFindBy(accessibility = "ignored_pre_initialized_beta")
         private By preInitializedBy = By.id("preserved_id");
 
         private By unannotatedNullBy;
     }
 
     public static class ByHoldingWidget extends Widget {
-        @UiAutomator2FindBy(accessibility = "inner_android")
-        @XCUITestFindBy(iOSNsPredicate = "name == 'inner_ios'")
+        @StubAlphaFindBy(accessibility = "inner_alpha")
+        @StubBetaFindBy(betaPredicate = "name == 'inner_beta'")
         private AppiumBy innerAppiumBy;
 
         protected ByHoldingWidget(WebElement element) {
@@ -294,14 +293,14 @@ public class ByFieldDecorationTest {
     }
 
     public static class IncompatibleBySubTypePage {
-        @UiAutomator2FindBy(xpath = "//android.widget.TextView")
+        @StubAlphaFindBy(xpath = "//alpha.widget.TextView")
         private AppiumBy xpathAssignedToAppiumBy;
 
-        @UiAutomator2FindBy(id = "first")
-        @UiAutomator2FindBy(id = "second")
+        @StubAlphaFindBy(id = "first")
+        @StubAlphaFindBy(id = "second")
         private AppiumBy chainedAssignedToAppiumBy;
 
-        @UiAutomator2FindBy(id = "valid_android")
+        @StubAlphaFindBy(id = "valid_alpha")
         private AppiumBy validAppiumBy;
     }
 
@@ -318,8 +317,8 @@ public class ByFieldDecorationTest {
     }
 
     @Test
-    public void decoratesByAndAppiumByFieldsAndSwitchesContextLazilyOnAndroid() {
-        ContextSwitchingAndroidDriver driver = new ContextSwitchingAndroidDriver();
+    public void decoratesByAndAppiumByFieldsAndSwitchesContextLazilyOnAlpha() {
+        ContextSwitchingAlphaDriver driver = new ContextSwitchingAlphaDriver();
         CrossPlatformByPage page = new CrossPlatformByPage();
         initElements(new AppiumFieldDecorator(driver), page);
 
@@ -332,16 +331,16 @@ public class ByFieldDecorationTest {
         assertInstanceOf(ContentMappedBy.class, page.contentMappedBy);
         assertInstanceOf(ContentMappedBy.class, page.cachedAndTimedBy);
 
-        assertEquals(AppiumBy.id("appium_android"), page.somethingAppiumBy);
-        assertEquals(UiAutomator2Locators.androidClassChain("**/*[`text == 'chain_android'`]"),
+        assertEquals(AppiumBy.id("appium_alpha"), page.somethingAppiumBy);
+        assertEquals(StubLocators.alphaClassChain("**/*[`text == 'chain_alpha'`]"),
                 page.classChainAppiumBy);
-        assertEquals(UiAutomator2Locators.androidPredicateString("text == 'predicate_android'"),
+        assertEquals(StubLocators.alphaPredicate("text == 'predicate_alpha'"),
                 page.predicateAppiumBy);
         assertInstanceOf(ByChained.class, page.multiLocatorBy);
         assertInstanceOf(ByAll.class, page.allPossibleBy);
         assertInstanceOf(ByChained.class, page.findBysField);
         assertInstanceOf(ByAll.class, page.findAllField);
-        assertEquals(AppiumBy.accessibilityId("inner_android"), page.widget.getInnerAppiumBy());
+        assertEquals(AppiumBy.accessibilityId("inner_alpha"), page.widget.getInnerAppiumBy());
 
         // Pre-initialized, final, static, and unannotated By / ContentMappedBy fields are left untouched
         assertEquals(By.id("constant_id"), page.finalAnnotatedBy);
@@ -358,11 +357,11 @@ public class ByFieldDecorationTest {
 
         // In NATIVE_APP context, hybridBy and somethingBy resolve to native locators
         assertEquals(
-                new ByChained(new By[]{AppiumBy.id("native_android")}).toString(),
+                new ByChained(new By[]{AppiumBy.id("native_alpha")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.hybridBy)).toString()
         );
         assertEquals(
-                new ByChained(new By[]{AppiumBy.id("something_android")}).toString(),
+                new ByChained(new By[]{AppiumBy.id("something_alpha")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.somethingBy)).toString()
         );
 
@@ -380,7 +379,7 @@ public class ByFieldDecorationTest {
                 By.id("mapped_web"),
                 lastRecordedBy(driver, () -> driver.findElement(page.contentMappedBy))
         );
-        // Field with only @UiAutomator2FindBy falls back to ByIdOrName in webview context
+        // Field with only @StubAlphaFindBy falls back to ByIdOrName in webview context
         assertEquals(
                 new ByIdOrName("somethingBy").toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.somethingBy)).toString()
@@ -389,7 +388,7 @@ public class ByFieldDecorationTest {
         // Switching back to NATIVE_APP restores native locators, and hashCode remains stable
         driver.context("NATIVE_APP");
         assertEquals(
-                new ByChained(new By[]{AppiumBy.id("native_android")}).toString(),
+                new ByChained(new By[]{AppiumBy.id("native_alpha")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElements(page.hybridBy)).toString()
         );
         assertEquals(initialHashCode, page.hybridBy.hashCode());
@@ -409,7 +408,7 @@ public class ByFieldDecorationTest {
         assertTrue(mappedBy.toString().contains("NATIVE_SPECIFIC="));
 
         // Explicitly select native content even when driver is in WEBVIEW_1
-        ContextSwitchingAndroidDriver driver = new ContextSwitchingAndroidDriver();
+        ContextSwitchingAlphaDriver driver = new ContextSwitchingAlphaDriver();
         driver.context("WEBVIEW_1");
         mappedBy.useContent(NATIVE_SPECIFIC);
         assertEquals(AppiumBy.id("native_target").toString(), mappedBy.toString());
@@ -426,18 +425,18 @@ public class ByFieldDecorationTest {
     }
 
     @Test
-    public void decoratesByAndAppiumByFieldsOnIOS() {
-        RecordingIOSDriver driver = new RecordingIOSDriver();
+    public void decoratesByAndAppiumByFieldsOnBETA() {
+        RecordingBETADriver driver = new RecordingBETADriver();
         CrossPlatformByPage page = new CrossPlatformByPage();
         initElements(new AppiumFieldDecorator(driver), page);
 
-        assertEquals(AppiumBy.accessibilityId("appium_ios"), page.somethingAppiumBy);
+        assertEquals(AppiumBy.accessibilityId("appium_beta"), page.somethingAppiumBy);
         assertEquals(
-                new ByChained(new By[]{AppiumBy.accessibilityId("something_ios")}).toString(),
+                new ByChained(new By[]{AppiumBy.accessibilityId("something_beta")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.somethingBy)).toString()
         );
         assertEquals(
-                new ByChained(new By[]{AppiumBy.accessibilityId("native_ios")}).toString(),
+                new ByChained(new By[]{AppiumBy.accessibilityId("native_beta")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.hybridBy)).toString()
         );
         assertEquals(
@@ -448,7 +447,7 @@ public class ByFieldDecorationTest {
         assertInstanceOf(ByAll.class, page.allPossibleBy);
         assertInstanceOf(ByChained.class, page.findBysField);
         assertInstanceOf(ByAll.class, page.findAllField);
-        assertEquals(XCUITestLocators.iOSNsPredicateString("name == 'inner_ios'"), page.widget.getInnerAppiumBy());
+        assertEquals(StubLocators.betaPredicate("name == 'inner_beta'"), page.widget.getInnerAppiumBy());
         assertEquals(By.id("constant_id"), page.finalAnnotatedBy);
         assertEquals(By.id("preserved_id"), page.preInitializedBy);
         assertNull(page.unannotatedNullBy);
@@ -457,16 +456,16 @@ public class ByFieldDecorationTest {
 
     @Test
     public void respectsProgrammaticDefaultLocatorGroupStrategyForByFields() {
-        ContextSwitchingAndroidDriver driver = new ContextSwitchingAndroidDriver();
+        ContextSwitchingAlphaDriver driver = new ContextSwitchingAlphaDriver();
         CrossPlatformByPage page = new CrossPlatformByPage();
         initElements(new AppiumFieldDecorator(driver, ALL_POSSIBLE), page);
 
         assertEquals(
-                new ByAll(new By[]{AppiumBy.id("native_android")}).toString(),
+                new ByAll(new By[]{AppiumBy.id("native_alpha")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.hybridBy)).toString()
         );
         assertEquals(
-                new ByAll(new By[]{AppiumBy.id("something_android")}).toString(),
+                new ByAll(new By[]{AppiumBy.id("something_alpha")}).toString(),
                 lastRecordedBy(driver, () -> driver.findElement(page.somethingBy)).toString()
         );
     }
@@ -474,11 +473,11 @@ public class ByFieldDecorationTest {
     @Test
     public void leavesIncompatibleNarrowSubTypeFieldsNullWithoutAbortingPageInit() {
         IncompatibleBySubTypePage page = new IncompatibleBySubTypePage();
-        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
+        initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()), page);
 
         assertNull(page.xpathAssignedToAppiumBy);
         assertNull(page.chainedAssignedToAppiumBy);
-        assertEquals(AppiumBy.id("valid_android"), page.validAppiumBy);
+        assertEquals(AppiumBy.id("valid_alpha"), page.validAppiumBy);
     }
 
     @Test
@@ -486,14 +485,14 @@ public class ByFieldDecorationTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> initElements(
-                        new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()),
+                        new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()),
                         new ConflictingSeleniumAnnotationsByPage()
                 )
         );
         assertThrows(
                 IllegalArgumentException.class,
                 () -> initElements(
-                        new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()),
+                        new AppiumFieldDecorator(new AbstractStubWebDriver.StubAlphaDriver()),
                         new ConflictingSeleniumOnAppiumByPage()
                 )
         );

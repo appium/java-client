@@ -19,19 +19,20 @@ package io.appium.java_client.remote;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumCommand;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Locators;
-import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
-import io.appium.java_client.drivers.xcuitest.XCUITestLocators;
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.contexts.SupportsContextSwitching;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
+import io.appium.java_client.teststubs.StubLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Cookie;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebDriverException;
@@ -65,10 +66,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * for scripted server responses. Set GOLDEN_UPDATE=1 to regenerate the golden file.
  */
 class DriverWireScenariosTest {
+    private static final ImmutableCapabilities DEVICE_CAPS = new ImmutableCapabilities(
+            "platformName", "Alpha", "appium:automationName", "Alpha", "appium:deviceName", "emu");
+
     private static final String ELEMENT_KEY = "element-6066-11e4-a52e-4f735466cecf";
     private static final String JSON = "application/json; charset=utf-8";
     private static final String SESSION_RESPONSE = "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":"
-            + "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\",\"appium:width\":1080}}}";
+            + "{\"platformName\":\"Alpha\",\"appium:automationName\":\"Alpha\",\"appium:width\":1080}}}";
     private static final Pattern VERSION = Pattern.compile("\\d+\\.\\d+\\.\\d+(-SNAPSHOT)?");
     private static final Pattern UUID_PATTERN = Pattern.compile("[0-9a-f]{8}-[0-9a-f-]{27}");
 
@@ -209,10 +213,10 @@ class DriverWireScenariosTest {
     }
 
     private static final class Context {
-        private final UiAutomator2Driver driver;
+        private final WireDriver driver;
         private final WebElement element;
 
-        Context(UiAutomator2Driver driver, WebElement element) {
+        Context(WireDriver driver, WebElement element) {
             this.driver = driver;
             this.element = element;
         }
@@ -237,10 +241,10 @@ class DriverWireScenariosTest {
         });
         for (var by : new By[]{By.id("a"), By.name("n"), By.className("c"), By.cssSelector(".x > y"),
                 By.xpath("//a[@b='c']"), By.linkText("l"), By.partialLinkText("p"), By.tagName("t"),
-                AppiumBy.accessibilityId("acc"), UiAutomator2Locators.androidUIAutomator("new UiSelector()"),
-                UiAutomator2Locators.androidClassChain("**/*[`text == 'a'`]"),
-                UiAutomator2Locators.androidPredicateString("text == 'a'"),
-                XCUITestLocators.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
+                AppiumBy.accessibilityId("acc"), StubLocators.alphaQuery("new UiSelector()"),
+                StubLocators.alphaClassChain("**/*[`text == 'a'`]"),
+                StubLocators.alphaPredicate("text == 'a'"),
+                StubLocators.betaClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
                 AppiumBy.of("-image", "aGVsbG8="), AppiumBy.className("cn")}) {
             SCENARIOS.put("findElement " + by, c -> c.driver.findElement(by));
             SCENARIOS.put("findElements " + by, c -> c.driver.findElements(by));
@@ -395,10 +399,6 @@ class DriverWireScenariosTest {
             c.driver.context("WEBVIEW_1");
             return null;
         });
-        SCENARIOS.put("orientation", c -> {
-            c.driver.rotate(org.openqa.selenium.ScreenOrientation.LANDSCAPE);
-            return c.driver.getOrientation();
-        });
         SCENARIOS.put("settings", c -> c.driver.getSettings());
     }
 
@@ -457,14 +457,25 @@ class DriverWireScenariosTest {
         }
     }
 
-    private static UiAutomator2Driver newDriver(FakeTransport transport) {
-        return new UiAutomator2Driver(serverUrl(), transport, new UiAutomator2Options().setDeviceName("emu"));
+    /** The base driver with the context switching, which every real driver has. */
+    private static final class WireDriver extends AppiumDriver implements SupportsContextSwitching {
+        WireDriver(URL remoteAddress, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
+            super(remoteAddress, httpClientFactory, capabilities);
+        }
+
+        WireDriver(AppiumCommandExecutor executor, Capabilities capabilities) {
+            super(executor, capabilities);
+        }
     }
 
-    private static UiAutomator2Driver newDriver(FakeTransport transport, AppiumClientConfig config) {
+    private static WireDriver newDriver(FakeTransport transport) {
+        return new WireDriver(serverUrl(), transport, DEVICE_CAPS);
+    }
+
+    private static WireDriver newDriver(FakeTransport transport, AppiumClientConfig config) {
         var executor = new AppiumCommandExecutor(AppiumCommand.commandRepository, null, transport,
                 config.baseUrl(serverUrl()));
-        return new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"));
+        return new WireDriver(executor, DEVICE_CAPS);
     }
 
     @Test
@@ -500,9 +511,9 @@ class DriverWireScenariosTest {
 
     private static final class Failure {
         private final FakeTransport transport;
-        private final Function<UiAutomator2Driver, Object> action;
+        private final Function<WireDriver, Object> action;
 
-        Failure(FakeTransport transport, Function<UiAutomator2Driver, Object> action) {
+        Failure(FakeTransport transport, Function<WireDriver, Object> action) {
             this.transport = transport;
             this.action = action;
         }
@@ -565,7 +576,7 @@ class DriverWireScenariosTest {
                 "{\"value\":{\"error\":\"session not created\",\"message\":\"no device\","
                         + "\"stacktrace\":\"\"}}"));
         setups.put("jsonWireResponse", FakeTransport.withDefaults().route("POST", "/session", 200,
-                "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Android\"}}"));
+                "{\"status\":0,\"sessionId\":\"s1\",\"value\":{\"platformName\":\"Alpha\"}}"));
         setups.put("emptyResponse", FakeTransport.withDefaults().route("POST", "/session", 200, "{\"value\":null}"));
         setups.put("connectionRefused", FakeTransport.withDefaults().route("POST", "/session", -1, ""));
         Map<String, Object> result = new LinkedHashMap<>();
@@ -584,7 +595,7 @@ class DriverWireScenariosTest {
 
     @Test
     void directConnect() {
-        String capabilities = "{\"platformName\":\"Android\",\"appium:directConnectProtocol\":\"https\","
+        String capabilities = "{\"platformName\":\"Alpha\",\"appium:directConnectProtocol\":\"https\","
                 + "\"appium:directConnectHost\":\"%s\",\"appium:directConnectPort\":4443,"
                 + "\"appium:directConnectPath\":\"/wd/hub\"}";
         Map<String, FakeTransport> setups = new LinkedHashMap<>();

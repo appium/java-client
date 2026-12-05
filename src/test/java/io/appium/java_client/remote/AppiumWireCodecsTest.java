@@ -19,8 +19,6 @@ package io.appium.java_client.remote;
 import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.AppiumErrorCodes;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Commands;
-import io.appium.java_client.drivers.xcuitest.XCUITestCommands;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
@@ -65,13 +63,9 @@ class AppiumWireCodecsTest {
         return names;
     }
 
-    // The base driver commands plus the driver-owned ones (identical routes in every driver that has them)
+    // The commands of the base driver; the drivers pin their own routes
     private static Map<String, AppiumCommandInfo> allCommands() {
-        var all = new HashMap<>(AppiumCommand.commandRepository);
-        for (var commands : List.of(UiAutomator2Commands.COMMANDS, XCUITestCommands.COMMANDS)) {
-            all.putAll(commands);
-        }
-        return all;
+        return new HashMap<>(AppiumCommand.commandRepository);
     }
 
     private static AppiumW3CHttpCommandCodec newCodec() {
@@ -158,7 +152,7 @@ class AppiumWireCodecsTest {
         String json = "application/json; charset=utf-8";
         Map<String, Object> cases = new LinkedHashMap<>();
         cases.put("newSession", httpResponse(200, json, "{\"value\":{\"sessionId\":\"abc\",\"capabilities\":"
-                + "{\"platformName\":\"Android\",\"appium:width\":1080,\"appium:scale\":2.5,\"flag\":true,"
+                + "{\"platformName\":\"Alpha\",\"appium:width\":1080,\"appium:scale\":2.5,\"flag\":true,"
                 + "\"nested\":{\"n\":null,\"arr\":[1,2.0,\"3\"]}}}}"));
         cases.put("null", httpResponse(200, json, "{\"value\":null}"));
         cases.put("string", httpResponse(200, json, "{\"value\":\"text\"}"));

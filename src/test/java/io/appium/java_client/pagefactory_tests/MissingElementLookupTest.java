@@ -16,10 +16,10 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
+import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 public class MissingElementLookupTest {
 
-    private static final class CountingAndroidDriver extends AbstractStubWebDriver.StubAndroidDriver {
+    private static final class CountingAlphaDriver extends AbstractStubWebDriver.StubAlphaDriver {
         private final List<String> lookups = new ArrayList<>();
 
         @Override
@@ -55,12 +55,12 @@ public class MissingElementLookupTest {
         }
     }
 
-    @UiAutomator2FindBy(accessibility = "Not Exists")
+    @StubAlphaFindBy(accessibility = "Not Exists")
     private WebElement missingElement;
 
     @Test
     public void zeroTimeoutLooksUpMissingElementOnce() {
-        CountingAndroidDriver driver = new CountingAndroidDriver();
+        CountingAlphaDriver driver = new CountingAlphaDriver();
         initElements(new AppiumFieldDecorator(driver, Duration.ZERO), this);
 
         long start = System.nanoTime();

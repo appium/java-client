@@ -14,14 +14,13 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote;
+package io.appium.java_client.drivers.uiautomator2;
 
-import io.appium.java_client.drivers.uiautomator2.PowerACState;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.testkit.StubAppiumServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.ScreenOrientation;
 
 import java.util.List;
 import java.util.Map;
@@ -32,9 +31,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Checks the commands that the drivers send for the features that have `mobile:` or `windows:` extensions
  * or only the driver-level commands.
  */
-class ExtensionCommandsOverHttpTest {
+class UiAutomator2ExtensionCommandsTest {
     private final StubAppiumServer server = new StubAppiumServer("Android")
             .respond("POST /session/s1/appium/start_recording_screen", "{\"value\":\"\"}")
+            .respond("POST /session/s1/orientation", "{\"value\":null}")
+            .respond("GET /session/s1/orientation", "{\"value\":\"LANDSCAPE\"}")
             .respond("GET /session/s1/location", "{\"value\":{\"latitude\":1,\"longitude\":2,\"altitude\":3}}");
 
     @AfterEach
@@ -62,5 +63,17 @@ class ExtensionCommandsOverHttpTest {
 
         driver.getLocation();
         assertEquals("GET /session/s1/location", server.lastRequest());
+    }
+
+    @Test
+    void rotationUsesTheOrientationRoute() {
+        var driver = new UiAutomator2Driver(server.url(), new UiAutomator2Options());
+
+        driver.rotate(ScreenOrientation.LANDSCAPE);
+        assertEquals("POST /session/s1/orientation", server.lastRequest());
+        assertEquals("LANDSCAPE", server.lastBody().get("orientation"));
+
+        assertEquals(ScreenOrientation.LANDSCAPE, driver.getOrientation());
+        assertEquals("GET /session/s1/orientation", server.lastRequest());
     }
 }
