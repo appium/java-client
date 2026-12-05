@@ -19,13 +19,13 @@ import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToU
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
+import io.appium.java_client.internal.pagefactory.DefaultElementByBuilder;
+import io.appium.java_client.internal.pagefactory.bys.ContentMappedBy;
+import io.appium.java_client.internal.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.LocatorGroupStrategy;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.Widget;
-import io.appium.java_client.pagefactory.bys.ContentMappedBy;
-import io.appium.java_client.pagefactory.bys.builder.ByChained;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.support.pagefactory.ByAll;

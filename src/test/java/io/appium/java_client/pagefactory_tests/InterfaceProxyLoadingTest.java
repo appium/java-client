@@ -14,7 +14,7 @@ import java.net.URLClassLoader;
 import java.util.Map;
 import java.util.concurrent.Callable;
 
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
+import static io.appium.java_client.internal.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -47,7 +47,7 @@ class InterfaceProxyLoadingTest {
 
         assertTrue(cache.keySet().stream().noneMatch(key -> key instanceof Class));
         assertThrows(NoSuchFieldException.class, () -> Class
-                .forName("io.appium.java_client.pagefactory.utils.ProxyFactory")
+                .forName("io.appium.java_client.internal.pagefactory.utils.ProxyFactory")
                 .getDeclaredField("CACHED_INTERFACE_PROXIES"));
     }
 

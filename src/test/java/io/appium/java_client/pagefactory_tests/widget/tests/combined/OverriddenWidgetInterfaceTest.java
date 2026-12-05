@@ -4,10 +4,10 @@ import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy
 import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
 import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
+import io.appium.java_client.internal.pagefactory.WidgetInterceptor;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.Widget;
-import io.appium.java_client.pagefactory.WidgetInterceptor;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.proxy.HasMethodCallListeners;
 import io.appium.java_client.proxy.MethodCallListener;

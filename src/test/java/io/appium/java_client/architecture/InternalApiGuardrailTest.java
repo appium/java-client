@@ -56,10 +56,11 @@ class InternalApiGuardrailTest {
 
     @Test
     void internalMarkersAreDetected() {
-        var locator = CLASSES.get(Packages.ROOT + ".pagefactory.locator.CacheableLocator");
-        assertTrue(locator.getPackage().isAnnotatedWith(Internal.class), "package-info is not imported");
-        assertTrue(isInternal(locator));
+        assertTrue(isInternal(CLASSES.get(Packages.ROOT + ".internal.pagefactory.locator.CacheableLocator")));
         assertFalse(isInternal(CLASSES.get(Packages.ROOT + ".AppiumDriver")));
+        var decorator = CLASSES.get(Packages.ROOT + ".pagefactory.AppiumFieldDecorator");
+        assertTrue(decorator.getMethod("currentDefaultStrategy").isAnnotatedWith(Internal.class),
+                "member markers are not read");
     }
 
     @Test

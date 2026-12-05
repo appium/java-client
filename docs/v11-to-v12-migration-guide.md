@@ -248,6 +248,7 @@ build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not 
 | `GET_ALLSESSION` (`GET /sessions`)                                                                                                 | Removed, no supported base driver has it. `GET_SESSION` is deprecated for removal              |
 | `PerformsActions`, `HideKeyboardStrategy`, `InvalidNodeJSInstance`                                                                 | Removed, nothing used them                                                                     |
 | `internal.Preconditions`, `internal.Strings`                                                                                       | Removed, `internal` is not public API                                                          |
+| The page-factory plumbing: `pagefactory.bys..*`, `interceptors..*`, `locator..*`, `utils..*`, `AppiumElementLocatorFactory`, `DefaultElementByBuilder`, `WidgetByBuilder`, the element and widget interceptors, `SearchingWidgetRoot` | Moved to `io.appium.java_client.internal.pagefactory`, which is not public API. Use `AppiumFieldDecorator`, `NativeLocators` and `Widget` instead |
 
 The Espresso driver does not implement `HasAndroidSettings`, `HasBattery`, `CanReplaceElementValue` and `HasNotifications`,
 as the Espresso driver does not have these features.

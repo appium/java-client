@@ -17,7 +17,7 @@
 package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.annotations.ExtensionApi;
-import io.appium.java_client.pagefactory.bys.builder.AppiumByBuilder;
+import io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder;
 import org.openqa.selenium.By;
 
 import java.lang.annotation.Annotation;

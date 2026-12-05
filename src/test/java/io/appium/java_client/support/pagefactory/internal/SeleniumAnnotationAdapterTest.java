@@ -16,7 +16,7 @@
 
 package io.appium.java_client.support.pagefactory.internal;
 
-import io.appium.java_client.pagefactory.DefaultElementByBuilder;
+import io.appium.java_client.internal.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.FindAll;
