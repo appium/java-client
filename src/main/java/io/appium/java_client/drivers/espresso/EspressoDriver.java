@@ -38,7 +38,6 @@ import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.remote.SupportsRotation;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
-import io.appium.java_client.ws.StringWebSocketClient;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
 
@@ -70,7 +69,6 @@ public class EspressoDriver extends AppiumDriver implements
         CanRecordScreen,
         SupportsSpecialEmulatorCommands,
         SupportsNetworkStateManagement,
-        ListensToLogcatMessages,
         HasAndroidClipboard,
         ExecuteCDPCommand,
         SupportsGpsStateManagement,
@@ -79,7 +77,6 @@ public class EspressoDriver extends AppiumDriver implements
     private static final String ANDROID_PLATFORM = Platform.ANDROID.name();
     private static final String AUTOMATION_NAME = EspressoOptions.AUTOMATION_NAME;
 
-    private StringWebSocketClient logcatClient;
 
     private static Capabilities withDefaultNames(Capabilities capabilities) {
         return ensurePlatformAndAutomationNames(capabilities, ANDROID_PLATFORM, AUTOMATION_NAME);
@@ -222,15 +219,6 @@ public class EspressoDriver extends AppiumDriver implements
      */
     public EspressoDriver(URL remoteSessionAddress) {
         super(remoteSessionAddress, ANDROID_PLATFORM, AUTOMATION_NAME);
-    }
-
-    @Override
-    @Deprecated(since = "11.1.0", forRemoval = true)
-    public synchronized StringWebSocketClient getLogcatClient() {
-        if (logcatClient == null) {
-            logcatClient = new StringWebSocketClient(getHttpClient());
-        }
-        return logcatClient;
     }
 
     @Override

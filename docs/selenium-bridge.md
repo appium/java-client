@@ -59,7 +59,7 @@ a Selenium `HttpClient.Factory`. It creates a new Selenium driver with its own c
 ### Migrating from the logs broadcast
 
 `ListensToLogcatMessages` (Android) and `ListensToSyslogMessages` (iOS), together with the `StringWebSocketClient`
-they are based on, are deprecated, as the Appium drivers deprecated the `mobile: startLogsBroadcast` and
+they were based on, are removed in v12, as the Appium drivers deprecated the `mobile: startLogsBroadcast` and
 `mobile: stopLogsBroadcast` extensions. Subscribe to the BiDi `log.entryAdded` event instead. It is delivered over the
 connection of the session, so there is no need to know the host and the port of the Appium server.
 
