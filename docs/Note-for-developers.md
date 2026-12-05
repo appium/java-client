@@ -44,17 +44,18 @@ It is needed to go to the directory where `java_client` is located. You can do i
 # Modules
 
 The repository is a multi-module Gradle build: `java-client` (core) is the root project, drivers and plugins are
-modules next to it (`mac2-driver`, ...). All modules apply the `io.appium.java-module` convention plugin from
+modules next to it: `drivers/<x>` is the project `:<x>-driver` (artifact `io.appium:<x>-driver`) and `plugins/<x>` is
+`:<x>-plugin`; `settings.gradle` includes every such folder that has a `build.gradle`. All modules apply the `io.appium.java-module` convention plugin from
 `build-logic` (Java 11, checkstyle, javadoc with `-Xwerror`, jars, POM, `Automatic-Module-Name`).
 
 To add a driver or plugin module (this is what the extraction of `mac2-driver` changed):
 
-- `include` it in `settings.gradle`, add `<module>.version=1.0.0` to `gradle.properties` and a `description`, an
+- Create the folder (`drivers/<x>`), add `<module>.version=1.0.0` to `gradle.properties` and a `description`, an
   `Automatic-Module-Name` and the dependencies of the module to its `build.gradle`. A module with its own version
   depends on the published range of core (`api` on `io.appium:java-client` comes from the plugin), a build uses the
   sources of core.
-- Register the release unit in the `release { units }` block of the root `build.gradle`, named like the module (the
-  tag prefix is `<module>-v`); `release.yml` and `publish.yml` publish a unit by its name.
+- Register the release unit in the `release { units }` block of the root `build.gradle`, named like the project (the
+  tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.
 - Add its page to `docs/drivers` and to the `nav` of `mkdocs.yml`.

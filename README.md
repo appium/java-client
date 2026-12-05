@@ -162,7 +162,7 @@ Appium java client has dedicated classes to support the following Appium drivers
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java)
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java)
 - [Gecko](https://appium.github.io/appium-geckodriver): [GeckoDriver](src/main/java/io/appium/java_client/drivers/gecko/GeckoDriver.java)
-- [Mac2](https://appium.github.io/appium-mac2-driver): [Mac2Driver](mac2-driver/src/main/java/io/appium/java_client/drivers/mac2/Mac2Driver.java), artifact `io.appium:mac2-driver` ([details](docs/drivers/mac2.md))
+- [Mac2](https://appium.github.io/appium-mac2-driver): [Mac2Driver](drivers/mac2/src/main/java/io/appium/java_client/drivers/mac2/Mac2Driver.java), artifact `io.appium:mac2-driver` ([details](docs/drivers/mac2.md))
 
 To automate other platforms that are not listed above you could use
 [AppiumDriver](src/main/java/io/appium/java_client/AppiumDriver.java) or its custom derivatives.

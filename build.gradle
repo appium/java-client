@@ -27,7 +27,8 @@ release {
         register('mac2-driver') {
             tagPrefix = 'mac2-driver-v'
             versionProperty = 'mac2-driver.version'
-            paths = ['mac2-driver']
+            paths = ['drivers/mac2']
+            changelogFile = 'drivers/mac2/CHANGELOG.md'
         }
     }
 }

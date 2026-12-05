@@ -5,5 +5,14 @@ pluginManagement {
 rootProject.name = 'java-client'
 
 include 'selenium-bridge'
-include 'mac2-driver'
+
+// drivers/<x> is the project :<x>-driver and plugins/<x> the project :<x>-plugin (artifact io.appium:<x>-driver)
+['driver': 'drivers', 'plugin': 'plugins'].each { kind, folder ->
+    def dir = file(folder)
+    (dir.listFiles() ?: []).findAll { new File(it, 'build.gradle').exists() }.sort().each { module ->
+        def name = "${module.name}-${kind}"
+        include name
+        project(":${name}").projectDir = module
+    }
+}
 include 'architecture-tests'
