@@ -42,10 +42,10 @@ testing {
             }
         }
 
-        e2eIosTest(JvmTestSuite) {
+        e2eXcuitestTest(JvmTestSuite) {
             sources {
                 java {
-                    srcDirs = ['src/e2eIosTest/java']
+                    srcDirs = ['src/e2eXcuitestTest/java']
                 }
             }
             dependencies {
@@ -53,7 +53,7 @@ testing {
                 implementation project(':xcuitest-driver')
                 implementation project(':testkit')
                 implementation(rootProject.sourceSets.test.output)
-                implementation(rootProject.project(':xcuitest-driver').sourceSets.e2eIosTest.output)
+                implementation(rootProject.project(':xcuitest-driver').sourceSets.e2eXcuitestTest.output)
             }
             targets.configureEach {
                 testTask.configure {
@@ -62,10 +62,10 @@ testing {
             }
         }
 
-        e2eAndroidTest(JvmTestSuite) {
+        e2eUiAutomator2Test(JvmTestSuite) {
             sources {
                 java {
-                    srcDirs = ['src/e2eAndroidTest/java']
+                    srcDirs = ['src/e2eUiAutomator2Test/java']
                 }
             }
             dependencies {
@@ -73,7 +73,7 @@ testing {
                 implementation project(':uiautomator2-driver')
                 implementation project(':testkit')
                 implementation(rootProject.sourceSets.test.output)
-                implementation(rootProject.project(':uiautomator2-driver').sourceSets.e2eAndroidTest.output)
+                implementation(rootProject.project(':uiautomator2-driver').sourceSets.e2eUiAutomator2Test.output)
             }
             targets.configureEach {
                 testTask.configure {

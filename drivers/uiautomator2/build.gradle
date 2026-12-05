@@ -22,7 +22,7 @@ testing {
             }
         }
 
-        e2eAndroidTest(JvmTestSuite) {
+        e2eUiAutomator2Test(JvmTestSuite) {
             dependencies {
                 implementation project()
                 implementation project(':testkit')

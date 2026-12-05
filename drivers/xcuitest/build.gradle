@@ -22,7 +22,7 @@ testing {
             }
         }
 
-        e2eIosTest(JvmTestSuite) {
+        e2eXcuitestTest(JvmTestSuite) {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
