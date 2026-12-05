@@ -16,11 +16,11 @@
 
 package io.appium.java_client.proxy;
 
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.remote.AppiumRemoteWebDriver;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.UnreachableBrowserException;
-import io.appium.java_client.xcuitest.XCUITestDriver;
-import io.appium.java_client.xcuitest.options.XCUITestOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;

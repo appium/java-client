@@ -18,6 +18,8 @@ package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.HasBrowserCheck;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.events.stubs.EmptyWebDriver;
 import io.appium.java_client.events.stubs.StubWebElement;
 import io.appium.java_client.internal.ElementHelpers;
@@ -35,8 +37,6 @@ import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByChained;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;

@@ -1,7 +1,7 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.android;
 
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
 import io.appium.java_client.pagefactory_tests.widget.tests.ExtendedApp;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
 
 import java.util.List;
 

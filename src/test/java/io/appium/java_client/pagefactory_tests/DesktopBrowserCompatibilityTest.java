@@ -16,16 +16,16 @@
 
 package io.appium.java_client.pagefactory_tests;
 
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
+import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver.StubBrowserDriver;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
-import io.appium.java_client.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.xcuitest.pagefactory.XCUITestHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

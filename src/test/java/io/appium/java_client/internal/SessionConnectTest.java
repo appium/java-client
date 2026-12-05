@@ -16,7 +16,7 @@
 
 package io.appium.java_client.internal;
 
-import io.appium.java_client.xcuitest.XCUITestDriver;
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriverException;
 
