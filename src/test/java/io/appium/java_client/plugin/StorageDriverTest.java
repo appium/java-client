@@ -17,7 +17,6 @@
 package io.appium.java_client.plugin;
 
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.http.ClientConfig;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
@@ -25,6 +24,7 @@ import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
 import io.appium.java_client.plugins.storage.StorageClient;
+import io.appium.java_client.uiautomator2.options.UiAutomator2Options;
 import org.junit.jupiter.api.Test;
 
 import java.net.MalformedURLException;

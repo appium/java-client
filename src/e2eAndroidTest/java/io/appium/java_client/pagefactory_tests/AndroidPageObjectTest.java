@@ -16,7 +16,6 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.android.BaseAndroidTest;
 import io.appium.java_client.pagefactory.AndroidBy;
 import io.appium.java_client.pagefactory.AndroidFindAll;
 import io.appium.java_client.pagefactory.AndroidFindBy;
@@ -27,6 +26,7 @@ import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.support.CacheLookup;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.uiautomator2.BaseAndroidTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

@@ -1,20 +1,20 @@
 package io.appium.java_client.flutter.android;
 
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.flutter.FlutterIntegrationTestDriver;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
 import org.openqa.selenium.Capabilities;
 
 import java.net.URL;
 
 /**
- * Custom AndroidDriver implementation with additional Flutter-specific capabilities.
+ * Custom UiAutomator2Driver implementation with additional Flutter-specific capabilities.
  */
-public class FlutterAndroidDriver extends AndroidDriver implements FlutterIntegrationTestDriver {
+public class FlutterAndroidDriver extends UiAutomator2Driver implements FlutterIntegrationTestDriver {
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.

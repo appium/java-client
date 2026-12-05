@@ -16,7 +16,6 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.HowToUseLocators;
@@ -26,6 +25,7 @@ import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDrive
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.uiautomator2.UiAutomator2Driver;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -46,7 +46,7 @@ public class DesktopBrowserCompatibilityTest {
     private List<WebElement> foundLinks;
     private List<WebElement> main; //this list is located by id="main"
     private WebDriver trap1;
-    private List<AndroidDriver> trap2;
+    private List<UiAutomator2Driver> trap2;
 
     @Test public void browserDriverTest() {
         WebDriver driver = new StubBrowserDriver();
