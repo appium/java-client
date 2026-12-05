@@ -48,4 +48,4 @@ try {
   [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 - The locators are in `XCUITestLocators`; page objects use `@XCUITestFindBy` and the other annotations of
   `drivers.xcuitest.pagefactory` (see [Page objects](../Page-objects.md)).
-- The end-to-end tests of the driver (and of the Selenium bridge on iOS) run with `./gradlew e2eIosTest`.
+- The end-to-end tests of the driver (and of the Selenium bridge with this driver) run with `./gradlew e2eXcuitestTest`.

@@ -47,4 +47,4 @@ try {
   `io.appium.java_client.drivers.uiautomator2`; see the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 - The locators are in `UiAutomator2Locators`; page objects use `@UiAutomator2FindBy` and the other annotations of
   `drivers.uiautomator2.pagefactory` (see [Page objects](../Page-objects.md)).
-- The end-to-end tests of the driver (and of the Selenium bridge on Android) run with `./gradlew e2eAndroidTest`.
+- The end-to-end tests of the driver (and of the Selenium bridge with this driver) run with `./gradlew e2eUiAutomator2Test`.
