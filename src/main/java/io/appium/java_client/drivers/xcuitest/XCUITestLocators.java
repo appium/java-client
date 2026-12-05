@@ -62,7 +62,7 @@ public abstract class XCUITestLocators extends AppiumBy {
     /**
      * Locates elements by an iOS class chain (XCUITest driver only).
      */
-    public static class ByIosClassChain extends AppiumBy {
+    public static class ByIosClassChain extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
@@ -76,7 +76,7 @@ public abstract class XCUITestLocators extends AppiumBy {
     /**
      * Locates elements by an iOS NSPredicate string (XCUITest driver only).
      */
-    public static class ByIosNsPredicate extends AppiumBy {
+    public static class ByIosNsPredicate extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *

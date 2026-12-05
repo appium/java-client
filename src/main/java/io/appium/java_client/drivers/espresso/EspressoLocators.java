@@ -75,7 +75,7 @@ public abstract class EspressoLocators extends AppiumBy {
     /**
      * Locates elements by an Espresso data matcher (Espresso driver only).
      */
-    public static class ByAndroidDataMatcher extends AppiumBy {
+    public static class ByAndroidDataMatcher extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
@@ -89,7 +89,7 @@ public abstract class EspressoLocators extends AppiumBy {
     /**
      * Locates elements by an Espresso view matcher (Espresso driver only).
      */
-    public static class ByAndroidViewMatcher extends AppiumBy {
+    public static class ByAndroidViewMatcher extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
@@ -103,7 +103,7 @@ public abstract class EspressoLocators extends AppiumBy {
     /**
      * Locates elements by an Android view tag (Espresso driver only).
      */
-    public static class ByAndroidViewTag extends AppiumBy {
+    public static class ByAndroidViewTag extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given tag.
          *

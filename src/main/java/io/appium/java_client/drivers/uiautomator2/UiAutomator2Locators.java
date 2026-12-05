@@ -87,7 +87,7 @@ public abstract class UiAutomator2Locators extends AppiumBy {
      *     framework. Use {@link ByAndroidPredicateString} or {@link ByAndroidClassChain} instead.
      */
     @Deprecated
-    public static class ByAndroidUIAutomator extends AppiumBy {
+    public static class ByAndroidUIAutomator extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
@@ -101,7 +101,7 @@ public abstract class UiAutomator2Locators extends AppiumBy {
     /**
      * Locates elements by an Android class chain (UiAutomator2 driver only).
      */
-    public static class ByAndroidClassChain extends AppiumBy {
+    public static class ByAndroidClassChain extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
@@ -115,7 +115,7 @@ public abstract class UiAutomator2Locators extends AppiumBy {
     /**
      * Locates elements by an Android predicate string (UiAutomator2 driver only).
      */
-    public static class ByAndroidPredicateString extends AppiumBy {
+    public static class ByAndroidPredicateString extends AppiumBy implements Serializable {
         /**
          * Creates a new instance for the given locator.
          *
