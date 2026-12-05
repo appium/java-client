@@ -105,7 +105,7 @@ depend on them); `e2e*` suites are never cached, they need a live server.
 last release: the `japicmp` task of a module compares its jar with the one of the last tag of its unit from Maven Central (a module
 that was never released has none), and the report is in `build/reports/japicmp`. Types in `internal` packages and the ones marked
 `@Internal` are not API. A change that breaks the binary or the source compatibility is announced by a breaking commit
-(`feat!:`, `fix!:` or a `BREAKING CHANGE:` footer) since that release, otherwise the next release would be a minor or a patch that
+(a commit type with `!`, e.g. `feat!:` or `refactor!:`, or a `BREAKING CHANGE:` footer) since that release, otherwise the next release would be a minor or a patch that
 breaks its users, and the task fails. After a prerelease the comparison is only informative: a prerelease line may break between its releases.
 
 # Documentation
