@@ -193,7 +193,7 @@ new UiAutomator2Driver<>(service.getUrl(), clientCapabilities);
 
 # How to create an AppiumDriver instance
 
-Many constructors of [UiAutomator2Driver](http://appium.github.io/java-client/io/appium/java_client/uiautomator2/UiAutomator2Driver.html)/[XCUITestDriver](http://appium.github.io/java-client/io/appium/java_client/xcuitest/XCUITestDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
+Many constructors of [UiAutomator2Driver](http://appium.github.io/java-client/io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.html)/[XCUITestDriver](http://appium.github.io/java-client/io/appium/java_client/drivers/xcuitest/XCUITestDriver.html) use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
 The list of constructors is below.
 
 ```java

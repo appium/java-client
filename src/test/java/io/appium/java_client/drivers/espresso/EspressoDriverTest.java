@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.espresso;
+package io.appium.java_client.drivers.espresso;
 
-import io.appium.java_client.espresso.options.EspressoOptions;
+import io.appium.java_client.drivers.espresso.options.EspressoOptions;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpRequest;
