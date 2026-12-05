@@ -49,7 +49,8 @@ public class BaseXCUITestTest {
                 .withIPAddress("127.0.0.1")
                 .usingPort(PORT)
                 .withTimeout(SERVER_START_TIMEOUT)
-                .withArgument(GeneralServerFlag.ALLOW_INSECURE, "*:session_discovery")
+                // get_server_logs also feeds the BiDi log events with the server log, which is never quiet
+                .withArgument(GeneralServerFlag.ALLOW_INSECURE, "*:session_discovery,*:get_server_logs")
                 .build();
         service.start();
         return service;
