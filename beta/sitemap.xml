@@ -28,6 +28,9 @@
         <loc>https://appium.github.io/java-client/beta/drivers/chromium/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/espresso/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/drivers/flutter-integration/</loc>
       </url>
       <url>
