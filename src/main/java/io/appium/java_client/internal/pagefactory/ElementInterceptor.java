@@ -45,6 +45,11 @@ public class ElementInterceptor extends InterceptorOfASingleElement {
         super(locator, driver);
     }
 
+    /**
+     * Creates the interceptor of an element that is already resolved.
+     *
+     * @param cachedElement the cached element
+     */
     public ElementInterceptor(WebElement cachedElement) {
         super(
                 new StaticElementLocator(cachedElement),

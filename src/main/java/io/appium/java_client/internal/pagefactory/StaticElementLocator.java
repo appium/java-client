@@ -5,9 +5,17 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
+/**
+ * The locator of an element that is already resolved.
+ */
 public final class StaticElementLocator implements ElementLocator {
     private final WebElement element;
 
+    /**
+     * Creates the locator of the element.
+     *
+     * @param element the element
+     */
     public StaticElementLocator(WebElement element) {
         this.element = element;
     }

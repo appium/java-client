@@ -23,11 +23,20 @@ import java.lang.reflect.Constructor;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * The helpers to instantiate the widgets.
+ */
 public class WidgetConstructorUtil {
     private WidgetConstructorUtil() {
         super();
     }
 
+    /**
+     * Finds the constructor that takes the root element of the widget.
+     *
+     * @param clazz the widget class
+     * @return the constructor
+     */
     @SuppressWarnings("unchecked")
     public static Constructor<? extends Widget> findConvenientConstructor(Class<? extends Widget> clazz) {
         Constructor<?>[] constructors = clazz.getDeclaredConstructors();

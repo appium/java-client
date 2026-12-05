@@ -76,6 +76,12 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
         this.builder = builder;
     }
 
+    /**
+     * Creates the locator of the annotated field.
+     *
+     * @param field the field
+     * @return the locator
+     */
     @Nullable
     @Override
     public CacheableLocator createLocator(Field field) {
@@ -83,6 +89,14 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
         return createLocator(field, pageClass, extractWidgetClass(field, pageClass));
     }
 
+    /**
+     * Creates the locator of the annotated field.
+     *
+     * @param field the field
+     * @param pageClass the page class
+     * @param widgetClass the widget class
+     * @return the locator
+     */
     @Nullable
     public CacheableLocator createLocator(
             Field field,
@@ -92,6 +106,12 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
         return createLocator((AnnotatedElement) field, pageClass, widgetClass);
     }
 
+    /**
+     * Creates the locator of the annotated field.
+     *
+     * @param annotatedElement the annotated element
+     * @return the locator
+     */
     @Nullable
     @Override
     public CacheableLocator createLocator(AnnotatedElement annotatedElement) {

@@ -47,6 +47,9 @@ import static io.appium.java_client.internal.pagefactory.ThrowableUtil.isStaleEl
 import static io.appium.java_client.internal.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
 import static java.lang.String.format;
 
+/**
+ * The locator that finds an element lazily, with the waiting and the optional caching of the page factory.
+ */
 public class AppiumElementLocator implements CacheableLocator {
 
     private static final String EXCEPTION_MESSAGE_IF_ELEMENT_NOT_FOUND = "Can't locate an element by this strategy: %s";
@@ -207,7 +210,8 @@ public class AppiumElementLocator implements CacheableLocator {
      * {@inheritDoc}
      *
      * <p>Uses {@code contentType} from the caller and does not call {@code getContext}.
-     * A group of alternative locators, including {@link LocatorGroupStrategy#ALL_POSSIBLE}
+     * A group of alternative locators, including
+     * {@link io.appium.java_client.pagefactory.LocatorGroupStrategy#ALL_POSSIBLE}
      * and a single {@code FindAll} annotation, is walked one locator at a time. A chain of
      * more than one locator is one root, not a set of alternatives. Only the first match of
      * each locator is a candidate, and it is skipped when it is {@code resolvedRoot}.

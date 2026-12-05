@@ -45,11 +45,23 @@ public class SearchingWidgetRootHandler implements InvocationHandler {
     private final WebElement resolved;
     private final Supplier<Iterator<WebElement>> furtherRoots;
 
+    /**
+     * Creates the handler of the element that has further roots to search.
+     *
+     * @param resolved the resolved
+     * @param furtherRoots the further roots
+     */
     public SearchingWidgetRootHandler(WebElement resolved, Supplier<Iterator<WebElement>> furtherRoots) {
         this.resolved = resolved;
         this.furtherRoots = furtherRoots;
     }
 
+    /**
+     * Gets the interfaces that the proxy of the element has to implement.
+     *
+     * @param resolved the resolved
+     * @return the interfaces
+     */
     public static Class<?>[] proxyInterfaces(WebElement resolved) {
         Set<Class<?>> interfaces = new LinkedHashSet<>();
         collect(resolved.getClass(), interfaces);

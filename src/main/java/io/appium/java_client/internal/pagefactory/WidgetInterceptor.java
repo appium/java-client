@@ -69,7 +69,7 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
 
     /**
      * Creates a new interceptor. The native locators of the nested widgets are taken from the driver
-     * ({@link HasNativeLocators}).
+     * ({@link io.appium.java_client.pagefactory.HasNativeLocators}).
      *
      * @param locator the locator of the widget element
      * @param driverReference the reference to the driver
@@ -94,6 +94,16 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
         );
     }
 
+    /**
+     * Creates the interceptor of a widget.
+     *
+     * @param locator the locator
+     * @param driverReference the driver reference
+     * @param cachedElementReference the cached element reference
+     * @param instantiationMap the instantiation map
+     * @param duration the duration
+     * @param defaultLocatorGroupStrategy the default locator group strategy
+     */
     public WidgetInterceptor(
             @Nullable CacheableLocator locator,
             WeakReference<WebDriver> driverReference,
@@ -106,6 +116,17 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
                 defaultLocatorGroupStrategy, null);
     }
 
+    /**
+     * Creates the interceptor of a widget.
+     *
+     * @param locator the locator
+     * @param driverReference the driver reference
+     * @param cachedElementReference the cached element reference
+     * @param instantiationMap the instantiation map
+     * @param duration the duration
+     * @param defaultLocatorGroupStrategy the default locator group strategy
+     * @param nativeLocators the native locators
+     */
     public WidgetInterceptor(
             @Nullable CacheableLocator locator,
             WeakReference<WebDriver> driverReference,

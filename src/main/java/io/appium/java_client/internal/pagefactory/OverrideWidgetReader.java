@@ -29,6 +29,9 @@ import java.util.Map;
 
 import static io.appium.java_client.internal.pagefactory.WidgetConstructorUtil.findConvenientConstructor;
 
+/**
+ * Reads the widget classes that are declared for the content types.
+ */
 public class OverrideWidgetReader {
     private static final Class<? extends Widget> EMPTY = Widget.class;
     private static final String HTML = "html";
@@ -49,6 +52,13 @@ public class OverrideWidgetReader {
         return convenientClass;
     }
 
+    /**
+     * Gets the widget class that is declared for the default or the HTML content.
+     *
+     * @param declaredClass the declared class
+     * @param annotatedElement the annotated element
+     * @return the widget class
+     */
     public static Class<?> getDefaultOrHTMLWidgetClass(Class<?> declaredClass, AnnotatedElement annotatedElement) {
         OverrideWidget overrideWidget = annotatedElement.getAnnotation(OverrideWidget.class);
         return getConvenientClass(declaredClass, overrideWidget == null ? EMPTY : overrideWidget.html());
@@ -87,6 +97,14 @@ public class OverrideWidgetReader {
         return findConstructor(getNativeWidgetClass(declaredClass, annotatedElement, nativeLocators));
     }
 
+    /**
+     * Reads the widget constructors by the content type.
+     *
+     * @param declaredClass the declared class
+     * @param annotatedElement the annotated element
+     * @param nativeLocators the native locators
+     * @return the constructors by the content type
+     */
     public static Map<ContentType, Constructor<? extends Widget>> read(
             Class<?> declaredClass, AnnotatedElement annotatedElement, NativeLocators nativeLocators) {
         Map<ContentType, Constructor<? extends Widget>> result = new HashMap<>();

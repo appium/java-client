@@ -44,6 +44,12 @@ public class ElementListInterceptor extends InterceptorOfAListOfElements {
         this(locator, false);
     }
 
+    /**
+     * Creates the interceptor of a list of elements.
+     *
+     * @param locator the locator
+     * @param adaptToAppiumElement whether to adapt the elements to the Appium ones
+     */
     public ElementListInterceptor(ElementLocator locator, boolean adaptToAppiumElement) {
         super(locator);
         this.adaptToAppiumElement = adaptToAppiumElement;

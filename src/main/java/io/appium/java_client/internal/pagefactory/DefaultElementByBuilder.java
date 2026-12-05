@@ -159,11 +159,23 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
         return result.toArray(new By[0]);
     }
 
+    /**
+     * Sets the page and widget classes that the annotations of the field are resolved against.
+     *
+     * @param pageClass the page class
+     * @param widgetClass the widget class
+     */
     public void setDecorationContext(@Nullable Class<?> pageClass, @Nullable Class<? extends Widget> widgetClass) {
         this.currentPageClass = pageClass;
         this.currentWidgetClass = widgetClass;
     }
 
+    /**
+     * Resolves the widget class that is declared for the field.
+     *
+     * @param field the field
+     * @return the widget class
+     */
     @Nullable
     public Class<? extends Widget> resolveWidgetClassForField(Field field) {
         if (currentWidgetClass != null) {
@@ -281,6 +293,13 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
         return new ContentMappedBy(contentMap);
     }
 
+    /**
+     * Builds the locator that picks the default or the native one by the current content.
+     *
+     * @param defaultBy the default locator
+     * @param nativeBy the native locator
+     * @return the locator
+     */
     public By buildMappedBy(@Nullable By defaultBy, @Nullable By nativeBy) {
         AnnotatedElement annotatedElement = annotatedElementContainer.getAnnotated();
         String idOrName = annotatedElement instanceof Field

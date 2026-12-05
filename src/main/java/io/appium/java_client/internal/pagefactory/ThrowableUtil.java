@@ -21,12 +21,21 @@ import org.openqa.selenium.StaleElementReferenceException;
 
 import java.lang.reflect.InvocationTargetException;
 
+/**
+ * The helpers to classify the errors of the element lookup.
+ */
 public class ThrowableUtil {
     private static final String INVALID_SELECTOR_PATTERN = "Invalid locator strategy:";
 
     private ThrowableUtil() {
     }
 
+    /**
+     * Checks whether the invalid selector error is the root cause.
+     *
+     * @param e the error
+     * @return true if so
+     */
     public static boolean isInvalidSelectorRootCause(Throwable e) {
         if (e == null) {
             return false;
@@ -44,6 +53,12 @@ public class ThrowableUtil {
         return isInvalidSelectorRootCause(e.getCause());
     }
 
+    /**
+     * Checks whether the stale element reference error is the cause.
+     *
+     * @param e the error
+     * @return true if so
+     */
     public static boolean isStaleElementReferenceException(Throwable e) {
         if (e == null) {
             return false;
@@ -56,6 +71,12 @@ public class ThrowableUtil {
         return isStaleElementReferenceException(e.getCause());
     }
 
+    /**
+     * Extracts the error with a readable message.
+     *
+     * @param e the error
+     * @return the error
+     */
     public static Throwable extractReadableException(Throwable e) {
         if (!RuntimeException.class.equals(e.getClass())
                 && !InvocationTargetException.class.equals(e.getClass())) {
