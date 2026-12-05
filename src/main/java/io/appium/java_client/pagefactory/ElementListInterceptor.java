@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfAListOfElements;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.support.pagefactory.ElementLocator;
@@ -32,6 +33,7 @@ import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedPr
 /**
  * Intercepts requests to the list of {@link WebElement}.
  */
+@Internal
 public class ElementListInterceptor extends InterceptorOfAListOfElements {
     private final boolean adaptToAppiumElement;
 

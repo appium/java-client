@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote.options;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.remote.CapabilityType;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Capabilities;
@@ -39,6 +40,7 @@ import static java.util.Collections.unmodifiableMap;
  * @param <T> The child class for a proper chaining.
  */
 @SuppressWarnings({"unused", "UnusedReturnValue"})
+@ExtensionApi
 public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities implements
         CanSetCapability<T>,
         SupportsAutomationNameOption<T>,

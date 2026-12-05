@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.internal.http.ConnectionException;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.Alert;
@@ -78,6 +79,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
  * executed by a {@link CommandExecutor}. Adapted from Selenium's {@code RemoteWebDriver}
  * (Apache License 2.0), without the features that are specific to browsers.
  */
+@ExtensionApi
 public class AppiumRemoteWebDriver implements WebDriver, JavascriptExecutor, HasCapabilities, Interactive,
         PrintsPage, TakesScreenshot, HasVirtualAuthenticator, HasFederatedCredentialManagement {
     private static final Logger LOG = LoggerFactory.getLogger(AppiumRemoteWebDriver.class);

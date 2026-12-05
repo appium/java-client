@@ -16,6 +16,8 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /**
  * An Appium setting that can be set and toggled during a test session. Drivers and plugins
  * implement it with their own enums, for example {@code AndroidSetting}, {@code XCUITestSetting} or
@@ -24,6 +26,7 @@ package io.appium.java_client;
  * <a href="https://appium.io/docs/en/advanced-concepts/settings/">
  *   https://appium.io/docs/en/advanced-concepts/settings/</a>
  */
+@ExtensionApi
 public interface Setting {
 
     /**

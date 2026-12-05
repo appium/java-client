@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote.options;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.openqa.selenium.Capabilities;
 
 import java.net.MalformedURLException;
@@ -31,6 +32,7 @@ import java.util.function.Function;
  * {@code appium:}-prefixed capability names are looked up, the plain one first. Plain maps
  * (option data objects) are read by the exact names.
  */
+@ExtensionApi
 public final class CapabilityReader {
     private final Function<String, Object> source;
     private final boolean prefixFallback;

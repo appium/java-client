@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
@@ -23,6 +24,7 @@ import java.util.Objects;
 /**
  * The result of a command execution.
  */
+@ExtensionApi
 public class Response {
     private volatile @Nullable Object value;
     private volatile @Nullable String sessionId;

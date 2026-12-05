@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsDriver;
@@ -42,6 +43,7 @@ import java.util.function.Supplier;
  * that wait. {@code AppiumElementLocator}'s own timeout does not interrupt a call that
  * is already blocked inside the driver.
  */
+@Internal
 public interface SearchingWidgetRoot extends WebElement, WrapsDriver, WrapsElement {
 
     /**

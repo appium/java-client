@@ -16,7 +16,10 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 /** Implemented by the drivers that support page-factory locators of their native content. */
+@ExtensionApi
 public interface HasNativeLocators {
     /**
      * Provides the page-factory registration of the driver.

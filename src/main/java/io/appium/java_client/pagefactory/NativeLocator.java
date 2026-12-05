@@ -16,6 +16,8 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.ExtensionApi;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -26,5 +28,6 @@ import java.lang.annotation.Target;
  * are ignored because the driver does not register them.
  */
 @Retention(RetentionPolicy.RUNTIME) @Target({ElementType.ANNOTATION_TYPE})
+@ExtensionApi
 public @interface NativeLocator {
 }

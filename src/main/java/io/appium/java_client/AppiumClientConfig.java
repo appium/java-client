@@ -16,6 +16,7 @@
 
 package io.appium.java_client;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.ClientConfig;
 import io.appium.java_client.http.Filter;
 import io.appium.java_client.internal.filters.AppiumIdempotencyFilter;
@@ -40,6 +41,7 @@ import static java.util.Objects.requireNonNull;
  * A class to store the appium http client configuration. The instances are immutable:
  * each of the methods that change a setting returns a new instance.
  */
+@ExtensionApi
 public class AppiumClientConfig implements ClientConfig {
     private static final Filter DEFAULT_FILTERS = new AppiumUserAgentFilter()
             .andThen(new AppiumIdempotencyFilter());

@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import io.appium.java_client.pagefactory.bys.builder.AppiumByBuilder;
 import io.appium.java_client.pagefactory.locator.CacheableElementLocatorFactory;
 import io.appium.java_client.pagefactory.locator.CacheableLocator;
@@ -33,6 +34,7 @@ import static io.appium.java_client.pagefactory.WithTimeout.DurationBuilder.buil
 import static java.util.Optional.ofNullable;
 
 /** Factory of locators for Appium-specific page object annotations. */
+@Internal
 public class AppiumElementLocatorFactory implements CacheableElementLocatorFactory {
     private final SearchContext searchContext;
     private final WeakReference<SearchContext> searchContextReference;

@@ -20,6 +20,7 @@ import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.CanAddCommands;
 import io.appium.java_client.CommandClashPolicy;
+import io.appium.java_client.annotations.ExtensionApi;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpClient.Factory;
 import io.appium.java_client.http.HttpRequest;
@@ -57,6 +58,7 @@ import static java.util.Optional.ofNullable;
  * Adapted from Selenium's {@code HttpCommandExecutor} (Apache License 2.0).
  */
 @NullMarked
+@ExtensionApi
 public class AppiumCommandExecutor implements CommandExecutor, Closeable, CanAddCommands {
     private static final String JSON_UTF_8 = "application/json; charset=utf-8";
 

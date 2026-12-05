@@ -16,6 +16,7 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.annotations.ExtensionApi;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -43,6 +44,7 @@ import static java.util.Objects.requireNonNull;
  * An element of an Appium session. It is the {@link WebElement} implementation returned by
  * {@link AppiumRemoteWebDriver}. Adapted from Selenium's {@code RemoteWebElement} (Apache License 2.0).
  */
+@ExtensionApi
 public class AppiumWebElement implements WebElement, Locatable, TakesScreenshot, WrapsDriver {
     /**
      * Creates a new instance.

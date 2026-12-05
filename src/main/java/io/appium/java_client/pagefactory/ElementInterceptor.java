@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfASingleElement;
 import io.appium.java_client.support.pagefactory.ElementLocator;
 import org.openqa.selenium.WebDriver;
@@ -33,6 +34,7 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unp
 /**
  * Intercepts requests to {@link WebElement}.
  */
+@Internal
 public class ElementInterceptor extends InterceptorOfASingleElement {
 
     /**

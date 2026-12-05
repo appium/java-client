@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.annotations.Internal;
 import org.openqa.selenium.By;
 
 import java.lang.reflect.AnnotatedElement;
@@ -26,6 +27,7 @@ import static io.appium.java_client.pagefactory.OverrideWidgetReader.getNativeWi
 import static java.util.Optional.ofNullable;
 
 /** Builds locators of widgets from Appium-specific page object annotations. */
+@Internal
 public class WidgetByBuilder extends DefaultElementByBuilder {
 
     /**
