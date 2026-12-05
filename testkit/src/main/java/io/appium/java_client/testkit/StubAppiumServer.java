@@ -17,6 +17,7 @@
 package io.appium.java_client.testkit;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -122,10 +123,20 @@ public final class StubAppiumServer implements AutoCloseable {
         var key = exchange.getRequestMethod() + " " + exchange.getRequestURI().getPath();
         var body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
         requests.add(key);
-        bodies.add(body.isEmpty() ? Map.of() : GSON.<Map<String, Object>>fromJson(body, Map.class));
-        var bytes = responses.getOrDefault(key, "{\"value\":null}").getBytes(StandardCharsets.UTF_8);
+        Map<String, Object> parsed = null;
+        int status = 200;
+        String json = responses.getOrDefault(key, "{\"value\":null}");
+        try {
+            parsed = body.isEmpty() ? null : GSON.<Map<String, Object>>fromJson(body, Map.class);
+        } catch (JsonParseException e) {
+            status = 500;
+            json = "{\"value\":{\"error\":\"unknown error\",\"message\":" + GSON.toJson("The body of " + key
+                    + " is not a JSON object: " + body) + "}}";
+        }
+        bodies.add(parsed == null ? Map.of() : parsed);
+        var bytes = json.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
-        exchange.sendResponseHeaders(200, bytes.length);
+        exchange.sendResponseHeaders(status, bytes.length);
         try (OutputStream out = exchange.getResponseBody()) {
             out.write(bytes);
         }

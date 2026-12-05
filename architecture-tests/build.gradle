@@ -2,7 +2,7 @@ plugins {
     id 'io.appium.java-module'
 }
 
-// Guardrails over the sources and classes of every module; nothing here is published
+// Guardrails over the sources and classes of every module; the release workflow never publishes it
 description = 'Architecture guardrails'
 
 evaluationDependsOn(':')

@@ -17,6 +17,7 @@
 package io.appium.java_client.drivers.wincore;
 
 import io.appium.java_client.drivers.wincore.options.WincoreOptions;
+import io.appium.java_client.drivers.wincore.pagefactory.WincorePageFactory;
 import io.appium.java_client.testkit.StubAppiumServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -28,6 +29,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -41,6 +43,13 @@ class WincoreDriverTest {
     @AfterEach
     void stopServer() {
         server.close();
+    }
+
+    @Test
+    void registersTheWidgetOverrideOfTheDriver() {
+        var driver = new WincoreDriver(server.url(), new WincoreOptions());
+
+        assertSame(WincorePageFactory.LOCATORS, driver.nativeLocators());
     }
 
     @Test
