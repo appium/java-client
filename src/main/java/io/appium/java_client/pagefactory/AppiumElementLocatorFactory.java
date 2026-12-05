@@ -40,7 +40,7 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
     private final AppiumByBuilder builder;
 
     /**
-     * Creates a new mobile element locator factory.
+     * Creates a new element locator factory.
      *
      * @param searchContext     The context to use when finding the element
      * @param duration          timeout parameters for the elements to be found
@@ -58,7 +58,7 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
     }
 
     /**
-     * Creates a new mobile element locator factory.
+     * Creates a new element locator factory.
      *
      * @param searchContextReference     The context reference to use when finding the element
      * @param duration                   timeout parameters for the elements to be found

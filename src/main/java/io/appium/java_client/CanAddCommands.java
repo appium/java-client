@@ -29,7 +29,7 @@ public interface CanAddCommands {
      * Adds the commands to this driver.
      *
      * @param commands the command names mapped to the HTTP method and the URL template of the command, e.g.
-     *                 {@code MobileCommand.postC("/session/:sessionId/appium/compare_images")}
+     *                 {@code AppiumCommand.postC("/session/:sessionId/appium/compare_images")}
      * @param policy what to do with a command that is already known with a different route
      */
     void addCommands(Map<String, AppiumCommandInfo> commands, CommandClashPolicy policy);

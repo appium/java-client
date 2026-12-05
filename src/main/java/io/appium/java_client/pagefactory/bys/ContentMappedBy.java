@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
-import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_MOBILE_SPECIFIC;
+import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
 import static java.util.Objects.requireNonNull;
 
@@ -44,7 +44,7 @@ import static java.util.Objects.requireNonNull;
  * {@link #findElement(SearchContext)} and {@link #findElements(SearchContext)}
  * auto-detect the content type from the target {@link SearchContext} via
  * {@link io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility#getCurrentContentType(SearchContext)}
- * (resolving to {@link ContentType#NATIVE_MOBILE_SPECIFIC} for native mobile contexts and
+ * (resolving to {@link ContentType#NATIVE_SPECIFIC} for native contexts and
  * {@link ContentType#HTML_OR_DEFAULT} for web/browser contexts or plain {@link SearchContext}
  * implementations that implement neither {@link io.appium.java_client.HasBrowserCheck} nor
  * {@link io.appium.java_client.remote.SupportsContextSwitching}).
@@ -82,7 +82,7 @@ public class ContentMappedBy extends By {
      */
     public By getCurrentLocator() {
         ContentType pinned = currentContent.get();
-        return locatorFor(pinned != null ? pinned : NATIVE_MOBILE_SPECIFIC);
+        return locatorFor(pinned != null ? pinned : NATIVE_SPECIFIC);
     }
 
     /**
@@ -112,7 +112,7 @@ public class ContentMappedBy extends By {
             return String.valueOf(map.get(pinned));
         }
         By defaultBy = map.get(HTML_OR_DEFAULT);
-        By nativeBy = map.get(NATIVE_MOBILE_SPECIFIC);
+        By nativeBy = map.get(NATIVE_SPECIFIC);
         if (Objects.equals(defaultBy, nativeBy) && nativeBy != null) {
             return nativeBy.toString();
         }
@@ -120,7 +120,7 @@ public class ContentMappedBy extends By {
                 "%s(%s=%s, %s=%s)",
                 getClass().getSimpleName(),
                 HTML_OR_DEFAULT, defaultBy,
-                NATIVE_MOBILE_SPECIFIC, nativeBy
+                NATIVE_SPECIFIC, nativeBy
         );
     }
 

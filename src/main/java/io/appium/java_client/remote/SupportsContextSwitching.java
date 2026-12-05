@@ -16,8 +16,8 @@
 
 package io.appium.java_client.remote;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.MobileCommand;
 import io.appium.java_client.NoSuchContextException;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebDriver;
@@ -41,7 +41,7 @@ public interface SupportsContextSwitching extends WebDriver, ExecutesMethod {
     default WebDriver context(String name) {
         requireNonNull(name, "Must supply a context name");
         try {
-            execute(MobileCommand.SWITCH_TO_CONTEXT, Map.of("name", name));
+            execute(AppiumCommand.SWITCH_TO_CONTEXT, Map.of("name", name));
             return this;
         } catch (WebDriverException e) {
             throw new NoSuchContextException(e.getMessage(), e);
@@ -54,7 +54,7 @@ public interface SupportsContextSwitching extends WebDriver, ExecutesMethod {
      * @return List list of context names.
      */
     default Set<String> getContextHandles() {
-        Response response = execute(MobileCommand.GET_CONTEXT_HANDLES, Map.of());
+        Response response = execute(AppiumCommand.GET_CONTEXT_HANDLES, Map.of());
         Object value = response.getValue();
         try {
             //noinspection unchecked
@@ -74,7 +74,7 @@ public interface SupportsContextSwitching extends WebDriver, ExecutesMethod {
     @Nullable
     default String getContext() {
         String contextName =
-                String.valueOf(execute(MobileCommand.GET_CURRENT_CONTEXT_HANDLE).getValue());
+                String.valueOf(execute(AppiumCommand.GET_CURRENT_CONTEXT_HANDLE).getValue());
         return "null".equalsIgnoreCase(contextName) ? null : contextName;
     }
 }

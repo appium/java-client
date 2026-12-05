@@ -7,8 +7,8 @@ import org.openqa.selenium.WebDriverException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class ErrorCodesMobileTest {
-    private final ErrorCodesMobile errorCodes = new ErrorCodesMobile();
+class AppiumErrorCodesTest {
+    private final AppiumErrorCodes errorCodes = new AppiumErrorCodes();
 
     @Test
     void resolvesMobileExceptionFromMessage() {

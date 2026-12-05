@@ -61,7 +61,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
         HasBrowserCheck,
         HasSettings {
 
-    private static final ErrorHandler ERROR_HANDLER = new ErrorHandler(new ErrorCodesMobile());
+    private static final ErrorHandler ERROR_HANDLER = new ErrorHandler(new AppiumErrorCodes());
     // frequently used command parameters
     private final ExecuteMethod executeMethod;
 
@@ -86,7 +86,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      * @param capabilities the capabilities of the session to create
      */
     public AppiumDriver(AppiumClientConfig clientConfig, Capabilities capabilities) {
-        this(new AppiumCommandExecutor(MobileCommand.commandRepository, clientConfig), capabilities);
+        this(new AppiumCommandExecutor(AppiumCommand.commandRepository, clientConfig), capabilities);
     }
 
     /**
@@ -96,7 +96,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      * @param capabilities the capabilities of the session to create
      */
     public AppiumDriver(URL remoteAddress, Capabilities capabilities) {
-        this(new AppiumCommandExecutor(MobileCommand.commandRepository, remoteAddress),
+        this(new AppiumCommandExecutor(AppiumCommand.commandRepository, remoteAddress),
                 capabilities);
     }
 
@@ -110,7 +110,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      */
     public AppiumDriver(URL remoteAddress, HttpClient.Factory httpClientFactory,
                         Capabilities capabilities) {
-        this(new AppiumCommandExecutor(MobileCommand.commandRepository, remoteAddress,
+        this(new AppiumCommandExecutor(AppiumCommand.commandRepository, remoteAddress,
                 httpClientFactory), capabilities);
     }
 
@@ -121,7 +121,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      * @param capabilities the capabilities of the session to create
      */
     public AppiumDriver(AppiumDriverLocalService service, Capabilities capabilities) {
-        this(new AppiumCommandExecutor(MobileCommand.commandRepository, service),
+        this(new AppiumCommandExecutor(AppiumCommand.commandRepository, service),
                 capabilities);
     }
 
@@ -135,7 +135,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      */
     public AppiumDriver(AppiumDriverLocalService service, HttpClient.Factory httpClientFactory,
                         Capabilities capabilities) {
-        this(new AppiumCommandExecutor(MobileCommand.commandRepository, service, httpClientFactory),
+        this(new AppiumCommandExecutor(AppiumCommand.commandRepository, service, httpClientFactory),
                 capabilities);
     }
 
@@ -204,7 +204,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
         );
         SessionHelpers.SessionAddress sessionAddress = SessionHelpers.parseSessionAddress(remoteSessionAddress);
         AppiumCommandExecutor executor = new AppiumCommandExecutor(
-                MobileCommand.commandRepository, sessionAddress.getServerUrl()
+                AppiumCommand.commandRepository, sessionAddress.getServerUrl()
         );
         executor.setCommandCodec(new AppiumW3CHttpCommandCodec());
         executor.setResponseCodec(new AppiumW3CHttpResponseCodec());
@@ -271,13 +271,13 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
         AppiumCommandInfo commandInfo;
         switch (httpMethod) {
             case GET:
-                commandInfo = MobileCommand.getC(url);
+                commandInfo = AppiumCommand.getC(url);
                 break;
             case POST:
-                commandInfo = MobileCommand.postC(url);
+                commandInfo = AppiumCommand.postC(url);
                 break;
             case DELETE:
-                commandInfo = MobileCommand.deleteC(url);
+                commandInfo = AppiumCommand.deleteC(url);
                 break;
             default:
                 throw new WebDriverException(String.format("Unsupported HTTP Method: %s. Only %s methods are supported",
@@ -383,7 +383,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      *
      * @param originalCapabilities the given {@link Capabilities}.
      * @param defaultName          a platformName value which has to be set up
-     * @return {@link Capabilities} with changed mobile automation name value or the original capabilities
+     * @return {@link Capabilities} with changed automation name value or the original capabilities
      */
     protected static Capabilities ensureAutomationName(
             Capabilities originalCapabilities, String defaultName) {

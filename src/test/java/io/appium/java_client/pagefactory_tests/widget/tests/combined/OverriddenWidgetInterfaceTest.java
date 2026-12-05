@@ -148,7 +148,7 @@ class OverriddenWidgetInterfaceTest {
         initElements(new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()), page);
 
         InstantiationException error = assertThrows(InstantiationException.class, () -> page.widget.platformAction());
-        assertTrue(error.getMessage().contains("NATIVE_MOBILE_SPECIFIC"));
+        assertTrue(error.getMessage().contains("NATIVE_SPECIFIC"));
     }
 
     @Test

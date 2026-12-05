@@ -33,7 +33,7 @@ import java.util.function.Function;
 import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
 import static io.appium.java_client.internal.ElementHelpers.findInSearchContextChain;
 import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
-import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_MOBILE_SPECIFIC;
+import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static java.util.Locale.ROOT;
 
 /**
@@ -90,7 +90,7 @@ public final class WebDriverUnpackUtility {
      *                Note: if you want to use your own implementation then it should
      *                implement {@link SupportsContextSwitching} or {@link WrapsDriver} or {@link HasBrowserCheck}
      * @return current content type. It depends on current context. If current context is
-     *                NATIVE_APP it will return {@link ContentType#NATIVE_MOBILE_SPECIFIC}.
+     *                NATIVE_APP it will return {@link ContentType#NATIVE_SPECIFIC}.
      *                {@link ContentType#HTML_OR_DEFAULT} will be returned if the current context is WEB_VIEW.
      *                {@link ContentType#HTML_OR_DEFAULT} also will be returned if the given
      *                {@link SearchContext} instance doesn't implement {@link SupportsContextSwitching} and
@@ -99,13 +99,13 @@ public final class WebDriverUnpackUtility {
     public static ContentType getCurrentContentType(SearchContext context) {
         var browserCheckHolder = unpackObjectFromSearchContext(context, HasBrowserCheck.class);
         if (browserCheckHolder.filter(hbc -> !hbc.isBrowser()).isPresent()) {
-            return NATIVE_MOBILE_SPECIFIC;
+            return NATIVE_SPECIFIC;
         }
 
         var contextAware = unpackObjectFromSearchContext(context, SupportsContextSwitching.class);
         if (contextAware.map(WebDriverUnpackUtility::safeGetContext)
                 .filter(c -> c.toUpperCase(ROOT).contains(NATIVE_CONTEXT)).isPresent()) {
-            return NATIVE_MOBILE_SPECIFIC;
+            return NATIVE_SPECIFIC;
         }
 
         return HTML_OR_DEFAULT;

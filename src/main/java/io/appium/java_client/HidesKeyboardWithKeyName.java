@@ -31,7 +31,7 @@ public interface HidesKeyboardWithKeyName extends HidesKeyboard {
      * same actions an app user would do to hide the keyboard.
      * See the documentation for 'mobile: hideKeyboard' extension for more details.
      *
-     * @param keyName The button pressed by the mobile driver to attempt hiding the
+     * @param keyName The button pressed by the driver to attempt hiding the
      *                keyboard.
      */
     default void hideKeyboard(String keyName) {

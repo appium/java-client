@@ -40,8 +40,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
 
-import static io.appium.java_client.MobileCommand.PULL_FILE;
-import static io.appium.java_client.MobileCommand.PUSH_FILE;
+import static io.appium.java_client.AppiumCommand.PULL_FILE;
+import static io.appium.java_client.AppiumCommand.PUSH_FILE;
 import static java.util.Objects.requireNonNull;
 
 /**

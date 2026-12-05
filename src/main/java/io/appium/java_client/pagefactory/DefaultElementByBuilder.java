@@ -87,7 +87,7 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
         );
     }
 
-    private static By buildMobileBy(LocatorGroupStrategy locatorGroupStrategy, By[] bys) {
+    private static By buildGroupedBy(LocatorGroupStrategy locatorGroupStrategy, By[] bys) {
         if (bys.length == 0) {
             return null;
         }
@@ -253,14 +253,14 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
     }
 
     @Override
-    protected By buildMobileNativeBy() {
+    protected By buildNativeBy() {
         Optional<Class<? extends Annotation>> single = nativeLocators.singleLocator();
         if (single.isEmpty()) {
             return null;
         }
         LocatorGroupStrategy strategy = findGroupStrategy(annotatedElementContainer.getAnnotated())
                 .orElse(defaultLocatorGroupStrategy);
-        return buildMobileBy(strategy, getBys(single.get(), nativeLocators.chainedLocator().orElseThrow(),
+        return buildGroupedBy(strategy, getBys(single.get(), nativeLocators.chainedLocator().orElseThrow(),
                 nativeLocators.allLocator().orElseThrow()));
     }
 
@@ -274,35 +274,35 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
     private By returnMappedBy(By byDefault, By nativeAppBy) {
         Map<ContentType, By> contentMap = new HashMap<>();
         contentMap.put(ContentType.HTML_OR_DEFAULT, byDefault);
-        contentMap.put(ContentType.NATIVE_MOBILE_SPECIFIC, nativeAppBy);
+        contentMap.put(ContentType.NATIVE_SPECIFIC, nativeAppBy);
         return new ContentMappedBy(contentMap);
     }
 
-    By buildMappedBy(@Nullable By defaultBy, @Nullable By mobileNativeBy) {
+    By buildMappedBy(@Nullable By defaultBy, @Nullable By nativeBy) {
         AnnotatedElement annotatedElement = annotatedElementContainer.getAnnotated();
         String idOrName = annotatedElement instanceof Field
                 ? ((Field) annotatedElement).getName()
                 : ((Class<?>) annotatedElement).getSimpleName();
 
-        if (defaultBy == null && mobileNativeBy == null) {
+        if (defaultBy == null && nativeBy == null) {
             return returnMappedBy(new ByIdOrName(idOrName), new By.ById(idOrName));
         }
 
         if (defaultBy == null) {
-            return returnMappedBy(new ByIdOrName(idOrName), mobileNativeBy);
+            return returnMappedBy(new ByIdOrName(idOrName), nativeBy);
         }
 
-        if (mobileNativeBy == null) {
+        if (nativeBy == null) {
             return returnMappedBy(defaultBy, defaultBy);
         }
 
-        return returnMappedBy(defaultBy, mobileNativeBy);
+        return returnMappedBy(defaultBy, nativeBy);
     }
 
     @Override
     public By buildBy() {
         assertValidAnnotations();
-        return buildMappedBy(buildDefaultBy(), buildMobileNativeBy());
+        return buildMappedBy(buildDefaultBy(), buildNativeBy());
     }
 
     private static class AnnotationComparator implements Comparator<Annotation> {

@@ -61,7 +61,7 @@ class AppiumElementLocator implements CacheableLocator {
     private List<WebElement> cachedElementList;
 
     /**
-     * Creates a new mobile element locator. It instantiates {@link WebElement}
+     * Creates a new element locator. It instantiates {@link WebElement}
      * using @AndroidFindBy (-s), @iOSFindBy (-s) and @FindBy (-s) annotation
      * sets
      *
@@ -85,7 +85,7 @@ class AppiumElementLocator implements CacheableLocator {
     }
 
     /**
-     * Creates a new mobile element locator. It instantiates {@link WebElement}
+     * Creates a new element locator. It instantiates {@link WebElement}
      * using @AndroidFindBy (-s), @iOSFindBy (-s) and @FindBy (-s) annotation
      * sets
      *
@@ -117,7 +117,7 @@ class AppiumElementLocator implements CacheableLocator {
     /**
      * This methods makes sets some settings of the {@link By} according to
      * the given instance of {@link SearchContext}. If there is some {@link ContentMappedBy}
-     * then it is switched to the searching for some html or native mobile element.
+     * then it is switched to the searching for some html or native element.
      * Otherwise nothing happens there.
      *
      * @param currentBy is some locator strategy

@@ -16,9 +16,9 @@
 
 package io.appium.java_client.drivers.uiautomator2.geolocation;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.CommandExecutionHelper;
 import io.appium.java_client.ExecutesMethod;
-import io.appium.java_client.MobileCommand;
 
 import java.util.Map;
 
@@ -32,7 +32,7 @@ public interface SupportsExtendedGeolocationCommands extends ExecutesMethod {
      * @param location The location object to set.
      */
     default void setLocation(AndroidGeoLocation location) {
-        CommandExecutionHelper.execute(this, Map.entry(MobileCommand.SET_LOCATION,
+        CommandExecutionHelper.execute(this, Map.entry(AppiumCommand.SET_LOCATION,
                 Map.of("location", location.build())
         ));
     }

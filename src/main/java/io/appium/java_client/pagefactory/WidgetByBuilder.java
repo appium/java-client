@@ -22,7 +22,7 @@ import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Field;
 
 import static io.appium.java_client.pagefactory.OverrideWidgetReader.getDefaultOrHTMLWidgetClass;
-import static io.appium.java_client.pagefactory.OverrideWidgetReader.getMobileNativeWidgetClass;
+import static io.appium.java_client.pagefactory.OverrideWidgetReader.getNativeWidgetClass;
 import static java.util.Optional.ofNullable;
 
 /** Builds locators of widgets from Appium-specific page object annotations. */
@@ -70,7 +70,7 @@ public class WidgetByBuilder extends DefaultElementByBuilder {
             if (whatIsNeeded.equals(WhatIsNeeded.DEFAULT_OR_HTML)) {
                 convenientClass = getDefaultOrHTMLWidgetClass(declaredClass, field);
             } else {
-                convenientClass = getMobileNativeWidgetClass(declaredClass, field, nativeLocators);
+                convenientClass = getNativeWidgetClass(declaredClass, field, nativeLocators);
             }
 
             while (result == null && convenientClass != null && !convenientClass.equals(Object.class)) {
@@ -78,7 +78,7 @@ public class WidgetByBuilder extends DefaultElementByBuilder {
                 if (whatIsNeeded.equals(WhatIsNeeded.DEFAULT_OR_HTML)) {
                     result = super.buildDefaultBy();
                 } else {
-                    result = super.buildMobileNativeBy();
+                    result = super.buildNativeBy();
                 }
 
                 convenientClass = convenientClass.getSuperclass();
@@ -96,13 +96,13 @@ public class WidgetByBuilder extends DefaultElementByBuilder {
                 .orElseGet(() -> getByFromDeclaredClass(WhatIsNeeded.DEFAULT_OR_HTML));
     }
 
-    @Override protected By buildMobileNativeBy() {
-        return ofNullable(super.buildMobileNativeBy())
-                .orElseGet(() -> getByFromDeclaredClass(WhatIsNeeded.MOBILE_NATIVE));
+    @Override protected By buildNativeBy() {
+        return ofNullable(super.buildNativeBy())
+                .orElseGet(() -> getByFromDeclaredClass(WhatIsNeeded.NATIVE));
     }
 
     private enum WhatIsNeeded {
         DEFAULT_OR_HTML,
-        MOBILE_NATIVE
+        NATIVE
     }
 }

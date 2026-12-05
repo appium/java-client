@@ -27,8 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static io.appium.java_client.MobileCommand.GET_EVENTS;
-import static io.appium.java_client.MobileCommand.LOG_EVENT;
+import static io.appium.java_client.AppiumCommand.GET_EVENTS;
+import static io.appium.java_client.AppiumCommand.LOG_EVENT;
 
 /**
  * The interface for the drivers that can log and retrieve the server events.

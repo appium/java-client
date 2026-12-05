@@ -16,11 +16,11 @@
 
 package io.appium.java_client.plugins.images;
 
+import io.appium.java_client.AppiumCommand;
 import io.appium.java_client.AppiumCommandInfo;
 import io.appium.java_client.CanAddCommands;
 import io.appium.java_client.CommandClashPolicy;
 import io.appium.java_client.HasSettings;
-import io.appium.java_client.MobileCommand;
 import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.plugins.images.comparison.SimilarityMatchingResult;
 import io.appium.java_client.remote.AppiumW3CHttpCommandCodec;
@@ -84,7 +84,7 @@ class ImagesPluginTest {
         FakeDriver driver = new FakeDriver();
         new ImagesPlugin<>(driver);
 
-        assertEquals(MobileCommand.postC("/session/:sessionId/appium/compare_images"),
+        assertEquals(AppiumCommand.postC("/session/:sessionId/appium/compare_images"),
                 driver.commands.get("compareImages"));
     }
 
@@ -158,7 +158,7 @@ class ImagesPluginTest {
     @Test
     void failsWhenTheDriverKnowsTheCommandWithAnotherRoute() {
         FakeDriver driver = new FakeDriver();
-        driver.commands.put("compareImages", MobileCommand.postC("/session/:sessionId/other"));
+        driver.commands.put("compareImages", AppiumCommand.postC("/session/:sessionId/other"));
 
         assertThrows(IllegalArgumentException.class, () -> new ImagesPlugin<>(driver));
     }

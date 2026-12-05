@@ -24,15 +24,15 @@ import org.openqa.selenium.WebDriverException;
 import java.util.Map;
 
 /**
- * Defines common error codes for the mobile JSON wire protocol.
+ * Defines common error codes for the Appium JSON wire protocol.
  *
  * @author jonahss@gmail.com (Jonah Stiennon)
  */
-public class ErrorCodesMobile extends ErrorCodes {
+public class AppiumErrorCodes extends ErrorCodes {
     /**
      * Creates a new instance.
      */
-    public ErrorCodesMobile() {
+    public AppiumErrorCodes() {
     }
 
     /** The status code of the "no such context" error. */
@@ -59,7 +59,7 @@ public class ErrorCodesMobile extends ErrorCodes {
 
     /**
      * Returns the exception type that corresponds to the given {@code message}. Messages that do not
-     * match a mobile exception are resolved by the standard W3C error mapping.
+     * match an Appium exception are resolved by the standard W3C error mapping.
      *
      * @param message message An error message returned by Appium server
      * @return The exception type that corresponds to the provided error message.

@@ -63,7 +63,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static io.appium.java_client.pagefactory.LocatorGroupStrategy.ALL_POSSIBLE;
 import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
-import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_MOBILE_SPECIFIC;
+import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_SPECIFIC;
 import static io.appium.java_client.support.PageFactory.initElements;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -416,15 +416,15 @@ public class WidgetMultipleLocatorLookupTest {
     public void contentTypeSelectionDoesNotLeakAcrossThreads() throws InterruptedException {
         ContentMappedBy mapped = new ContentMappedBy(Map.of(
                 HTML_OR_DEFAULT, By.id("html"),
-                NATIVE_MOBILE_SPECIFIC, By.id("native")
+                NATIVE_SPECIFIC, By.id("native")
         ));
         mapped.useContent(HTML_OR_DEFAULT);
-        assertTrue(mapped.locatorFor(NATIVE_MOBILE_SPECIFIC).toString().contains("native"));
+        assertTrue(mapped.locatorFor(NATIVE_SPECIFIC).toString().contains("native"));
         assertTrue(mapped.getCurrentLocator().toString().contains("html"));
 
         AtomicBoolean failed = new AtomicBoolean();
         Thread html = contentReader(mapped, HTML_OR_DEFAULT, "html", failed);
-        Thread nativeThread = contentReader(mapped, NATIVE_MOBILE_SPECIFIC, "native", failed);
+        Thread nativeThread = contentReader(mapped, NATIVE_SPECIFIC, "native", failed);
         html.start();
         nativeThread.start();
         html.join();
@@ -450,7 +450,7 @@ public class WidgetMultipleLocatorLookupTest {
             Constructor<PlainWidget> constructor = PlainWidget.class.getDeclaredConstructor(WebElement.class);
             constructor.setAccessible(true);
             Map<ContentType, Constructor<? extends Widget>> map = new HashMap<>();
-            map.put(ContentType.NATIVE_MOBILE_SPECIFIC, constructor);
+            map.put(ContentType.NATIVE_SPECIFIC, constructor);
             map.put(ContentType.HTML_OR_DEFAULT, constructor);
             WebElement primary = locator.findElement();
             WidgetInterceptor interceptor = new WidgetInterceptor(
@@ -478,7 +478,7 @@ public class WidgetMultipleLocatorLookupTest {
                     HandBuiltWidget.class.getDeclaredConstructor(WebElement.class);
             constructor.setAccessible(true);
             Map<ContentType, Constructor<? extends Widget>> map = new HashMap<>();
-            map.put(ContentType.NATIVE_MOBILE_SPECIFIC, constructor);
+            map.put(ContentType.NATIVE_SPECIFIC, constructor);
             map.put(ContentType.HTML_OR_DEFAULT, constructor);
             WebElement primary = locator.findElement();
             WidgetInterceptor interceptor = new WidgetInterceptor(

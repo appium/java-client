@@ -24,7 +24,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import static io.appium.java_client.MobileCommand.EXECUTE_GOOGLE_CDP_COMMAND;
+import static io.appium.java_client.AppiumCommand.EXECUTE_GOOGLE_CDP_COMMAND;
 import static java.util.Objects.requireNonNull;
 
 /**
