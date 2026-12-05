@@ -258,11 +258,18 @@ public final class AppiumServiceBuilder {
     }
 
     private static ServerArgument scopedArgument(String kind, String name, String flag) {
-        checkArgument(!isNullOrEmpty(name) && !name.isBlank(), "The %s name must not be blank", kind);
-        checkArgument(!isNullOrEmpty(flag) && !flag.isBlank() && !flag.startsWith("-"),
-                "The %s flag must not be blank or start with a dash: %s", kind, flag);
-        String argument = String.format("--%s-%s-%s", kind, name.trim(), flag.trim());
+        String trimmedName = name == null ? "" : name.trim();
+        String trimmedFlag = flag == null ? "" : flag.trim();
+        checkArgument(isValidPart(trimmedName), "The %s name must be a non-blank word without dashes at the start: %s",
+                kind, name);
+        checkArgument(isValidPart(trimmedFlag), "The %s flag must be a non-blank word without dashes at the start: %s",
+                kind, flag);
+        String argument = String.format("--%s-%s-%s", kind, trimmedName, trimmedFlag);
         return () -> argument;
+    }
+
+    private static boolean isValidPart(String value) {
+        return !value.isEmpty() && value.charAt(0) != '-' && value.chars().noneMatch(Character::isWhitespace);
     }
 
     private static String sanitizeBasePath(String basePath) {

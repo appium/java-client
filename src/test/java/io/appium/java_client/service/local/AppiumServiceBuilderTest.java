@@ -103,11 +103,14 @@ class AppiumServiceBuilderTest {
     }
 
     @Test
-    void rejectsBlankDriverNamesAndFlagsWithADash() throws IOException {
+    void rejectsMalformedDriverNamesAndFlags() throws IOException {
         var builder = newBuilder();
 
         assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument(" ", "flag"));
         assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcuitest", "--flag"));
+        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcuitest", " --flag"));
+        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("-x", "flag"));
+        assertThrows(IllegalArgumentException.class, () -> builder.withDriverArgument("xcu itest", "flag"));
         assertThrows(IllegalArgumentException.class, () -> builder.withPluginArgument("images", ""));
     }
 

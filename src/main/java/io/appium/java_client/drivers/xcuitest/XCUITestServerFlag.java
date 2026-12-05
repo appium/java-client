@@ -25,7 +25,7 @@ public enum XCUITestServerFlag implements ServerArgument {
     /**
      * Local port used for communication with WebDriverAgent.
      * Default: 8100
-     * Sample: --driver-xcuitest-webdriveragent-port=8200
+     * Sample: --driver-xcuitest-webdriveragent-port 8200
      */
     WEBDRIVERAGENT_PORT("--driver-xcuitest-webdriveragent-port");
 
