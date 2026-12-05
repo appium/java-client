@@ -1870,7 +1870,7 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
 <p>A pull request runs only the end-to-end jobs that its files can affect (the <code>changes</code> job of <code>ci.yml</code>). The scope of a
 suite is every project on its runtime classpath (<code>./gradlew e2eScopes</code> prints it to <code>build/e2e-scopes.json</code>), so a change
 of <code>drivers/uiautomator2</code> runs the Android job and the Flutter ones, a change of <code>drivers/mac2</code> none. A change of the
-core, of the build (<code>build.gradle</code>, <code>gradle</code>, <code>build-logic</code>, ...) or of <code>ci.yml</code> runs all of them; markdown and
+core, of the build (<code>build.gradle</code>, <code>gradle</code>, <code>build-logic</code>, ...) or of <code>ci.yml</code> runs all of them; markdown, <code>jitpack.yml</code>, <code>mkdocs.yml</code>, <code>.gitignore</code> and
 the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix.json</code>; an entry says all a job needs, and
 <code>ci.yml</code> has no step per driver:</p>
 <table>
