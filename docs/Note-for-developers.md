@@ -65,7 +65,8 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   platform, which the architecture guardrails check for the test sources too. What a
   driver adds (routes, options, annotations) is tested in its module.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
-  module, drivers may use the documented API of core only.
+  module, drivers may use the documented API of core only, and no package may be in two modules (they would split
+  a package across jars). The guardrails have no list of known violations: they must pass.
 - Add its page to `docs/drivers` (`docs/plugins` for a plugin) and to the matching section of the `nav` in `mkdocs.yml`.
 
 # End-to-end tests in CI

@@ -33,14 +33,9 @@ import java.util.stream.Stream;
 
 /**
  * Core must not name a platform, driver or browser in imports, identifiers or string literals
- * (comments are allowed). Hits are recorded per file as {@code path: identifier}.
+ * (comments are allowed). A hit is reported as {@code path: identifier xN}.
  */
 class PlatformVocabularyGuardrailTest {
-    private static final String HEADER = "Known platform-vocabulary hits in core sources:"
-            + " <file>: <identifier> x<occurrences>.\n"
-            + "Removed in Phase 1 by moving the owning code to driver modules; this file must end empty.";
-    private static final String TESTS_HEADER = "Known platform-vocabulary hits in the test sources of core:"
-            + " <file>: <identifier> x<occurrences>.\nThis file must stay empty.";
     // The host OS name (Windows quoting) is not a driver platform; the Windows driver is covered by wincore
     // "ios" needs boundaries ("scenarios"): not after a letter (or camel-cased IOS), not before a lowercase one
     private static final Pattern VOCABULARY = Pattern.compile(
@@ -58,7 +53,7 @@ class PlatformVocabularyGuardrailTest {
         }
         Set<String> hits = new TreeSet<>();
         counts.forEach((hit, count) -> hits.add(hit + " x" + count));
-        Baseline.verify("platform-vocabulary-baseline.txt", HEADER, hits,
+        Guardrail.assertNone(hits,
                 "Core must pass the test: could a driver for a platform that does not exist implement this unchanged?");
     }
 
@@ -73,7 +68,7 @@ class PlatformVocabularyGuardrailTest {
         }
         Set<String> hits = new TreeSet<>();
         counts.forEach((hit, count) -> hits.add(hit + " x" + count));
-        Baseline.verify("platform-vocabulary-tests-baseline.txt", TESTS_HEADER, hits,
+        Guardrail.assertNone(hits,
                 "The tests of core use neutral stand-ins (teststubs); what a driver adds is tested in its module.");
     }
 
