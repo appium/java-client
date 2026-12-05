@@ -2,10 +2,9 @@ import org.apache.tools.ant.filters.*
 import org.gradle.api.publish.maven.MavenPom
 
 plugins {
-    id 'java-library'
+    id 'io.appium.java-module'
     id 'idea'
     id 'eclipse'
-    id 'maven-publish'
     id 'jacoco'
     id 'signing'
     id 'org.owasp.dependencycheck' version '13.0.0'
@@ -23,13 +22,21 @@ ext {
 release {
     versionProperty = 'appiumClient.version'
     repoUrl = 'https://github.com/appium/java-client'
+
+    units {
+        register('mac2-driver') {
+            tagPrefix = 'mac2-driver-v'
+            versionProperty = 'mac2-driver.version'
+            paths = ['mac2-driver']
+        }
+    }
 }
 
 tasks.named('check') {
     dependsOn gradle.includedBuild('build-logic').task(':test')
 }
 
-group = 'io.appium'
+description = 'Java client for Appium Mobile Webdriver'
 version = appiumClientVersion
 
 allprojects {
@@ -57,20 +64,7 @@ configurations.configureEach {
     resolutionStrategy.cacheChangingModulesFor 1, 'minutes'
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
-    withJavadocJar()
-    withSourcesJar()
-}
-
-['jar', 'sourcesJar', 'javadocJar'].each { archiveTask ->
-    tasks.named(archiveTask, Jar) {
-        from(rootProject.files('LICENSE', 'NOTICE')) {
-            into 'META-INF'
-        }
-    }
-}
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client')
 
 dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.48'
@@ -111,88 +105,7 @@ tasks.withType(JacocoReport).configureEach {
 }
 jacocoTestReport.dependsOn test
 
-apply plugin: 'checkstyle'
 apply from: 'gradle/docs.gradle'
-
-checkstyle {
-    toolVersion = '10.23.1'
-    configFile = configDirectory.file('appium-style.xml').get().getAsFile()
-    showViolations = true
-    ignoreFailures = false
-}
-
-javadoc {
-    options.addStringOption('encoding', 'UTF-8')
-    options.addBooleanOption('Xwerror', true)
-}
-
-ext.configureCommonPom = { MavenPom pom ->
-    pom.url = 'http://appium.io'
-    pom.developers {
-        developer {
-            name = 'Jonah Stiennon'
-            email = 'jonahss@gmail.com'
-            url = 'https://github.com/jonahss'
-            id = 'jonahss'
-        }
-        developer {
-            name = 'Sergey Tikhomirov'
-            email = 'tichomirovsergey@gmail.com'
-            url = 'https://github.com/TikhomirovSergey'
-            id = 'TikhomirovSergey'
-        }
-        developer {
-            name = 'Srinivasan Sekar'
-            email = 'srinivasan.sekar1990@gmail.com'
-            url = 'https://github.com/SrinivasanTarget'
-            id = 'SrinivasanTarget'
-        }
-        developer {
-            name = 'Mykola Mokhnach'
-            url = 'https://github.com/mykola-mokhnach'
-            id = 'mykola-mokhnach'
-        }
-        developer {
-            name = 'Valery Yatsynovich'
-            url = 'https://github.com/valfirst'
-            id = 'valfirst'
-        }
-    }
-    pom.licenses {
-        license {
-            name = 'Apache License, Version 2.0'
-            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
-            distribution = 'repo'
-        }
-    }
-    pom.scm {
-        url = 'https://github.com/appium/java-client'
-        connection = 'scm:git:ssh://git@github.com/appium/java-client.git'
-        developerConnection = 'scm:git:ssh://git@github.com/appium/java-client.git'
-        tag = 'HEAD'
-    }
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            groupId = 'io.appium'
-            artifactId = 'java-client'
-            version = appiumClientVersion
-            from components.java
-            pom {
-                name = 'java-client'
-                description = 'Java client for Appium Mobile Webdriver'
-                configureCommonPom(it)
-            }
-        }
-    }
-    repositories {
-        maven {
-            url = layout.buildDirectory.dir('staging-deploy')
-        }
-    }
-}
 
 jreleaser {
     signing {
@@ -205,12 +118,21 @@ jreleaser {
                 sonatype {
                     active = 'ALWAYS'
                     url = 'https://central.sonatype.com/api/v1/publisher'
-                    stagingRepository('build/staging-deploy')
-                    stagingRepository('selenium-bridge/build/staging-deploy')
                 }
             }
         }
     }
+}
+
+// One staging repository per published module; -PpublishModules=:,:mac2-driver limits the deployment to the released ones
+gradle.projectsEvaluated {
+    def only = (findProperty('publishModules') ?: '').toString().split(',').collect { it.trim() }.findAll { it }
+    ([rootProject] + rootProject.subprojects)
+            .findAll { it.plugins.hasPlugin('maven-publish') && (only.isEmpty() || only.contains(it.path)) }
+            .each { module ->
+                jreleaser.deploy.maven.mavenCentral.sonatype.stagingRepository(
+                        module.layout.buildDirectory.dir('staging-deploy').get().asFile.path)
+            }
 }
 
 wrapper {
@@ -228,21 +150,9 @@ processResources {
 testing {
     suites {
         configureEach {
-            useJUnitJupiter()
             dependencies {
-                implementation 'org.junit.jupiter:junit-jupiter:5.14.4'
-                runtimeOnly 'org.junit.platform:junit-platform-launcher'
                 implementation 'org.hamcrest:hamcrest:3.0'
                 implementation "org.seleniumhq.selenium:selenium-support:${seleniumVersion}"
-                runtimeOnly "org.slf4j:slf4j-simple:${slf4jVersion}"
-            }
-            targets.configureEach {
-                testTask.configure {
-                    testLogging {
-                        showStandardStreams = true
-                        exceptionFormat = 'full'
-                    }
-                }
             }
         }
 

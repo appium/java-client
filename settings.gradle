@@ -5,3 +5,5 @@ pluginManagement {
 rootProject.name = 'java-client'
 
 include 'selenium-bridge'
+include 'mac2-driver'
+include 'architecture-tests'

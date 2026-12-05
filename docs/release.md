@@ -71,12 +71,23 @@ publish prereleases of every unit that has releasable commits since its last tag
   stable run is refused while the last tag is a prerelease.
 - To preview locally: `./gradlew release --preview --prerelease=beta` (`--unit=<name>` limits it to one unit).
 
+### Units
+
+| Unit | Published artifacts | Tag | Version in `gradle.properties` |
+|---|---|---|---|
+| `java-client` | `io.appium:java-client`, `io.appium:java-client-selenium-bridge` | `v<version>` | `appiumClient.version` |
+| `mac2-driver` | `io.appium:mac2-driver` | `mac2-driver-v<version>` | `mac2-driver.version` |
+
+A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was
+released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the
+client first when a driver needs its new API; `--unit=<name>` / the `units` input limits a run.
+
 ### If a run fails
 
 - Before the push (including a failed build or a rejected push): nothing was published and no tag exists
   remotely, run the workflow again.
 - After the push, when the artifacts were not published (the publishing step failed or never started): create the
-  GitHub release for the `v<version>` tag by hand (web UI, or `gh release create v<version> --notes-file ...`, the
+  GitHub release for the tag of the unit (`v<version>` for the client) by hand (web UI, or `gh release create v<version> --notes-file ...`, the
   notes are in `CHANGELOG.md`). That alone starts the
   [Publish package](https://github.com/appium/java-client/blob/master/.github/workflows/publish.yml) workflow (`release: published`, so saving a draft is not enough, publish it); do not also run it manually and
   do not run the Release workflow again, the version is already tagged.

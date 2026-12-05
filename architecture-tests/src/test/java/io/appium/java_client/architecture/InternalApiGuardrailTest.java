@@ -28,15 +28,11 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -127,21 +123,16 @@ class InternalApiGuardrailTest {
                 internalPackages.add(clazz.getPackageName());
             }
         }
-        Path root = Paths.get("src", "main", "java");
         Set<String> result = new TreeSet<>();
-        try (Stream<Path> files = Files.walk(root)) {
-            for (Path file : (Iterable<Path>) files.filter(x -> x.toString().endsWith(".java"))::iterator) {
-                StringJoiner joiner = new StringJoiner(".");
-                root.relativize(file).forEach(x -> joiner.add(x.toString()));
-                String name = joiner.toString().replaceAll("\\.java$", "");
-                if (!isModuleCode(name)) {
-                    continue;
-                }
-                for (String line : Files.readAllLines(file)) {
-                    Matcher matcher = IMPORT.matcher(line);
-                    if (matcher.find() && isInternalImport(matcher.group(1), internalNames, internalPackages)) {
-                        result.add(name + " -> " + matcher.group(1));
-                    }
+        for (Packages.Source source : Packages.sources()) {
+            String name = source.className();
+            if (!isModuleCode(name)) {
+                continue;
+            }
+            for (String line : Files.readAllLines(source.file)) {
+                Matcher matcher = IMPORT.matcher(line);
+                if (matcher.find() && isInternalImport(matcher.group(1), internalNames, internalPackages)) {
+                    result.add(name + " -> " + matcher.group(1));
                 }
             }
         }

@@ -123,8 +123,20 @@ jobs:
           JRELEASER_MAVENCENTRAL_SONATYPE_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           JRELEASER_MAVENCENTRAL_SONATYPE_PASSWORD: ${{ secrets.OSSRH_TOKEN }}
         run: |
-          ./gradlew publish
-          ./gradlew jreleaserDeploy
+          # The client unit is java-client with its Selenium bridge, any other unit is one module
+          tasks=()
+          modules=()
+          while IFS=$'\t' read -r unit version tag root; do
+            if [ "$root" = "true" ]; then
+              tasks+=(:publish :selenium-bridge:publish)
+              modules+=(: :selenium-bridge)
+            else
+              tasks+=(":$unit:publish")
+              modules+=(":$unit")
+            fi
+          done < "$RUNNER_TEMP/release/units.txt"
+          ./gradlew "${tasks[@]}"
+          ./gradlew jreleaserDeploy -PpublishModules="$(IFS=,; echo "${modules[*]}")"
 
       # Created with GITHUB_TOKEN, so it does not trigger publish.yml a second time
       - name: Create the GitHub releases

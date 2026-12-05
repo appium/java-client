@@ -15,34 +15,62 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
+      # `v<version>` is the client (java-client and its Selenium bridge), `<module>-v<version>` a driver or plugin
+      - name: Find the artifacts of the tag
+        id: unit
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
+        run: |
+          case "$TAG" in
+            v[0-9]*)
+              version="${TAG#v}"
+              artifacts="java-client java-client-selenium-bridge"
+              modules=":,:selenium-bridge"
+              tasks=":publish :selenium-bridge:publish" ;;
+            *-v[0-9]*)
+              module="${TAG%-v[0-9]*}"
+              version="${TAG#"$module"-v}"
+              artifacts="$module"
+              modules=":$module"
+              tasks=":$module:publish" ;;
+            *)
+              echo "::error::$TAG is not a release tag of a module"
+              exit 1 ;;
+          esac
+          { echo "version=$version"; echo "artifacts=$artifacts"; echo "modules=$modules"; echo "tasks=$tasks"; } >> "$GITHUB_OUTPUT"
+
       # Creating the GitHub release by hand after release.yml published the version must not publish it again
       - name: Check Maven Central
         id: central
         env:
-          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
+          VERSION: ${{ steps.unit.outputs.version }}
+          ARTIFACTS: ${{ steps.unit.outputs.artifacts }}
         run: |
-          version="${TAG#v}"
           base="https://repo1.maven.org/maven2/io/appium"
           # Prints the HTTP status; transient errors (timeouts, 429, 5xx) are retried
           status() {
             curl -sI -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 10 --retry-all-errors "$1" || true
           }
-          core=$(status "$base/java-client/$version/java-client-$version.pom")
-          bridge=$(status "$base/java-client-selenium-bridge/$version/java-client-selenium-bridge-$version.pom")
-          for code in "$core" "$bridge"; do
-            if [ "$code" != "200" ] && [ "$code" != "404" ]; then
-              # Deploying on an unknown state could upload an already published version again
-              echo "::error::Cannot tell whether $version is on Maven Central (HTTP $core / $bridge), run the workflow again"
-              exit 1
-            fi
+          found=0
+          missing=0
+          for artifact in $ARTIFACTS; do
+            code=$(status "$base/$artifact/$VERSION/$artifact-$VERSION.pom")
+            case "$code" in
+              200) found=$((found + 1)) ;;
+              404) missing=$((missing + 1)) ;;
+              *)
+                # Deploying on an unknown state could upload an already published version again
+                echo "::error::Cannot tell whether $artifact $VERSION is on Maven Central (HTTP $code), run the workflow again"
+                exit 1 ;;
+            esac
           done
-          if [ "$core" = "200" ] && [ "$bridge" = "200" ]; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
-            echo "$version is already on Maven Central, nothing to publish" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$core" != "$bridge" ]; then
-            # One artifact is visible, the other is not (yet): uploading again would resend the visible one
-            echo "::error::$version is only partly on Maven Central (java-client $core, selenium-bridge $bridge), run the workflow again later"
+          if [ "$found" -gt 0 ] && [ "$missing" -gt 0 ]; then
+            # Some artifacts are visible, the others are not (yet): uploading again would resend the visible ones
+            echo "::error::$VERSION is only partly on Maven Central ($found of $((found + missing))), run the workflow again later"
             exit 1
+          elif [ "$found" -gt 0 ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "$VERSION is already on Maven Central, nothing to publish" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Set up Java
@@ -64,6 +92,8 @@ jobs:
           JRELEASER_GPG_PASSPHRASE: ${{ secrets.JRELEASER_SIGNING_PASSWORD }}
           JRELEASER_MAVENCENTRAL_SONATYPE_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           JRELEASER_MAVENCENTRAL_SONATYPE_PASSWORD: ${{ secrets.OSSRH_TOKEN }}
+          TASKS: ${{ steps.unit.outputs.tasks }}
+          MODULES: ${{ steps.unit.outputs.modules }}
         run: |
-          ./gradlew publish
-          ./gradlew jreleaserDeploy
+          ./gradlew $TASKS
+          ./gradlew jreleaserDeploy -PpublishModules="$MODULES"

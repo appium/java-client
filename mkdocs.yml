@@ -21,6 +21,8 @@ nav:
       - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
       - Selenium interoperability: selenium-bridge.md
       - Transitive dependencies: transitive-dependencies-management.md
+  - Drivers:
+      - Mac2: drivers/mac2.md
   - Troubleshooting:
       - Environment: environment.md
   - Migration:
