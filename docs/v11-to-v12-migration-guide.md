@@ -92,8 +92,8 @@ files: add the dependency of every driver you use (the artifact brings `java-cli
 | Gecko | `io.appium:gecko-driver` | [Gecko driver](drivers/gecko.md) |
 | Chromium | `io.appium:chromium-driver` | [Chromium driver](drivers/chromium.md) |
 
-The other drivers (UiAutomator2, Espresso, XCUITest and Flutter) are still in `io.appium:java-client` and move the same way before the release. Replace this table
-by the full list when they do.
+The other drivers (UiAutomator2, Espresso, XCUITest and Flutter) are still in `io.appium:java-client` and move the
+same way before the release. Replace this table by the full list when they do.
 
 Subpackages move with their driver (`options.*`, `pagefactory`, `nativekey`, ...). The names that contained "iOS" follow
 the driver: `IOSSetting` is `XCUITestSetting`, `HasIOSSettings` is `HasXCUITestSettings`, `HasIOSClipboard` is

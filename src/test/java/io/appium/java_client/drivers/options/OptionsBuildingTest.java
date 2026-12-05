@@ -105,5 +105,4 @@ public class OptionsBuildingTest {
                 .left().getAdditionalAppDependencies().orElse(null).size());
         assertTrue(options.doesForceEspressoRebuild().orElse(false));
     }
-
 }
