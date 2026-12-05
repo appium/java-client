@@ -61,7 +61,8 @@ publish prereleases of every unit that has releasable commits since its last tag
   last stable tag (a breaking commit gives the next major, e.g. `12.0.0-beta.1`); the next ones only increase `N`, unless
   a bigger bump is needed (a breaking commit after a `11.1.0-beta.N` line starts `12.0.0-beta.1`).
 - Prerelease tags are `v12.0.0-beta.1`; the GitHub release is marked as a prerelease and is not the latest release. The
-  documentation site is not updated.
+  documentation of the `beta` version is published from the branch on every push (the `beta` version of the site, see
+  [Development notes](Note-for-developers.md#documentation)); the `latest` version stays the last stable release.
 - Every unit (see `release { units }` in `build.gradle`) is versioned independently; a unit without tags starts at the
   version of its property in `gradle.properties` (`1.0.0-beta.1` for a new driver). The units release in one run: one commit
   per unit, one atomic push of the commits and the tags, then one publication.

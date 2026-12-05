@@ -4,15 +4,17 @@ on:
   pull_request:
     branches:
     - master
+    - beta
     paths:
     - 'docs/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
     - '.github/workflows/docs.yml'
-  # Publishes the `dev` version of the docs
+  # Publishes the `dev` version of the docs from master and the `beta` version from the beta branch
   push:
     branches:
     - master
+    - beta
     paths:
     - 'docs/**'
     - 'mkdocs.yml'
@@ -21,9 +23,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Docs version to publish (e.g. dev, 12.0)'
-        required: true
-        default: 'dev'
+        description: 'Docs version to publish (e.g. dev, 12.0; default: dev on master, beta on the beta branch)'
+        required: false
+        default: ''
       alias:
         description: 'Optional alias for the version (e.g. latest)'
         required: false
@@ -70,7 +72,7 @@ jobs:
 
   deploy:
     # Never from pull requests or other branches
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/beta')
     needs: check
     runs-on: ubuntu-latest
     # One deploy at a time: they all push to the same branch
@@ -96,7 +98,7 @@ jobs:
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
     - name: Deploy docs version
       env:
-        DOCS_VERSION: ${{ inputs.version || 'dev' }}
+        DOCS_VERSION: ${{ inputs.version || (github.ref == 'refs/heads/beta' && 'beta' || 'dev') }}
         DOCS_ALIAS: ${{ inputs.alias }}
       run: |
         args=(-PdocsVersion="$DOCS_VERSION")

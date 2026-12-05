@@ -53,3 +53,7 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
   Pull requests that touch the docs run this check.
 - Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/path/to/uv` if `uv` is not on the PATH.
 - Link to sources and other repository files with absolute `https://github.com/appium/java-client/blob/master/...` URLs.
+
+Published versions of the site: `dev` (pushes to `master`), `beta` (pushes to the `beta` branch, the next major under
+development), `<major>.<minor>` for each stable release, and the `latest` alias of the newest stable one. The site root
+redirects to `latest`.
