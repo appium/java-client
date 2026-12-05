@@ -40,7 +40,7 @@ final class Packages {
     /** The package that holds the drivers, one subpackage per driver module. */
     static final String DRIVERS = "drivers";
 
-    /** Sideways edges that stay legal: Flutter extends the UiAutomator2 and XCUITest drivers (becomes module deps). */
+    /** Sideways edges that stay legal: Flutter extends the UiAutomator2 (a module dependency now) and XCUITest (becomes one) drivers. */
     static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES =
             Map.of("flutterintegration", Set.of("uiautomator2", "xcuitest"));
 

@@ -84,7 +84,10 @@ if (isLeaf) {
     }
     // A driver that builds on another module of this repository (e.g. Flutter on UiAutomator2): `requiresModule 'uiautomator2-driver'`
     ext.requiresModule = { String module ->
-        def version = findProperty("${module}.version").toString()
+        def version = findProperty("${module}.version")?.toString()
+        if (version == null) {
+            throw new GradleException("requiresModule '${module}': there is no ${module}.version in gradle.properties")
+        }
         requiredTags << "${module}-v${version}"
         def dependency = project.dependencies.create("io.appium:${module}")
         dependency.version {
