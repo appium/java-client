@@ -19,7 +19,7 @@ tasks.withType(PublishToMavenRepository).configureEach {
     }
 }
 
-// The modules that carry a publication (the convention plugin makes one) but are never released: not in the BOM
+// The test modules carry a publication (the convention plugin makes one) but are never released: not in the BOM
 def notReleased = ['testkit', 'architecture-tests']
 // The modules without a version of their own that are released with the core
 def sharesCoreVersion = ['selenium-bridge']
