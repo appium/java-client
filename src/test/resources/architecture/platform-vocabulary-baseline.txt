@@ -46,5 +46,3 @@ io/appium/java_client/service/local/flags/AndroidServerFlag.java: AndroidServerF
 io/appium/java_client/service/local/flags/IOSServerFlag.java: IOSServerFlag x2
 io/appium/java_client/service/local/flags/IOSServerFlag.java: SAFARI x1
 io/appium/java_client/service/local/flags/IOSServerFlag.java: safari x1
-io/appium/java_client/service/local/flags/XCUITestServerFlag.java: XCUITestServerFlag x2
-io/appium/java_client/service/local/flags/XCUITestServerFlag.java: xcuitest x1

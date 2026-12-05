@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.service.local.flags;
+package io.appium.java_client.drivers.xcuitest;
+
+import io.appium.java_client.service.local.flags.ServerArgument;
 
 /**
  * Here is the list of XCUITest driver specific server arguments (Appium 4+).
