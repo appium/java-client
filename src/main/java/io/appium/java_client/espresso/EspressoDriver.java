@@ -45,7 +45,7 @@ import org.openqa.selenium.Platform;
 import java.net.URL;
 
 /**
- * Android driver implementation.
+ * Espresso driver implementation.
  */
 // The deprecated logs broadcasting API is removed in the next major release
 @SuppressWarnings("removal")
@@ -183,7 +183,7 @@ public class EspressoDriver extends AppiumDriver implements
      *     .directConnect(true)
      *     .baseUri(URI.create("WebDriver URL"))
      *     .readTimeout(Duration.ofMinutes(5));
-     * UiAutomator2Options options = new UiAutomator2Options();
+     * EspressoOptions options = new EspressoOptions();
      * EspressoDriver driver = new EspressoDriver(appiumClientConfig, options);
      *
      * </pre>

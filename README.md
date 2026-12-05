@@ -148,8 +148,9 @@ that existed in Appium 2 and was removed or deprecated in Appium 3 is not guaran
 
 Appium java client has dedicated classes to support the following Appium drivers:
 
-- [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver) and [Espresso](https://appium.github.io/appium-espresso-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/android/UiAutomator2Driver.java)
-- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/ios/XCUITestDriver.java)
+- [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/uiautomator2/UiAutomator2Driver.java)
+- [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](src/main/java/io/appium/java_client/espresso/EspressoDriver.java)
+- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/xcuitest/XCUITestDriver.java)
 - [Windows (deprecated, not supported since Appium 4)](https://github.com/appium/appium-windows-driver): [WindowsDriver](src/main/java/io/appium/java_client/windows/WindowsDriver.java)
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/wincore/WincoreDriver.java)
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](src/main/java/io/appium/java_client/safari/SafariDriver.java)

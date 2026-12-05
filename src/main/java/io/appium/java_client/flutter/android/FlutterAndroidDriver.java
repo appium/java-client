@@ -129,8 +129,9 @@ public class FlutterAndroidDriver extends UiAutomator2Driver implements FlutterI
      * This API is supposed to be used for <b>debugging purposes only</b>.
      *
      * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
+     * @param automationName the name of the target automation
      */
-    public FlutterAndroidDriver(URL remoteSessionAddress) {
-        super(remoteSessionAddress);
+    public FlutterAndroidDriver(URL remoteSessionAddress, String automationName) {
+        super(remoteSessionAddress, automationName);
     }
 }

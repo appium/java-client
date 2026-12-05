@@ -224,6 +224,16 @@ public class UiAutomator2Driver extends AppiumDriver implements
         super(remoteSessionAddress, ANDROID_PLATFORM, AUTOMATION_NAME);
     }
 
+    /**
+     * Connects to a running session of a derived driver that reports its own automation name.
+     *
+     * @param remoteSessionAddress The address of the **running** session including the session identifier.
+     * @param automationName the name of the target automation
+     */
+    protected UiAutomator2Driver(URL remoteSessionAddress, String automationName) {
+        super(remoteSessionAddress, ANDROID_PLATFORM, automationName);
+    }
+
     @Override
     public AndroidBatteryInfo getBatteryInfo() {
         return new AndroidBatteryInfo(CommandExecutionHelper.executeScript(this, "mobile: batteryInfo"));
