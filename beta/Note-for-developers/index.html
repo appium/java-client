@@ -1893,7 +1893,11 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 </tr>
 <tr>
 <td><code>driver-name</code>, <code>driver-package</code></td>
-<td>The driver to install in Appium (name in Appium, npm package whose peer range picks the version)</td>
+<td>The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver</td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td>The plugins to install in Appium, separated by spaces (<code>storage</code>, <code>execute-driver</code>)</td>
 </tr>
 <tr>
 <td><code>stable</code></td>
