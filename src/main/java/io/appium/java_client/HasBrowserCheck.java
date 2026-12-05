@@ -6,7 +6,6 @@ import io.appium.java_client.remote.options.CapabilityReader;
 import org.openqa.selenium.HasCapabilities;
 import org.openqa.selenium.WebDriverException;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static java.util.Locale.ROOT;
 import static java.util.Objects.requireNonNull;
 
@@ -25,7 +24,7 @@ public interface HasBrowserCheck extends ExecutesMethod, HasCapabilities {
     default boolean isBrowser() {
         String browserName = new CapabilityReader(getCapabilities())
                 .get(CapabilityType.BROWSER_NAME, String.class).orElse(null);
-        if (!isNullOrEmpty(browserName)) {
+        if (browserName != null && !browserName.isEmpty()) {
             try {
                 return requireNonNull(
                         CommandExecutionHelper.executeScript(this, "return !!window.navigator;")

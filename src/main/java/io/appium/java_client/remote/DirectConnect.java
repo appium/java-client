@@ -16,7 +16,6 @@
 
 package io.appium.java_client.remote;
 
-import io.appium.java_client.internal.Strings;
 import lombok.AccessLevel;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
@@ -81,7 +80,7 @@ public class DirectConnect {
     public URL getUrl() throws MalformedURLException {
         requireNonBlankFields();
 
-        String expectedHost = Strings.formatHost(this.host);
+        String expectedHost = formatHost(this.host);
         String newUrlCandidate = this.protocol + "://" + expectedHost
                 + ":" + this.port + normalizePath(this.path);
         int expectedPort = parsePort(this.port, newUrlCandidate);
@@ -146,5 +145,16 @@ public class DirectConnect {
                 String.format("The remote server returned an invalid value to build the direct connect URL: %s",
                         candidate)
         );
+    }
+
+    // Wraps a bare IPv6 literal in brackets so it can be used in a URL
+    private static String formatHost(String host) {
+        if (!host.startsWith("[")) {
+            int firstColon = host.indexOf(':');
+            if (firstColon >= 0 && host.indexOf(':', firstColon + 1) >= 0) {
+                return "[" + host + "]";
+            }
+        }
+        return host;
     }
 }

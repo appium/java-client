@@ -43,8 +43,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
-import static io.appium.java_client.internal.Preconditions.checkArgument;
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static java.util.Locale.ROOT;
 import static java.util.Objects.requireNonNull;
 
@@ -260,10 +258,14 @@ public final class AppiumServiceBuilder {
     private static ServerArgument scopedArgument(String kind, String name, String flag) {
         String trimmedName = name == null ? "" : name.trim();
         String trimmedFlag = flag == null ? "" : flag.trim();
-        checkArgument(isValidPart(trimmedName), "The %s name must be a non-blank word without dashes at the start: %s",
-                kind, name);
-        checkArgument(isValidPart(trimmedFlag), "The %s flag must be a non-blank word without dashes at the start: %s",
-                kind, flag);
+        if (!isValidPart(trimmedName)) {
+            throw new IllegalArgumentException(String.format(
+                    "The %s name must be a non-blank word without dashes at the start: %s", kind, name));
+        }
+        if (!isValidPart(trimmedFlag)) {
+            throw new IllegalArgumentException(String.format(
+                    "The %s flag must be a non-blank word without dashes at the start: %s", kind, flag));
+        }
         String argument = String.format("--%s-%s-%s", kind, trimmedName, trimmedFlag);
         return () -> argument;
     }
@@ -274,10 +276,10 @@ public final class AppiumServiceBuilder {
 
     private static String sanitizeBasePath(String basePath) {
         basePath = requireNonNull(basePath).trim();
-        checkArgument(
-                !basePath.isEmpty(),
-                "Given base path is not valid - blank or empty values are not allowed for base path"
-        );
+        if (basePath.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Given base path is not valid - blank or empty values are not allowed for base path");
+        }
         return basePath.endsWith("/") ? basePath : basePath + "/";
     }
 
@@ -334,10 +336,10 @@ public final class AppiumServiceBuilder {
     @Nullable
     private static File loadPathFromEnv(String envVarName) {
         String fullPath = System.getProperty(envVarName);
-        if (isNullOrEmpty(fullPath)) {
+        if (fullPath == null || fullPath.isEmpty()) {
             fullPath = System.getenv(envVarName);
         }
-        return isNullOrEmpty(fullPath) ? null : new File(fullPath);
+        return fullPath == null || fullPath.isEmpty() ? null : new File(fullPath);
     }
 
     private void loadPathToMainScript() {
@@ -409,7 +411,7 @@ public final class AppiumServiceBuilder {
         argList.add("--port");
         argList.add(String.valueOf(port));
 
-        if (isNullOrEmpty(ipAddress)) {
+        if (ipAddress == null || ipAddress.isEmpty()) {
             ipAddress = BROADCAST_IP4_ADDRESS;
         }
         argList.add("--address");
@@ -424,12 +426,12 @@ public final class AppiumServiceBuilder {
         for (Map.Entry<String, String> entry : entries) {
             String argument = entry.getKey();
             String value = entry.getValue();
-            if (isNullOrEmpty(argument) || value == null) {
+            if (argument == null || argument.isEmpty() || value == null) {
                 continue;
             }
 
             argList.add(argument);
-            if (!isNullOrEmpty(value)) {
+            if (!value.isEmpty()) {
                 argList.add(value);
             }
         }
@@ -462,7 +464,9 @@ public final class AppiumServiceBuilder {
      * @return A self reference.
      */
     public AppiumServiceBuilder usingPort(int port) {
-        checkArgument(port >= 0, "Port number must be greater than or equal to 0");
+        if (port < 0) {
+            throw new IllegalArgumentException("Port number must be greater than or equal to 0");
+        }
         this.port = port;
         return this;
     }

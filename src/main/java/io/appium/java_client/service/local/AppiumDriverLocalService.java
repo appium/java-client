@@ -41,7 +41,6 @@ import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static io.appium.java_client.service.local.AppiumServiceBuilder.BROADCAST_IP4_ADDRESS;
 import static io.appium.java_client.service.local.AppiumServiceBuilder.BROADCAST_IP6_ADDRESS;
 import static java.util.Locale.ROOT;
@@ -257,7 +256,7 @@ public final class AppiumDriverLocalService implements Closeable {
         result.add(String.format("Arguments: %s", nodeJSArgs));
         ofNullable(process)
                 .map(ExternalProcess::getOutput)
-                .filter(o -> !isNullOrEmpty(o))
+                .filter(o -> o != null && !o.isEmpty())
                 .ifPresent(o -> result.add(String.format("Server log: %s", o)));
         return result;
     }

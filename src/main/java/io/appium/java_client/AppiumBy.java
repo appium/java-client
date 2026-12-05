@@ -16,7 +16,6 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.internal.Preconditions;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import org.openqa.selenium.By;
@@ -27,7 +26,6 @@ import org.openqa.selenium.WebElement;
 import java.io.Serializable;
 import java.util.List;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 
 /**
  * The base class of the locator strategies supported by Appium.
@@ -47,7 +45,9 @@ public abstract class AppiumBy extends By implements Remotable {
      * @param locatorName the name of the factory method, used in the string representation
      */
     protected AppiumBy(String selector, String locatorString, String locatorName) {
-        Preconditions.checkArgument(!isNullOrEmpty(locatorString), "Must supply a not empty locator value.");
+        if (locatorString == null || locatorString.isEmpty()) {
+            throw new IllegalArgumentException("Must supply a not empty locator value.");
+        }
         this.remoteParameters = new Parameters(selector, locatorString);
         this.locatorName = locatorName;
     }
@@ -223,7 +223,9 @@ public abstract class AppiumBy extends By implements Remotable {
         }
 
         private static String requireStrategy(String strategy) {
-            Preconditions.checkArgument(!isNullOrEmpty(strategy), "Must supply a not empty locator strategy.");
+            if (strategy == null || strategy.isEmpty()) {
+                throw new IllegalArgumentException("Must supply a not empty locator strategy.");
+            }
             return strategy;
         }
     }
