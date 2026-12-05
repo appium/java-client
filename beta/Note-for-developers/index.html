@@ -275,6 +275,8 @@
       
         
       
+        
+      
     
     
     
@@ -702,6 +704,8 @@
       
         
       
+        
+      
     
     
     
@@ -761,6 +765,33 @@
     
   
   Mac2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/wincore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wincore
 
     
   </span>
@@ -1418,7 +1449,7 @@
 modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&gt;-driver</code> (artifact <code>io.appium:&lt;x&gt;-driver</code>) and <code>plugins/&lt;x&gt;</code> is
 <code>:&lt;x&gt;-plugin</code>; <code>settings.gradle</code> includes every such folder that has a <code>build.gradle</code>. All modules apply the <code>io.appium.java-module</code> convention plugin from
 <code>build-logic</code> (Java 11, checkstyle, javadoc with <code>-Xwerror</code>, jars, POM, <code>Automatic-Module-Name</code>).</p>
-<p>To add a driver or plugin module (this is what the extraction of <code>mac2-driver</code> changed):</p>
+<p>To add a driver or plugin module (see the extraction of <code>mac2-driver</code> and <code>wincore-driver</code>):</p>
 <ul>
 <li>Create the folder (<code>drivers/&lt;x&gt;</code>), add <code>&lt;module&gt;.version=1.0.0</code> to <code>gradle.properties</code> and a <code>description</code>, an
   <code>Automatic-Module-Name</code> and the dependencies of the module to its <code>build.gradle</code>. A module with its own version
@@ -1426,6 +1457,8 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
   sources of core.</li>
 <li>Register the release unit in the <code>release { units }</code> block of the root <code>build.gradle</code>, named like the project (the
   tag prefix is <code>&lt;project&gt;-v</code>, <code>paths</code> and <code>changelogFile</code> point into the folder); <code>release.yml</code> and <code>publish.yml</code> publish a unit by its name.</li>
+<li>Tests of the module live in the module; <code>testImplementation project(':testkit')</code> gives a stub Appium server (<code>StubAppiumServer</code>) for
+  tests that need HTTP.</li>
 <li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.</li>
 <li>Add its page to <code>docs/drivers</code> and to the <code>nav</code> of <code>mkdocs.yml</code>.</li>

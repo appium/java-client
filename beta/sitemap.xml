@@ -28,6 +28,9 @@
         <loc>https://appium.github.io/java-client/beta/drivers/mac2/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/wincore/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/environment/</loc>
       </url>
       <url>
