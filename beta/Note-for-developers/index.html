@@ -283,6 +283,8 @@
       
         
       
+        
+      
     
     
     
@@ -718,6 +720,8 @@
       
         
       
+        
+      
     
     
     
@@ -804,6 +808,33 @@
     
   
   Wincore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/flutter-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flutter Integration
 
     
   </span>
@@ -1551,7 +1582,8 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
 <li>Register the release unit in the <code>release { units }</code> block of the root <code>build.gradle</code>, named like the project (the
   tag prefix is <code>&lt;project&gt;-v</code>, <code>paths</code> and <code>changelogFile</code> point into the folder); <code>release.yml</code> and <code>publish.yml</code> publish a unit by its name.</li>
 <li>Tests of the module live in the module; <code>testImplementation project(':testkit')</code> gives a stub Appium server (<code>StubAppiumServer</code>) for
-  tests that need HTTP.</li>
+  tests that need HTTP, and <code>TestUtils</code> for the end-to-end tests. A module that has end-to-end tests defines its own
+  <code>e2e&lt;Name&gt;Test</code> suite; add a matrix entry and a run step for it to <code>ci.yml</code>.</li>
 <li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.</li>
 <li>Add its page to <code>docs/drivers</code> and to the <code>nav</code> of <code>mkdocs.yml</code>.</li>
