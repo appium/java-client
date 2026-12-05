@@ -88,7 +88,8 @@ the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json
 | `gradle-args` | Extra Gradle arguments, the shell expands the variables of the workflow |
 
 The steps are the composite actions in `.github/actions` (`setup-appium`, `android-emulator`, `ios-simulator`). The `build` matrix is never
-filtered. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
+filtered. The e2e jobs do not wait for all of it: `build-passed` succeeds as soon as one build job has, so a build job that fails
+for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
 also when none was needed.
 
 # Documentation

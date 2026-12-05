@@ -116,8 +116,25 @@ jobs:
         git diff --name-only --no-renames ${{ github.event.pull_request.base.sha }} HEAD > "$RUNNER_TEMP/changed.txt"
         node .github/scripts/e2e-matrix.mjs build/e2e-scopes.json .github/e2e-matrix.json < "$RUNNER_TEMP/changed.txt"
 
+  # The e2e jobs start when the first build job has passed, not when all of them have: a build job that fails for a reason
+  # outside the code (e.g. a rate limit) must not hold them back
+  build-passed:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: read
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Wait for a passing build job
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: node .github/scripts/wait-for-job.mjs "JDK "
+
   e2e:
-    needs: [build, changes]
+    needs: [build-passed, changes]
     if: github.event_name == 'pull_request' && needs.changes.outputs.matrix != '[]'
 
     strategy:
@@ -175,7 +192,7 @@ jobs:
   # The required check: a skipped e2e job (nothing to run) would block the merge, this one always reports;
   # it also fails when the build does
   e2e-gate:
-    needs: [build, changes, e2e]
+    needs: [build, changes, build-passed, e2e]
     if: always()
     runs-on: ubuntu-latest
     steps:
