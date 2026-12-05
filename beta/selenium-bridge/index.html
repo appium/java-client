@@ -289,6 +289,8 @@
       
         
       
+        
+      
     
     
     
@@ -817,6 +819,8 @@
       
         
       
+        
+      
     
     
     
@@ -930,6 +934,33 @@
     
   
   Flutter Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/uiautomator2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UiAutomator2
 
     
   </span>
@@ -1713,7 +1744,9 @@ for example the Selenium <code>Augmenter</code>, or the BiDi modules like <code>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dependencies {
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    implementation('io.appium:java-client:X.Y.Z')
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    implementation('io.appium:java-client-selenium-bridge:X.Y.Z')
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>}
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    // and the driver you automate with, e.g.
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    implementation('io.appium:uiautomator2-driver:X.Y.Z')
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>}
 </span></code></pre></div>
 <h2 id="remotewebdriver">RemoteWebDriver<a class="headerlink" href="#remotewebdriver" title="Permanent link">&para;</a></h2>
 <p><code>SeleniumBridge.asRemoteWebDriver</code> returns a Selenium <code>RemoteWebDriver</code> that works in the session of the Appium

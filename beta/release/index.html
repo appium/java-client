@@ -285,6 +285,8 @@
       
         
       
+        
+      
     
     
     
@@ -724,6 +726,8 @@
       
         
       
+        
+      
     
     
     
@@ -837,6 +841,33 @@
     
   
   Flutter Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/uiautomator2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UiAutomator2
 
     
   </span>
@@ -1870,6 +1901,12 @@ publish prereleases of every unit that has releasable commits since its last tag
 <td><code>flutter-integration-driver.version</code></td>
 </tr>
 <tr>
+<td><code>uiautomator2-driver</code></td>
+<td><code>io.appium:uiautomator2-driver</code></td>
+<td><code>uiautomator2-driver-v&lt;version&gt;</code></td>
+<td><code>uiautomator2-driver.version</code></td>
+</tr>
+<tr>
 <td><code>espresso-driver</code></td>
 <td><code>io.appium:espresso-driver</code></td>
 <td><code>espresso-driver-v&lt;version&gt;</code></td>
@@ -1897,7 +1934,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 </table>
 <p>A run publishes only the artifacts of the units it released. A driver depends on the range of <code>java-client</code> it was
 released with (<code>[&lt;core minor&gt;, &lt;next major&gt;)</code>, for a prerelease of the core: from that prerelease), so release the
-client first when a driver needs its new API; <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
+client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
 <h3 id="if-a-run-fails">If a run fails<a class="headerlink" href="#if-a-run-fails" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Before the push (including a failed build or a rejected push): nothing was published and no tag exists
