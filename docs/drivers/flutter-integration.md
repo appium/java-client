@@ -24,7 +24,8 @@ dependencies {
 }
 ```
 
-The artifact brings `java-client` with it, and the platform drivers it builds on. To pick the core version yourself,
+The artifact brings `java-client` with it, and the UiAutomator2 and XCUITest drivers it builds on are part of it for
+now. To pick the core version yourself,
 add the dependency on it, as long as it is inside the range of the driver.
 
 ## Usage

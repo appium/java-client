@@ -58,7 +58,7 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `winco
   tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
 - Tests of the module live in the module; `testImplementation project(':testkit')` gives a stub Appium server (`StubAppiumServer`) for
   tests that need HTTP, and `TestUtils` for the end-to-end tests. A module that has end-to-end tests defines its own
-  `e2e<Name>Test` suite, and CI runs it by that name.
+  `e2e<Name>Test` suite; add a matrix entry and a run step for it to `ci.yml`.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.
 - Add its page to `docs/drivers` and to the `nav` of `mkdocs.yml`.
