@@ -78,8 +78,15 @@ withArgument(GeneralServerFlag.TEMP_DIRECTORY,
 Lists of available server side flags are here:
 
 - io.appium.java_client.service.local.flags.GeneralServerFlag;
-- io.appium.java_client.service.local.flags.AndroidServerFlag (deprecated, none of its arguments exist in Appium 4);
-- io.appium.java_client.service.local.flags.IOSServerFlag (deprecated, none of its arguments exist in Appium 4)
+- io.appium.java_client.drivers.xcuitest.XCUITestServerFlag (the arguments of the XCUITest driver).
+
+Arguments of any other driver or plugin are set by name; the server calls them `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`:
+
+```java
+new AppiumServiceBuilder()
+    .withDriverArgument("xcuitest", "webdriveragent-port", "8200")
+    .withPluginArgument("images", "some-flag", "value");
+```
 
 
 ## Which parameters also can be defined
