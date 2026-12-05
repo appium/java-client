@@ -181,6 +181,12 @@ jobs:
       if: matrix.setup == 'safari'
       run: sudo safaridriver --enable
 
+    - name: Prepare macOS for the Mac2 driver
+      if: matrix.setup == 'mac2'
+      uses: ./.github/actions/mac2-permissions
+      with:
+        xcode-version: ${{ env.XCODE_VERSION }}
+
     - name: Run the E2E tests on an Android emulator
       if: matrix.setup == 'android' && steps.appium.outputs.supported == 'true'
       uses: ./.github/actions/android-emulator

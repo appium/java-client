@@ -81,14 +81,14 @@ the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json
 |---|---|
 | `platform`, `e2e-tests` | The runner and the name of the job (`e2e - <platform> <e2e-tests>`) |
 | `task` | The Gradle task of the suite |
-| `setup` | `android` (runs the task on an emulator), `ios` (Xcode, simulator, prebuilt WebDriverAgent), `safari` (enables the remote automation of desktop Safari) or `none` (the runner as it is, e.g. for the browser drivers) |
+| `setup` | `android` (runs the task on an emulator), `ios` (Xcode, simulator, prebuilt WebDriverAgent), `safari` (enables the remote automation of desktop Safari), `mac2` (Xcode, the Accessibility permission of Xcode Helper) or `none` (the runner as it is, e.g. for the browser drivers) |
 | `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver |
 | `plugins` | The plugins to install in Appium, separated by spaces (`storage`, `execute-driver`) |
 | `stable` | `true` forces the stable Appium server |
 | `extra-driver-package` | A second driver installed from npm (the Flutter driver); the job is skipped if no version supports the stable server |
 | `gradle-args` | Extra Gradle arguments, the shell expands the variables of the workflow |
 
-The steps are the composite actions in `.github/actions` (`setup-appium`, `android-emulator`, `ios-simulator`). The `build` matrix is never
+The steps are the composite actions in `.github/actions` (`setup-appium`, `android-emulator`, `ios-simulator`, `mac2-permissions`). The `build` matrix is never
 filtered. The e2e jobs do not wait for all of it: `build-passed` succeeds as soon as one build job has, so a build job that fails
 for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
 also when none was needed.
