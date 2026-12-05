@@ -2,5 +2,7 @@
   { "platform": "macos-15", "e2e-tests": "xcuitest", "task": "e2eXcuitestTest" },
   { "platform": "macos-15", "e2e-tests": "flutter-ios", "task": "e2eFlutterTest" },
   { "platform": "ubuntu-latest", "e2e-tests": "uiautomator2", "task": "e2eUiAutomator2Test" },
-  { "platform": "ubuntu-latest", "e2e-tests": "flutter-android", "task": "e2eFlutterTest" }
+  { "platform": "ubuntu-latest", "e2e-tests": "flutter-android", "task": "e2eFlutterTest" },
+  { "platform": "ubuntu-latest", "e2e-tests": "gecko", "task": "e2eGeckoTest", "driver-name": "gecko", "driver-package": "appium-geckodriver" },
+  { "platform": "ubuntu-latest", "e2e-tests": "chromium", "task": "e2eChromiumTest", "driver-name": "chromium", "driver-package": "appium-chromium-driver" }
 ]

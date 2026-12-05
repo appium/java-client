@@ -159,7 +159,7 @@ jobs:
         node .github/scripts/resolve-appium-versions.mjs
         ${{ startsWith(matrix.e2e-tests, 'flutter') && '--stable' || '' }}
         appium
-        ${{ (matrix.e2e-tests == 'uiautomator2' || matrix.e2e-tests == 'flutter-android') && 'appium-uiautomator2-driver' || 'appium-xcuitest-driver' }}
+        ${{ matrix.driver-package || ((matrix.e2e-tests == 'uiautomator2' || matrix.e2e-tests == 'flutter-android') && 'appium-uiautomator2-driver' || 'appium-xcuitest-driver') }}
 
     # The Flutter driver may not support the stable server yet, the Flutter tests are skipped then
     - name: Resolve Flutter Integration driver version
@@ -169,6 +169,15 @@ jobs:
 
     - name: Install Appium
       run: npm install --location=global appium@${{ steps.appium-versions.outputs.server }}
+
+    # The browser drivers (Gecko, Chromium) run on the hosted runner with the browser it ships
+    - name: Install the ${{ matrix.driver-name }} driver
+      if: matrix.driver-name
+      run: appium driver install ${{ matrix.driver-name }}@${{ steps.appium-versions.outputs.driver }}
+
+    - name: Run the ${{ matrix.driver-name }} E2E tests
+      if: matrix.driver-name
+      run: ./gradlew ${{ matrix.task }}
 
     - name: Install UIA2 driver
       if: (matrix.e2e-tests == 'uiautomator2' || matrix.e2e-tests == 'flutter-android') && steps.flutter-driver.outputs.supported != 'false'
