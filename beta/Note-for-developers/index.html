@@ -1856,6 +1856,10 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
 <li>Tests of the module live in the module; <code>testImplementation project(':testkit')</code> gives a stub Appium server (<code>StubAppiumServer</code>) for
   tests that need HTTP, and <code>TestUtils</code> for the end-to-end tests. A module that has end-to-end tests defines its own
   <code>e2e&lt;Name&gt;Test</code> suite; add an entry for it to <code>.github/e2e-matrix.json</code> and a run step to <code>ci.yml</code>.</li>
+<li>The tests of core use no driver or plugin module: <code>io.appium.java_client.teststubs</code> has two stand-in families of
+  page-factory annotations and locators (<code>StubAlpha*</code>, <code>StubBeta*</code>), and the wire tests use <code>AppiumDriver</code>. They name no
+  platform, which the architecture guardrails check for the test sources too. What a
+  driver adds (routes, options, annotations) is tested in its module.</li>
 <li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.</li>
 <li>Add its page to <code>docs/drivers</code> (<code>docs/plugins</code> for a plugin) and to the matching section of the <code>nav</code> in <code>mkdocs.yml</code>.</li>
