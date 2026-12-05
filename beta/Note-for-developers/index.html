@@ -1677,11 +1677,19 @@ modules next to it: <code>drivers/&lt;x&gt;</code> is the project <code>:&lt;x&g
   tag prefix is <code>&lt;project&gt;-v</code>, <code>paths</code> and <code>changelogFile</code> point into the folder); <code>release.yml</code> and <code>publish.yml</code> publish a unit by its name.</li>
 <li>Tests of the module live in the module; <code>testImplementation project(':testkit')</code> gives a stub Appium server (<code>StubAppiumServer</code>) for
   tests that need HTTP, and <code>TestUtils</code> for the end-to-end tests. A module that has end-to-end tests defines its own
-  <code>e2e&lt;Name&gt;Test</code> suite; add a matrix entry and a run step for it to <code>ci.yml</code>.</li>
+  <code>e2e&lt;Name&gt;Test</code> suite; add an entry for it to <code>.github/e2e-matrix.json</code> and a run step to <code>ci.yml</code>.</li>
 <li>Add it to <code>checked</code> in <code>architecture-tests/build.gradle</code>: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.</li>
 <li>Add its page to <code>docs/drivers</code> and to the <code>nav</code> of <code>mkdocs.yml</code>.</li>
 </ul>
+<h1 id="end-to-end-tests-in-ci">End-to-end tests in CI<a class="headerlink" href="#end-to-end-tests-in-ci" title="Permanent link">&para;</a></h1>
+<p>A pull request runs only the end-to-end jobs that its files can affect (the <code>changes</code> job of <code>ci.yml</code>). The scope of a
+suite is every project on its runtime classpath (<code>./gradlew e2eScopes</code> prints it to <code>build/e2e-scopes.json</code>), so a change
+of <code>drivers/uiautomator2</code> runs the Android job and the Flutter ones, a change of <code>drivers/mac2</code> none. A change of the
+core, of the build (<code>build.gradle</code>, <code>gradle</code>, <code>build-logic</code>, ...) or of <code>ci.yml</code> runs all of them; markdown and
+the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix.json</code>. The <code>build</code> matrix is never
+filtered. The required check of the end-to-end tests is <code>e2e-gate</code>: it passes when the jobs that had to run passed,
+also when none was needed.</p>
 <h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
 <p>The documentation site is built with <a href="https://zensical.org">Zensical</a> from the <code>docs</code> folder and the <code>mkdocs.yml</code>
 config (Zensical reads the MkDocs format). Versions are published with the Zensical-compatible <code>mike</code> fork. Only
