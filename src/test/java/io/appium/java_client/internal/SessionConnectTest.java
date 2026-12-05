@@ -16,7 +16,7 @@
 
 package io.appium.java_client.internal;
 
-import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.AppiumDriver;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriverException;
 
@@ -30,7 +30,7 @@ public class SessionConnectTest {
 
     @Test
     void canConnectToASession() throws MalformedURLException {
-        XCUITestDriver driver = new XCUITestDriver(new URL("http://localhost:4723/session/1234"));
+        AppiumDriver driver = new AppiumDriver(new URL("http://localhost:4723/session/1234"), "iOS", "XCUITest");
         assertEquals(driver.getSessionId().toString(), "1234");
         assertThrows(WebDriverException.class, driver::quit);
     }

@@ -18,9 +18,6 @@ package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.contexts.HasBrowserCheck;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2HowToUseLocators;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
 import io.appium.java_client.internal.pagefactory.AppiumElementLocator;
 import io.appium.java_client.internal.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.internal.pagefactory.interceptors.InterceptorOfAListOfElements;
@@ -35,6 +32,9 @@ import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;
+import io.appium.java_client.teststubs.android.StubAndroidFindBy;
+import io.appium.java_client.teststubs.android.StubAndroidHowToUseLocators;
+import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.HasCapabilities;
@@ -110,7 +110,7 @@ class AppiumFieldDecoratorTest {
                             case "nativeLocators":
                                 var platform = String.valueOf(capabilities.getCapability(CapabilityType.PLATFORM_NAME));
                                 return "android".equalsIgnoreCase(platform)
-                                        ? UiAutomator2PageFactory.LOCATORS : NativeLocators.NONE;
+                                        ? StubAndroidPageFactory.LOCATORS : NativeLocators.NONE;
                             case "isBrowser":
                                 return capabilities.getCapability(CapabilityType.PLATFORM_NAME) == null;
                             default:
@@ -212,9 +212,9 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @UiAutomator2HowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
-    @UiAutomator2FindBy(id = "android-w1")
-    @UiAutomator2FindBy(id = "android-w2")
+    @StubAndroidHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
+    @StubAndroidFindBy(id = "android-w1")
+    @StubAndroidFindBy(id = "android-w2")
     public static class AllPossibleAndroidWidget extends Widget {
         protected AllPossibleAndroidWidget(WebElement element) {
             super(element);
@@ -229,11 +229,11 @@ class AppiumFieldDecoratorTest {
         }
     }
 
-    @UiAutomator2HowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
+    @StubAndroidHowToUseLocators(LocatorGroupStrategy.ALL_POSSIBLE)
     @WithTimeout(time = 75, chronoUnit = ChronoUnit.MILLIS)
     @FindBy(css = ".fancy-widget-root")
-    @UiAutomator2FindBy(id = "fancy-a1")
-    @UiAutomator2FindBy(id = "fancy-a2")
+    @StubAndroidFindBy(id = "fancy-a1")
+    @StubAndroidFindBy(id = "fancy-a2")
     public static class FancyWidget extends SampleWidget {
         protected FancyWidget(WebElement element) {
             super(element);
@@ -515,7 +515,7 @@ class AppiumFieldDecoratorTest {
 
     @SuppressWarnings("unused")
     private static final class Annotated {
-        @UiAutomator2FindBy(id = "a")
+        @StubAndroidFindBy(id = "a")
         WebElement native1;
         @FindBy(id = "a")
         WebElement common;
@@ -524,7 +524,7 @@ class AppiumFieldDecoratorTest {
 
     @Test
     void nativeAnnotationOfFindsOnlyTheDriverAnnotations() throws NoSuchFieldException {
-        assertEquals(UiAutomator2FindBy.class,
+        assertEquals(StubAndroidFindBy.class,
                 AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("native1")).orElseThrow());
         assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("common")).isEmpty());
         assertTrue(AppiumFieldDecorator.nativeAnnotationOf(Annotated.class.getDeclaredField("plain")).isEmpty());

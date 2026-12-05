@@ -59,6 +59,17 @@ final class Packages {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * The {@code src/main/java} directory of the core module (set by the build).
+     */
+    static Path coreSourceRoot() {
+        String root = System.getProperty("architecture.coreSourceRoot", "");
+        if (root.isEmpty()) {
+            throw new IllegalStateException("architecture.coreSourceRoot is not set: run the tests with Gradle");
+        }
+        return Paths.get(root);
+    }
+
     /** All Java sources of the checked modules: the file and its relative path in the source root. */
     static List<Source> sources() throws IOException {
         List<Source> result = new ArrayList<>();

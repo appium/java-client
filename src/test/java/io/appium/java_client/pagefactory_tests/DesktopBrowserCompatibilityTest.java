@@ -16,16 +16,16 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2FindBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestHowToUseLocators;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver.StubBrowserDriver;
 import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.FindBys;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.teststubs.android.StubAndroidFindBy;
+import io.appium.java_client.teststubs.ios.StubIosFindBy;
+import io.appium.java_client.teststubs.ios.StubIosHowToUseLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -39,14 +39,14 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class DesktopBrowserCompatibilityTest {
-    @XCUITestHowToUseLocators(ALL_POSSIBLE)
-    @UiAutomator2FindBy(className = "someClass")
-    @XCUITestFindBy(xpath = "//selector[1]") @XCUITestFindBy(xpath = "//someTag")
+    @StubIosHowToUseLocators(ALL_POSSIBLE)
+    @StubAndroidFindBy(className = "someClass")
+    @StubIosFindBy(xpath = "//selector[1]") @StubIosFindBy(xpath = "//someTag")
     @FindBys({@FindBy(id = "main"), @FindBy(tagName = "p")})
     private List<WebElement> foundLinks;
     private List<WebElement> main; //this list is located by id="main"
     private WebDriver trap1;
-    private List<UiAutomator2Driver> trap2;
+    private List<AppiumDriver> trap2;
 
     @Test public void browserDriverTest() {
         WebDriver driver = new StubBrowserDriver();

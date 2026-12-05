@@ -230,13 +230,6 @@ testing {
         test {
             dependencies {
                 implementation project(':testkit')
-                // Stand-ins for the drivers of the tests, until the core tests get a generic test driver
-                ['espresso-driver', 'uiautomator2-driver', 'xcuitest-driver'].each { driver ->
-                    implementation(project(":${driver}")) {
-                        // core is on the classpath already, as classes, not as its jar
-                        exclude group: 'io.appium', module: 'java-client'
-                    }
-                }
             }
             targets.configureEach {
                 testTask.configure {

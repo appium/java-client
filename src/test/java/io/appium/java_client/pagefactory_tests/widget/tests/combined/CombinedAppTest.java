@@ -1,13 +1,13 @@
 package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2OverrideWidget;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestOverrideWidget;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractApp;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.DefaultStubWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.android.DefaultAndroidWidget;
+import io.appium.java_client.teststubs.android.StubAndroidOverrideWidget;
+import io.appium.java_client.teststubs.ios.StubIosOverrideWidget;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -75,13 +75,13 @@ public class CombinedAppTest {
     public static class CombinedApp implements AbstractApp {
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
-        @XCUITestOverrideWidget(DefaultIosXCUITWidget.class)
+        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
+        @StubIosOverrideWidget(DefaultIosXCUITWidget.class)
         private DefaultStubWidget singleWidget;
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
-        @XCUITestOverrideWidget(DefaultIosXCUITWidget.class)
+        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
+        @StubIosOverrideWidget(DefaultIosXCUITWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
         @Override
@@ -98,11 +98,11 @@ public class CombinedAppTest {
     public static class PartiallyCombinedApp implements AbstractApp {
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
+        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
         private DefaultStubWidget singleWidget;
 
         @OverrideWidget(html = DefaultFindByWidget.class)
-        @UiAutomator2OverrideWidget(DefaultAndroidWidget.class)
+        @StubAndroidOverrideWidget(DefaultAndroidWidget.class)
         private List<DefaultStubWidget> multipleWidget;
 
         @Override

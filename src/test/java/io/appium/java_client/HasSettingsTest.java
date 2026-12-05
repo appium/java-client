@@ -16,8 +16,6 @@
 
 package io.appium.java_client;
 
-import io.appium.java_client.drivers.uiautomator2.AndroidSetting;
-import io.appium.java_client.drivers.xcuitest.XCUITestSetting;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.settings.HasSettings;
 import io.appium.java_client.settings.Setting;
@@ -31,6 +29,40 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class HasSettingsTest {
+
+    // Two owners of settings, as drivers and plugins are
+    private enum OwnerASetting implements Setting {
+        WAIT_FOR_IDLE_TIMEOUT("waitForIdleTimeout"),
+        SHOULD_USE_COMPACT_RESPONSES("shouldUseCompactResponses");
+
+        private final String name;
+
+        OwnerASetting(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getName() {
+            return name;
+        }
+    }
+
+    private enum OwnerBSetting implements Setting {
+        NATIVE_WEB_TAP("nativeWebTap"),
+        MJPEG_SERVER_FRAMERATE("mjpegServerFramerate"),
+        SHOULD_USE_COMPACT_RESPONSES("shouldUseCompactResponses");
+
+        private final String name;
+
+        OwnerBSetting(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getName() {
+            return name;
+        }
+    }
 
     private static final class RecordingDriver implements HasSettings {
         private String command;
@@ -52,14 +84,14 @@ class HasSettingsTest {
 
     @Test
     void settingsOfDifferentOwnersExposeTheServerName() {
-        assertEquals("waitForIdleTimeout", AndroidSetting.WAIT_FOR_IDLE_TIMEOUT.getName());
-        assertEquals("nativeWebTap", XCUITestSetting.NATIVE_WEB_TAP.getName());
+        assertEquals("waitForIdleTimeout", OwnerASetting.WAIT_FOR_IDLE_TIMEOUT.getName());
+        assertEquals("nativeWebTap", OwnerBSetting.NATIVE_WEB_TAP.getName());
     }
 
     @Test
     void setsASingleSettingFromAnyImplementation() {
         RecordingDriver driver = new RecordingDriver();
-        driver.setSetting(XCUITestSetting.NATIVE_WEB_TAP, true);
+        driver.setSetting(OwnerBSetting.NATIVE_WEB_TAP, true);
 
         assertEquals("setSettings", driver.command);
         assertEquals(Map.of("settings", Map.of("nativeWebTap", true)), driver.parameters);
@@ -68,9 +100,9 @@ class HasSettingsTest {
     @Test
     void setsSettingsFromAnEnumMapOfAnyImplementation() {
         RecordingDriver driver = new RecordingDriver();
-        EnumMap<XCUITestSetting, Object> settings = new EnumMap<>(XCUITestSetting.class);
-        settings.put(XCUITestSetting.NATIVE_WEB_TAP, true);
-        settings.put(XCUITestSetting.MJPEG_SERVER_FRAMERATE, 10);
+        EnumMap<OwnerBSetting, Object> settings = new EnumMap<>(OwnerBSetting.class);
+        settings.put(OwnerBSetting.NATIVE_WEB_TAP, true);
+        settings.put(OwnerBSetting.MJPEG_SERVER_FRAMERATE, 10);
         driver.setSettings(settings);
 
         Map<String, Object> expected = new LinkedHashMap<>();
@@ -82,8 +114,8 @@ class HasSettingsTest {
     @Test
     void appliesSettingsOfDifferentOwnersInOneRequest() {
         Map<Setting, Object> settings = new LinkedHashMap<>();
-        settings.put(AndroidSetting.WAIT_FOR_IDLE_TIMEOUT, 100);
-        settings.put(XCUITestSetting.NATIVE_WEB_TAP, true);
+        settings.put(OwnerASetting.WAIT_FOR_IDLE_TIMEOUT, 100);
+        settings.put(OwnerBSetting.NATIVE_WEB_TAP, true);
         settings.put(Setting.of("customSetting"), "x");
         RecordingDriver driver = new RecordingDriver();
         driver.applySettings(settings);
@@ -100,8 +132,8 @@ class HasSettingsTest {
     void rejectsTheSameSettingGivenTwice() {
         Map<Setting, Object> settings = new LinkedHashMap<>();
         // different keys with the same server-side name
-        settings.put(AndroidSetting.SHOULD_USE_COMPACT_RESPONSES, true);
-        settings.put(XCUITestSetting.SHOULD_USE_COMPACT_RESPONSES, false);
+        settings.put(OwnerASetting.SHOULD_USE_COMPACT_RESPONSES, true);
+        settings.put(OwnerBSetting.SHOULD_USE_COMPACT_RESPONSES, false);
 
         assertThrows(IllegalArgumentException.class, () -> new RecordingDriver().applySettings(settings));
     }

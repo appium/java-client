@@ -25,15 +25,18 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Set;
 import java.util.StringJoiner;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
 /**
- * Encodes the allowed edges of the modular architecture: a driver depends on core only
- * (Flutter may also use Android and iOS), and core never depends on a driver.
+ * Encodes the allowed edges of the modular architecture: a driver or a plugin depends on core only
+ * (Flutter may also use the UiAutomator2 and XCUITest drivers), and core never depends on them.
  */
 class ModuleDependencyGuardrailTest {
     private static final String HEADER = "Known dependency violations: <from> -> <to>, top-level classes.\n"
@@ -62,6 +65,15 @@ class ModuleDependencyGuardrailTest {
         Baseline.verify("dependency-baseline.txt", HEADER, violations,
                 "Allowed edges: driver -> core, plugin -> core, flutterintegration -> uiautomator2|xcuitest. "
                         + "Nothing else.");
+    }
+
+    @Test
+    void coreModuleHoldsNoDriverAndNoPlugin() {
+        Path base = Packages.coreSourceRoot().resolve(Packages.ROOT.replace('.', '/'));
+        for (String module : new String[] {Packages.DRIVERS, Packages.PLUGINS}) {
+            assertFalse(Files.exists(base.resolve(module)),
+                    () -> "The core module must not contain the " + module + " package: every one of them is a module");
+        }
     }
 
     /** Bytecode misses imports used only in Javadoc or for inlined constants; read them from sources. */

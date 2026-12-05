@@ -1,11 +1,11 @@
 package io.appium.java_client.pagefactory_tests.widget.tests;
 
 import io.appium.java_client.contexts.HasBrowserCheck;
-import io.appium.java_client.drivers.uiautomator2.pagefactory.UiAutomator2PageFactory;
-import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestPageFactory;
 import io.appium.java_client.pagefactory.HasNativeLocators;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.remote.Response;
+import io.appium.java_client.teststubs.android.StubAndroidPageFactory;
+import io.appium.java_client.teststubs.ios.StubIosPageFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Cookie;
@@ -204,7 +204,7 @@ public abstract class AbstractStubWebDriver implements
 
         @Override
         public NativeLocators nativeLocators() {
-            return UiAutomator2PageFactory.LOCATORS;
+            return StubAndroidPageFactory.LOCATORS;
         }
 
         @Override
@@ -222,7 +222,7 @@ public abstract class AbstractStubWebDriver implements
 
         @Override
         public NativeLocators nativeLocators() {
-            return XCUITestPageFactory.LOCATORS;
+            return StubIosPageFactory.LOCATORS;
         }
 
         @Override
@@ -274,7 +274,7 @@ public abstract class AbstractStubWebDriver implements
 
         @Override
         public NativeLocators nativeLocators() {
-            return UiAutomator2PageFactory.LOCATORS;
+            return StubAndroidPageFactory.LOCATORS;
         }
 
         @Override

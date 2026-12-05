@@ -2851,34 +2851,6 @@
       }
     ]
   },
-  "orientation": {
-    "result": "enum:PORTRAIT",
-    "requests": [
-      {
-        "method": "POST",
-        "uri": "/wd/hub/session/s1/orientation",
-        "headers": {
-          "content-type": "application/json; charset=utf-8",
-          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
-        },
-        "body": {
-          "orientation": "LANDSCAPE"
-        },
-        "client": "https://appium.example.com:4723"
-      },
-      {
-        "method": "GET",
-        "uri": "/wd/hub/session/s1/orientation",
-        "headers": {
-          "cache-control": "no-cache",
-          "content-type": "application/json; charset=utf-8",
-          "user-agent": "appium/x.y.z (selenium/x.y.z (java os))"
-        },
-        "body": null,
-        "client": "https://appium.example.com:4723"
-      }
-    ]
-  },
   "settings": {
     "result": {
       "waitForIdleTimeout": "Long:10000"

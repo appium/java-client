@@ -16,14 +16,14 @@
 
 package io.appium.java_client.proxy;
 
-import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
-import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.remote.AppiumRemoteWebDriver;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.UnreachableBrowserException;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.WebElement;
 
@@ -54,7 +54,7 @@ class ProxyHelpersTest {
         assertThrows(AbstractMethodError.class, proxy::run);
     }
 
-    public static class FakeIOSDriver extends XCUITestDriver {
+    public static class FakeIOSDriver extends AppiumDriver {
         public FakeIOSDriver(URL url, Capabilities caps) {
             super(url, caps);
         }
@@ -159,7 +159,7 @@ class ProxyHelpersTest {
         };
         FakeIOSDriver driver = createProxy(
                 FakeIOSDriver.class,
-                new Object[] {new URL("http://localhost:4723/"), new XCUITestOptions()},
+                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "iOS")},
                 new Class[] {URL.class, Capabilities.class},
                 listener
         );
@@ -190,7 +190,7 @@ class ProxyHelpersTest {
 
         FakeIOSDriver driver = createProxy(
                 FakeIOSDriver.class,
-                new Object[] {new URL("http://localhost:4723/"), new XCUITestOptions()},
+                new Object[] {new URL("http://localhost:4723/"), new ImmutableCapabilities("platformName", "iOS")},
                 new Class[] {URL.class, Capabilities.class},
                 remoteWebElementListener
         );

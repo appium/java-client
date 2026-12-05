@@ -2,8 +2,7 @@ package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumCommand;
-import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
-import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.http.ClientConfig;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
@@ -16,6 +15,7 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.SessionNotCreatedException;
 
 import java.io.File;
@@ -39,6 +39,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumCommandExecutorTest {
+    private static final ImmutableCapabilities DEVICE_CAPS = new ImmutableCapabilities(
+            "platformName", "Android", "appium:automationName", "UIAutomator2", "appium:deviceName", "emu");
+
     private static final String APPIUM_URL = "https://appium.example.com";
     private static final File NODE = new File(Path.of(System.getProperty("java.home"), "bin", "java").toString());
 
@@ -203,7 +206,7 @@ class AppiumCommandExecutorTest {
                 AppiumCommand.commandRepository, null, factory,
                 AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL)).directConnect(true));
 
-        UiAutomator2Driver driver = new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"));
+        AppiumDriver driver = new AppiumDriver(executor, DEVICE_CAPS);
         try {
             URL expected = new URL("https://[2001:db8::1]:4443/wd/hub");
             assertEquals(expected, executor.getAddressOfRemoteServer());
@@ -260,7 +263,7 @@ class AppiumCommandExecutorTest {
 
             assertThrows(
                     SessionNotCreatedException.class,
-                    () -> new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"))
+                    () -> new AppiumDriver(executor, DEVICE_CAPS)
             );
         }
     }
@@ -284,7 +287,7 @@ class AppiumCommandExecutorTest {
 
         assertThrows(
                 SessionNotCreatedException.class,
-                () -> new UiAutomator2Driver(executor, new UiAutomator2Options().setDeviceName("emu"))
+                () -> new AppiumDriver(executor, DEVICE_CAPS)
         );
         assertEquals(initialUrl, executor.getAddressOfRemoteServer());
         assertEquals(initialUrl, executor.getAppiumClientConfig().baseUrl());
