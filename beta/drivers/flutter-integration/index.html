@@ -20,7 +20,7 @@
         <link rel="prev" href="../wincore/">
       
       
-        <link rel="next" href="../uiautomator2/">
+        <link rel="next" href="../xcuitest/">
       
       
         
@@ -274,6 +274,8 @@
   
     
       
+      
+        
       
         
       
@@ -732,6 +734,8 @@
       
         
       
+        
+      
     
     
     
@@ -935,6 +939,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcuitest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  XCUITest
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1689,6 +1720,8 @@
       
         
       
+        
+      
     
     
     
@@ -1770,9 +1803,8 @@ of <code>java-client</code>. Its releases are listed on the
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    implementation('io.appium:flutter-integration-driver:X.Y.Z')
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>}
 </span></code></pre></div>
-<p>The artifact brings <code>java-client</code> and <code>io.appium:uiautomator2-driver</code> with it (the XCUITest driver it builds on is part
-of <code>java-client</code> for now). To pick the core version yourself, add the dependency on it, as long as it is inside the
-range of the driver.</p>
+<p>The artifact brings <code>java-client</code>, <code>io.appium:uiautomator2-driver</code> and <code>io.appium:xcuitest-driver</code> with it. To pick
+the core version yourself, add the dependency on it, as long as it is inside the range of the driver.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterDriverOptions</span><span class="p">()</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">        </span><span class="p">.</span><span class="na">setUiAutomator2Options</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">().</span><span class="na">setApp</span><span class="p">(</span><span class="s">"/path/to/app-debug.apk"</span><span class="p">));</span>

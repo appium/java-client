@@ -49,6 +49,9 @@
         <loc>https://appium.github.io/java-client/beta/drivers/wincore/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/xcuitest/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/environment/</loc>
       </url>
       <url>
