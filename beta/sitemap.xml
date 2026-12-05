@@ -25,7 +25,16 @@
         <loc>https://appium.github.io/java-client/beta/The-starting-of-an-app-using-Appium-node-server-started-programmatically/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/chromium/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/gecko/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/drivers/mac2/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/safari/</loc>
       </url>
       <url>
         <loc>https://appium.github.io/java-client/beta/drivers/wincore/</loc>
