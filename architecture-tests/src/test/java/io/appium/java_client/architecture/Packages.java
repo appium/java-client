@@ -32,13 +32,16 @@ import java.util.stream.Stream;
 
 /**
  * Package ownership used by the architecture guardrails. Everything under {@code io.appium.java_client}
- * except {@code drivers.*} (one module per driver) is core; plugins are checked by their own rules.
+ * except {@code drivers.*} and {@code plugins.*} (one module per driver or plugin) is core.
  */
 final class Packages {
     static final String ROOT = "io.appium.java_client";
 
     /** The package that holds the drivers, one subpackage per driver module. */
     static final String DRIVERS = "drivers";
+
+    /** The package that holds the plugins, one subpackage per plugin module. */
+    static final String PLUGINS = "plugins";
 
     /** Sideways edges that stay legal: Flutter extends the UiAutomator2 and XCUITest drivers (module dependencies). */
     static final Map<String, Set<String>> ALLOWED_DRIVER_EDGES =
@@ -76,15 +79,19 @@ final class Packages {
     }
 
     /**
-     * Owner of a fully qualified class name: the driver (its subpackage of {@code drivers}), or "core".
+     * Owner of a fully qualified class name: the driver (its subpackage of {@code drivers}), {@code plugin:<name>}
+     * for a plugin (its subpackage of {@code plugins}), or "core".
      */
     static String owner(String className) {
         if (!className.startsWith(ROOT + ".")) {
             return "";
         }
         String[] rest = className.substring(ROOT.length() + 1).split("\\.");
-        // a driver is a package segment only when a class follows it (drivers.<driver>.<Class>)
-        return rest.length > 2 && DRIVERS.equals(rest[0]) ? rest[1] : "core";
+        // a driver or a plugin is a package segment only when a class follows it (drivers.<driver>.<Class>)
+        if (rest.length > 2 && DRIVERS.equals(rest[0])) {
+            return rest[1];
+        }
+        return rest.length > 2 && PLUGINS.equals(rest[0]) ? "plugin:" + rest[1] : "core";
     }
 
     /** A source file with its path relative to the source root. */

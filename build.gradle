@@ -44,6 +44,24 @@ release {
             paths = ['drivers/flutter-integration']
             changelogFile = 'drivers/flutter-integration/CHANGELOG.md'
         }
+        register('storage-plugin') {
+            tagPrefix = 'storage-plugin-v'
+            versionProperty = 'storage-plugin.version'
+            paths = ['plugins/storage']
+            changelogFile = 'plugins/storage/CHANGELOG.md'
+        }
+        register('images-plugin') {
+            tagPrefix = 'images-plugin-v'
+            versionProperty = 'images-plugin.version'
+            paths = ['plugins/images']
+            changelogFile = 'plugins/images/CHANGELOG.md'
+        }
+        register('execute-driver-plugin') {
+            tagPrefix = 'execute-driver-plugin-v'
+            versionProperty = 'execute-driver-plugin.version'
+            paths = ['plugins/execute-driver']
+            changelogFile = 'plugins/execute-driver/CHANGELOG.md'
+        }
         register('xcuitest-driver') {
             tagPrefix = 'xcuitest-driver-v'
             versionProperty = 'xcuitest-driver.version'

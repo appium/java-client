@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.plugin;
+package io.appium.java_client.plugins.storage;
 
-import io.appium.java_client.plugins.storage.StorageClient;
 import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

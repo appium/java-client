@@ -62,7 +62,7 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   `e2e<Name>Test` suite; add an entry for it to `.github/e2e-matrix.json` and a run step to `ci.yml`.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.
-- Add its page to `docs/drivers` and to the `nav` of `mkdocs.yml`.
+- Add its page to `docs/drivers` (`docs/plugins` for a plugin) and to the matching section of the `nav` in `mkdocs.yml`.
 
 # End-to-end tests in CI
 

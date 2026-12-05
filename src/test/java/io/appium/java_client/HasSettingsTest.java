@@ -18,7 +18,6 @@ package io.appium.java_client;
 
 import io.appium.java_client.drivers.uiautomator2.AndroidSetting;
 import io.appium.java_client.drivers.xcuitest.XCUITestSetting;
-import io.appium.java_client.plugins.images.ImagesSetting;
 import io.appium.java_client.remote.Response;
 import io.appium.java_client.settings.HasSettings;
 import io.appium.java_client.settings.Setting;
@@ -55,17 +54,15 @@ class HasSettingsTest {
     void settingsOfDifferentOwnersExposeTheServerName() {
         assertEquals("waitForIdleTimeout", AndroidSetting.WAIT_FOR_IDLE_TIMEOUT.getName());
         assertEquals("nativeWebTap", XCUITestSetting.NATIVE_WEB_TAP.getName());
-        assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.getName());
-        assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.toString());
     }
 
     @Test
     void setsASingleSettingFromAnyImplementation() {
         RecordingDriver driver = new RecordingDriver();
-        driver.setSetting(ImagesSetting.IMAGE_MATCH_THRESHOLD, 0.8);
+        driver.setSetting(XCUITestSetting.NATIVE_WEB_TAP, true);
 
         assertEquals("setSettings", driver.command);
-        assertEquals(Map.of("settings", Map.of("imageMatchThreshold", 0.8)), driver.parameters);
+        assertEquals(Map.of("settings", Map.of("nativeWebTap", true)), driver.parameters);
     }
 
     @Test
@@ -86,14 +83,14 @@ class HasSettingsTest {
     void appliesSettingsOfDifferentOwnersInOneRequest() {
         Map<Setting, Object> settings = new LinkedHashMap<>();
         settings.put(AndroidSetting.WAIT_FOR_IDLE_TIMEOUT, 100);
-        settings.put(ImagesSetting.IMAGE_MATCH_THRESHOLD, 0.8);
+        settings.put(XCUITestSetting.NATIVE_WEB_TAP, true);
         settings.put(Setting.of("customSetting"), "x");
         RecordingDriver driver = new RecordingDriver();
         driver.applySettings(settings);
 
         Map<String, Object> expected = new LinkedHashMap<>();
         expected.put("waitForIdleTimeout", 100);
-        expected.put("imageMatchThreshold", 0.8);
+        expected.put("nativeWebTap", true);
         expected.put("customSetting", "x");
         assertEquals("setSettings", driver.command);
         assertEquals(Map.of("settings", expected), driver.parameters);

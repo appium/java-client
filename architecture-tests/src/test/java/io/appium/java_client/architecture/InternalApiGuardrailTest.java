@@ -44,7 +44,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class InternalApiGuardrailTest {
     private static final String INTERNAL = Packages.ROOT + ".internal.";
-    private static final String PLUGINS = Packages.ROOT + ".plugins.";
     private static final Pattern IMPORT = Pattern.compile("^import\\s+(?:static\\s+)?([\\w.]+(?:\\.\\*)?);");
     private static final JavaClasses CLASSES = new ClassFileImporter()
             .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
@@ -98,7 +97,7 @@ class InternalApiGuardrailTest {
     }
 
     private static boolean isModuleCode(String className) {
-        return !Packages.owner(className).equals("core") || className.startsWith(PLUGINS);
+        return !Packages.owner(className).equals("core");
     }
 
     private static boolean isInternalImport(String name, Set<String> internalNames, Set<String> internalPackages) {

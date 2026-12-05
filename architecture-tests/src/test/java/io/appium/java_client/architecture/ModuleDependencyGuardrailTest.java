@@ -60,7 +60,8 @@ class ModuleDependencyGuardrailTest {
         }
         violations.addAll(importViolations());
         Baseline.verify("dependency-baseline.txt", HEADER, violations,
-                "Allowed edges: driver -> core, flutterintegration -> uiautomator2|xcuitest. Nothing else.");
+                "Allowed edges: driver -> core, plugin -> core, flutterintegration -> uiautomator2|xcuitest. "
+                        + "Nothing else.");
     }
 
     /** Bytecode misses imports used only in Javadoc or for inlined constants; read them from sources. */
@@ -100,7 +101,7 @@ class ModuleDependencyGuardrailTest {
         if (from.isEmpty() || to.isEmpty() || from.equals(to) || "core".equals(to)) {
             return false;
         }
-        // to is a driver here: core -> driver is never allowed, driver -> driver only for the whitelist
+        // to is a driver or a plugin here: core -> module is never allowed, module -> module only for the whitelist
         return "core".equals(from) || !Packages.ALLOWED_DRIVER_EDGES.getOrDefault(from, Set.of()).contains(to);
     }
 

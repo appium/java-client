@@ -134,6 +134,8 @@ do not compile on it.
 | `io.appium.java_client.{ExecutesDriverScript, driverscripts.*}`                         | `io.appium.java_client.plugins.executedriver.*`                                                  |
 | `MobileCommand.compareImagesCommand(...)`                                               | `ImagesCommands.compareImagesCommand(...)`                                                       |
 
+Each plugin is an artifact of its own, with its own version: [`io.appium:images-plugin`](plugins/images.md), [`io.appium:execute-driver-plugin`](plugins/execute-driver.md) and [`io.appium:storage-plugin`](plugins/storage.md). Add the one you use.
+
 The plugins need `--use-plugins=images` and `--use-plugins=execute-driver` (with
 `--allow-insecure=<driver>:execute_driver_script`) on the server, as before. If you want the methods on your own driver
 class, implement `ComparesImages` or `ExecutesDriverScript` there and register `ImagesCommands.COMMANDS` or

@@ -166,6 +166,12 @@ Appium java client has dedicated classes to support the following Appium drivers
 - [Flutter Integration](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver): [FlutterAndroidDriver](drivers/flutter-integration/src/main/java/io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.java) and [FlutterIOSDriver](drivers/flutter-integration/src/main/java/io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.java), artifact `io.appium:flutter-integration-driver` ([details](docs/drivers/flutter-integration.md))
 - [Mac2](https://appium.github.io/appium-mac2-driver): [Mac2Driver](drivers/mac2/src/main/java/io/appium/java_client/drivers/mac2/Mac2Driver.java), artifact `io.appium:mac2-driver` ([details](docs/drivers/mac2.md))
 
+Appium server plugins have their own artifacts too:
+
+- [Storage](https://github.com/appium/appium/tree/master/packages/storage-plugin): `io.appium:storage-plugin` ([details](docs/plugins/storage.md))
+- [Images](https://github.com/appium/appium/tree/master/packages/images-plugin): `io.appium:images-plugin` ([details](docs/plugins/images.md))
+- [Execute driver](https://github.com/appium/appium/tree/master/packages/execute-driver-plugin): `io.appium:execute-driver-plugin` ([details](docs/plugins/execute-driver.md))
+
 To automate other platforms that are not listed above you could use
 [AppiumDriver](src/main/java/io/appium/java_client/AppiumDriver.java) or its custom derivatives.
 

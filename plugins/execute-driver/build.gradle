@@ -1,0 +1,13 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Appium execute-driver plugin'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.plugins.executedriver')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+}

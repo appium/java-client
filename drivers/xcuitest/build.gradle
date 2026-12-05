@@ -26,6 +26,7 @@ testing {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
+                implementation project(':images-plugin')
             }
 
             targets.configureEach {
