@@ -16,7 +16,6 @@
 
 package io.appium.java_client.proxy;
 
-import io.appium.java_client.internal.Preconditions;
 import lombok.Value;
 import net.bytebuddy.ByteBuddy;
 import net.bytebuddy.description.method.MethodDescription;
@@ -138,23 +137,30 @@ public class Helpers {
     ) {
         requireNonNull(cls, "Class must not be null");
         if (cls.isInterface()) {
-            Preconditions.checkArgument(Modifier.isPublic(cls.getModifiers()), String.format(
-                    "Cannot proxy non-public interface %s. The generated proxy is defined in its own class loader, "
-                            + "so it cannot implement a package-private or protected interface. Declare %s public.",
-                    cls.getName(), cls.getSimpleName()
-            ));
-            Preconditions.checkArgument(constructorArgs.length == 0 && constructorArgTypes.length == 0,
-                    cls.getName() + " is an interface, so the proxy has no constructor arguments");
+            if (!Modifier.isPublic(cls.getModifiers())) {
+                throw new IllegalArgumentException(String.format(
+                        "Cannot proxy non-public interface %s. The generated proxy is defined in its own class "
+                                + "loader, so it cannot implement a package-private or protected interface. "
+                                + "Declare %s public.",
+                        cls.getName(), cls.getSimpleName()
+                ));
+            }
+            if (constructorArgs.length != 0 || constructorArgTypes.length != 0) {
+                throw new IllegalArgumentException(
+                        cls.getName() + " is an interface, so the proxy has no constructor arguments");
+            }
         }
         var signature = ProxyClassSignature.of(cls, constructorArgTypes, extraMethodMatcher);
         var proxyClass = CACHED_PROXY_CLASSES.computeIfAbsent(signature, k -> {
-            Preconditions.checkArgument(constructorArgs.length == constructorArgTypes.length,
-                    String.format(
-                            "Constructor arguments array length %d must be equal to the types array length %d",
-                            constructorArgs.length, constructorArgTypes.length
-                    )
-            );
-            Preconditions.checkArgument(!listeners.isEmpty(), "The collection of listeners must not be empty");
+            if (constructorArgs.length != constructorArgTypes.length) {
+                throw new IllegalArgumentException(String.format(
+                        "Constructor arguments array length %d must be equal to the types array length %d",
+                        constructorArgs.length, constructorArgTypes.length
+                ));
+            }
+            if (listeners.isEmpty()) {
+                throw new IllegalArgumentException("The collection of listeners must not be empty");
+            }
 
             ElementMatcher.Junction<MethodDescription> matcher = ElementMatchers.isPublic();
             return defineProxyClass(cls, extraMethodMatcher == null ? matcher : matcher.and(extraMethodMatcher));

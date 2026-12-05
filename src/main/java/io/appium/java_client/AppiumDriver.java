@@ -44,7 +44,6 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 import static io.appium.java_client.remote.CapabilityType.BROWSER_NAME;
 import static io.appium.java_client.remote.CapabilityType.PLATFORM_NAME;
 import static io.appium.java_client.remote.options.BaseOptions.APPIUM_PREFIX;
@@ -356,8 +355,8 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
 
         // TODO: remove this workaround for Selenium API enforcing some legacy capability values in major version
         rawResponseCapabilities.remove("platform");
-        if (rawResponseCapabilities.containsKey(BROWSER_NAME)
-                && isNullOrEmpty((String) rawResponseCapabilities.get(BROWSER_NAME))) {
+        Object browserName = rawResponseCapabilities.get(BROWSER_NAME);
+        if (rawResponseCapabilities.containsKey(BROWSER_NAME) && (browserName == null || "".equals(browserName))) {
             rawResponseCapabilities.remove(BROWSER_NAME);
         }
         this.capabilities = new BaseOptions<>(rawResponseCapabilities);
@@ -389,7 +388,7 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
             Capabilities originalCapabilities, String defaultName) {
         String currentAutomationName = new CapabilityReader(originalCapabilities)
                 .get(AUTOMATION_NAME_OPTION, String.class).orElse(null);
-        if (isNullOrEmpty(currentAutomationName)) {
+        if (currentAutomationName == null || currentAutomationName.isEmpty()) {
             String capabilityName = originalCapabilities.getCapabilityNames()
                     .contains(AUTOMATION_NAME_OPTION) ? AUTOMATION_NAME_OPTION : APPIUM_PREFIX + AUTOMATION_NAME_OPTION;
             return originalCapabilities.merge(new ImmutableCapabilities(capabilityName, defaultName));

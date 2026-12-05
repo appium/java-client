@@ -18,7 +18,6 @@ package io.appium.java_client;
 
 import lombok.EqualsAndHashCode;
 
-import static io.appium.java_client.internal.Strings.isNullOrEmpty;
 
 /**
  * A setting that is only known by its name, see {@link Setting#of(String)}.
@@ -28,7 +27,7 @@ final class NamedSetting implements Setting {
     private final String name;
 
     NamedSetting(String name) {
-        if (isNullOrEmpty(name)) {
+        if (name == null || name.isEmpty()) {
             throw new IllegalArgumentException("Must supply a not empty setting name.");
         }
         this.name = name;

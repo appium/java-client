@@ -49,7 +49,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import static io.appium.java_client.internal.Preconditions.checkNotNull;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
@@ -265,7 +264,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
     @NonNull
     private static WeakReference<WebDriver> requireWebDriverReference(SearchContext searchContext) {
         var wd = unpackObjectFromSearchContext(
-                checkNotNull(searchContext, "The provided search context cannot be null"),
+                requireNonNull(searchContext, "The provided search context cannot be null"),
                 WebDriver.class
         );
         return wd.map(WeakReference::new)
