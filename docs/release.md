@@ -77,6 +77,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 |---|---|---|---|
 | `java-client` | `io.appium:java-client`, `io.appium:java-client-selenium-bridge` | `v<version>` | `appiumClient.version` |
 | `mac2-driver` | `io.appium:mac2-driver` | `mac2-driver-v<version>` | `mac2-driver.version` |
+| `wincore-driver` | `io.appium:wincore-driver` | `wincore-driver-v<version>` | `wincore-driver.version` |
 
 A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was
 released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the

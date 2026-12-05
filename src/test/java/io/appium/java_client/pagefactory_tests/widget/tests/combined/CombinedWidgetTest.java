@@ -57,7 +57,7 @@ public class CombinedWidgetTest {
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
                     new AbstractStubWebDriver.StubIOSXCUITDriver(), DefaultStubWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
-                    new AbstractStubWebDriver.StubWindowsDriver(), DefaultStubWidget.class),
+                    new AbstractStubWebDriver.StubOtherDriver(), DefaultStubWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),
                     new AbstractStubWebDriver.StubBrowserDriver(), DefaultFindByWidget.class),
                 Arguments.of(new AppWithPartiallyCombinedWidgets(),

@@ -1,6 +1,5 @@
 plugins {
-    id 'java-library'
-    id 'checkstyle'
+    id 'io.appium.java-module'
 }
 
 // Guardrails over the sources and classes of every module; nothing here is published
@@ -8,30 +7,14 @@ description = 'Architecture guardrails'
 
 evaluationDependsOn(':')
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
-}
-
-checkstyle {
-    toolVersion = '10.23.1'
-    configDirectory = rootProject.file('config/checkstyle')
-    configFile = rootProject.file('config/checkstyle/appium-style.xml')
-    showViolations = true
-    ignoreFailures = false
-}
-
 // Every module that is checked (add a driver or plugin module here when it is extracted)
-def checked = [':', ':selenium-bridge', ':mac2-driver']
+def checked = [':', ':selenium-bridge', ':mac2-driver', ':wincore-driver']
 
 testing {
     suites {
         test {
-            useJUnitJupiter('5.14.4')
             dependencies {
                 implementation 'com.tngtech.archunit:archunit:1.4.1'
-                runtimeOnly 'org.junit.platform:junit-platform-launcher'
-                runtimeOnly "org.slf4j:slf4j-simple:${rootProject.ext.slf4jVersion}"
                 checked.each { implementation project(it) }
             }
             targets.configureEach {

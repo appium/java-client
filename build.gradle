@@ -30,6 +30,12 @@ release {
             paths = ['drivers/mac2']
             changelogFile = 'drivers/mac2/CHANGELOG.md'
         }
+        register('wincore-driver') {
+            tagPrefix = 'wincore-driver-v'
+            versionProperty = 'wincore-driver.version'
+            paths = ['drivers/wincore']
+            changelogFile = 'drivers/wincore/CHANGELOG.md'
+        }
     }
 }
 

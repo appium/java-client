@@ -23,6 +23,7 @@ nav:
       - Transitive dependencies: transitive-dependencies-management.md
   - Drivers:
       - Mac2: drivers/mac2.md
+      - Wincore: drivers/wincore.md
   - Troubleshooting:
       - Environment: environment.md
   - Migration:

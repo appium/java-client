@@ -1,0 +1,11 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Test helpers for the modules of Appium Java client: a stub Appium server'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.testkit')
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+}

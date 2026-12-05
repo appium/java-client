@@ -48,7 +48,7 @@ modules next to it: `drivers/<x>` is the project `:<x>-driver` (artifact `io.app
 `:<x>-plugin`; `settings.gradle` includes every such folder that has a `build.gradle`. All modules apply the `io.appium.java-module` convention plugin from
 `build-logic` (Java 11, checkstyle, javadoc with `-Xwerror`, jars, POM, `Automatic-Module-Name`).
 
-To add a driver or plugin module (this is what the extraction of `mac2-driver` changed):
+To add a driver or plugin module (see the extraction of `mac2-driver` and `wincore-driver`):
 
 - Create the folder (`drivers/<x>`), add `<module>.version=1.0.0` to `gradle.properties` and a `description`, an
   `Automatic-Module-Name` and the dependencies of the module to its `build.gradle`. A module with its own version
@@ -56,6 +56,8 @@ To add a driver or plugin module (this is what the extraction of `mac2-driver` c
   sources of core.
 - Register the release unit in the `release { units }` block of the root `build.gradle`, named like the project (the
   tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
+- Tests of the module live in the module; `testImplementation project(':testkit')` gives a stub Appium server (`StubAppiumServer`) for
+  tests that need HTTP.
 - Add it to `checked` in `architecture-tests/build.gradle`: the guardrails read the sources and the classes of every
   module, drivers may use the documented API of core only.
 - Add its page to `docs/drivers` and to the `nav` of `mkdocs.yml`.

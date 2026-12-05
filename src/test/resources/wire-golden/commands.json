@@ -608,22 +608,6 @@
     },
     "body": {}
   },
-  "pullFile": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/device/pull_file",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
-  "pushFile": {
-    "method": "POST",
-    "uri": "/session/test-session/appium/device/push_file",
-    "headers": {
-      "content-type": "application/json; charset=utf-8"
-    },
-    "body": {}
-  },
   "quit": {
     "method": "DELETE",
     "uri": "/session/test-session",

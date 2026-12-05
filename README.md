@@ -159,7 +159,7 @@ Appium java client has dedicated classes to support the following Appium drivers
 - [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver): [UiAutomator2Driver](src/main/java/io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.java)
 - [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](src/main/java/io/appium/java_client/drivers/espresso/EspressoDriver.java)
 - [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/drivers/xcuitest/XCUITestDriver.java)
-- [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java)
+- [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](drivers/wincore/src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java), artifact `io.appium:wincore-driver` ([details](docs/drivers/wincore.md))
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java)
 - [Gecko](https://appium.github.io/appium-geckodriver): [GeckoDriver](src/main/java/io/appium/java_client/drivers/gecko/GeckoDriver.java)
 - [Mac2](https://appium.github.io/appium-mac2-driver): [Mac2Driver](drivers/mac2/src/main/java/io/appium/java_client/drivers/mac2/Mac2Driver.java), artifact `io.appium:mac2-driver` ([details](docs/drivers/mac2.md))
