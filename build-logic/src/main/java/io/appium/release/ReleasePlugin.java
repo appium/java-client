@@ -24,19 +24,19 @@ public class ReleasePlugin implements Plugin<Project> {
     @Override
     public void apply(Project project) {
         ReleaseExtension ext = project.getExtensions().create("release", ReleaseExtension.class);
+        ext.getUnitName().convention("java-client");
         ext.getTagPrefix().convention("v");
         ext.getPropertiesFile().convention("gradle.properties");
         ext.getChangelogFile().convention("CHANGELOG.md");
+        ext.getUnits().configureEach(unit -> {
+            unit.getPropertiesFile().convention(ext.getPropertiesFile());
+            unit.getChangelogFile().convention(unit.getName() + "/CHANGELOG.md");
+        });
 
         project.getTasks().register("release", ReleaseTask.class, task -> {
             task.setGroup("release");
-            task.setDescription("Calculates the next version from the commits, updates the changelog, commits and tags");
-            task.getTagPrefix().set(ext.getTagPrefix());
-            task.getVersionProperty().set(ext.getVersionProperty());
-            task.getPropertiesFile().set(ext.getPropertiesFile());
-            task.getChangelogFile().set(ext.getChangelogFile());
-            task.getRepoUrl().set(ext.getRepoUrl());
-            task.getPaths().set(ext.getPaths());
+            task.setDescription("Calculates the next versions from the commits, updates the changelogs, commits and tags");
+            task.getExtension().set(ext);
         });
     }
 }

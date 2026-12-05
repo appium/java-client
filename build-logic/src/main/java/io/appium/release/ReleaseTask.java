@@ -18,76 +18,117 @@ package io.appium.release;
 
 import org.gradle.api.DefaultTask;
 import org.gradle.api.GradleException;
-import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
-import org.gradle.api.tasks.Input;
-import org.gradle.api.tasks.UntrackedTask;
+import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.api.tasks.UntrackedTask;
 import org.gradle.api.tasks.options.Option;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
- * Calculates the next version from the conventional commits since the last tag, updates the version and the
- * changelog, commits and tags. Pushing and publishing is left to the caller (the release workflow).
+ * Calculates the next version of every unit from the conventional commits since its last tag, updates the version
+ * and the changelog, commits and tags. Pushing and publishing is left to the caller (the release workflow).
+ * The result is in {@code build/release}: {@code units.txt} lists {@code unit, version, tag} per released unit
+ * (tab separated), {@code <unit>/notes.md} holds the notes.
  */
 @UntrackedTask(because = "Changes the git repository")
 public abstract class ReleaseTask extends DefaultTask {
     private boolean preview;
+    private boolean graduate;
+    private String prerelease;
+    private List<String> units = new ArrayList<>();
 
-    @Option(option = "preview", description = "Print the next version and notes without changing anything")
+    @Option(option = "preview", description = "Print the next versions and notes without changing anything")
     public void setPreview(boolean preview) {
         this.preview = preview;
     }
 
-    @Input
-    public boolean isPreview() {
-        return preview;
+    @Option(option = "prerelease", description = "Release the next prerelease of the given kind (only 'beta')")
+    public void setPrerelease(String prerelease) {
+        this.prerelease = prerelease;
     }
 
-    @Input
-    public abstract Property<String> getTagPrefix();
+    @Option(option = "graduate", description = "Release the stable version of the current prerelease line")
+    public void setGraduate(boolean graduate) {
+        this.graduate = graduate;
+    }
 
-    @Input
-    public abstract Property<String> getVersionProperty();
+    @Option(option = "unit", description = "Release only this unit (repeatable); all units by default")
+    public void setUnit(List<String> units) {
+        this.units = units;
+    }
 
-    @Input
-    public abstract Property<String> getPropertiesFile();
-
-    @Input
-    public abstract Property<String> getChangelogFile();
-
-    @Input
-    public abstract Property<String> getRepoUrl();
-
-    @Input
-    public abstract ListProperty<String> getPaths();
+    @Internal
+    public abstract Property<ReleaseExtension> getExtension();
 
     @TaskAction
     public void release() throws IOException {
-        ReleaseConfig config = new ReleaseConfig(getProject().getProjectDir().toPath(), getTagPrefix().get(),
-                getVersionProperty().get(), getPropertiesFile().get(), getChangelogFile().get(),
-                getRepoUrl().get(), getPaths().getOrElse(List.of()));
-        java.util.Optional<Release.Result> result;
-        try {
-            result = new Release(config).run(preview);
-        } catch (IllegalStateException | IllegalArgumentException e) {
-            throw new GradleException(e.getMessage(), e);
+        if (graduate && prerelease != null) {
+            throw new GradleException("--graduate and --prerelease cannot be combined");
+        }
+        if (prerelease != null && !"beta".equals(prerelease)) {
+            throw new GradleException("Only --prerelease=beta is supported, got '" + prerelease + "'");
+        }
+        Release.Channel channel = graduate ? Release.Channel.GRADUATE
+                : prerelease != null ? Release.Channel.BETA : Release.Channel.STABLE;
+
+        List<ReleaseConfig> configs = configs();
+        for (String name : units) {
+            if (configs.stream().noneMatch(c -> c.unit.equals(name))) {
+                throw new GradleException("Unknown unit '" + name + "', known: "
+                        + configs.stream().map(c -> c.unit).collect(java.util.stream.Collectors.joining(", ")));
+            }
         }
         Path outDir = getProject().getLayout().getBuildDirectory().dir("release").get().getAsFile().toPath();
         Files.createDirectories(outDir);
-        Files.deleteIfExists(outDir.resolve("version.txt"));
-        if (result.isEmpty()) {
-            getLogger().lifecycle("Nothing to release: no feat, fix, perf, revert, refactor, chore or breaking commits since the last tag.");
-            return;
+        Files.deleteIfExists(outDir.resolve("units.txt"));
+
+        StringBuilder summary = new StringBuilder();
+        for (ReleaseConfig config : configs) {
+            if (!units.isEmpty() && !units.contains(config.unit)) {
+                continue;
+            }
+            Optional<Release.Result> result;
+            try {
+                result = new Release(config).run(preview, channel);
+            } catch (IllegalStateException | IllegalArgumentException e) {
+                throw new GradleException(config.unit + ": " + e.getMessage(), e);
+            }
+            if (result.isEmpty()) {
+                getLogger().lifecycle("{}: nothing to release", config.unit);
+                continue;
+            }
+            Release.Result r = result.get();
+            Path unitDir = outDir.resolve(config.unit);
+            Files.createDirectories(unitDir);
+            Files.writeString(unitDir.resolve("notes.md"), r.notes, StandardCharsets.UTF_8);
+            summary.append(config.unit).append('\t').append(r.version).append('\t').append(r.tag).append('\n');
+            getLogger().lifecycle("{} {} {}\n\n{}", config.unit, r.applied ? "released" : "next release (preview):",
+                    r.tag, r.notes);
         }
-        Release.Result r = result.get();
-        Files.writeString(outDir.resolve("notes.md"), r.notes, StandardCharsets.UTF_8);
-        Files.writeString(outDir.resolve("version.txt"), r.version, StandardCharsets.UTF_8);
-        getLogger().lifecycle("{} {}\n\n{}", r.applied ? "Released" : "Next release (preview):", r.tag, r.notes);
+        if (summary.length() > 0) {
+            Files.writeString(outDir.resolve("units.txt"), summary.toString(), StandardCharsets.UTF_8);
+        }
+    }
+
+    private List<ReleaseConfig> configs() {
+        ReleaseExtension ext = getExtension().get();
+        Path dir = getProject().getProjectDir().toPath();
+        String repoUrl = ext.getRepoUrl().get();
+        List<ReleaseConfig> result = new ArrayList<>();
+        result.add(new ReleaseConfig(dir, ext.getUnitName().get(), ext.getTagPrefix().get(),
+                ext.getVersionProperty().get(), ext.getPropertiesFile().get(), ext.getChangelogFile().get(), repoUrl,
+                ext.getPaths().getOrElse(List.of())));
+        ext.getUnits().forEach(u -> result.add(new ReleaseConfig(dir, u.getName(), u.getTagPrefix().get(),
+                u.getVersionProperty().get(), u.getPropertiesFile().get(), u.getChangelogFile().get(), repoUrl,
+                u.getPaths().getOrElse(List.of()))));
+        return result;
     }
 }

@@ -50,43 +50,98 @@ final class Release {
         this.git = new GitRepo(config.projectDir);
     }
 
+    /** Which kind of version the run produces. */
+    enum Channel {
+        /** The next stable version from the commits since the last tag. */
+        STABLE,
+        /** The next {@code -beta.N} prerelease. */
+        BETA,
+        /** The stable version of the current prerelease line, e.g. {@code 12.0.0} after {@code 12.0.0-beta.7}. */
+        GRADUATE
+    }
+
+    private static final String BETA = "beta";
+
+    Optional<Result> run(boolean preview) {
+        return run(preview, Channel.STABLE);
+    }
+
     /**
-     * @param preview         compute only, change nothing
+     * @param preview compute only, change nothing
+     * @param channel the kind of version to produce
      * @return empty when there is nothing to release
      */
-    Optional<Result> run(boolean preview) {
+    Optional<Result> run(boolean preview, Channel channel) {
         Version current = Version.parse(readVersion());
-        String lastTag = git.lastReleaseTag(config.tagPrefix)
-                .orElseThrow(() -> new IllegalStateException("No '" + config.tagPrefix + "x.y.z' tag found"));
-        Version tagged = Version.parse(lastTag.substring(config.tagPrefix.length()));
-        if (!current.equals(tagged)) {
+        Optional<String> lastTag = git.lastTag(config.tagPrefix);
+        Optional<String> lastStableTag = git.lastReleaseTag(config.tagPrefix);
+        Version tagged = lastTag.map(t -> Version.parse(t.substring(config.tagPrefix.length()))).orElse(null);
+        // A unit without any tag releases the version of its properties file as the first one
+        if (tagged != null && !current.equals(tagged)) {
             throw new IllegalStateException("The version in " + config.propertiesFile + " is " + current
-                    + " but the last tag is " + lastTag + ". Tag the previous release first.");
+                    + " but the last tag is " + lastTag.get() + ". Tag the previous release first.");
         }
-
         if (!preview && !git.isClean()) {
             throw new IllegalStateException("The working tree has uncommitted changes");
         }
-        List<ConventionalCommit> commits = git.commitsSince(lastTag, config.paths);
-        Optional<Version.Bump> bump = BumpCalculator.calculate(commits);
-        if (bump.isEmpty()) {
-            return Optional.empty();
+
+        Version next;
+        List<ConventionalCommit> notes;
+        switch (channel) {
+            case GRADUATE:
+                if (tagged == null || !tagged.isPrerelease()) {
+                    throw new IllegalStateException("Nothing to graduate: the last tag is "
+                            + lastTag.orElse("missing") + ", not a prerelease");
+                }
+                next = tagged.base();
+                notes = git.commitsSince(lastStableTag.orElse(null), config.paths);
+                break;
+            case BETA:
+                List<ConventionalCommit> sinceStable = git.commitsSince(lastStableTag.orElse(null), config.paths);
+                Optional<Version.Bump> stableBump = BumpCalculator.calculate(sinceStable);
+                if (stableBump.isEmpty()) {
+                    return Optional.empty();
+                }
+                Version target = lastStableTag.isPresent()
+                        ? Version.parse(lastStableTag.get().substring(config.tagPrefix.length())).bump(stableBump.get())
+                        : current.base();
+                notes = git.commitsSince(lastTag.orElse(null), config.paths);
+                if (tagged != null && tagged.isPrerelease() && BETA.equals(tagged.preId())
+                        && tagged.base().compareTo(target) >= 0) {
+                    if (BumpCalculator.calculate(notes).isEmpty()) {
+                        return Optional.empty();
+                    }
+                    next = tagged.nextPrerelease();
+                } else {
+                    next = target.firstPrerelease(BETA);
+                }
+                break;
+            default:
+                if (tagged != null && tagged.isPrerelease()) {
+                    throw new IllegalStateException("The last tag " + lastTag.get() + " is a prerelease: release the "
+                            + "next prerelease (--prerelease=beta) or graduate to the stable version (--graduate)");
+                }
+                notes = git.commitsSince(lastTag.orElse(null), config.paths);
+                Optional<Version.Bump> bump = BumpCalculator.calculate(notes);
+                if (bump.isEmpty()) {
+                    return Optional.empty();
+                }
+                next = tagged == null ? current : current.bump(bump.get());
         }
-        Version next = current.bump(bump.get());
         String tag = config.tagPrefix + next;
         if (git.hasTag(tag)) {
             throw new IllegalStateException("The tag " + tag + " already exists");
         }
 
         ChangelogRenderer renderer = new ChangelogRenderer(config.repoUrl);
-        String notes = renderer.renderSections(commits);
+        String text = renderer.renderSections(notes);
         if (!preview) {
             writeVersion(next);
-            insertChangelog(renderer.renderEntry(next.toString(), commits));
-            git.commit("chore: release " + next, List.of(config.propertiesFile, config.changelogFile));
+            insertChangelog(renderer.renderEntry(next.toString(), notes));
+            git.commit("chore(release): " + config.unit + " " + next, List.of(config.propertiesFile, config.changelogFile));
             git.tag(tag);
         }
-        return Optional.of(new Result(next.toString(), tag, notes, !preview));
+        return Optional.of(new Result(next.toString(), tag, text, !preview));
     }
 
     private Pattern versionLine() {
@@ -112,8 +167,9 @@ final class Release {
 
     /** Puts the entry above the newest one (the first line like {@code _11.0.0_}). */
     private void insertChangelog(String entry) {
-        String text = read(config.changelogFile);
-        Matcher first = Pattern.compile("(?m)^_\\d+\\.\\d+\\.\\d+_$").matcher(text);
+        String text = Files.exists(config.projectDir.resolve(config.changelogFile))
+                ? read(config.changelogFile) : "# Changelog\n";
+        Matcher first = Pattern.compile("(?m)^_\\d+\\.\\d+\\.\\d+(?:-[A-Za-z]+\\.\\d+)?_$").matcher(text);
         String updated = first.find()
                 ? text.substring(0, first.start()) + entry + "\n" + text.substring(first.start())
                 : text.stripTrailing() + "\n\n" + entry;

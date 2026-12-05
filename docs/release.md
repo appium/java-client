@@ -6,7 +6,7 @@ Its target auditory is project maintainers.
 ## Release Steps
 
 The release is one run of the [Release](https://github.com/appium/java-client/blob/master/.github/workflows/release.yml) workflow
-(Actions > Release > Run workflow, branch `master`). Only Appium TC members and the java-client reviewers
+(Actions > Release > Run workflow, branch `master` for stable releases or `beta` for the prereleases of the next major, see [Beta releases](#beta-releases)). Only Appium TC members and the java-client reviewers
 (see `CODEOWNERS`) can run it; for anyone else the job is skipped. The list is in the workflow file, update it
 when the TC or the reviewers change.
 
@@ -50,6 +50,25 @@ when the TC or the reviewers change.
 - `deprecate ...` titles get their own `DEPRECATION` section whatever the commit type, so use that wording.
 - To preview locally: `./gradlew release --preview` (the same checks, nothing is changed).
 - The first release of a new major needs a breaking commit (`feat!:` or a `BREAKING CHANGE:` footer).
+- The release commit is `chore(release): <unit> <version>`; commits of that kind are never counted as changes.
+
+### Beta releases
+
+The next major is developed on the long-lived `beta` branch. Run the workflow on that branch (with `dry_run` first) to
+publish prereleases of every unit that has releasable commits since its last tag:
+
+- The version is `<major>.<minor>.<patch>-beta.<N>`. The first beta of a line takes the base from the commits since the
+  last stable tag (a breaking commit gives the next major, e.g. `12.0.0-beta.1`); the next ones only increase `N`, unless
+  a bigger bump is needed (a breaking commit after a `11.1.0-beta.N` line starts `12.0.0-beta.1`).
+- Prerelease tags are `v12.0.0-beta.1`; the GitHub release is marked as a prerelease and is not the latest release. The
+  documentation site is not updated.
+- Every unit (see `release { units }` in `build.gradle`) is versioned independently; a unit without tags starts at the
+  version of its property in `gradle.properties` (`1.0.0-beta.1` for a new driver). The units release in one run: one commit
+  per unit, one atomic push of the commits and the tags, then one publication.
+- To make the stable release of a prerelease line, run the workflow on `master` (after the `beta` branch is merged into it)
+  with `graduate` enabled: it releases the base version (e.g. `12.0.0`) with the notes since the last stable tag. A plain
+  stable run is refused while the last tag is a prerelease.
+- To preview locally: `./gradlew release --preview --prerelease=beta` (`--unit=<name>` limits it to one unit).
 
 ### If a run fails
 
