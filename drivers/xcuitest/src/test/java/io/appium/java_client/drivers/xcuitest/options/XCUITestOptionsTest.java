@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.drivers.options;
+package io.appium.java_client.drivers.xcuitest.options;
 
-import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.drivers.xcuitest.options.other.CommandTimeouts;
 import io.appium.java_client.drivers.xcuitest.options.simulator.Permissions;
 import org.junit.jupiter.api.Test;
@@ -31,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SuppressWarnings("ConstantConditions")
-public class OptionsBuildingTest {
+public class XCUITestOptionsTest {
     @Test
     public void canBuildXcuiTestOptions() throws MalformedURLException {
         XCUITestOptions options = new XCUITestOptions();

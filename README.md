@@ -158,7 +158,7 @@ Appium java client has dedicated classes to support the following Appium drivers
 
 - [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver): [UiAutomator2Driver](drivers/uiautomator2/src/main/java/io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.java), artifact `io.appium:uiautomator2-driver` ([details](docs/drivers/uiautomator2.md))
 - [Espresso](https://appium.github.io/appium-espresso-driver): [EspressoDriver](drivers/espresso/src/main/java/io/appium/java_client/drivers/espresso/EspressoDriver.java), artifact `io.appium:espresso-driver` ([details](docs/drivers/espresso.md))
-- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/drivers/xcuitest/XCUITestDriver.java)
+- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](drivers/xcuitest/src/main/java/io/appium/java_client/drivers/xcuitest/XCUITestDriver.java), artifact `io.appium:xcuitest-driver` ([details](docs/drivers/xcuitest.md))
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](drivers/wincore/src/main/java/io/appium/java_client/drivers/wincore/WincoreDriver.java), artifact `io.appium:wincore-driver` ([details](docs/drivers/wincore.md))
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](drivers/safari/src/main/java/io/appium/java_client/drivers/safari/SafariDriver.java), artifact `io.appium:safari-driver` ([details](docs/drivers/safari.md))
 - [Gecko](https://appium.github.io/appium-geckodriver): [GeckoDriver](drivers/gecko/src/main/java/io/appium/java_client/drivers/gecko/GeckoDriver.java), artifact `io.appium:gecko-driver` ([details](docs/drivers/gecko.md))

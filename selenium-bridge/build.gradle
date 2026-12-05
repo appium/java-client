@@ -6,6 +6,7 @@ description = 'Selenium interoperability (RemoteWebDriver adapter and BiDi) for 
 
 evaluationDependsOn(':')
 evaluationDependsOn(':uiautomator2-driver')
+evaluationDependsOn(':xcuitest-driver')
 
 def seleniumVersion = rootProject.ext.seleniumVersion
 def slf4jVersion = rootProject.ext.slf4jVersion
@@ -49,8 +50,10 @@ testing {
             }
             dependencies {
                 implementation project()
+                implementation project(':xcuitest-driver')
+                implementation project(':testkit')
                 implementation(rootProject.sourceSets.test.output)
-                implementation(rootProject.sourceSets.e2eIosTest.output)
+                implementation(rootProject.project(':xcuitest-driver').sourceSets.e2eIosTest.output)
             }
             targets.configureEach {
                 testTask.configure {
