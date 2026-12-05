@@ -5,3 +5,19 @@ plugins {
 description = 'Appium Java client for the Mac2 driver'
 
 jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.mac2')
+
+testing {
+    suites {
+        e2eMac2Test(JvmTestSuite) {
+            dependencies {
+                implementation project()
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}
