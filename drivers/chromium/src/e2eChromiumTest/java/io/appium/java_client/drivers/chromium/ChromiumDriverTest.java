@@ -43,7 +43,7 @@ class ChromiumDriverTest {
     static void startSession() {
         service = new AppiumServiceBuilder().withIPAddress("127.0.0.1").usingAnyFreePort().build();
         service.start();
-        var options = new ChromiumOptions().withBrowserName("Chrome");
+        var options = new ChromiumOptions().withBrowserName("chrome");
         options.setPlatformName(hostPlatform());
         // headless: the CI runner has no display
         options.setCapability("goog:chromeOptions", Map.of("args", List.of("--headless=new", "--no-sandbox")));
