@@ -93,6 +93,10 @@ filtered. The e2e jobs do not wait for all of it: `build-passed` succeeds as soo
 for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is `e2e-gate`: it passes when the jobs that had to run passed,
 also when none was needed.
 
+The Gradle build cache is on (`org.gradle.caching`) and the modules build in parallel. The pushes to `master` and `beta` save the
+cache in CI and the pull requests restore it, so a pull request recompiles and retests only the modules it changes (and the ones that
+depend on them); `e2e*` suites are never cached, they need a live server.
+
 # Documentation
 
 The documentation site is built with [Zensical](https://zensical.org) from the `docs` folder and the `mkdocs.yml`

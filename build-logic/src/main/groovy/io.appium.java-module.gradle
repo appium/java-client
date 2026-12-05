@@ -49,6 +49,13 @@ javadoc {
     options.addBooleanOption('Xwerror', true)
 }
 
+// An e2e suite needs a live server and device: a cached result of a former run proves nothing
+tasks.withType(Test).configureEach {
+    if (name.startsWith('e2e')) {
+        outputs.doNotCacheIf('end-to-end tests run against live servers') { true }
+    }
+}
+
 // A module names the others by coordinates (so the POM carries a range) and is built against their sources
 if (project != rootProject) {
     configurations.configureEach {
