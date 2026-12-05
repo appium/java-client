@@ -18,44 +18,56 @@ package io.appium.java_client.drivers.espresso;
 
 import io.appium.java_client.drivers.espresso.options.EspressoOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
-import io.appium.java_client.service.local.AppiumServerHasNotBeenStartedLocallyException;
-import io.appium.java_client.testkit.TestUtils;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
 
-@SuppressWarnings("checkstyle:HideUtilityClassConstructor")
-public class BaseEspressoTest {
+import static io.appium.java_client.testkit.TestUtils.ANDROID_APIDEMOS_APK_URL;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * The green path of the driver: a session on ApiDemos, its page source, an element, a screenshot and the end of the
+ * session. The first session builds the Espresso server, which takes minutes.
+ */
+class EspressoDriverTest {
     private static AppiumDriverLocalService service;
-    protected static EspressoDriver driver;
+    private static EspressoDriver driver;
 
-    /**
-     * initialization.
-     */
-    @BeforeAll public static void beforeClass() {
+    @BeforeAll
+    static void startSession() {
         service = AppiumDriverLocalService.buildDefaultService();
         service.start();
-
-        if (service == null || !service.isRunning()) {
-            throw new AppiumServerHasNotBeenStartedLocallyException(
-                "An appium server node is not started!");
-        }
-
-        EspressoOptions options = new EspressoOptions()
+        var options = new EspressoOptions()
                 .setDeviceName("Android Emulator")
-                .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL);
+                .setApp(ANDROID_APIDEMOS_APK_URL);
         driver = new EspressoDriver(service.getUrl(), options);
     }
 
-    /**
-     * finishing.
-     */
-    @AfterAll public static void afterClass() {
+    @AfterAll
+    static void stopSession() {
         if (driver != null) {
             driver.quit();
         }
         if (service != null) {
             service.stop();
         }
+    }
+
+    @Test
+    void readsThePageSource() {
+        assertTrue(driver.getPageSource().contains("android.widget"));
+    }
+
+    @Test
+    void findsElements() {
+        assertFalse(driver.findElements(By.className("android.widget.TextView")).isEmpty());
+    }
+
+    @Test
+    void takesAScreenshot() {
+        assertTrue(driver.getScreenshotAs(OutputType.BASE64).startsWith("iVBOR"));
     }
 }
