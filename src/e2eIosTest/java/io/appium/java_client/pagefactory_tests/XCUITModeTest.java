@@ -16,11 +16,11 @@
 
 package io.appium.java_client.pagefactory_tests;
 
-import io.appium.java_client.ios.AppIOSTest;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.HowToUseLocators;
 import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.support.PageFactory;
+import io.appium.java_client.xcuitest.AppIOSTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;

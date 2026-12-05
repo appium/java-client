@@ -149,7 +149,7 @@ that existed in Appium 2 and was removed or deprecated in Appium 3 is not guaran
 Appium java client has dedicated classes to support the following Appium drivers:
 
 - [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver) and [Espresso](https://appium.github.io/appium-espresso-driver): [AndroidDriver](src/main/java/io/appium/java_client/android/AndroidDriver.java)
-- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [IOSDriver](src/main/java/io/appium/java_client/ios/IOSDriver.java)
+- [XCUITest](https://appium.github.io/appium-xcuitest-driver): [XCUITestDriver](src/main/java/io/appium/java_client/ios/XCUITestDriver.java)
 - [Windows (deprecated, not supported since Appium 4)](https://github.com/appium/appium-windows-driver): [WindowsDriver](src/main/java/io/appium/java_client/windows/WindowsDriver.java)
 - [Wincore](https://appium.github.io/appium-wincore-driver): [WincoreDriver](src/main/java/io/appium/java_client/wincore/WincoreDriver.java)
 - [Safari](https://appium.github.io/appium-safari-driver): [SafariDriver](src/main/java/io/appium/java_client/safari/SafariDriver.java)
@@ -223,7 +223,7 @@ try {
 XCUITestOptions options = new XCUITestOptions()
     .setUdid("123456")
     .setApp("/home/myapp.ipa");
-IOSDriver driver = new IOSDriver(
+XCUITestDriver driver = new XCUITestDriver(
     // The default URL in Appium 1 is http://127.0.0.1:4723/wd/hub
     new URI("http://127.0.0.1:4723").toURL(), options
 );

@@ -3,18 +3,18 @@ package io.appium.java_client.flutter.ios;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.flutter.FlutterIntegrationTestDriver;
 import io.appium.java_client.http.HttpClient;
-import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.xcuitest.XCUITestDriver;
 import org.openqa.selenium.Capabilities;
 
 import java.net.URL;
 
 /**
- * Custom IOSDriver implementation with additional Flutter-specific capabilities.
+ * Custom XCUITestDriver implementation with additional Flutter-specific capabilities.
  */
-public class FlutterIOSDriver extends IOSDriver implements FlutterIntegrationTestDriver {
+public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrationTestDriver {
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
