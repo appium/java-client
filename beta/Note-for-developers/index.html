@@ -1889,7 +1889,7 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 </tr>
 <tr>
 <td><code>setup</code></td>
-<td><code>android</code> (runs the task on an emulator), <code>ios</code> (Xcode, simulator, prebuilt WebDriverAgent), <code>safari</code> (enables the remote automation of desktop Safari) or <code>none</code> (the runner as it is, e.g. for the browser drivers)</td>
+<td><code>android</code> (runs the task on an emulator), <code>ios</code> (Xcode, simulator, prebuilt WebDriverAgent), <code>safari</code> (enables the remote automation of desktop Safari), <code>mac2</code> (Xcode, the Accessibility permission of Xcode Helper) or <code>none</code> (the runner as it is, e.g. for the browser drivers)</td>
 </tr>
 <tr>
 <td><code>driver-name</code>, <code>driver-package</code></td>
@@ -1913,7 +1913,7 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 </tr>
 </tbody>
 </table>
-<p>The steps are the composite actions in <code>.github/actions</code> (<code>setup-appium</code>, <code>android-emulator</code>, <code>ios-simulator</code>). The <code>build</code> matrix is never
+<p>The steps are the composite actions in <code>.github/actions</code> (<code>setup-appium</code>, <code>android-emulator</code>, <code>ios-simulator</code>, <code>mac2-permissions</code>). The <code>build</code> matrix is never
 filtered. The e2e jobs do not wait for all of it: <code>build-passed</code> succeeds as soon as one build job has, so a build job that fails
 for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is <code>e2e-gate</code>: it passes when the jobs that had to run passed,
 also when none was needed.</p>
