@@ -14,9 +14,8 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.drivers.options;
+package io.appium.java_client.drivers.xcuitest.options;
 
-import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsAppTimeZoneOption;
 import io.appium.java_client.drivers.xcuitest.options.app.SupportsInitialDeeplinkUrlOption;
 import io.appium.java_client.drivers.xcuitest.options.other.SupportsIosSyslogFileOption;

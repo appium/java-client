@@ -25,6 +25,7 @@ nav:
       - Mac2: drivers/mac2.md
       - Wincore: drivers/wincore.md
       - Flutter Integration: drivers/flutter-integration.md
+      - XCUITest: drivers/xcuitest.md
       - UiAutomator2: drivers/uiautomator2.md
       - Espresso: drivers/espresso.md
       - Safari: drivers/safari.md

@@ -1,0 +1,43 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the XCUITest driver'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.xcuitest')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+}
+
+testing {
+    suites {
+        configureEach {
+            dependencies {
+                implementation 'org.hamcrest:hamcrest:3.0'
+                implementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
+            }
+        }
+
+        e2eIosTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+                implementation project(':testkit')
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                    filter {
+                        exclude '**/IOSScreenRecordTest.class'
+                        exclude '**/ImagesComparisonTest.class'
+                        exclude '**/IOSNativeWebTapSettingTest.class'
+                    }
+                }
+            }
+        }
+    }
+}

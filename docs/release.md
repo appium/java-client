@@ -79,6 +79,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 | `mac2-driver` | `io.appium:mac2-driver` | `mac2-driver-v<version>` | `mac2-driver.version` |
 | `wincore-driver` | `io.appium:wincore-driver` | `wincore-driver-v<version>` | `wincore-driver.version` |
 | `flutter-integration-driver` | `io.appium:flutter-integration-driver` | `flutter-integration-driver-v<version>` | `flutter-integration-driver.version` |
+| `xcuitest-driver` | `io.appium:xcuitest-driver` | `xcuitest-driver-v<version>` | `xcuitest-driver.version` |
 | `uiautomator2-driver` | `io.appium:uiautomator2-driver` | `uiautomator2-driver-v<version>` | `uiautomator2-driver.version` |
 | `espresso-driver` | `io.appium:espresso-driver` | `espresso-driver-v<version>` | `espresso-driver.version` |
 | `safari-driver` | `io.appium:safari-driver` | `safari-driver-v<version>` | `safari-driver.version` |

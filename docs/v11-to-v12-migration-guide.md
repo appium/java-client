@@ -89,14 +89,14 @@ files: add the dependency of every driver you use (the artifact brings `java-cli
 | Mac2 | `io.appium:mac2-driver` | [Mac2 driver](drivers/mac2.md) |
 | Wincore | `io.appium:wincore-driver` | [Wincore driver](drivers/wincore.md) |
 | Flutter Integration | `io.appium:flutter-integration-driver` | [Flutter Integration driver](drivers/flutter-integration.md) |
+| XCUITest | `io.appium:xcuitest-driver` | [XCUITest driver](drivers/xcuitest.md) |
 | UiAutomator2 | `io.appium:uiautomator2-driver` | [UiAutomator2 driver](drivers/uiautomator2.md) |
 | Espresso | `io.appium:espresso-driver` | [Espresso driver](drivers/espresso.md) |
 | Safari | `io.appium:safari-driver` | [Safari driver](drivers/safari.md) |
 | Gecko | `io.appium:gecko-driver` | [Gecko driver](drivers/gecko.md) |
 | Chromium | `io.appium:chromium-driver` | [Chromium driver](drivers/chromium.md) |
 
-The other driver (XCUITest) is still in `io.appium:java-client` and moves the
-same way before the release. Replace this table by the full list when it does.
+Every driver is an artifact of its own; `io.appium:java-client` is the core with no driver in it.
 
 Subpackages move with their driver (`options.*`, `pagefactory`, `nativekey`, ...). The names that contained "iOS" follow
 the driver: `IOSSetting` is `XCUITestSetting`, `HasIOSSettings` is `HasXCUITestSettings`, `HasIOSClipboard` is

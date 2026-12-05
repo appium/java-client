@@ -24,9 +24,8 @@ dependencies {
 }
 ```
 
-The artifact brings `java-client` and `io.appium:uiautomator2-driver` with it (the XCUITest driver it builds on is part
-of `java-client` for now). To pick the core version yourself, add the dependency on it, as long as it is inside the
-range of the driver.
+The artifact brings `java-client`, `io.appium:uiautomator2-driver` and `io.appium:xcuitest-driver` with it. To pick
+the core version yourself, add the dependency on it, as long as it is inside the range of the driver.
 
 ## Usage
 
