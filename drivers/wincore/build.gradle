@@ -10,3 +10,19 @@ dependencies {
     implementation 'org.jspecify:jspecify:1.0.1'
     testImplementation project(':testkit')
 }
+
+testing {
+    suites {
+        e2eWincoreTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}
