@@ -1,0 +1,81 @@
+plugins {
+    id 'java-platform'
+    id 'maven-publish'
+    id 'io.appium.pom'
+}
+
+description = 'Appium Java client: the versions of the modules that were tested together'
+
+group = 'io.appium'
+// The release derives the version of the BOM from the released units (-Pbom.version); a build without it uses the version of
+// the core, which is fine to build and test but is never published (it could be a version that is already released)
+version = findProperty('bom.version') ?: rootProject.version
+
+tasks.withType(PublishToMavenRepository).configureEach {
+    doFirst {
+        if (findProperty('bom.version') == null) {
+            throw new GradleException('Publishing the BOM needs its version: -Pbom.version=<version> (the release derives it from the released units)')
+        }
+    }
+}
+
+// The modules that carry a publication (the convention plugin makes one) but are never released: not in the BOM
+def notReleased = ['testkit', 'architecture-tests']
+// The modules without a version of their own that are released with the core
+def sharesCoreVersion = ['selenium-bridge']
+
+// Every published module: the artifact it publishes with the version of its unit
+def published = rootProject.subprojects.findAll { it != project }
+published.each { evaluationDependsOn(it.path) }
+
+dependencies {
+    constraints {
+        api "io.appium:java-client:${rootProject.version}"
+        published.each { module ->
+            def publication = module.extensions.findByType(PublishingExtension)?.publications?.findByName('mavenJava')
+            // the unit's own version, or the one of the core for the modules that share it; modules that are not published are skipped
+            def version = module.findProperty("${module.name}.version") ?: (sharesCoreVersion.contains(module.name) ? rootProject.version : null)
+            if (publication != null && version != null) {
+                api "io.appium:${publication.artifactId}:${version}"
+            }
+        }
+    }
+}
+
+tasks.register('checkBom') {
+    group = 'verification'
+    description = 'Fails when a module with a publication is neither in the BOM nor listed as not released, or a version has no publication'
+    def names = published.findAll { it.extensions.findByType(PublishingExtension)?.publications?.findByName('mavenJava') != null }.collect { it.name }
+    def versionWithoutPublication = published.findAll { it.findProperty("${it.name}.version") != null && !names.contains(it.name) }.collect { it.name }
+    def inBom = configurations.api.dependencyConstraints.collect { it.name }
+    def artifacts = published.collectEntries { [(it.name): it.extensions.findByType(PublishingExtension)?.publications?.findByName('mavenJava')?.artifactId] }
+    doLast {
+        def missing = names.findAll { !notReleased.contains(it) && !inBom.contains(artifacts[it]) }
+        if (!missing.isEmpty()) {
+            throw new GradleException("Modules missing in the BOM: ${missing}. A module with its own release unit needs '<module>.version' in gradle.properties; "
+                    + "one that is released with the core goes to sharesCoreVersion and one that is never released to notReleased in bom/build.gradle")
+        }
+        if (!versionWithoutPublication.isEmpty()) {
+            throw new GradleException("Modules with a '<module>.version' but without the mavenJava publication, so they are not in the BOM: ${versionWithoutPublication}")
+        }
+    }
+}
+
+publishing {
+    publications {
+        bom(MavenPublication) {
+            groupId = 'io.appium'
+            artifactId = 'bom'
+            from components.javaPlatform
+            pom {
+                name = 'bom'
+                description = provider { project.description }
+            }
+        }
+    }
+    repositories {
+        maven {
+            url = layout.buildDirectory.dir('staging-deploy')
+        }
+    }
+}
