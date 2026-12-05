@@ -125,7 +125,7 @@ class, implement `ComparesImages` or `ExecutesDriverScript` there and register `
 
 ### Capability interfaces that only some drivers have
 
-The base driver has no route for these capabilities, so each driver that has them owns a copy. They are different
+The base driver does not implement these capabilities (it only declares some routes), so each driver that has them owns a copy. They are different
 types: a helper written against `LocksDevice` needs one overload per driver (or the `mobile:` commands).
 
 | v11                                                                                                              | v12                                                                          |
@@ -136,10 +136,10 @@ types: a helper written against `LocksDevice` needs one overload per driver (or 
 | `clipboard.{HasClipboard, ClipboardContentType}`                                                                 | `drivers.{uiautomator2,espresso,xcuitest}.clipboard`                         |
 | `screenrecording.{CanRecordScreen, Base*ScreenRecordingOptions, ScreenRecordingUploadOptions}`                   | `drivers.{uiautomator2,espresso,xcuitest,mac2}.screenrecording`              |
 | `ExecuteCDPCommand`                                                                                              | `drivers.{uiautomator2,espresso}`                                            |
+| `HasDeviceTime`, `HasOnScreenKeyboard`, `HidesKeyboard`, `InteractsWithApps`, `PullsFiles`, `PushesFiles`, `remote.SupportsRotation`, `appmanagement.*` | `drivers.{uiautomator2,espresso,xcuitest}.*` (Wincore has `PullsFiles` and `PushesFiles`) |
 
-The core keeps the capabilities that the base driver serves: `InteractsWithApps`, `HasDeviceTime`, `HidesKeyboard`,
-`HasOnScreenKeyboard`, `PullsFiles`, `PushesFiles`, `HasSettings`, `SupportsContextSwitching`, `SupportsRotation` and
-`LogsEvents`.
+The core keeps only the capabilities that the base driver implements: `HasSettings`, `LogsEvents` and `SupportsContextSwitching` (the page factory needs the contexts).
+The `AppiumCommand` constants of the moved routes (`PULL_FILE`, `PULL_FOLDER`, `PUSH_FILE`, `GET_SCREEN_ORIENTATION`, `SET_SCREEN_ORIENTATION`, `GET_SCREEN_ROTATION`, `SET_SCREEN_ROTATION`) are removed; the drivers register them in their `*Commands` classes (`PULL_FOLDER` is dropped, no driver uses it).
 
 ### The capability mixins
 

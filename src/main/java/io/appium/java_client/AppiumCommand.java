@@ -47,27 +47,10 @@ public class AppiumCommand {
     /** The command that gets the server events. */
     protected static final String GET_EVENTS;
 
-    // The file transfer commands of the drivers that have no `mobile:` extensions for them, e.g. Windows
-    /** The command that pulls a file from the device. */
-    public static final String PULL_FILE;
-    /** The command that pulls a folder from the device. */
-    public static final String PULL_FOLDER;
-    /** The command that pushes a file to the device. */
-    public static final String PUSH_FILE;
-
     /** The command that gets the Appium settings. */
     protected static final String GET_SETTINGS;
     /** The command that changes the Appium settings. */
     protected static final String SET_SETTINGS;
-
-    /** The command that gets the screen orientation. */
-    public static final String GET_SCREEN_ORIENTATION = "getScreenOrientation";
-    /** The command that sets the screen orientation. */
-    public static final String SET_SCREEN_ORIENTATION = "setScreenOrientation";
-    /** The command that gets the screen rotation. */
-    public static final String GET_SCREEN_ROTATION = "getScreenRotation";
-    /** The command that sets the screen rotation. */
-    public static final String SET_SCREEN_ROTATION = "setScreenRotation";
 
     /** The command that gets the available context handles. */
     public static final String GET_CONTEXT_HANDLES = "getContextHandles";
@@ -84,33 +67,18 @@ public class AppiumCommand {
         LOG_EVENT = "logCustomEvent";
         GET_EVENTS = "getLogEvents";
 
-        PULL_FILE = "pullFile";
-        PULL_FOLDER = "pullFolder";
-        PUSH_FILE = "pushFile";
-
         GET_SETTINGS = "getSettings";
         SET_SETTINGS = "setSettings";
 
         commandRepository = new HashMap<>();
         // TODO(Appium 5): remove getSession together with its constant, Appium 4 has no such route
         commandRepository.put(GET_SESSION, getC("/session/:sessionId/"));
-        commandRepository.put(PULL_FILE, postC("/session/:sessionId/appium/device/pull_file"));
-        commandRepository.put(PULL_FOLDER, postC("/session/:sessionId/appium/device/pull_folder"));
-        commandRepository.put(PUSH_FILE, postC("/session/:sessionId/appium/device/push_file"));
         commandRepository.put(GET_SETTINGS, getC("/session/:sessionId/appium/settings"));
         commandRepository.put(SET_SETTINGS, postC("/session/:sessionId/appium/settings"));
         commandRepository.put(GET_EVENTS,
                 postC("/session/:sessionId/appium/events"));
         commandRepository.put(LOG_EVENT,
                 postC("/session/:sessionId/appium/log_event"));
-
-        // TODO(Appium 5): the orientation, rotation and context routes below are deprecated in the base driver.
-        // Use /session/:sessionId/appium/device/orientation|rotation and /appium/context(s) once Appium 3.0-3.6
-        // is no longer supported (the replacements exist since Appium 3.7.0).
-        commandRepository.put(GET_SCREEN_ORIENTATION, getC("/session/:sessionId/orientation"));
-        commandRepository.put(SET_SCREEN_ORIENTATION, postC("/session/:sessionId/orientation"));
-        commandRepository.put(GET_SCREEN_ROTATION, getC("/session/:sessionId/rotation"));
-        commandRepository.put(SET_SCREEN_ROTATION, postC("/session/:sessionId/rotation"));
 
         commandRepository.put(GET_CONTEXT_HANDLES, getC("/session/:sessionId/contexts"));
         commandRepository.put(GET_CURRENT_CONTEXT_HANDLE, getC("/session/:sessionId/context"));

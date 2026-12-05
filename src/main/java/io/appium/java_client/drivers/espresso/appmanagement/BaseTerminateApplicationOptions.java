@@ -14,19 +14,19 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.appmanagement;
+package io.appium.java_client.drivers.espresso.appmanagement;
 
 /**
- * Base class for the options of the application installation commands.
+ * Base class for the options of the application termination commands.
  *
  * @param <T> the actual options type, used for chaining
  */
-public abstract class BaseInstallApplicationOptions<T extends BaseInstallApplicationOptions<T>>
+public abstract class BaseTerminateApplicationOptions<T extends BaseTerminateApplicationOptions<T>>
         extends BaseOptions<T> {
     /**
      * Creates a new instance.
      */
-    public BaseInstallApplicationOptions() {
+    public BaseTerminateApplicationOptions() {
     }
 
 }

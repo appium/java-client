@@ -14,26 +14,19 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.appmanagement;
-
-import java.util.Map;
+package io.appium.java_client.drivers.xcuitest.appmanagement;
 
 /**
- * Base class for the options of the application management commands.
+ * Base class for the options of the application removal commands.
  *
  * @param <T> the actual options type, used for chaining
  */
-public abstract class BaseOptions<T extends BaseOptions<T>> {
+public abstract class BaseRemoveApplicationOptions<T extends BaseRemoveApplicationOptions<T>>
+        extends BaseOptions<T> {
     /**
      * Creates a new instance.
      */
-    public BaseOptions() {
+    public BaseRemoveApplicationOptions() {
     }
 
-    /**
-     * Creates a map based on the provided options.
-     *
-     * @return options mapping.
-     */
-    public abstract Map<String, Object> build();
 }

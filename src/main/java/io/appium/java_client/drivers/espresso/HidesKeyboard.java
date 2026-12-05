@@ -14,7 +14,10 @@
  * limitations under the License.
  */
 
-package io.appium.java_client;
+package io.appium.java_client.drivers.espresso;
+
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
 
 /**
  * The interface for the drivers that can hide the on-screen keyboard.

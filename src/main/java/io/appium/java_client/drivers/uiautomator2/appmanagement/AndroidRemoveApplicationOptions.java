@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.uiautomator2.appmanagement;
 
-import io.appium.java_client.appmanagement.BaseRemoveApplicationOptions;
 
 import java.time.Duration;
 import java.util.Collections;

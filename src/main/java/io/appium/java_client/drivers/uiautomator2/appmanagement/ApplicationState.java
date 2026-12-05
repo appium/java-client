@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.appmanagement;
+package io.appium.java_client.drivers.uiautomator2.appmanagement;
 
 import java.util.Arrays;
 

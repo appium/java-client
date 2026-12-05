@@ -14,19 +14,19 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.appmanagement;
+package io.appium.java_client.drivers.espresso.appmanagement;
 
 /**
- * Base class for the options of the application activation commands.
+ * Base class for the options of the application removal commands.
  *
  * @param <T> the actual options type, used for chaining
  */
-public abstract class BaseActivateApplicationOptions<T extends BaseActivateApplicationOptions<T>>
+public abstract class BaseRemoveApplicationOptions<T extends BaseRemoveApplicationOptions<T>>
         extends BaseOptions<T> {
     /**
      * Creates a new instance.
      */
-    public BaseActivateApplicationOptions() {
+    public BaseRemoveApplicationOptions() {
     }
 
 }

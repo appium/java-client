@@ -1,4 +1,7 @@
-package io.appium.java_client;
+package io.appium.java_client.drivers.xcuitest;
+
+import io.appium.java_client.CommandExecutionHelper;
+import io.appium.java_client.ExecutesMethod;
 
 import static java.util.Objects.requireNonNull;
 

@@ -19,8 +19,6 @@ package io.appium.java_client.drivers.wincore;
 import io.appium.java_client.AppiumClientConfig;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.CommandExecutionHelper;
-import io.appium.java_client.PullsFiles;
-import io.appium.java_client.PushesFiles;
 import io.appium.java_client.drivers.wincore.options.WincoreOptions;
 import io.appium.java_client.drivers.wincore.pagefactory.WincorePageFactory;
 import io.appium.java_client.http.HttpClient;
@@ -39,8 +37,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
 
-import static io.appium.java_client.AppiumCommand.PULL_FILE;
-import static io.appium.java_client.AppiumCommand.PUSH_FILE;
+import static io.appium.java_client.drivers.wincore.WincoreCommands.PULL_FILE;
+import static io.appium.java_client.drivers.wincore.WincoreCommands.PUSH_FILE;
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -55,6 +53,11 @@ public class WincoreDriver extends AppiumDriver implements
         HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.WINDOWS.name();
     private static final String AUTOMATION_NAME = WincoreOptions.AUTOMATION_NAME;
+
+    // Runs after super(...) in every constructor: the driver routes are known to each instance
+    {
+        addCommands(WincoreCommands.COMMANDS);
+    }
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
