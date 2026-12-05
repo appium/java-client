@@ -106,7 +106,7 @@ last release: the `japicmp` task of a module compares its jar with the one of th
 that was never released has none), and the report is in `build/reports/japicmp`. Types in `internal` packages and the ones marked
 `@Internal` are not API. A change that breaks the binary or the source compatibility is announced by a breaking commit
 (a commit type with `!`, e.g. `feat!:` or `refactor!:`, or a `BREAKING CHANGE:` footer) since that release, otherwise the next release would be a minor or a patch that
-breaks its users, and the task fails. After a prerelease the comparison is only informative: a prerelease line may break between its releases.
+breaks its users, and the task fails. A pull request is squash-merged, so the `!` belongs in its title: the commit that lands on `master`/`beta` is the one that counts, and the job runs there again. After a prerelease the comparison is only informative: a prerelease line may break between its releases.
 
 # Documentation
 

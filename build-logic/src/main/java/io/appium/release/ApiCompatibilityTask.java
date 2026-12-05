@@ -57,6 +57,8 @@ public abstract class ApiCompatibilityTask extends DefaultTask {
                         .getAsFile();
                 if (report.exists()) {
                     incompatible.addAll(ApiCompatibility.incompatibleClasses(report));
+                } else {
+                    getLogger().warn("{}: no japicmp report in {}, not compared", config.unit, module.getPath());
                 }
             }
             if (incompatible.isEmpty()) {
@@ -89,6 +91,10 @@ public abstract class ApiCompatibilityTask extends DefaultTask {
             return result;
         }
         Project module = root.findProject(":" + config.unit);
-        return module == null ? List.of() : List.of(module);
+        if (module == null) {
+            root.getLogger().warn("{}: no project of this name, not compared", config.unit);
+            return List.of();
+        }
+        return List.of(module);
     }
 }

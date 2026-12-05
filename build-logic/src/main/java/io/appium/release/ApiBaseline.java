@@ -16,6 +16,7 @@
 
 package io.appium.release;
 
+import java.io.File;
 import java.nio.file.Path;
 
 /** The released version that the API of a module is compared with: the last tag of its unit. */
@@ -26,10 +27,15 @@ public final class ApiBaseline {
     /**
      * @param repoDir the repository
      * @param tagPrefix the tag prefix of the unit, e.g. {@code v} or {@code mac2-driver-v}
-     * @return the version of the highest tag reachable from HEAD, null if the unit was never released
+     * @return the version of the highest tag reachable from HEAD, null if the unit was never released or there is
+     *         no git history (a source archive)
      */
-    public static String lastVersion(java.io.File repoDir, String tagPrefix) {
+    public static String lastVersion(File repoDir, String tagPrefix) {
         Path dir = repoDir.toPath();
-        return new GitRepo(dir).lastTag(tagPrefix).map(t -> t.substring(tagPrefix.length())).orElse(null);
+        try {
+            return new GitRepo(dir).lastTag(tagPrefix).map(t -> t.substring(tagPrefix.length())).orElse(null);
+        } catch (IllegalStateException e) {
+            return null;
+        }
     }
 }

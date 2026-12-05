@@ -196,13 +196,15 @@ afterEvaluate {
     tasks.register('japicmp', me.champeau.gradle.japicmp.JapicmpTask) {
         group = 'verification'
         description = "Compares the API with ${moduleName} ${baselineVersion}"
-        oldClasspath.from(baseline)
-        newClasspath.from(tasks.named('jar'))
+        // lenient: a release not on Central yet compares with nothing; the jars of the dependencies resolve the superclasses
+        def dependencyJars = sourceSets.main.compileClasspath.filter { it.isFile() }
+        oldClasspath.from(baseline.incoming.artifactView { lenient = true }.files, dependencyJars)
+        newClasspath.from(tasks.named('jar'), dependencyJars)
         onlyModified = true
         failOnModification = false
         ignoreMissingClasses = true
         // what is not public API: the internal packages and the types marked @Internal
-        packageExcludes = ['io.appium.java_client.internal*']
+        packageExcludes = ['io.appium.java_client.internal*', 'io.appium.java_client.support.pagefactory.internal*']
         annotationExcludes = ['@io.appium.java_client.annotations.Internal']
         txtOutputFile = layout.buildDirectory.file('reports/japicmp/japicmp.txt')
         xmlOutputFile = layout.buildDirectory.file('reports/japicmp/japicmp.xml')
