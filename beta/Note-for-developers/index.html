@@ -1917,6 +1917,9 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 filtered. The e2e jobs do not wait for all of it: <code>build-passed</code> succeeds as soon as one build job has, so a build job that fails
 for a reason of the infrastructure (a rate limit) does not delay them. The required check of the end-to-end tests is <code>e2e-gate</code>: it passes when the jobs that had to run passed,
 also when none was needed.</p>
+<p>The Gradle build cache is on (<code>org.gradle.caching</code>) and the modules build in parallel. The pushes to <code>master</code> and <code>beta</code> save the
+cache in CI and the pull requests restore it, so a pull request recompiles and retests only the modules it changes (and the ones that
+depend on them); <code>e2e*</code> suites are never cached, they need a live server.</p>
 <h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
 <p>The documentation site is built with <a href="https://zensical.org">Zensical</a> from the <code>docs</code> folder and the <code>mkdocs.yml</code>
 config (Zensical reads the MkDocs format). Versions are published with the Zensical-compatible <code>mike</code> fork. Only
