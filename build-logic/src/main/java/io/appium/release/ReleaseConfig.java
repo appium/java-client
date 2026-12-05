@@ -43,4 +43,17 @@ final class ReleaseConfig {
         this.repoUrl = repoUrl;
         this.paths = paths;
     }
+
+    /** The paths of a unit plus the exclusion of the paths of the other units (their commits are not its changes). */
+    static List<String> withExclusions(List<String> own, List<List<String>> others) {
+        List<String> result = new java.util.ArrayList<>(own);
+        for (List<String> paths : others) {
+            for (String path : paths) {
+                if (!path.startsWith(":")) {
+                    result.add(":(exclude)" + path);
+                }
+            }
+        }
+        return result;
+    }
 }

@@ -62,6 +62,12 @@ final class Release {
 
     private static final String BETA = "beta";
 
+    /** Whether the last tag of the unit is a prerelease, i.e. a stable release needs a graduation first. */
+    boolean onPrerelease() {
+        return git.lastTag(config.tagPrefix)
+                .map(t -> Version.parse(t.substring(config.tagPrefix.length())).isPrerelease()).orElse(false);
+    }
+
     Optional<Result> run(boolean preview) {
         return run(preview, Channel.STABLE);
     }
@@ -90,8 +96,7 @@ final class Release {
         switch (channel) {
             case GRADUATE:
                 if (tagged == null || !tagged.isPrerelease()) {
-                    throw new IllegalStateException("Nothing to graduate: the last tag is "
-                            + lastTag.orElse("missing") + ", not a prerelease");
+                    return Optional.empty(); // nothing to graduate, e.g. a unit that had no changes in the beta line
                 }
                 next = tagged.base();
                 notes = git.commitsSince(lastStableTag.orElse(null), config.paths);

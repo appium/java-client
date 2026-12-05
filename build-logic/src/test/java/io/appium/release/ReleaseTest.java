@@ -223,9 +223,18 @@ class ReleaseTest {
     }
 
     @Test
-    void graduateNeedsAPrerelease() throws Exception {
+    void aUnitThatIsNotOnAPrereleaseHasNothingToGraduate() throws Exception {
         commit("feat: a (#2)", "src/a.txt");
-        assertThrows(IllegalStateException.class, () -> new Release(config(List.of())).run(true, Release.Channel.GRADUATE));
+        Release release = new Release(config(List.of()));
+        assertFalse(release.onPrerelease());
+        assertEquals(Optional.empty(), release.run(true, Release.Channel.GRADUATE));
+    }
+
+    @Test
+    void reportsAUnitOnAPrerelease() throws Exception {
+        commit("feat!: a (#2)", "src/a.txt");
+        beta(config(List.of()));
+        assertTrue(new Release(config(List.of())).onPrerelease());
     }
 
     @Test

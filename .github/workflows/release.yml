@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: true
+      units:
+        description: 'Only these units, comma separated (e.g. java-client,mac2-driver); all units by default'
+        required: false
+        type: string
+        default: ''
       graduate:
         description: 'master only: release the stable version of the current prerelease line (e.g. 12.0.0 after 12.0.0-beta.7)'
         required: true
@@ -57,14 +62,23 @@ jobs:
         env:
           DRY_RUN: ${{ inputs.dry_run }}
           GRADUATE: ${{ inputs.graduate }}
+          UNITS: ${{ inputs.units }}
         run: |
           args=()
           if [ "$DRY_RUN" = "true" ]; then args+=(--preview); fi
           if [ "$GITHUB_REF_NAME" = "beta" ]; then
+            if [ "$GRADUATE" = "true" ]; then
+              echo "::error::graduate works on master only: the beta branch releases betas"
+              exit 1
+            fi
             args+=(--prerelease=beta)
           elif [ "$GRADUATE" = "true" ]; then
             args+=(--graduate)
           fi
+          IFS=',' read -ra units <<< "$UNITS"
+          for unit in "${units[@]}"; do
+            if [ -n "$unit" ]; then args+=("--unit=${unit// /}"); fi
+          done
           ./gradlew release "${args[@]}"
 
       - name: Read the result
@@ -74,14 +88,14 @@ jobs:
             # Outside the workspace: `gradlew clean` deletes build/
             cp -r build/release "$RUNNER_TEMP/release"
             echo "units=$RUNNER_TEMP/release/units.txt" >> "$GITHUB_OUTPUT"
-            core_version="$(awk -F'\t' '$1 == "java-client" { print $2 }' build/release/units.txt)"
+            core_version="$(awk -F'\t' '$4 == "true" { print $2 }' build/release/units.txt)"
             echo "version=$core_version" >> "$GITHUB_OUTPUT"
             # <major>.<minor> of a stable core release: patch releases update the same docs version
             case "$core_version" in
               ''|*-*) ;;
               *) echo "docs_version=$(echo "$core_version" | cut -d. -f1,2)" >> "$GITHUB_OUTPUT" ;;
             esac
-            while IFS=$'\t' read -r unit version tag; do
+            while IFS=$'\t' read -r unit version tag root; do
               { echo "## Release $tag"; cat "build/release/$unit/notes.md"; } >> "$GITHUB_STEP_SUMMARY"
             done < build/release/units.txt
           else
@@ -97,7 +111,7 @@ jobs:
         if: steps.result.outputs.units != '' && !inputs.dry_run
         run: |
           tags=()
-          while IFS=$'\t' read -r unit version tag; do tags+=("refs/tags/$tag"); done < "$RUNNER_TEMP/release/units.txt"
+          while IFS=$'\t' read -r unit version tag root; do tags+=("refs/tags/$tag"); done < "$RUNNER_TEMP/release/units.txt"
           git push --atomic origin "HEAD:$GITHUB_REF_NAME" "${tags[@]}"
 
       - name: Publish package
@@ -118,9 +132,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          while IFS=$'\t' read -r unit version tag; do
+          while IFS=$'\t' read -r unit version tag root; do
             flags=(--verify-tag)
-            # a prerelease is neither the latest release nor shown as one
+            # the latest release is the one of the client itself, not of a driver or a prerelease
+            if [ "$root" != "true" ]; then flags+=(--latest=false); fi
             case "$version" in *-*) flags+=(--prerelease --latest=false) ;; esac
             gh release create "$tag" --title "$tag" --notes-file "$RUNNER_TEMP/release/$unit/notes.md" "${flags[@]}"
           done < "$RUNNER_TEMP/release/units.txt"

@@ -35,8 +35,8 @@ import java.util.Optional;
 /**
  * Calculates the next version of every unit from the conventional commits since its last tag, updates the version
  * and the changelog, commits and tags. Pushing and publishing is left to the caller (the release workflow).
- * The result is in {@code build/release}: {@code units.txt} lists {@code unit, version, tag} per released unit
- * (tab separated), {@code <unit>/notes.md} holds the notes.
+ * The result is in {@code build/release}: {@code units.txt} lists {@code unit, version, tag, root} per released unit
+ * (tab separated, root is true for the unit of the root settings), {@code <unit>/notes.md} holds the notes.
  */
 @UntrackedTask(because = "Changes the git repository")
 public abstract class ReleaseTask extends DefaultTask {
@@ -97,7 +97,13 @@ public abstract class ReleaseTask extends DefaultTask {
             }
             Optional<Release.Result> result;
             try {
-                result = new Release(config).run(preview, channel);
+                Release release = new Release(config);
+                if (channel == Release.Channel.STABLE && units.isEmpty() && release.onPrerelease()) {
+                    getLogger().warn("{}: skipped, the last tag is a prerelease: graduate it (--graduate) or release "
+                            + "it alone (--unit={})", config.unit, config.unit);
+                    continue;
+                }
+                result = release.run(preview, channel);
             } catch (IllegalStateException | IllegalArgumentException e) {
                 throw new GradleException(config.unit + ": " + e.getMessage(), e);
             }
@@ -109,7 +115,8 @@ public abstract class ReleaseTask extends DefaultTask {
             Path unitDir = outDir.resolve(config.unit);
             Files.createDirectories(unitDir);
             Files.writeString(unitDir.resolve("notes.md"), r.notes, StandardCharsets.UTF_8);
-            summary.append(config.unit).append('\t').append(r.version).append('\t').append(r.tag).append('\n');
+            summary.append(config.unit).append('\t').append(r.version).append('\t').append(r.tag).append('\t')
+                    .append(config == configs.get(0)).append('\n');
             getLogger().lifecycle("{} {} {}\n\n{}", config.unit, r.applied ? "released" : "next release (preview):",
                     r.tag, r.notes);
         }
@@ -123,9 +130,12 @@ public abstract class ReleaseTask extends DefaultTask {
         Path dir = getProject().getProjectDir().toPath();
         String repoUrl = ext.getRepoUrl().get();
         List<ReleaseConfig> result = new ArrayList<>();
+        List<List<String>> unitPaths = new ArrayList<>();
+        ext.getUnits().forEach(u -> unitPaths.add(u.getPaths().getOrElse(List.of())));
+        // the changes of the other units are not changes of the root unit
         result.add(new ReleaseConfig(dir, ext.getUnitName().get(), ext.getTagPrefix().get(),
                 ext.getVersionProperty().get(), ext.getPropertiesFile().get(), ext.getChangelogFile().get(), repoUrl,
-                ext.getPaths().getOrElse(List.of())));
+                ReleaseConfig.withExclusions(ext.getPaths().getOrElse(List.of()), unitPaths)));
         ext.getUnits().forEach(u -> result.add(new ReleaseConfig(dir, u.getName(), u.getTagPrefix().get(),
                 u.getVersionProperty().get(), u.getPropertiesFile().get(), u.getChangelogFile().get(), repoUrl,
                 u.getPaths().getOrElse(List.of()))));
