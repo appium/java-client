@@ -14,7 +14,9 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.wincore.options;
+
+import io.appium.java_client.remote.options.BaseMapOptionData;
 
 import java.util.Map;
 import java.util.Optional;

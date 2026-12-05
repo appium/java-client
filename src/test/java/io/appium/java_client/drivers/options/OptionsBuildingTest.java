@@ -168,7 +168,6 @@ public class OptionsBuildingTest {
         assertEquals("yolo prescript", options.getPrerun().orElse(null).getScript().orElse(null));
         assertEquals("yolo command", options.getPostrun().orElse(null).getCommand().orElse(null));
         assertTrue(options.doesSkipAppKill().orElse(false));
-        assertFalse(options.doesEventTimings().isPresent());
     }
 
     @Test

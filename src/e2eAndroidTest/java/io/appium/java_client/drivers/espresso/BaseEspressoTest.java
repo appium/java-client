@@ -43,8 +43,7 @@ public class BaseEspressoTest {
 
         EspressoOptions options = new EspressoOptions()
                 .setDeviceName("Android Emulator")
-                .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL)
-                .eventTimings();
+                .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL);
         driver = new EspressoDriver(service.getUrl(), options);
     }
 

@@ -14,40 +14,42 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.xcuitest.options;
 
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
 /**
- * Support for the {@code udid} capability: the unique device identifier.
+ * Support for the {@code locale} capability: the locale used by the device or application.
   *
   * @param <T> the concrete options type, returned for chaining
  */
-public interface SupportsUdidOption<T extends BaseOptions<T>> extends
+public interface SupportsLocaleOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code udid} capability.
+     * Name of the {@code locale} capability.
      */
-    String UDID_OPTION = "udid";
+    String LOCALE_OPTION = "locale";
 
     /**
-     * Set the id of the device.
+     * Set locale abbreviation for use in session.
      *
-     * @param id is the unique device identifier.
-     * @return self instance, for chaining.
+     * @param locale is the locale abbreviation.
+     * @return self instance for chaining.
      */
-    default T setUdid(String id) {
-        return amend(UDID_OPTION, id);
+    default T setLocale(String locale) {
+        return amend(LOCALE_OPTION, locale);
     }
 
     /**
-     * Get the id of the device.
+     * Get locale abbreviation for use in session.
      *
-     * @return String representing the unique device identifier.
+     * @return String representing the locale abbreviation.
      */
-    default Optional<String> getUdid() {
-        return Optional.ofNullable((String) getCapability(UDID_OPTION));
+    default Optional<String> getLocale() {
+        return Optional.ofNullable((String) getCapability(LOCALE_OPTION));
     }
 }

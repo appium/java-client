@@ -14,37 +14,42 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.remote.options;
+package io.appium.java_client.drivers.espresso.options;
 
+import io.appium.java_client.remote.options.BaseOptions;
+import io.appium.java_client.remote.options.CanSetCapability;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Optional;
 
 /**
- * Support for the {@code prerun} capability: the script executed before the session is started.
+ * Support for the {@code udid} capability: the unique device identifier.
   *
   * @param <T> the concrete options type, returned for chaining
-  * @param <S> the concrete options type, returned for chaining
  */
-public interface SupportsPrerunOption<T extends BaseOptions<T>, S extends SystemScript<?>>
-        extends Capabilities, CanSetCapability<T> {
+public interface SupportsUdidOption<T extends BaseOptions<T>> extends
+        Capabilities, CanSetCapability<T> {
     /**
-     * Name of the {@code prerun} capability.
+     * Name of the {@code udid} capability.
      */
-    String PRERUN_OPTION = "prerun";
+    String UDID_OPTION = "udid";
 
     /**
-     * Sets the script to execute before the session.
+     * Set the id of the device.
      *
-     * @param script The script data.
-     * @return self instance for chaining.
+     * @param id is the unique device identifier.
+     * @return self instance, for chaining.
      */
-    T setPrerun(S script);
+    default T setUdid(String id) {
+        return amend(UDID_OPTION, id);
+    }
 
     /**
-     * Get the script to execute before the session.
+     * Get the id of the device.
      *
-     * @return The script data.
+     * @return String representing the unique device identifier.
      */
-    Optional<S> getPrerun();
+    default Optional<String> getUdid() {
+        return Optional.ofNullable((String) getCapability(UDID_OPTION));
+    }
 }

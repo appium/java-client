@@ -18,9 +18,6 @@ package io.appium.java_client.drivers.wincore.options;
 
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
-import io.appium.java_client.remote.options.SupportsDeviceNameOption;
-import io.appium.java_client.remote.options.SupportsPostrunOption;
-import io.appium.java_client.remote.options.SupportsPrerunOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;

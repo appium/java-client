@@ -65,8 +65,7 @@ class BaseFlutterTest {
             driver = new FlutterAndroidDriver(service.getUrl(), flutterOptions
                     .setUiAutomator2Options(new UiAutomator2Options()
                             .setApp(System.getProperty("flutterApp"))
-                            .setAutoGrantPermissions(true)
-                            .eventTimings())
+                            .setAutoGrantPermissions(true))
             );
         } else {
             String deviceName = System.getenv("IOS_DEVICE_NAME") != null
@@ -80,8 +79,7 @@ class BaseFlutterTest {
                     .setDeviceName(deviceName)
                     .setPlatformVersion(platformVersion)
                     .setWdaLaunchTimeout(Duration.ofMinutes(4))
-                    .setSimulatorStartupTimeout(Duration.ofMinutes(5))
-                    .eventTimings();
+                    .setSimulatorStartupTimeout(Duration.ofMinutes(5));
             if (PREBUILT_WDA_PATH != null) {
                 xcuiTestOptions.usePreinstalledWda().setPrebuiltWdaPath(PREBUILT_WDA_PATH);
             }

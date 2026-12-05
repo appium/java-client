@@ -28,8 +28,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Objects;
 
+import static io.appium.java_client.drivers.xcuitest.options.SupportsDeviceNameOption.DEVICE_NAME_OPTION;
 import static io.appium.java_client.remote.CapabilityType.PLATFORM_NAME;
-import static io.appium.java_client.remote.options.SupportsDeviceNameOption.DEVICE_NAME_OPTION;
 import static io.appium.java_client.utils.TestUtils.IOS_SIM_VODQA_RELEASE_URL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

@@ -46,8 +46,7 @@ public class BaseAndroidTest {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setDeviceName("Android Emulator")
                 .enableBiDi()
-                .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL)
-                .eventTimings();
+                .setApp(TestUtils.ANDROID_APIDEMOS_APK_URL);
         driver = new UiAutomator2Driver(service.getUrl(), options);
     }
 

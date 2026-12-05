@@ -16,7 +16,6 @@
 
 package io.appium.java_client.drivers.mac2.options;
 
-import io.appium.java_client.remote.options.SystemScript;
 
 import java.util.Map;
 import java.util.Optional;

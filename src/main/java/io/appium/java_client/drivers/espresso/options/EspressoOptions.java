@@ -91,20 +91,9 @@ import io.appium.java_client.drivers.espresso.options.signing.SupportsKeystoreOp
 import io.appium.java_client.drivers.espresso.options.signing.SupportsNoSignOption;
 import io.appium.java_client.remote.options.BaseOptions;
 import io.appium.java_client.remote.options.SupportsAppOption;
-import io.appium.java_client.remote.options.SupportsAutoWebViewOption;
-import io.appium.java_client.remote.options.SupportsDeviceNameOption;
-import io.appium.java_client.remote.options.SupportsEnforceAppInstallOption;
-import io.appium.java_client.remote.options.SupportsIsHeadlessOption;
-import io.appium.java_client.remote.options.SupportsLanguageOption;
-import io.appium.java_client.remote.options.SupportsLocaleOption;
-import io.appium.java_client.remote.options.SupportsOrientationOption;
-import io.appium.java_client.remote.options.SupportsOtherAppsOption;
-import io.appium.java_client.remote.options.SupportsSkipLogCaptureOption;
-import io.appium.java_client.remote.options.SupportsUdidOption;
 import org.openqa.selenium.Capabilities;
 
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * Provides options specific to the Espresso Driver.
@@ -207,7 +196,9 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
         SupportsChromeLoggingPrefsOption<EspressoOptions>,
         // Other options: https://appium.github.io/appium-espresso-driver/latest/reference/capabilities/#device-under-test
         SupportsDisableSuppressAccessibilityServiceOption<EspressoOptions>,
-        SupportsSkipLogCaptureOption<EspressoOptions> {
+        // Common Android options: https://github.com/appium/appium-android-driver
+        SupportsClearSystemFilesOption<EspressoOptions>,
+        SupportsEnablePerformanceLoggingOption<EspressoOptions> {
     /** The automation name of the driver. */
     public static final String AUTOMATION_NAME = "Espresso";
     private static final String PLATFORM_NAME = "Android";
@@ -244,42 +235,5 @@ public class EspressoOptions extends BaseOptions<EspressoOptions> implements
     private void setCommonOptions() {
         setPlatformName(PLATFORM_NAME);
         setAutomationName(AUTOMATION_NAME);
-    }
-
-    /**
-     * Skips capturing system logs (iOS only).
-     *
-     * @return self instance for chaining.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public EspressoOptions skipLogCapture() {
-        return SupportsSkipLogCaptureOption.super.skipLogCapture();
-    }
-
-    /**
-     * Sets whether to skip capturing system logs (iOS only).
-     *
-     * @param value Capability value.
-     * @return self instance for chaining.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public EspressoOptions setSkipLogCapture(boolean value) {
-        return SupportsSkipLogCaptureOption.super.setSkipLogCapture(value);
-    }
-
-    /**
-     * Gets whether to skip capturing system logs (iOS only).
-     *
-     * @return the value.
-     * @deprecated Not an Android capability, use {@code skipLogcatCapture} instead.
-     */
-    @Override
-    @Deprecated
-    public Optional<Boolean> doesSkipLogCapture() {
-        return SupportsSkipLogCaptureOption.super.doesSkipLogCapture();
     }
 }
