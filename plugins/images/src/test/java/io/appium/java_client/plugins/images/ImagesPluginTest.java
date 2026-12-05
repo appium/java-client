@@ -121,6 +121,12 @@ class ImagesPluginTest {
     }
 
     @Test
+    void theSettingExposesTheServerName() {
+        assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.getName());
+        assertEquals("imageMatchThreshold", ImagesSetting.IMAGE_MATCH_THRESHOLD.toString());
+    }
+
+    @Test
     void setsASettingThroughTheDriver() {
         FakeDriver driver = new FakeDriver();
         new ImagesPlugin<>(driver).setSetting(ImagesSetting.IMAGE_MATCH_THRESHOLD, 0.8);

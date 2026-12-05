@@ -31,6 +31,10 @@ nav:
       - Safari: drivers/safari.md
       - Gecko: drivers/gecko.md
       - Chromium: drivers/chromium.md
+  - Plugins:
+      - Storage: plugins/storage.md
+      - Images: plugins/images.md
+      - Execute driver: plugins/execute-driver.md
   - Troubleshooting:
       - Environment: environment.md
   - Migration:

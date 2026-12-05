@@ -29,7 +29,6 @@ import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
-import io.appium.java_client.plugins.images.ImagesBy;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Cookie;
@@ -242,7 +241,7 @@ class DriverWireScenariosTest {
                 UiAutomator2Locators.androidClassChain("**/*[`text == 'a'`]"),
                 UiAutomator2Locators.androidPredicateString("text == 'a'"),
                 XCUITestLocators.iOSClassChain("**/XCUIElementTypeButton"), AppiumBy.id("appium-id"),
-                ImagesBy.image("aGVsbG8="), AppiumBy.className("cn")}) {
+                AppiumBy.of("-image", "aGVsbG8="), AppiumBy.className("cn")}) {
             SCENARIOS.put("findElement " + by, c -> c.driver.findElement(by));
             SCENARIOS.put("findElements " + by, c -> c.driver.findElements(by));
             SCENARIOS.put("findChildElement " + by, c -> c.element.findElement(by));

@@ -14,18 +14,17 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.plugin;
+package io.appium.java_client.plugins.storage;
 
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.http.ClientConfig;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.WebSocket;
-import io.appium.java_client.plugins.storage.StorageClient;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.ImmutableCapabilities;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -66,7 +65,7 @@ class StorageDriverTest {
 
     private static AppiumDriver newDriver(Transport transport) throws MalformedURLException {
         return new AppiumDriver(new URL("https://appium.example.com:4723/wd/hub"), transport,
-                new UiAutomator2Options().setDeviceName("emu"));
+                new ImmutableCapabilities("platformName", "Android", "appium:automationName", "UiAutomator2"));
     }
 
     @Test

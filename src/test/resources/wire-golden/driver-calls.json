@@ -1217,7 +1217,7 @@
       }
     ]
   },
-  "findElement AppiumBy.image: aGVsbG8=": {
+  "findElement AppiumBy.-image: aGVsbG8=": {
     "result": "element:el1",
     "requests": [
       {
@@ -1235,7 +1235,7 @@
       }
     ]
   },
-  "findElements AppiumBy.image: aGVsbG8=": {
+  "findElements AppiumBy.-image: aGVsbG8=": {
     "result": [
       "element:el1",
       "element:el2"
@@ -1256,7 +1256,7 @@
       }
     ]
   },
-  "findChildElement AppiumBy.image: aGVsbG8=": {
+  "findChildElement AppiumBy.-image: aGVsbG8=": {
     "result": "element:el2",
     "requests": [
       {
@@ -1275,7 +1275,7 @@
       }
     ]
   },
-  "findChildElements AppiumBy.image: aGVsbG8=": {
+  "findChildElements AppiumBy.-image: aGVsbG8=": {
     "result": [
       "element:el2"
     ],

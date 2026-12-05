@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package io.appium.java_client.plugin;
+package io.appium.java_client.plugins.storage;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

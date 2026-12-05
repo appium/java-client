@@ -25,6 +25,8 @@ testing {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
+                implementation project(':images-plugin')
+                implementation project(':execute-driver-plugin')
                 implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
                     exclude group: 'org.seleniumhq.selenium'
                 }
