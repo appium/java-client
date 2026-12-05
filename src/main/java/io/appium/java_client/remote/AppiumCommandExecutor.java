@@ -70,8 +70,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable, CanAdd
     @Getter
     private final Factory httpClientFactory;
     private final Object clientStateLock = new Object();
-    @Deprecated(since = "11.1.0", forRemoval = true)
-    private final @Nullable URL initialServerUrl;
     private volatile ClientState clientState;
     private @Nullable CommandCodec commandCodec;
     private @Nullable ResponseCodec responseCodec;
@@ -111,7 +109,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable, CanAdd
             effectiveConfig = effectiveConfig.baseUrl(service.getUrl());
         }
         URL initialUrl = effectiveConfig.baseUrl();
-        this.initialServerUrl = initialUrl;
         this.httpClientFactory = ofNullable(httpClientFactory).orElseGet(Factory::createDefault);
         this.clientState = new ClientState(
                 effectiveConfig,
@@ -303,12 +300,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable, CanAdd
     @Nullable
     public URL getAddressOfRemoteServer() {
         return clientState.remoteServer;
-    }
-
-    @Nullable
-    @Deprecated(since = "11.1.0", forRemoval = true)
-    URL getInitialServerUrl() {
-        return initialServerUrl;
     }
 
     /**

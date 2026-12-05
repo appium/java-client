@@ -39,7 +39,6 @@ import io.appium.java_client.remote.SupportsContextSwitching;
 import io.appium.java_client.remote.SupportsRotation;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
-import io.appium.java_client.ws.StringWebSocketClient;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Platform;
@@ -70,12 +69,10 @@ public class XCUITestDriver extends AppiumDriver implements
         PushesFiles,
         CanRecordScreen,
         HasXCUITestClipboard,
-        ListensToSyslogMessages,
         HasBattery<XCUITestBatteryInfo>,
         HasNativeLocators {
     private static final String PLATFORM_NAME = Platform.IOS.name();
 
-    private StringWebSocketClient syslogClient;
 
     // Runs after super(...) in every constructor: the driver routes are known to each instance
     {
@@ -256,15 +253,6 @@ public class XCUITestDriver extends AppiumDriver implements
             execute(DriverCommand.SET_ALERT_VALUE, Map.of("value", keysToSend));
         }
 
-    }
-
-    @Override
-    @Deprecated(since = "11.1.0", forRemoval = true)
-    public synchronized StringWebSocketClient getSyslogClient() {
-        if (syslogClient == null) {
-            syslogClient = new StringWebSocketClient(getHttpClient());
-        }
-        return syslogClient;
     }
 
     @Override
