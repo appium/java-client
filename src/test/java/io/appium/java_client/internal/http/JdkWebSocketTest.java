@@ -29,6 +29,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.Credentials;
+import org.openqa.selenium.WebDriverException;
 
 import javax.net.ssl.SSLContext;
 
@@ -42,6 +43,7 @@ import java.net.Proxy;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -222,6 +224,81 @@ class JdkWebSocketTest {
         String headers = handshakeHeaders.get(5, TimeUnit.SECONDS);
         assertTrue(headers.startsWith("GET /ws/path HTTP/1.1"), headers);
         assertTrue(headers.toLowerCase().contains("x-test: 1"), headers);
+    }
+
+    /** A socket whose close frame fails, as if the JDK had answered a close frame of the server meanwhile. */
+    private static final class FailingCloseSocket implements java.net.http.WebSocket {
+        private final boolean outputClosedAfterFailure;
+        private int outputClosedChecks;
+
+        FailingCloseSocket(boolean outputClosedAfterFailure) {
+            this.outputClosedAfterFailure = outputClosedAfterFailure;
+        }
+
+        @Override
+        public CompletableFuture<java.net.http.WebSocket> sendClose(int statusCode, String reason) {
+            return CompletableFuture.failedFuture(new IOException("Output closed"));
+        }
+
+        // Open when the client looks first, closed (or not) when it looks again after the failure
+        @Override
+        public boolean isOutputClosed() {
+            return outputClosedChecks++ > 0 && outputClosedAfterFailure;
+        }
+
+        @Override
+        public CompletableFuture<java.net.http.WebSocket> sendText(CharSequence data, boolean last) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public CompletableFuture<java.net.http.WebSocket> sendBinary(ByteBuffer data, boolean last) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public CompletableFuture<java.net.http.WebSocket> sendPing(ByteBuffer message) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public CompletableFuture<java.net.http.WebSocket> sendPong(ByteBuffer message) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public void request(long n) {
+        }
+
+        @Override
+        public String getSubprotocol() {
+            return "";
+        }
+
+        @Override
+        public boolean isInputClosed() {
+            return true;
+        }
+
+        @Override
+        public void abort() {
+        }
+    }
+
+    @Test
+    void closingASocketThatTheServerClosedMeanwhileIsNotAnError() {
+        client = new JdkHttpClient(config());
+        var socket = client.new JdkWebSocket(new FailingCloseSocket(true), CompletableFuture.completedFuture(1000));
+
+        socket.close();
+    }
+
+    @Test
+    void closingFailsWhenTheOutputIsStillOpen() {
+        client = new JdkHttpClient(config());
+        var socket = client.new JdkWebSocket(new FailingCloseSocket(false), CompletableFuture.completedFuture(1000));
+
+        assertThrows(WebDriverException.class, socket::close);
     }
 
     @Test
