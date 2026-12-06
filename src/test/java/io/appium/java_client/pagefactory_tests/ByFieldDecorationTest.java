@@ -209,6 +209,13 @@ public class ByFieldDecorationTest {
         @iOSXCUITFindBy(accessibility = "text_ios")
         private AppiumBy textAppiumBy;
 
+        @AndroidFindBy(androidText = "")
+        @iOSXCUITFindBy(accessibility = "empty_text_ios")
+        private AppiumBy emptyTextAppiumBy;
+
+        @AndroidFindBys({@AndroidBy(androidText = ""), @AndroidBy(id = "sibling")})
+        private By emptyTextChainedBy;
+
         @AndroidFindBy(androidPredicate = "text == 'predicate_android'")
         @iOSXCUITFindBy(iOSNsPredicate = "name == 'predicate_ios'")
         private AppiumBy predicateAppiumBy;
@@ -336,6 +343,8 @@ public class ByFieldDecorationTest {
         assertEquals(AppiumBy.androidClassChain("**/*[`text == 'chain_android'`]"), page.classChainAppiumBy);
         assertEquals(AppiumBy.androidPredicateString("text == 'predicate_android'"), page.predicateAppiumBy);
         assertEquals(AppiumBy.androidText("text_android"), page.textAppiumBy);
+        assertEquals(AppiumBy.androidText(""), page.emptyTextAppiumBy);
+        assertInstanceOf(ContentMappedBy.class, page.emptyTextChainedBy);
         assertInstanceOf(ByChained.class, page.multiLocatorBy);
         assertInstanceOf(ByAll.class, page.allPossibleBy);
         assertInstanceOf(ByChained.class, page.findBysField);

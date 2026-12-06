@@ -107,7 +107,7 @@ to learn more about the general concept.
 
 ## Android's Predicate String and Class Chain Queries
 
-Available when using [AndroidBy](AndroidBy) and [AndroidFindBy](AndroidFindBy) with
+Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
 [appium-uiautomator2-driver](https://github.com/appium/appium-uiautomator2-driver) 10.1.0 (class chain)
 and 10.2.0 (predicate string) or newer. They are evaluated directly on the accessibility tree, are about as fast as
 `UiSelector` and faster than XPath, and replace the deprecated [uiAutomator](#androids-uiautomator-string) strategy.
@@ -130,7 +130,7 @@ The same locators are available as `AppiumBy.androidPredicateString` and `Appium
 
 ## Espresso's Text Query
 
-Available when using [AndroidBy](AndroidBy) and [AndroidFindBy](AndroidFindBy) with
+Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
 [appium-espresso-driver](https://github.com/appium/appium-espresso-driver). It finds the elements whose text is
 exactly equal to the given value.
 
@@ -148,7 +148,7 @@ this strategy is going to stop working. Use the predicate string and class chain
 [Migrating from UiScrollable and UiSelector](https://appium.github.io/appium-uiautomator2-driver/latest/guides/migrating-from-uiscrollable/)
 for the equivalents.
 
-Available when using [AndroidBy](AndroidBy) and [AndroidFindBy](AndroidFindBy) with
+Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
 [appium-uiautomator2-server](https://github.com/appium/appium-uiautomator2-server). This
 string will be used by the server to construct a UiSelector or UiScrollable object.
 
