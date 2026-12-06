@@ -16,6 +16,8 @@ nav:
   - Home: index.md
   - Guides:
       - Page objects: Page-objects.md
+      - Finding elements: guides/locators.md
+      - Gestures: guides/gestures.md
       - Advanced By locators: Advanced-By.md
       - Event listeners: The-event_firing.md
       - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md

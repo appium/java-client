@@ -1,213 +1,160 @@
-since v8.0.0
+# Event listeners
 
-# The purpose
+The client offers three ways to watch what a test does:
 
-This feature allows end user to organize the event logging on the client side. 
-Also, this feature may be useful in a binding with standard or custom reporting
-frameworks. The feature has been introduced first since Selenium API v4.  
+| Mechanism | Watches | Provided by |
+|---|---|---|
+| `EventFiringDecorator` | The calls of the `WebDriver` API on the driver, its elements and alerts | Selenium (`selenium-support`) |
+| Method call listeners (`createProxy`) | Every public method of a driver class, including the driver-specific ones; can replace results | `io.appium.java_client.proxy` of the core |
+| Server events | The commands and the custom events that the Appium server logged for the session | `io.appium.java_client.serverevents` of the core |
 
-# The API
-
-There are two main entities used to implement events firing logic: 
-- [org.openqa.selenium.support.events.EventFiringDecorator](https://github.com/SeleniumHQ/selenium/blob/trunk/java/src/org/openqa/selenium/support/events/EventFiringDecorator.java) class
-- [org.openqa.selenium.support.events.WebDriverListener](https://github.com/SeleniumHQ/selenium/blob/trunk/java/src/org/openqa/selenium/support/events/WebDriverListener.java) interface
-
-## WebDriverListener
-
-Classes that implement this interface are intended to be used with EventFiringDecorator.
-This interface provides empty default implementation for all methods that do nothing.
-You could easily extend that interface to add more methods that you'd like to listen to.
-The strategy to add new/custom event listeners is the following. Let say there is a public `setOrientation`
-method in the target WebDriver instance. Then you'd have to add `beforeSetOrientation` and/or
-`afterSetOrientation` methods to your WebDriverListener descendant accepting single argument 
-of `WebDriver` type. If the target method accepts one or more arguments then these arguments 
-should also be added to the event listeners in the same order they are accepted by the original method, 
-but the very first argument should still be the firing WebDriver instance.
-
-_Important_: Make sure that your implementation of WebDriverListener class is public
-and that event listener methods are also public.
+The first two run in your process and see the calls of your test. The third one is the view of the server.
 
 ## EventFiringDecorator
 
-This decorator creates a wrapper around an arbitrary WebDriver instance that notifies
-registered listeners about events happening in this WebDriver and derived objects, 
-such as WebElements and Alert.
-Listeners should implement WebDriverListener. It supports three types of events:
-- "before"-event: a method is about to be called;
-- "after"-event: a method was called successfully and returned some result;
-- "error"-event: a method was called and thrown an exception.
+[`EventFiringDecorator`](https://github.com/SeleniumHQ/selenium/blob/trunk/java/src/org/openqa/selenium/support/events/EventFiringDecorator.java)
+wraps a `WebDriver` and notifies a
+[`WebDriverListener`](https://github.com/SeleniumHQ/selenium/blob/trunk/java/src/org/openqa/selenium/support/events/WebDriverListener.java)
+about the calls. Both classes are in `selenium-support`, which the Appium client does not bring, so add it to your
+project:
 
-To use this decorator you have to prepare a listener, create a decorator using this listener, 
-decorate the original WebDriver instance with this decorator and use the new WebDriver instance
-created by the decorator instead of the original one: 
+=== "Gradle"
+
+    ```gradle
+    dependencies {
+        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation 'io.appium:uiautomator2-driver'
+        implementation 'org.seleniumhq.selenium:selenium-support:4.50.0'
+    }
+    ```
+
+=== "Maven"
+
+    ```xml
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-support</artifactId>
+        <version>4.50.0</version>
+    </dependency>
+    ```
+
+Use the Selenium version that the rest of your build resolves, see
+[Transitive dependencies](transitive-dependencies-management.md).
+
+### The listener
+
+A `WebDriverListener` has an empty default for every method, so override only the events you need. There are
+three kinds of events:
+
+- "before": a method is about to be called;
+- "after": the method returned a result;
+- "error": the method threw an exception.
+
+A listener can subscribe to a specific event (`beforeGet`, `afterFindElement`, ...) or to a generic one
+(`beforeAnyCall`, `beforeAnyWebDriverCall`, ...). The name of a specific event is `before` or `after` and the name
+of the method. Its arguments are the driver (or the element) and the arguments of the method. An "after" event also
+gets the result.
+
+To listen to a method that is not a part of the `WebDriver` API, name the event after it the same way. For example,
+a public `setOrientation` method of the driver gives `beforeSetOrientation(WebDriver driver, ...)`.
+
+!!! warning
+    The listener class and its event methods must be public.
+
+### Decorate a driver
 
 ```java
-WebDriver original = new UiAutomator2Driver(); 
-// it is expected that MyListener class implements WebDriverListener
-// interface or its descendant
-WebDriverListener listener = new MyListener(); 
-WebDriver decorated = new EventFiringDecorator(listener).decorate(original);
-// the next call is going to fire:
-// - beforeAnyCall
-// - beforeAnyWebDriverCall
-// - beforeGet
-// - afterGet 
-// - afterAnyWebDriverCall
-// - afterAnyCall
-// events in the listener instence (in this order)
-decorated.get("http://example.com/"); 
-// the next call is going to fire:
-// - beforeAnyCall
-// - beforeAnyWebDriverCall
-// - beforeFindElement
-// - afterFindElement
-// - afterAnyWebDriverCall
-// - afterAnyCall
-// events in the listener instence (in this order)
-WebElement header = decorated.findElement(By.tagName("h1")); 
-// if an error happens during any of these calls the the onError event is fired
+--8<-- "EventListenerSnippets.java:event-firing-decorator"
 ```
 
-The instance of WebDriver created by the decorator implements all the same interfaces 
-as the original driver. A listener can subscribe to "specific" or "generic" events (or both). 
-A "specific" event correspond to a single specific method, a "generic" event correspond to any 
-method called in a class or in any class. To subscribe to a "specific" event a listener should 
-implement a method with a name derived from the target method to be watched. The listener methods 
-for "before"-events receive the parameters passed to the decorated method. The listener 
-methods for "after"-events receive the parameters passed to the decorated method as well as the 
-result returned by this method.
+Use the decorated driver in the test, not the original one. The decorated object implements the same interfaces as
+the original driver (`WebDriver`, `JavascriptExecutor`, and the interfaces of the driver class).
 
-## createProxy API (since Java Client 8.3.0)
+### A class cannot be the type of a decorated driver
 
-This API is unique to Appium Java Client and does not exist in Selenium. The reason for 
-its existence is the fact that the original event listeners API provided by Selenium is limited
-because it can only use interface types for decorator objects. For example, the code below won't
-work:
+The decorator returns a proxy of the interfaces of the driver, so it is not an instance of the driver class.
+This cast fails:
 
 ```java
-XCUITestDriver driver = new XCUITestDriver(new URL("http://doesnot.matter/"), new ImmutableCapabilities())
-{
-    @Override
-    protected void startSession(Capabilities capabilities)
-    {
-        // Override in a sake of simplicity to avoid the actual session start
-    }
-};
-WebDriverListener webDriverListener = new WebDriverListener()
-{
-};
-XCUITestDriver decoratedDriver = (XCUITestDriver) new EventFiringDecorator(XCUITestDriver.class, webDriverListener).decorate(
-        driver);
+--8<-- "EventListenerSnippets.java:class-type-cast"
 ```
 
-The last line throws `ClassCastException` because `decoratedDriver` is of type `XCUITestDriver`, 
-which is a class rather than an interface. 
-See the issue [#1694](https://github.com/appium/java-client/issues/1694) for more
-details. In order to workaround this limitation a special proxy implementation has been created,
-which is capable of decorating class types:
+Cast to an interface instead, or use a method call listener, which proxies the class itself.
+
+## Method call listeners
+
+`createProxy` of [`Helpers`](api/io/appium/java_client/proxy/Helpers.html) creates an instance of a class (or of
+a public interface) and calls your [`MethodCallListener`](api/io/appium/java_client/proxy/MethodCallListener.html)
+around every public method of it. The result is a subclass of the class, so it can be assigned to the driver type:
 
 ```java
-import io.appium.java_client.proxy.MethodCallListener;
-import io.appium.java_client.proxy.NotImplementedException;
-
-import static io.appium.java_client.proxy.Helpers.createProxy;
-
-// ...
-
-MethodCallListener listener = new MethodCallListener() {
-    @Override
-    public void beforeCall(Object target, Method method, Object[] args) {
-        if (!method.getName().equals("get")) {
-            throw new NotImplementedException();
-        }
-        acc.append("beforeCall ").append(method.getName()).append("\n");
-    }
-
-    @Override
-    public void afterCall(Object target, Method method, Object[] args, Object result) {
-        if (!method.getName().equals("get")) {
-            throw new NotImplementedException();
-        }
-        acc.append("afterCall ").append(method.getName()).append("\n");
-    }
-};
-
-XCUITestDriver decoratedDriver = createProxy(
-        XCUITestDriver.class,
-        new Object[] {new URL("http://localhost:4723/"), new XCUITestOptions()},
-        new Class[] {URL.class, Capabilities.class},
-        listener
-);
-
-decoratedDriver.get("http://example.com/");
-
-assertThat(acc.toString().trim()).isEqualTo(
-        String.join("\n",
-                "beforeCall get",
-                "afterCall get"
-        )
-);
+--8<-- "EventListenerSnippets.java:create-proxy"
 ```
 
-This proxy is not tied to WebDriver descendants and could be used to any classes that have
-**public** constructors. It also allows to intercept exceptions thrown by **public** class methods and/or
-change/replace the original methods behavior. It is important to know that callbacks are **not** invoked 
-for methods derived from the standard `Object` class, like `toString` or `equals`. 
-Check [unit tests](https://github.com/appium/java-client/blob/master/src/test/java/io/appium/java_client/proxy/ProxyHelpersTest.java) for more examples.
+The arguments are the class, the constructor arguments, their types and the listener(s). The constructor runs, so
+this creates the driver and starts the session. The class needs a public constructor.
 
-#### ElementAwareWebDriverListener
+A `MethodCallListener` has four callbacks. All of them have an empty default:
 
-A specialized MethodCallListener that listens to all method calls on a WebDriver instance and automatically wraps any returned RemoteWebElement (or list of elements) with a proxy. This enables your listener to intercept and react to method calls on both:
+| Callback | Called | Effect |
+|---|---|---|
+| `beforeCall` | Before the method | Nothing; an exception is logged and ignored. |
+| `call` | Instead of the method | A value other than `UNSET` replaces the original call and its result. An exception replaces the exception of the method. |
+| `afterCall` | After the method returned (or the replacement) | Nothing; an exception is logged and ignored. It gets the result. |
+| `onError` | When the method or `call` threw | Return a value to recover from the error, or throw to propagate it. |
 
-- The driver itself (e.g., findElement, getTitle)
+A callback that throws `NotImplementedException` is skipped without a log message. This is the way to listen to a few
+methods only (see `create-proxy` above). The callbacks are not called for the methods that every `Object` has, like
+`toString` or `equals`.
 
-- Any elements returned by the driver (e.g., click, isSelected on a WebElement)
+The listeners are called in the order they are passed. For `call`, the first listener that returns something other than
+`UNSET` wins.
 
 ```java
-import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
-import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
-import io.appium.java_client.proxy.ElementAwareWebDriverListener;
-import io.appium.java_client.proxy.Helpers;
-import io.appium.java_client.proxy.MethodCallListener;
-
-
-// ...
-
-final StringBuilder acc = new StringBuilder();
-
-var listener = new ElementAwareWebDriverListener() {
-    @Override
-    public void beforeCall(Object target, Method method, Object[] args) {
-        acc.append("beforeCall ").append(method.getName()).append("\n");
-    }
-};
-
-XCUITestDriver<?> decoratedDriver = createProxy(
-        XCUITestDriver.class,
-        new Object[]{new URL("http://localhost:4723/"), new XCUITestOptions()},
-        new Class[]{URL.class, Capabilities.class},
-        listener
-);
-
-WebElement element = decoratedDriver.findElement(By.id("button"));
-element::click;
-
-List<WebElement> elements = decoratedDriver.findElements(By.id("button"));
-elements.get(1).isSelected();
-
-assertThat(acc.toString().trim()).isEqualTo(
-        String.join("\n",
-                "beforeCall findElement",
-                "beforeCall click",
-                "beforeCall getSessionId",
-                "beforeCall getCapabilities",
-                "beforeCall getCapabilities",
-                "beforeCall findElements",
-                "beforeCall isSelected",
-                "beforeCall getSessionId",
-                "beforeCall getCapabilities",
-                "beforeCall getCapabilities"
-        )
-);
-
+--8<-- "EventListenerSnippets.java:replace-call"
 ```
+
+### Listen to the elements
+
+A listener on the driver does not see the calls on the elements that the driver returns.
+[`ElementAwareWebDriverListener`](api/io/appium/java_client/proxy/ElementAwareWebDriverListener.html) wraps every
+`AppiumWebElement` (or list of elements) that a proxied driver returns into a proxy with the same listener, so one
+listener sees the calls on both:
+
+```java
+--8<-- "EventListenerSnippets.java:element-aware-listener"
+```
+
+Do not override `call` in a subclass: it does the wrapping.
+
+## Server events
+
+Appium keeps a timeline of the session: when each command started and finished, and the events of the server.
+Every driver of the client (`AppiumDriver` implements `LogsEvents`) can read it, and add events of your own, for
+example to mark the steps of a test in the timeline:
+
+```java
+--8<-- "EventListenerSnippets.java:server-events"
+```
+
+[`ServerEvents`](api/io/appium/java_client/serverevents/ServerEvents.html) has:
+
+| Field | Type | Content |
+|---|---|---|
+| `commands` | `List<CommandEvent>` | The commands with the name and the start and end Unix timestamps. |
+| `events` | `List<TimedEvent>` | The other events: the name and the Unix timestamps of its occurrences. |
+| `jsonData` | `String` | The raw JSON of the server. `save(Path)` writes it to a file. |
+
+A custom event needs a vendor and a name. The server reports it as `<vendor>:<name>`, e.g. `appium:funEvent`.
+The timestamps are in milliseconds.
+
+!!! note
+    The device logs are not a part of this API. To receive them as events, use the BiDi `log.entryAdded` event,
+    see [Selenium interoperability](selenium-bridge.md#bidi). To read the logs on request, use
+    `driver.manage().logs().get(logType)`.
+
+## See also
+
+- [Selenium interoperability](selenium-bridge.md): BiDi events
+- [Transitive dependencies](transitive-dependencies-management.md)
+- [`io.appium.java_client.proxy`](api/io/appium/java_client/proxy/package-summary.html)
