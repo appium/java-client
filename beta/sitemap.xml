@@ -25,6 +25,24 @@
         <loc>https://appium.github.io/java-client/beta/The-starting-of-an-app-using-Appium-node-server-started-programmatically/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/api/legal/jquery/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/api/legal/jqueryUI/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/compatibility/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/concepts/architecture/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/concepts/options/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/concepts/settings-and-contexts/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/drivers/chromium/</loc>
       </url>
       <url>
@@ -53,6 +71,39 @@
       </url>
       <url>
         <loc>https://appium.github.io/java-client/beta/environment/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/extending/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/extending/driver-client/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/extending/plugin-client/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/getting-started/first-session/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/getting-started/installation/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/guides/gestures/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/guides/locators/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/page-objects/configuration/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/page-objects/custom/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/page-objects/locators/</loc>
+      </url>
+      <url>
+        <loc>https://appium.github.io/java-client/beta/page-objects/widgets/</loc>
       </url>
       <url>
         <loc>https://appium.github.io/java-client/beta/plugins/execute-driver/</loc>
