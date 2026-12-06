@@ -16,16 +16,15 @@ def uvRun = { List<String> command ->
     cmd + command
 }
 
-// Javadoc of all published modules in one tree, generated into docs/api (git-ignored) so that every
-// docs version carries the API reference of its own code. Add new modules to `apiModules`.
-def apiModules = [project(':'), project(':selenium-bridge')]
+// Javadoc of the published modules (the client and the Selenium bridge) in one tree, generated into docs/api
+// (git-ignored) so that every docs version carries the API reference of its own code.
+def apiModules = { [rootProject, project(':selenium-bridge')] }
 tasks.register('docsApi', Javadoc) {
     group = 'documentation'
     description = 'Generates the merged Javadoc into docs/api (the API reference of the site).'
-    apiModules.each { dependsOn it.tasks.named('classes') }
-    source = files(apiModules.collect { it.sourceSets.main.allJava })
-    classpath = files(apiModules.collect { it.sourceSets.main.compileClasspath }) +
-            files(apiModules.collect { it.sourceSets.main.output })
+    dependsOn { apiModules().collect { it.tasks.named('classes') } }
+    source = files { apiModules().collect { it.sourceSets.main.allJava } }
+    classpath = files { apiModules().collect { it.sourceSets.main.compileClasspath + it.sourceSets.main.output } }
     destinationDir = file('docs/api')
     title = 'Appium Java Client API'
     options.addStringOption('encoding', 'UTF-8')
@@ -33,11 +32,11 @@ tasks.register('docsApi', Javadoc) {
     options.addBooleanOption('Xwerror', true)
 }
 
-// Multi-line Java in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
+// Java blocks of more than three lines in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
 // instead of the examples. Pages that predate this rule are listed in gradle/docs-legacy-inline-code.txt.
 tasks.register('docsCheckInlineCode') {
     group = 'documentation'
-    description = 'Fails if a docs page outside the legacy list has an inline multi-line ```java block.'
+    description = 'Fails if a docs page outside the legacy list has an inline ```java block of more than three lines.'
     def docsDir = file('docs')
     def legacyFile = file('gradle/docs-legacy-inline-code.txt')
     inputs.files(fileTree(docsDir) { include '**/*.md'; exclude 'api/**' })
@@ -69,7 +68,7 @@ tasks.register('docsCheckInlineCode') {
             }
         }
         if (violations) {
-            throw new GradleException('Multi-line Java blocks must be included from docs-snippets ' +
+            throw new GradleException('Java blocks of more than three lines must be included from docs-snippets ' +
                     '(--8<-- "File.java:section"):\n  ' + violations.join('\n  '))
         }
     }

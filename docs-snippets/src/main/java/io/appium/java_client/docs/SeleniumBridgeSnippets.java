@@ -2,16 +2,23 @@ package io.appium.java_client.docs;
 
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.selenium.SeleniumBridge;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.bidi.log.LogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;
 import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 import java.net.URL;
+import java.util.concurrent.CopyOnWriteArrayList;
 
+import static io.appium.java_client.HasBrowserCheck.NATIVE_CONTEXT;
+
+@SuppressWarnings("unused")
 class SeleniumBridgeSnippets {
-    static void remoteWebDriver(URL serverUrl, UiAutomator2Options options) {
+    void remoteWebDriver(URL serverUrl, UiAutomator2Options options) {
         // --8<-- [start:remote-web-driver]
         var driver = new AndroidDriver(serverUrl, options);
         RemoteWebDriver selenium = SeleniumBridge.asRemoteWebDriver(driver);
@@ -19,12 +26,13 @@ class SeleniumBridgeSnippets {
         // --8<-- [end:remote-web-driver]
     }
 
-    static void bidiLogs(URL serverUrl, UiAutomator2Options options) {
+    void bidiLogs(URL serverUrl, UiAutomator2Options options) {
         // --8<-- [start:bidi-logs]
         var driver = new AndroidDriver(serverUrl, options.enableBiDi());
         var selenium = SeleniumBridge.asRemoteWebDriver(driver);
+        var logs = new CopyOnWriteArrayList<LogEntry>();
         try (var logInspector = new LogInspector(selenium)) {
-            logInspector.onGenericLog(entry -> System.out.println(entry.getText()));
+            logInspector.onLog(logs::add);
             driver.getPageSource();
         } finally {
             selenium.closeBiDi();
@@ -32,8 +40,22 @@ class SeleniumBridgeSnippets {
         // --8<-- [end:bidi-logs]
     }
 
-    static void migrateFromLogsBroadcast(URL serverUrl, UiAutomator2Options options) {
-        // --8<-- [start:syslog-listener]
+    void bidiNativeLogs(URL serverUrl, XCUITestOptions options) {
+        // --8<-- [start:bidi-native-logs]
+        var driver = new IOSDriver(serverUrl, options.enableBiDi());
+        var selenium = SeleniumBridge.asRemoteWebDriver(driver);
+        // Only the logs of the native context
+        try (var logInspector = new LogInspector(NATIVE_CONTEXT, selenium)) {
+            logInspector.onGenericLog(entry -> System.out.println(entry.getText()));
+            // ...
+        } finally {
+            selenium.closeBiDi();
+        }
+        // --8<-- [end:bidi-native-logs]
+    }
+
+    void deviceLog(URL serverUrl, UiAutomator2Options options) {
+        // --8<-- [start:device-log]
         var driver = new AndroidDriver(serverUrl, options.enableBiDi());
         var selenium = SeleniumBridge.asRemoteWebDriver(driver);
         try (var logInspector = new LogInspector(selenium)) {
@@ -46,6 +68,15 @@ class SeleniumBridgeSnippets {
         } finally {
             selenium.closeBiDi();
         }
-        // --8<-- [end:syslog-listener]
+        // --8<-- [end:device-log]
+    }
+
+    void wrappedDriver(AndroidDriver driver) {
+        // --8<-- [start:wrapped]
+        var selenium = SeleniumBridge.asRemoteWebDriver(driver);
+        // The same instance for the same driver while the BiDi connection is open
+        boolean same = selenium == SeleniumBridge.asRemoteWebDriver(driver);
+        WebDriver appium = selenium.getWrappedDriver();
+        // --8<-- [end:wrapped]
     }
 }

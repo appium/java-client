@@ -1,50 +1,39 @@
-# Be sure that it is not a server-side problem if you are facing something that looks like a bug
+# Reporting an Issue
 
-The Appium Java client is the thin client which just sends requests and receives responses generally.
-Be sure that this bug is not reported [here](https://github.com/appium/appium/issues) and/or there is
-no progress on this issue.
+The Appium Java client is a thin layer: it sends WebDriver requests to the Appium server and reads the responses. Many
+problems are in the server or in a driver, so find the right place first.
 
-# The good issue report should contain
+## Where to Report
 
-### Description
+| The problem | Report it in |
+|---|---|
+| A missing or wrong method, option, class or documentation of the Java client, or a crash in it | [appium/java-client](https://github.com/appium/java-client/issues) |
+| The server returns an error, or the app or the device behaves wrongly | The repository of the driver: [UiAutomator2](https://github.com/appium/appium-uiautomator2-driver), [Espresso](https://github.com/appium/appium-espresso-driver), [XCUITest](https://github.com/appium/appium-xcuitest-driver), [Mac2](https://github.com/appium/appium-mac2-driver) and so on. The [Appium issues](https://github.com/appium/appium/issues) are for the server itself |
+| A question on how to use Appium | The [Appium discussions](https://github.com/appium/appium/discussions) |
 
-The bug report should contain a brief description of a bug.
-If it is the feature request then there should be the description of this feature and the way that it should work.
+Search the open and closed issues of the repository first: the problem may be reported or fixed already. If a
+newer version of the client exists, try it.
 
-### Environment (bug report)
+A feature request describes the use case and the way the feature should work.
 
-* java client build version or git revision if you use some snapshot:
-* Appium server version or git revision if you use some snapshot:
-* Desktop OS/version used to run Appium if necessary:
-* Node.js version (unless using Appium.app|exe) or Appium CLI or Appium.app|exe:
-* Mobile platform/version under test:
-* Real device or emulator/simulator:
+## What a Good Report Has
 
-### Details
+[ISSUE_TEMPLATE.md](https://github.com/appium/java-client/blob/master/ISSUE_TEMPLATE.md) is filled in when you open the
+issue. It asks for:
 
-If it is necessary there should provided more details
+- **Description.** What you expect and what happens instead, in a few sentences.
+- **Environment.** The version of `io.appium:java-client` (and of `java-client-selenium-bridge` if you use it) or the git
+  revision, Java, Selenium, the Appium server and the driver (`appium driver list --installed`), the OS that runs the
+  server, the platform under test and whether it is a real device or an emulator or a simulator.
+- **Code to reproduce.** The smallest piece of code that shows the problem, and the capabilities or options of the
+  session. A report that can be run is fixed faster.
+- **Stack trace.** The full trace of the Java exception.
+- **Appium logs.** The full server log of the failed session, as a [gist](https://gist.github.com) or a file. Do not paste
+  it into the description, it makes the issue unreadable.
 
+Put long code and logs into gists or attach them as files. Use [Markdown](https://docs.github.com/en/get-started/writing-on-github)
+to format the text.
 
-### Code To Reproduce Issue (good to Have if you report a bug)
-
-It's easier to reproduce bug and much faster to fix it.
-You can git clone https://github.com/appium/appium/tree/master/sample-code or https://github.com/appium/appium/tree/master/sample-code/apps and reproduce an issue using Java and sample apps.
-Also you can create a [gist](https://gist.github.com) with pasted java code sample or paste it at ussue description using markdown. About markdown please read [Mastering markdown](https://guides.github.com/features/mastering-markdown/) and 
-[Writing on GitHub](https://help.github.com/categories/writing-on-github/)
-
-### Exception stacktraces (bug report)
-
-There should be created a [gist](https://gist.github.com) with pasted stacktrace of exception thrown by java.
-
-### Link to Appium logs
-
-There should be created a [gist](https://gist.github.com) which is a paste of your _full_ Appium logs, and link them to a new issue. Do _not_ paste your full Appium logs at the issue description, as it will make this issue very long and hard to read! 
-If you are reporting a bug, _always_ include Appium logs as linked gists! It helps to define the problem correctly and clearly. 
-
-
-# Issue template
-There is [ISSUE_TEMPLATE.md](https://github.com/appium/java-client/blob/master/ISSUE_TEMPLATE.md) which should help you to make a good issue report.
-
-# ... And don't say that you weren't warned. 
-
-If a report is not readable and/or there is no response from a reporter and some important details are needed then the issue will be closed after some time.
+!!! note
+    An issue that cannot be read or reproduced, and whose author does not answer the questions of the maintainers, is
+    closed after some time.

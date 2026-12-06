@@ -1,212 +1,147 @@
-# Standard Selectors
+# Advanced By Locators
 
-## AndroidFindBy / iOSXCUITFindBy / WindowsFindBy
+This page covers the details behind the [locators](guides/locators.md): how a locator reaches the server, the syntax
+of the iOS and Android queries, and how to add a locator strategy of your own.
 
-# Advanced Selectors
+## How a Locator Works
 
-## iOS's String Predicates
+[`AppiumBy`](api/io/appium/java_client/AppiumBy.html) extends Selenium's `By` and implements `By.Remotable`. A
+locator is a pair: the name of the strategy (`using`) and the value. The driver sends both to the server as they
+are, so the server driver decides what the strategy means.
 
-You can specify a [predicate](https://developer.apple.com/documentation/foundation/nspredicate)
-in your Class Chain to limit the number of matched items. There's
-[a detailed guide to that](https://appium.io/docs/en/writing-running-appium/ios/ios-predicate/index.html)
-on the Appium Docs website with some Appium-specific considerations.
+The names of the strategies of the Appium drivers start with `-` (`-ios class chain`, `-android class chain`, ...),
+except the ones of the base driver (`accessibility id`, `id`, `name`, `class name`). The value must not be empty:
+the constructor of `AppiumBy` throws `IllegalArgumentException` for an empty one.
 
-## iOS's Class Chain Queries
+`toString()` of a locator is `AppiumBy.<name>: <value>`, which is what shows up in the exceptions and logs.
 
-Our XCUiTest integration has full support for the 'Class Chain' concept. This
-can do much of what XPath does...but faster. Note that many Class Chains leverage
-String Predicates too.
+## All the Strategies
 
-### String Predicates in Class Chains
+| Factory | Strategy name | Driver |
+|---|---|---|
+| `accessibilityId` | `accessibility id` | any |
+| `id`, `name`, `className` | `id`, `name`, `class name` | any |
+| `custom` | `-custom` | any, with an element finding plugin on the server |
+| `image` | `-image` | any, with the images plugin on the server |
+| `androidPredicateString` | `-android predicate string` | UiAutomator2 |
+| `androidClassChain` | `-android class chain` | UiAutomator2 |
+| `androidUIAutomator` (deprecated) | `-android uiautomator` | UiAutomator2 |
+| `androidDataMatcher`, `androidViewMatcher`, `androidViewTag` | `-android datamatcher`, `-android viewmatcher`, `-android viewtag` | Espresso |
+| `androidText` | `text` | Espresso |
+| `windowsUIAutomation` | `-windows uiautomation` | Wincore |
+| `iOSNsPredicateString` | `-ios predicate string` | XCUITest |
+| `iOSClassChain` | `-ios class chain` | XCUITest |
+| `flutterKey`, `flutterType`, `flutterText`, `flutterTextContaining`, `flutterSemanticsLabel`, `flutterDescendant`, `flutterAncestor` | `-flutter key`, `-flutter type`, `-flutter text`, `-flutter text containing`, `-flutter semantics label`, `-flutter descendant`, `-flutter ancestor` | Flutter Integration |
 
-There's a special array-style syntax for defining predicates in a Class Chain:
+## XCUITest Predicate Strings and Class Chains
 
-```
-// Start with [
-// Followed by `
-// Followed by some text
-// Followed by `
-// End with ]
-[`label != 'a'`]
-[`isWDVisible == 1`]
-[`value < 0`]
-```
+`AppiumBy.iOSNsPredicateString` takes an [NSPredicate](https://developer.apple.com/documentation/foundation/nspredicate)
+expression. `AppiumBy.iOSClassChain` takes a chain of element types, optionally restricted by predicates and
+positions. A class chain does much of what XPath does, but faster. The syntax is described in the
+[class chain](https://appium.github.io/appium-xcuitest-driver/latest/reference/ios-class-chain/) and
+[predicate](https://appium.github.io/appium-xcuitest-driver/latest/reference/ios-predicate/) guides of the driver.
 
-#### Searching Descendents
+| Class chain | Finds |
+|---|---|
+| `**/XCUIElementTypeImage` | Every image |
+| `**/XCUIElementTypeImage[1]`, `[2]` | The first and the second image |
+| `**/XCUIElementTypeImage[-1]`, `[-2]` | The last and the penultimate image |
+| ``**/XCUIElementTypeCell[`name == 'Foo'`]`` | Every cell named `Foo` |
+| ``**/XCUIElementTypeCell[`name BEGINSWITH 'Foo'`]`` | Every cell with a name that starts with `Foo` |
+| ``**/XCUIElementTypeCell[`name == 'Foo'`][-1]`` | The last cell named `Foo`: the index goes after the predicate |
+| `*` | Every top-level element |
+| `**/*` | Every element of the screen. It can be slow. |
 
-If you replace the backticks (`` ` ``) around a predicate with dollar signs (`$`),
-then the Class Chain will match against the children, grandchildren, and other
-descendants of each element.
-
-```
-// Find a cell element with the label 'here'
-XCUIElementTypeCell[`label == 'here'`]
-// Find a cell element which contains SOMETHING ELSE that has the label 'here'
-XCUIElementTypeCell[$label == 'here'$]
-```
-
-#### Handling Quote Marks
-
-Most of the time, you can treat pairs of single quotes or double quotes
-interchangeably. If you're searching with a string that contains quote marks,
-though, you [need to be careful](https://stackoverflow.com/q/14116217).
-
-```c
-// Make sure to escape each quote mark that matches your delimiter
-"text with \"some\" 'quote' marks"
-// To NSPredicate, the line above and the line below are equivalent
-'text with "some" \'quote\' marks'
-```
-```java
-// When defining a iOSXCUITFindBy annotation, you'll be constrained by the
-// Java string-quoting rules too.
-@iOSXCUITFindBy(iOSClassChain = "**/SomeElement[`'text with \"some\" \\\'quote\\\' marks'`]")
-```
-
-### External References
-
-Refer to [the official WebDriverAgent query docs](https://github.com/facebookarchive/WebDriverAgent/wiki/Class-Chain-Queries-Construction-Rules)
-to learn more about the general concept.
-
-### Sample usage:
+A predicate in a class chain is put between backticks. Dollar signs instead of the backticks match the predicate
+against the children, grandchildren and other descendants of the element, so that
+``XCUIElementTypeCell[`label == 'here'`]`` is a cell with the label `here`, and
+`XCUIElementTypeCell[$label == 'here'$]` is a cell that contains an element with that label.
 
 ```java
-// Selector for image elements
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage")
-
-// Selector for the first image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[1]")
-// Selector for the second image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[2]")
-// Selector for the last image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[-1]")
-// Selector for the penultimate image element on screen
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeImage[-2]")
-
-// Selector for every cell with the name 'Foo' (single quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`]")
-// Selector for every cell with the name "Foo" (double quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == \"Foo\"`]")
-
-// Selector for every cell with a name that starts with 'Foo' (single quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH 'Foo'`]")
-// Selector for every cell with a name that starts with "Foo" (double quote style)
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"Foo\"`]")
-
-// Selector for every cell with a name that starts with "it's not"
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name BEGINSWITH \"it's not\"`]")
-
-// Selector that'll match every top-level element on screen
-@iOSXCUITFindBy(iOSClassChain = "*")
-// Selector that'll match every leaf element on screen (watch out: this can be SLOW)
-@iOSXCUITFindBy(iOSClassChain = "**/*")
-
-// You can place an index after a predicate: the following finds the last image element with name 'Foo'
-@iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell[`name == 'Foo'`][-1]")
+--8<-- "LocatorSnippets.java:xcuitest"
 ```
 
-## Android's Predicate String and Class Chain Queries
-
-Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
-[appium-uiautomator2-driver](https://github.com/appium/appium-uiautomator2-driver) 10.1.0 (class chain)
-and 10.2.0 (predicate string) or newer. They are evaluated directly on the accessibility tree, are about as fast as
-`UiSelector` and faster than XPath, and replace the deprecated [uiAutomator](#androids-uiautomator-string-deprecated) strategy.
-Read the [Class Chain Locator Strategy](https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/)
-guide for the syntax.
+Single and double quotes are interchangeable around a string in a predicate. If the text contains one kind, enclose
+it in the other, or escape the quote. The Java string needs its own escaping on top of that:
 
 ```java
-// A predicate string finds the elements that satisfy it:
-@AndroidFindBy(androidPredicate = "text == 'Hello World'")
-@AndroidFindBy(androidPredicate = "class == 'android.widget.Button' AND enabled == true")
-@AndroidFindBy(androidPredicate = "text CONTAINS[c] 'hello' OR content-desc BEGINSWITH 'menu'")
-
-// A class chain can also address the parent, the descendants and the position of the elements:
-@AndroidFindBy(androidClassChain = "**/android.widget.TextView[`text == 'Hello World'`]")
-@AndroidFindBy(androidClassChain = "**/android.widget.ListView/android.widget.TextView[2]")
-@AndroidFindBy(androidClassChain = "**/android.widget.LinearLayout[$text == 'Settings'$]")
+--8<-- "LocatorSnippets.java:xcuitest-quotes"
 ```
 
-The same locators are available as `AppiumBy.androidPredicateString` and `AppiumBy.androidClassChain`.
+## UiAutomator2 Predicate Strings and Class Chains
+
+`AppiumBy.androidPredicateString` and `AppiumBy.androidClassChain` are evaluated on the accessibility tree of
+the device. They are about as fast as the deprecated `UiSelector` and faster than XPath. The predicate syntax
+is a subset of NSPredicate, as for iOS, over the element attributes of Android (`text`, `content-desc`,
+`resource-id`, `class`, ...):
+
+- A predicate string finds all elements that satisfy it:
+  `text CONTAINS[c] 'hello' OR content-desc BEGINSWITH 'menu'`.
+- A class chain can also address the parent, the descendants and the position of the elements:
+  ``**/android.widget.LinearLayout[$text == 'Settings'$]``.
+
+The strategies need UiAutomator2 driver 10.1.0 (class chain) and 10.2.0 (predicate string) or newer on the
+server, and the client 11.1.0 or newer. The syntax is described in the
+[class chain guide](https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/) of
+the driver.
+
+```java
+--8<-- "LocatorSnippets.java:uiautomator2"
+```
+
+## UiAutomator String (Deprecated)
+
+`AppiumBy.androidUIAutomator` takes the string that the server turns into a `UiSelector` or a `UiScrollable`:
+
+```java
+--8<-- "LocatorSnippets.java:ui-automator"
+```
+
+!!! warning
+    The factory and the `ByAndroidUIAutomator` class are deprecated since 11.1.0, and so is the `uiAutomator`
+    member of `@AndroidFindBy`. Google is going to remove `UiSelector` and `UiScrollable` from the UiAutomator
+    framework, so the strategy is going to stop working. Use the predicate string and class chain queries to find
+    elements, and `mobile: scrollGesture` to scroll, see [Gestures](guides/gestures.md). The driver documents the
+    equivalents in
+    [Migrating from UiScrollable and UiSelector](https://appium.github.io/appium-uiautomator2-driver/latest/guides/migrating-from-uiscrollable/).
 
 ## Espresso's Text Query
 
-Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
-[appium-espresso-driver](https://github.com/appium/appium-espresso-driver). It finds the elements whose text is
-exactly equal to the given value.
+`AppiumBy.androidText` finds the elements whose text is exactly equal to the value: `TextView` elements (the Espresso
+`withText`) and Jetpack Compose nodes. An empty string is a valid value and matches the elements with no text. In
+page objects it is the `androidText` member of `@AndroidFindBy`.
+
+!!! note
+    `androidText` and `windowsUIAutomation` were added after the release 11.1.0 and come with the next release of the client.
+
+## Wincore's UIAutomation Locator
+
+`AppiumBy.windowsUIAutomation` takes a UI Automation condition, for example
+`new PropertyCondition(AutomationElement.NameProperty, 'OK')`, see the
+[reference](https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/) of the server driver.
+The client has no page factory annotation for Windows, so it is available through `AppiumBy` only.
+
+## Add a Locator Strategy
+
+A server driver can define a strategy that the client does not know. `AppiumBy` has a protected constructor for
+this: extend it, keep the strategy name in a nested locator class, and add a static factory:
 
 ```java
-@AndroidFindBy(androidText = "Hello World")
+--8<-- "LocatorSnippets.java:custom-by"
 ```
-
-The same locator is available as `AppiumBy.androidText`.
-
-## Android's uiAutomator String (deprecated)
-
-**Deprecated:** Google is going to remove `UiSelector` and `UiScrollable` from the UiAutomator framework, so
-this strategy is going to stop working. Use the predicate string and class chain queries above to find elements, and
-`mobile: scroll` or `mobile: scrollGesture` to scroll. See
-[Migrating from UiScrollable and UiSelector](https://appium.github.io/appium-uiautomator2-driver/latest/guides/migrating-from-uiscrollable/)
-for the equivalents.
-
-Available when using [AndroidBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidBy.java) and [AndroidFindBy](https://github.com/appium/java-client/blob/master/src/main/java/io/appium/java_client/pagefactory/AndroidFindBy.java) with
-[appium-uiautomator2-server](https://github.com/appium/appium-uiautomator2-server). This
-string will be used by the server to construct a UiSelector or UiScrollable object.
-
-### External References
-
-For an overview of what the backend is capable of, please check out the
-
-* [Main UI Automator Guide](https://developer.android.com/training/testing/ui-automator)
-* [UiScrollable API docs](https://developer.android.com/reference/androidx/test/uiautomator/UiScrollable)
-and
-* [UiSelector API docs](https://developer.android.com/reference/androidx/test/uiautomator/UiSelector)
-
-### Sample Strings
-
-Here are some ways you could configure a UiSelector in your project:
 
 ```java
-// Create a selector that looks for the text "Hello World":
-@AndroidFindBy(uiAutomator = "new UiSelector().text(\"Hello World\")")
-
-// Create a selector that tries to find an ImageView:
-@AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.ImageView\")")
-
-// Create a selector that matches resource ids against a regular expression:
-private static final String looksLikeAPage = "page_number_\d*";
-@AndroidFindBy(uiAutomator = "new UiSelector().resourceIdMatches(\"" + looksLikeAPage + "\")")
-
-// The agent also supports some abbreviated forms - all 3 of the below
-// strings are equivalent.
-@AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.EditText\")")
-@AndroidFindBy(uiAutomator = "UiSelector().className(\"android.widget.EditText\")")
-@AndroidFindBy(uiAutomator = ".className(\"android.widget.EditText\")")
-
-// You can connect up conditions to search for multiple things at once
-@AndroidFindBy(uiAutomator = ".resourceId(\"android:id/list\").classNameMatches(\"\.*RecyclerView\").index(3)")
+--8<-- "LocatorSnippets.java:custom-by-use"
 ```
 
-..and here are some that create UiScrollable objects:
+The three arguments of the `AppiumBy` constructor are the name of the strategy, the value and the name of the
+locator, which `toString()` shows. This is how the nested classes of `AppiumBy` are written. Make the locator
+`Serializable`, as they are.
 
-```java
-private static final String ourImageSelector = ".className(\"android.widget.ImageView\")";
-private static final String ourListSelector = ".className(\"android.widget.ListView\")";
+A locator class is enough for `findElement` and `findElements` on a driver and on an element. To use it in a page
+object, write an annotation for it, see [Custom locators](page-objects/custom.md#custom-locator-annotations).
 
-// Create a scrollable associated with a list (by itself, this doesn't do anything useful...)
-@AndroidFindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ")")
+## See Also
 
-// Create a scrollable that scrolls forward along a list until it finds an ImageView:
-@AndroidFindBy(uiAutomator = "new UiScrollable(" + ourListSelector + ").scrollIntoView(" + ourImageSelector + ")")
-
-```
-
-## WinCore's UIAutomation Locator
-
-Available only via `AppiumBy` when using [appium-wincore-driver](https://github.com/appium/appium-wincore-driver),
-since the client has no page factory annotations for Windows. The value is a UI Automation condition, see
-the [documentation](https://appium.github.io/appium-wincore-driver/latest/reference/windows-uiautomation/).
-
-```java
-driver.findElement(AppiumBy.windowsUIAutomation(
-        "new PropertyCondition(AutomationElement.NameProperty, 'OK')"));
-```
+- [Finding elements](guides/locators.md)
+- [Page objects](Page-objects.md)
