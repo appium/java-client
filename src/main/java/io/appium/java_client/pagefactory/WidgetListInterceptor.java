@@ -30,14 +30,10 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 import static io.appium.java_client.pagefactory.ThrowableUtil.extractReadableException;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
-import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
-import static java.util.Optional.ofNullable;
 
 /** Proxy interceptor class for lists of widgets. */
 public class WidgetListInterceptor extends InterceptorOfAListOfElements {
@@ -93,34 +89,31 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
 
     @Override
     protected Object getObject(List<WebElement> elements, Method method, Object[] args) throws Throwable {
-        List<WebElement> cachedElements = cachedElementReferences.stream()
-                    .map(WeakReference::get)
-                    .filter(Objects::nonNull)
-                    .collect(Collectors.toList());
-        if (cachedElements.size() != cachedWidgets.size()
-                || locator != null && !((CacheableLocator) locator).isLookUpCached()) {
+        if (!isCacheValid(elements)) {
             cachedWidgets.clear();
             cachedElementReferences.clear();
 
-            ContentType type = null;
-            for (WebElement element : elements) {
-                type = ofNullable(type).orElseGet(() -> getCurrentContentType(element));
-                WeakReference<WebElement> elementReference = new WeakReference<>(element);
-                WidgetInterceptor interceptor = new WidgetInterceptor(
-                        null,
-                        driver,
-                        elementReference,
-                        instantiationMap,
-                        duration,
-                        defaultLocatorGroupStrategy
-                );
-                if (declaredType.isInterface()) {
-                    cachedWidgets.add(getEnhancedInterfaceProxy(declaredType, interceptor));
-                } else {
-                    Class<?>[] params = new Class<?>[] {instantiationMap.get(type).getParameterTypes()[0]};
-                    cachedWidgets.add(proxyWidget(declaredType, params, element, interceptor));
+            if (!elements.isEmpty()) {
+                Class<?>[] params = declaredType.isInterface()
+                        ? null
+                        : findConvenientParameterTypes(declaredType);
+                for (WebElement element : elements) {
+                    WeakReference<WebElement> elementReference = new WeakReference<>(element);
+                    WidgetInterceptor interceptor = new WidgetInterceptor(
+                            null,
+                            driver,
+                            elementReference,
+                            instantiationMap,
+                            duration,
+                            defaultLocatorGroupStrategy
+                    );
+                    if (declaredType.isInterface()) {
+                        cachedWidgets.add(getEnhancedInterfaceProxy(declaredType, interceptor));
+                    } else {
+                        cachedWidgets.add(proxyWidget(declaredType, params, element, interceptor));
+                    }
+                    cachedElementReferences.add(elementReference);
                 }
-                cachedElementReferences.add(elementReference);
             }
         }
         try {
@@ -128,6 +121,29 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
         } catch (Throwable t) {
             throw extractReadableException(t);
         }
+    }
+
+    private boolean isCacheValid(List<WebElement> elements) {
+        if (locator != null && !((CacheableLocator) locator).isLookUpCached()) {
+            return false;
+        }
+        if (cachedWidgets.size() != elements.size() || cachedElementReferences.size() != elements.size()) {
+            return false;
+        }
+        for (int i = 0; i < elements.size(); i++) {
+            if (cachedElementReferences.get(i).get() != elements.get(i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Class<?>[] findConvenientParameterTypes(Class<?> declaredType) {
+        Constructor<? extends Widget> constructor = WidgetConstructorUtil.findConvenientConstructor(
+                (Class<? extends Widget>) declaredType
+        );
+        return new Class<?>[] {constructor.getParameterTypes()[0]};
     }
 
     @SuppressWarnings("unchecked")
