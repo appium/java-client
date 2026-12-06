@@ -122,6 +122,8 @@ tasks.register('docsBuild', Exec) {
     dependsOn 'docsApi'
     inputs.dir('docs')
     inputs.file('mkdocs.yml')
+    inputs.dir('gradle/docs-ext')
+    inputs.property('docsVariables', docsEnvironment.toString())
     outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
     environment docsEnvironment
     commandLine uvRun(['zensical', 'build', '--clean', '--strict', '-f', 'mkdocs.yml'])
