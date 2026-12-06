@@ -23,13 +23,25 @@ runs:
     with:
       xcode-version: ${{ inputs.xcode-version }}
 
+  # Disables the non-essential services of the simulator, so it settles fast and does not starve the tests.
+  # Pinned to a commit because the action runs sudo.
+  - name: Slim down the simulator
+    uses: appium/appium-workflows/.github/actions/slim-simulator@b65e1c003aa744056ca38a63dca5d6d4f5ffac91 # main
+    with:
+      platform: iOS
+      model: ${{ inputs.device-name }}
+      version: ${{ inputs.os-version }}
+
   - name: Prepare the simulator
     uses: futureware-tech/simulator-action@v6
     with:
       model: ${{ inputs.device-name }}
       os_version: ${{ inputs.os-version }}
       wait_for_boot: true
-      settle_timeout_seconds: 180
+      # erasing the device would drop the services disabled above
+      erase_before_boot: false
+      settle_timeout_seconds: 60
+      settle_cpu_threshold_percent: 30
       shutdown_after_job: false
 
   - name: Download the prebuilt WDA
