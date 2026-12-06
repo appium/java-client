@@ -97,7 +97,7 @@ class EspressoSnippets {
         WebElement byId = driver.findElement(AppiumBy.id("com.example:id/login"));
         WebElement byAccessibilityId = driver.findElement(AppiumBy.accessibilityId("Login"));
         List<WebElement> byClass = driver.findElements(AppiumBy.className("android.widget.EditText"));
-        WebElement byText = driver.findElement(AppiumBy.of("text", "Login"));
+        WebElement byText = driver.findElement(EspressoLocators.androidText("Login"));
         WebElement byTag = driver.findElement(EspressoLocators.androidViewTag("login_button"));
         WebElement byViewMatcher = driver.findElement(EspressoLocators.androidViewMatcher(
                 "{\"name\": \"withText\", \"args\": \"Login\","
@@ -176,7 +176,7 @@ class EspressoSnippets {
     void compose(EspressoDriver driver) {
         // --8<-- [start:compose]
         driver.setSetting("driver", "compose");
-        driver.findElement(AppiumBy.of("text", "Login")).click();
+        driver.findElement(EspressoLocators.androidText("Login")).click();
         driver.setSetting("driver", "espresso");
         // --8<-- [end:compose]
     }

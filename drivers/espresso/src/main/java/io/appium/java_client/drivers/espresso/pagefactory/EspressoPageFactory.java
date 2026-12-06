@@ -26,6 +26,7 @@ public final class EspressoPageFactory {
             .locators(EspressoFindBy.class, EspressoFindBys.class, EspressoFindAll.class)
             .strategy("androidDataMatcher", EspressoLocators::androidDataMatcher)
             .strategy("androidViewMatcher", EspressoLocators::androidViewMatcher)
+            .strategy("androidText", EspressoLocators::androidText)
             .groupStrategy(EspressoHowToUseLocators.class, EspressoHowToUseLocators::value)
             .widgetOverride(EspressoOverrideWidget.class, EspressoOverrideWidget::value)
             .build();

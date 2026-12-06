@@ -2,6 +2,7 @@ package io.appium.java_client.docs;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.drivers.wincore.WincoreDriver;
+import io.appium.java_client.drivers.wincore.WincoreLocators;
 import io.appium.java_client.drivers.wincore.options.PowerShellData;
 import io.appium.java_client.drivers.wincore.options.WincoreOptions;
 import io.appium.java_client.remote.AppiumWebElement;
@@ -98,7 +99,7 @@ class WincoreSnippets {
         driver.findElement(AppiumBy.className("TextBlock"));
         driver.findElement(By.tagName("Button"));
         driver.findElement(By.cssSelector("Button[name='OK']"));
-        driver.findElement(AppiumBy.of("-windows uiautomation",
+        driver.findElement(WincoreLocators.windowsUIAutomation(
                 "new PropertyCondition(AutomationElement.NameProperty, 'OK')"));
         driver.findElement(By.xpath("//Button[@Name='OK']"));
         // --8<-- [end:locators]

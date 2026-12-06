@@ -17,6 +17,8 @@
 package io.appium.java_client.drivers.espresso.pagefactory;
 
 import io.appium.java_client.drivers.espresso.EspressoLocators;
+import io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder;
+import io.appium.java_client.internal.pagefactory.bys.builder.HowToUseSelectors;
 import io.appium.java_client.pagefactory.NativeLocators;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -26,6 +28,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class EspressoPageFactoryTest {
     private static void assertLocator(By by, String strategy, String value) {
@@ -49,12 +52,64 @@ class EspressoPageFactoryTest {
     void registersTheStrategiesOfTheDriver() {
         NativeLocators locators = EspressoPageFactory.LOCATORS;
 
-        assertEquals(List.of("androidDataMatcher", "androidViewMatcher"),
+        assertEquals(List.of("androidDataMatcher", "androidText", "androidViewMatcher"),
                 StreamSupport.stream(locators.strategyNames().spliterator(), false)
                         .sorted().collect(Collectors.toList()));
         assertLocator(locators.strategy("androidDataMatcher").orElseThrow().apply("d"), "-android datamatcher", "d");
         assertLocator(locators.strategy("androidViewMatcher").orElseThrow().apply("v"),
                 "-android viewmatcher", "v");
+        assertLocator(locators.strategy("androidText").orElseThrow().apply("x"), "text", "x");
         assertLocator(EspressoLocators.androidViewTag("t"), "-android viewtag", "t");
+    }
+
+    @EspressoFindBy(androidText = "")
+    private Object emptyText;
+
+    @EspressoFindBy(androidText = "OK")
+    private Object okText;
+
+    @EspressoFindBy(id = "x")
+    private Object byId;
+
+    @EspressoFindBy
+    private Object nothing;
+
+    private static By build(String field) throws NoSuchFieldException {
+        var annotation = EspressoPageFactoryTest.class.getDeclaredField(field).getAnnotation(EspressoFindBy.class);
+        var builder = new AppiumByBuilder(EspressoPageFactory.LOCATORS) {
+            @Override public By buildBy() {
+                return null;
+            }
+
+            @Override public boolean isLookupCached() {
+                return false;
+            }
+
+            @Override public By buildDefaultBy() {
+                return null;
+            }
+
+            @Override public By buildNativeBy() {
+                return null;
+            }
+
+            @Override public void assertValidAnnotations() {
+            }
+        };
+        return builder.createBy(new java.lang.annotation.Annotation[]{annotation}, HowToUseSelectors.USE_ONE);
+    }
+
+    @Test
+    void annotationFillsTheLocatorWithAnEmptyText() throws NoSuchFieldException {
+        assertLocator(build("emptyText"), "text", "");
+        assertLocator(build("okText"), "text", "OK");
+        assertLocator(build("byId"), "id", "x");
+        assertThrows(IllegalArgumentException.class, () -> build("nothing"));
+    }
+
+    @Test
+    void androidTextAllowsAnEmptyValue() {
+        assertLocator(EspressoLocators.androidText(""), "text", "");
+        assertThrows(IllegalArgumentException.class, () -> EspressoLocators.androidViewTag(""));
     }
 }

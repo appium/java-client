@@ -114,7 +114,7 @@ standard `By` ones and the Espresso matchers of `EspressoLocators`.
 | Locator | Strategy | Notes |
 |---|---|---|
 | `AppiumBy.id`, `accessibilityId`, `className` | `id`, `accessibility id`, `class name` | `id` without a package prefix gets the one of the app under test |
-| `AppiumBy.of("text", value)` | `text` | Elements with exactly this text |
+| `EspressoLocators.androidText` | `text` | Elements with exactly this text (an empty string is allowed); Compose nodes too |
 | `EspressoLocators.androidViewTag` | `-android viewtag` | The tag of a view (`tag name` is an alias) |
 | `EspressoLocators.androidViewMatcher` | `-android viewmatcher` | A JSON description of a Hamcrest matcher, for the views on the screen |
 | `EspressoLocators.androidDataMatcher` | `-android datamatcher` | The same syntax for the items of an `AdapterView`, also those that are off the screen |
@@ -129,7 +129,7 @@ server driver. Without `class`, the name is looked up in `org.hamcrest.Matchers`
 ### Page Objects
 
 The annotations of the driver are in `io.appium.java_client.drivers.espresso.pagefactory`: `@EspressoFindBy` (members
-`id`, `accessibility`, `className`, `tagName`, `xpath`, `androidViewMatcher`, `androidDataMatcher`), `@EspressoFindBys`,
+`id`, `accessibility`, `className`, `tagName`, `xpath`, `androidText`, `androidViewMatcher`, `androidDataMatcher`), `@EspressoFindBys`,
 `@EspressoFindAll`, `@EspressoHowToUseLocators` and `@EspressoOverrideWidget`. `EspressoDriver` registers them, so
 `AppiumFieldDecorator` picks them up. The engine, widgets and cross-platform pages are in
 [Page objects](../Page-objects.md).

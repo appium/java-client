@@ -37,11 +37,12 @@ you both the core and the module factories.
 |---|---|---|
 | `io.appium:uiautomator2-driver` | [`UiAutomator2Locators`](../api/io/appium/java_client/drivers/uiautomator2/UiAutomator2Locators.html) | `androidPredicateString`, `androidClassChain`, `androidUIAutomator` (deprecated) |
 | `io.appium:xcuitest-driver` | [`XCUITestLocators`](../api/io/appium/java_client/drivers/xcuitest/XCUITestLocators.html) | `iOSNsPredicateString`, `iOSClassChain` |
-| `io.appium:espresso-driver` | [`EspressoLocators`](../api/io/appium/java_client/drivers/espresso/EspressoLocators.html) | `androidDataMatcher`, `androidViewMatcher`, `androidViewTag` |
+| `io.appium:espresso-driver` | [`EspressoLocators`](../api/io/appium/java_client/drivers/espresso/EspressoLocators.html) | `androidDataMatcher`, `androidViewMatcher`, `androidViewTag`, `androidText` |
+| `io.appium:wincore-driver` | [`WincoreLocators`](../api/io/appium/java_client/drivers/wincore/WincoreLocators.html) | `windowsUIAutomation` |
 | `io.appium:flutter-integration-driver` | [`FlutterBy`](../api/io/appium/java_client/drivers/flutterintegration/FlutterBy.html) | `flutterKey`, `flutterType`, `flutterText`, `flutterTextContaining`, `flutterSemanticsLabel`, `flutterDescendant`, `flutterAncestor` |
 | `io.appium:images-plugin` | [`ImagesBy`](../api/io/appium/java_client/plugins/images/ImagesBy.html) | `image` |
 
-The other drivers (Mac2, Wincore, Safari, Gecko, Chromium) have no locator class. Use the core and the standard
+The other drivers (Mac2, Safari, Gecko, Chromium) have no locator class. Use the core and the standard
 locators with them.
 
 === "UiAutomator2"
