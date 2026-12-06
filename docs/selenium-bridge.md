@@ -1,4 +1,4 @@
-# Selenium interoperability
+# Selenium Interoperability
 
 The drivers of the Appium client are not Selenium `RemoteWebDriver` instances: they implement `WebDriver` and the
 other interfaces of `selenium-api`, and the client does not depend on `selenium-remote-driver`. Most tests do not
@@ -112,7 +112,7 @@ This listens to the log events of the session with the `LogInspector` of Seleniu
 The server driver has to support the events: the UiAutomator2 and XCUITest drivers send `log.entryAdded`. Without
 the `webSocketUrl` capability the BiDi modules fail with `BiDiException`.
 
-### The connection
+### The Connection
 
 The connection stays open until `closeBiDi()` or `quit()`, so release it when you are done with the BiDi modules.
 `closeBiDi()` keeps the session open, but the modules that were created before cannot be used afterwards. The next
@@ -121,7 +121,7 @@ The connection stays open until `closeBiDi()` or `quit()`, so release it when yo
 To customize the HTTP client that opens the connection, use the overload `asRemoteWebDriver(driver, factory)` with a
 Selenium `HttpClient.Factory`. It creates a new Selenium driver with its own connection on every call.
 
-## Migrating from the logs broadcast
+## Migrating from the Logs Broadcast
 
 `ListensToLogcatMessages` (Android) and `ListensToSyslogMessages` (iOS), and the `StringWebSocketClient` they used,
 are not in v12. The Appium drivers deprecated the `mobile: startLogsBroadcast` and `mobile: stopLogsBroadcast`
@@ -138,7 +138,7 @@ driver reports the `adb logcat` lines with this type, and the XCUITest driver th
 
 See the [migration guide](v11-to-v12-migration-guide.md) for the other changes.
 
-## See also
+## See Also
 
 - [Event listeners](The-event_firing.md)
 - [Transitive dependencies](transitive-dependencies-management.md)

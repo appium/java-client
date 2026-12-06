@@ -1,11 +1,11 @@
-# Mac2 driver
+# Mac2 Driver
 
 The Mac2 driver automates native macOS applications through XCTest. `Mac2Driver` is the Java client of the
 [Appium Mac2 driver](https://appium.github.io/appium-mac2-driver); the server prerequisites are described in its
 [getting started page](https://appium.github.io/appium-mac2-driver/latest/getting-started/) and in the
 [Appium requirements](https://appium.io/docs/en/latest/quickstart/requirements/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -57,7 +57,7 @@ The artifact brings the core `io.appium:java-client` (and with it `selenium-api`
 !!! note "Coming from v11"
     The Mac2 classes of v11 moved to this module. See the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## Start a session
+## Start a Session
 
 Without a bundle id the driver attaches to Finder. With `setBundleId` it starts (or activates) the application. The
 first session on a Mac builds WebDriverAgentMac, which takes minutes, so give the server time with
@@ -90,7 +90,7 @@ class](../api/io/appium/java_client/drivers/mac2/options/Mac2Options.html). A ca
 --8<-- "Mac2Snippets.java:prerun"
 ```
 
-## Find elements
+## Find Elements
 
 `Mac2Driver` has no locator class of its own. Use [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html) for the
 shared strategies and `AppiumBy.of(strategy, value)` for the ones that the driver adds.
@@ -111,13 +111,13 @@ shared strategies and `AppiumBy.of(strategy, value)` for the ones that the drive
 The [locator strategies](https://appium.github.io/appium-mac2-driver/latest/reference/locator-strategies/) page of the
 server lists the speed of each strategy and the supported attributes. XPath is the slowest.
 
-### Page objects
+### Page Objects
 
 `Mac2Driver` has no native page factory annotations. `AppiumFieldDecorator` works with the core annotations (`@FindBy`
 with `xpath` or `className`, for example) or with a locator annotation that you define with `@PageFactoryFinder`.
 See [Page objects](../Page-objects.md).
 
-## Common tasks
+## Common Tasks
 
 `Mac2Driver` has typed methods for the screen recording only. Everything else is a
 [`macos:` extension](https://appium.github.io/appium-mac2-driver/latest/reference/execute-methods/) that you call with
@@ -166,7 +166,7 @@ allow the insecure feature `apple_script`:
 --8<-- "Mac2Snippets.java:applescript"
 ```
 
-### Screen recording
+### Screen Recording
 
 The recording needs `ffmpeg` in the `PATH` of the Appium process, and that process needs the Screen and System Audio
 Recording permission in macOS Privacy and Security. `deviceId` is the id of the screen that ffmpeg lists with
@@ -176,7 +176,7 @@ Recording permission in macOS Privacy and Security. `deviceId` is the id of the 
 --8<-- "Mac2Snippets.java:recording"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `Mac2Driver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and implements:
 
@@ -195,7 +195,7 @@ settings. The [settings](https://appium.github.io/appium-mac2-driver/latest/refe
 --8<-- "Mac2Snippets.java:settings"
 ```
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The Appium server runs on macOS 11.3 or later with Xcode 13 or later, and Xcode must use its bundled Command Line
   Tools. See the [getting started page](https://appium.github.io/appium-mac2-driver/latest/getting-started/) of the
@@ -210,7 +210,7 @@ settings. The [settings](https://appium.github.io/appium-mac2-driver/latest/refe
 - An application that was downloaded and is still quarantined cannot be launched: open it manually once and approve it.
 - The module has no typed API for the BiDi events of the driver.
 
-## See also
+## See Also
 
 - [Page objects](../Page-objects.md)
 - [Local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)

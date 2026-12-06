@@ -29,7 +29,7 @@ Windows, browsers and anything else that has an Appium driver.
 
 </div>
 
-## What you need
+## What You Need
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ Windows, browsers and anything else that has an Appium driver.
 | Selenium | `selenium-api` 4.50.0 or newer, see the [compatibility](compatibility.md) |
 | Appium server | 3 or 4, with the driver of your platform installed (`appium driver install ...`) |
 
-## Choose the artifacts
+## Choose the Artifacts
 
 Every Appium driver has a module of its own, with its own version. Add the [BOM](getting-started/installation.md#bom)
 once, and name the drivers (and plugins) you use without a version.
@@ -60,7 +60,7 @@ The plugins of the Appium server have clients too: [Storage](plugins/storage.md)
 [Selenium bridge](selenium-bridge.md) (`io.appium:java-client-selenium-bridge`) lets code that needs Selenium's
 `RemoteWebDriver` (the `Augmenter`, BiDi modules) work with an Appium session.
 
-## A taste
+## A Taste
 
 === "Android"
 
@@ -74,7 +74,7 @@ The plugins of the Appium server have clients too: [Storage](plugins/storage.md)
     --8<-- "FirstSessionSnippets.java:ios"
     ```
 
-## Where to go next
+## Where to Go Next
 
 - [Locators](guides/locators.md), [page objects](Page-objects.md) and [gestures](guides/gestures.md) cover writing the tests.
 - [Options and capabilities](concepts/options.md) and [starting a local server](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md) cover the setup.

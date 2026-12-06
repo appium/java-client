@@ -1,4 +1,4 @@
-# Espresso driver
+# Espresso Driver
 
 Automates native and hybrid Android apps with the Espresso test framework (grey-box testing, so it needs to know how
 the app was built) and Jetpack Compose UIs. It is the client of the [Appium Espresso driver](https://appium.github.io/appium-espresso-driver/);
@@ -6,7 +6,7 @@ the prerequisites (JDK, Android SDK, Appium server) are listed in its
 [getting started guide](https://appium.github.io/appium-espresso-driver/latest/getting-started/) and in the
 [Appium installation guide](https://appium.io/docs/en/latest/quickstart/install/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -57,7 +57,7 @@ Add the BOM once and name the module without a version.
 The artifact brings the core `io.appium:java-client` with it. To keep the dependency tree under control, see
 [Transitive dependencies](../transitive-dependencies-management.md).
 
-## Start a session
+## Start a Session
 
 The driver sets `platformName` and `automationName` when the options do not have them. Start the session with the
 address of a running Appium server and always quit it. The driver builds its own helper app, the Espresso server, with the
@@ -102,7 +102,7 @@ through `setCapability(String, Object)`.
 --8<-- "EspressoSnippets.java:intent"
 ```
 
-## Find elements
+## Find Elements
 
 `EspressoDriver` finds elements with the locators of [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html), the
 standard `By` ones and the Espresso matchers of `EspressoLocators`.
@@ -126,7 +126,7 @@ and the [DataMatcher guide](https://appium.github.io/appium-espresso-driver/late
 server driver. Without `class`, the name is looked up in `org.hamcrest.Matchers`; the matchers for views are in
 `androidx.test.espresso.matcher.ViewMatchers`, as the examples show.
 
-### Page objects
+### Page Objects
 
 The annotations of the driver are in `io.appium.java_client.drivers.espresso.pagefactory`: `@EspressoFindBy` (members
 `id`, `accessibility`, `className`, `tagName`, `xpath`, `androidViewMatcher`, `androidDataMatcher`), `@EspressoFindBys`,
@@ -138,21 +138,21 @@ The annotations of the driver are in `io.appium.java_client.drivers.espresso.pag
 --8<-- "EspressoSnippets.java:page-object"
 ```
 
-## Common tasks
+## Common Tasks
 
-### Manage apps
+### Manage Apps
 
 ```java
 --8<-- "EspressoSnippets.java:apps"
 ```
 
-### Control the device
+### Control the Device
 
 ```java
 --8<-- "EspressoSnippets.java:device"
 ```
 
-### Record the screen
+### Record the Screen
 
 `stopRecordingScreen` returns the video Base64-encoded.
 
@@ -160,7 +160,7 @@ The annotations of the driver are in `io.appium.java_client.drivers.espresso.pag
 --8<-- "EspressoSnippets.java:recording"
 ```
 
-### Espresso commands
+### Espresso Commands
 
 The commands that have no method in the client go through `executeScript`. The ones of Espresso (`mobile: swipe`,
 `mobile: isToastVisible`, `mobile: backdoor`, idling resources, ...) are in the
@@ -182,7 +182,7 @@ mode cannot be mixed in. See the
 --8<-- "EspressoSnippets.java:compose"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `EspressoDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) (W3C commands, settings,
 server events) and implements:
@@ -218,7 +218,7 @@ for this driver: pass the names of the settings listed in the
 [settings reference](https://appium.github.io/appium-espresso-driver/latest/reference/settings/) to
 `setSetting(String, Object)`, as the Compose example above does with `driver`.
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The host needs a JDK, the Android SDK and `ANDROID_HOME`, and the JDK also builds the Espresso server app; the device
   needs Android 8 (API level 26) or newer for the driver versions 6.0.0 and later. The versions of the server driver
@@ -239,7 +239,7 @@ for this driver: pass the names of the settings listed in the
     `EspressoDriver` and `EspressoOptions` replace `AndroidDriver` with the Espresso automation name. The types are in
     `io.appium.java_client.drivers.espresso`. See the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [UiAutomator2 driver](uiautomator2.md)
 - [Page objects](../Page-objects.md), [Advanced `By` locators](../Advanced-By.md)

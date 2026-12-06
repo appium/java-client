@@ -1,4 +1,4 @@
-# UiAutomator2 driver
+# UiAutomator2 Driver
 
 Automates native Android apps, WebViews and mobile browsers on emulators and real devices. It is the client of the
 [Appium UiAutomator2 driver](https://appium.github.io/appium-uiautomator2-driver/); the prerequisites (JDK, Android
@@ -6,7 +6,7 @@ SDK, Appium server) are listed in its
 [getting started guide](https://appium.github.io/appium-uiautomator2-driver/latest/getting-started/) and in the
 [Appium installation guide](https://appium.io/docs/en/latest/quickstart/install/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -57,7 +57,7 @@ Add the BOM once and name the module without a version.
 The artifact brings the core `io.appium:java-client` with it. To keep the dependency tree under control, see
 [Transitive dependencies](../transitive-dependencies-management.md).
 
-## Start a session
+## Start a Session
 
 The driver sets `platformName` and `automationName` when the options do not have them. Start the session with the
 address of a running Appium server and always quit it.
@@ -98,7 +98,7 @@ To automate a browser, set the browser name (`UiAutomator2Options.BROWSER_CHROME
 --8<-- "UiAutomator2Snippets.java:browser-options"
 ```
 
-## Find elements
+## Find Elements
 
 `UiAutomator2Driver` finds elements with the locators of [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html)
 (`id`, `accessibilityId`, `className`, ...), the standard `By` ones and the strategies that only this driver has, which
@@ -124,7 +124,7 @@ of the server driver. Prefer the predicate string and the class chain over `UiSe
 --8<-- "UiAutomator2Snippets.java:ui-selector"
 ```
 
-### Page objects
+### Page Objects
 
 The annotations of the driver are in `io.appium.java_client.drivers.uiautomator2.pagefactory`:
 `@UiAutomator2FindBy` (members `id`, `accessibility`, `className`, `tagName`, `xpath`, `androidClassChain`,
@@ -136,9 +136,9 @@ The annotations of the driver are in `io.appium.java_client.drivers.uiautomator2
 --8<-- "UiAutomator2Snippets.java:page-object"
 ```
 
-## Common tasks
+## Common Tasks
 
-### Manage apps
+### Manage Apps
 
 ```java
 --8<-- "UiAutomator2Snippets.java:apps"
@@ -148,25 +148,25 @@ The annotations of the driver are in `io.appium.java_client.drivers.uiautomator2
 `NOT_INSTALLED`, `NOT_RUNNING`, `RUNNING_IN_BACKGROUND_SUSPENDED`, `RUNNING_IN_BACKGROUND` and `RUNNING_IN_FOREGROUND`.
 `getCurrentPackage()` and `currentActivity()` return what is on the screen.
 
-### Push and pull files
+### Push and Pull Files
 
 ```java
 --8<-- "UiAutomator2Snippets.java:files"
 ```
 
-### Press keys and handle the keyboard
+### Press Keys and Handle the Keyboard
 
 ```java
 --8<-- "UiAutomator2Snippets.java:keyboard"
 ```
 
-### Control the device
+### Control the Device
 
 ```java
 --8<-- "UiAutomator2Snippets.java:device"
 ```
 
-### Record the screen
+### Record the Screen
 
 `stopRecordingScreen` returns the video Base64-encoded. `ScreenRecordingUploadOptions` (in `withUploadOptions` of the
 start options) uploads it to a server instead.
@@ -175,7 +175,7 @@ start options) uploads it to a server instead.
 --8<-- "UiAutomator2Snippets.java:recording"
 ```
 
-### Emulator commands
+### Emulator Commands
 
 These work on emulators only.
 
@@ -183,13 +183,13 @@ These work on emulators only.
 --8<-- "UiAutomator2Snippets.java:emulator"
 ```
 
-### Switch contexts
+### Switch Contexts
 
 ```java
 --8<-- "UiAutomator2Snippets.java:contexts"
 ```
 
-### Gestures and other `mobile:` commands
+### Gestures and Other `mobile:` Commands
 
 Gestures and the commands that have no method in the client go through `executeScript`. Their names and parameters are
 in the [execute methods reference](https://appium.github.io/appium-uiautomator2-driver/latest/reference/execute-methods/)
@@ -199,7 +199,7 @@ of the server driver.
 --8<-- "UiAutomator2Snippets.java:mobile-commands"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `UiAutomator2Driver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) (W3C commands, settings,
 server events) and implements:
@@ -245,7 +245,7 @@ passed by its name.
 --8<-- "UiAutomator2Snippets.java:settings"
 ```
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The host needs a JDK, the Android SDK and `ANDROID_HOME`; the device needs Android 8 (API level 26) or newer for the
   driver versions 6.0.0 and later. The versions of the server driver and of Appium that go together are listed in its
@@ -262,7 +262,7 @@ passed by its name.
     `io.appium.java_client.android` are in `io.appium.java_client.drivers.uiautomator2`. See the
     [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [Espresso driver](espresso.md), [Flutter Integration driver](flutter-integration.md), which builds on this driver
 - [Page objects](../Page-objects.md), [Advanced `By` locators](../Advanced-By.md)

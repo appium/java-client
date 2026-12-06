@@ -4,7 +4,7 @@ A widget is a class for a group of elements that belong together and have behavi
 a toolbar. It is built on one root element, and the elements inside it are searched in that root only. A page object
 that uses widgets is shorter and the widget is reused on every screen that has it.
 
-## Write a widget
+## Write a Widget
 
 Extend [`Widget`](../api/io/appium/java_client/pagefactory/Widget.html), give it a constructor that takes the root
 element, and annotate the class with the locator of the root element. The fields of the widget are searched inside
@@ -22,7 +22,7 @@ the root.
 - The class annotation takes the same annotations as a field: the generic ones and the ones of each driver, see
   [Locator annotations](locators.md).
 
-## Use a widget
+## Use a Widget
 
 Declare the widget, or a list of widgets, in a page object. The locator comes from the class of the widget. A locator
 on the field replaces it for that field.
@@ -34,7 +34,7 @@ on the field replaces it for that field.
 Each element that the locator finds becomes a widget. The widget is created when you first call it, and its fields
 are filled at that moment.
 
-## Nest widgets
+## Nest Widgets
 
 A widget can hold other widgets and lists of them. The inner ones are searched inside the root of the outer one.
 
@@ -50,7 +50,7 @@ A subclass uses the locator of its superclass. A locator on the subclass replace
 --8<-- "PageObjectWidgetsSnippets.java:widget-inheritance"
 ```
 
-## One widget for all platforms
+## One Widget for All Platforms
 
 When the logic is the same on every platform and only the locators differ, annotate the class and its fields with
 the annotations of every platform you run on.
@@ -59,7 +59,7 @@ the annotations of every platform you run on.
 --8<-- "PageObjectWidgetsSnippets.java:cross-platform-widget"
 ```
 
-## A widget class for each platform
+## A Widget Class for Each Platform
 
 When the platforms behave differently, write one class for each of them and let the field choose. Declare the field
 with their common superclass and name the class of each content:
@@ -83,7 +83,7 @@ class. The field can have a locator of its own, which then replaces the one of t
 - The widget you hold is a proxy of the platform class. `getSelfReference()` returns the real object, which you can
   cast to call a method that exists only in the platform class.
 
-### An interface as the type of the field
+### An Interface as the Type of the Field
 
 The field can be an interface instead of a class. The classes named in the annotations extend `Widget` and implement
 the interface. The field must carry `@OverrideWidget` or the override annotation of a driver.
@@ -95,7 +95,7 @@ the interface. The field must carry `@OverrideWidget` or the override annotation
 The interface must be public. A package-private or protected interface fails with `IllegalArgumentException` when the
 page object is initialized.
 
-## See also
+## See Also
 
 - [Timeouts and options](configuration.md): `@WithTimeout` and the strategy of a group on a widget class.
 - [Locator annotations](locators.md)

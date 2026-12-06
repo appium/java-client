@@ -10,11 +10,8 @@ graph TD
     end
     subgraph "Driver modules"
         UIA[uiautomator2-driver]
-        ESP[espresso-driver]
         XCUI[xcuitest-driver]
-        MAC[mac2-driver]
-        WIN[wincore-driver]
-        BRW[safari / gecko / chromium]
+        OTH[espresso / mac2 / wincore / safari / gecko / chromium]
         FLU[flutter-integration-driver]
     end
     subgraph "Plugin modules"
@@ -22,13 +19,13 @@ graph TD
     end
     CORE[java-client: core]
     SEL[selenium-api]
-    T --> UIA & XCUI & MAC & WIN & BRW & FLU & PL
+    T --> UIA & XCUI & OTH & FLU & PL
     FLU --> UIA & XCUI
-    UIA & ESP & XCUI & MAC & WIN & BRW & PL --> CORE
+    UIA & XCUI & OTH & PL --> CORE
     CORE --> SEL
 ```
 
-## The core
+## The Core
 
 `io.appium:java-client` knows no platform. It has what every Appium session needs and nothing that exists for one
 platform, driver or browser:
@@ -60,7 +57,7 @@ A server plugin adds routes to a driver. Its client is a class that you create a
 `new StorageClient(driver)` or `new ImagesPlugin<>(driver)`. The plugin module registers its routes on that instance, so
 the driver classes stay free of plugin code. See the pages of the [plugins](../plugins/storage.md).
 
-## Versions and releases
+## Versions and Releases
 
 Every module is released on its own, with its own version, when its code changes. A change in a driver does not make a
 release of the others. The core is the compatibility contract: it follows semantic versioning, a driver or a plugin
@@ -68,7 +65,7 @@ declares the range of the core it works with, and a major release of the core ma
 [extension API](../extending/driver-client.md). The `io.appium:bom` platform lists the latest version of every module,
 so a project names one version, see [installation](../getting-started/installation.md#bom).
 
-## What stays the same
+## What Stays the Same
 
 The wire protocol and the capabilities. A request that version 11 sent is the same in version 12; what changed is the
 Java packages and the artifacts, see the [migration guide](../v11-to-v12-migration-guide.md).

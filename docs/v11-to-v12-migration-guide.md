@@ -13,7 +13,7 @@ For Appium 3 and newer servers nothing changes on the wire, with the exceptions 
 values as in v11. What you need to adapt are the imports and the class names of the drivers, plus the usages of the
 removed APIs.
 
-## Migration steps
+## Migration Steps
 
 1. Run the [OpenRewrite recipe](#automated-migration) with the v11 client still on the classpath. It moves most of the
 types and marks the code that needs a manual change.
@@ -71,7 +71,7 @@ core with them, the plugins work with any driver (add `io.appium:images-plugin`,
 used the generic `AppiumDriver` only keeps `io.appium:java-client`. The [installation page](getting-started/installation.md)
 has the details, including the build without the BOM.
 
-## Automated migration
+## Automated Migration
 
 The [recipe file](openrewrite/migrate-to-v12.yml) is a declarative [OpenRewrite](https://docs.openrewrite.org)
 recipe. Run it **before** changing the client version, while the v11 types are still on the classpath.
@@ -115,9 +115,9 @@ recipe on its module instead (the rewrite plugin runs per module). A helper that
 example, a method that takes `LocksDevice`) is **not** split by the recipe, review such files. The recipe does not touch
 your build files.
 
-## What moved
+## What Moved
 
-### The drivers
+### The Drivers
 
 | v11                                                                                                  | v12                                                                                               |
 |------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
@@ -165,7 +165,7 @@ Constructors: the debugging constructor `UiAutomator2Driver(URL, String automati
 same for `EspressoDriver`; `FlutterAndroidDriver` keeps `(URL, String)`). The drivers add their own `automationName`, next
 to the `platformName`, when it is missing.
 
-### The plugins
+### The Plugins
 
 The images and execute-driver plugins are not part of `AppiumDriver` anymore. `AppiumDriver` does not implement
 `ComparesImages` and `ExecutesDriverScript`, so `driver.getImagesSimilarity(...)` and `driver.executeDriverScript(...)`
@@ -189,7 +189,7 @@ class, implement `ComparesImages` or `ExecutesDriverScript` there and register `
 `ExecuteDriverCommands.COMMANDS` with `addCommands(...)` in the constructor. `StorageClient` keeps its package
 (`plugins.storage`) and gets a `StorageClient(driver)` constructor.
 
-### Capability interfaces that only some drivers have
+### Capability Interfaces That Only Some Drivers Have
 
 The base driver does not implement these capabilities (it only declares some routes), so each driver that has them owns a copy. They are different
 types: a helper written against `LocksDevice` needs one overload per driver (or the `mobile:` commands).
@@ -207,7 +207,7 @@ types: a helper written against `LocksDevice` needs one overload per driver (or 
 The core keeps only the capabilities that the base driver implements: `HasSettings`, `LogsEvents` and `SupportsContextSwitching` (the page factory needs the contexts).
 The `AppiumCommand` constants of the moved routes (`PULL_FILE`, `PULL_FOLDER`, `PUSH_FILE`, `GET_SCREEN_ORIENTATION`, `SET_SCREEN_ORIENTATION`, `GET_SCREEN_ROTATION`, `SET_SCREEN_ROTATION`) are removed; the drivers register them in their `*Commands` classes (`PULL_FOLDER` is dropped, no driver uses it).
 
-### The capability mixins
+### The Capability Mixins
 
 The core `remote.options` keeps only the W3C and the base-driver mixins (`AcceptInsecureCerts`, `BrowserName`,
 `BrowserVersion`, `PageLoadStrategy`, `Proxy`, `SetWindowRect`, `UnhandledPromptBehavior`, `WebSocketUrl`, `App`,
@@ -240,7 +240,7 @@ classes that extend `AppiumBy`, so one import is enough and the inherited static
 
 The string form of a locator and the wire format are unchanged.
 
-### Page objects
+### Page Objects
 
 The page factory support is registered per driver. `UiAutomator2Driver`, `EspressoDriver`, `XCUITestDriver` and
 `WincoreDriver` return it from `HasNativeLocators#nativeLocators()`, so `new AppiumFieldDecorator(driver)` works as before.
@@ -278,7 +278,7 @@ a name that has no enum, for example a setting of a third-party driver. `SHOULD_
 
 `ImagesSetting` gets `IMAGE_MATCH_METHOD`, which the client missed.
 
-### The server
+### The Server
 
 | v11                                                                                                                                          | v12                                                                                          |
 |----------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
@@ -290,7 +290,7 @@ a name that has no enum, for example a setting of a third-party driver. `SHOULD_
 `AppiumServiceBuilder#withDriverArgument(driverName, flag[, value])` and `withPluginArgument(pluginName, flag[, value])`
 build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not be blank, and the flag must not start with a dash.
 
-### The core types that were renamed or removed
+### The Core Types That Were Renamed or Removed
 
 | v11                                                                                               | v12                                                                                          |
 |---------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
@@ -304,7 +304,7 @@ build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not 
 | `remote.SupportsContextSwitching`, `HasBrowserCheck`, `NoSuchContextException`                    | `contexts.*`                                                                                 |
 | `LogsEvents`                                                                                      | `serverevents.LogsEvents`                                                                    |
 
-## The removed APIs
+## The Removed APIs
 
 | v11                                                                                                                                | v12                                                                                            |
 |------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
@@ -321,7 +321,7 @@ build `--driver-<name>-<flag>` and `--plugin-<name>-<flag>`. The names must not 
 The Espresso driver does not implement `HasAndroidSettings`, `HasBattery`, `CanReplaceElementValue` and `HasNotifications`,
 as the Espresso driver does not have these features.
 
-## Behavior changes
+## Behavior Changes
 
 - The drivers register their own commands (routes) on every instance. A driver that you create from your own
   `AppiumCommandExecutor` gets them added with the `KEEP_EXISTING` policy.
@@ -333,7 +333,7 @@ as the Espresso driver does not have these features.
   `io.appium.java_client.selenium` for `java-client-selenium-bridge` (a driver module: `io.appium.java_client.drivers.<driver>`).
   In version 11 it came from the file name (`java.client`), so `requires java.client;` in a `module-info.java` must change.
 
-## What the recipe does not do
+## What the Recipe Does Not Do
 
 - It does not split a helper that is typed against a per-driver capability type for several drivers.
 - It does not rewrite `driver.getImagesSimilarity(...)` and `driver.executeDriverScript(...)` to the plugin classes, the
