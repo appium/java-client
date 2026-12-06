@@ -1,4 +1,4 @@
-# Starting a local Appium server
+# Starting a Local Appium Server
 
 The client can start an Appium server on the local machine, wait until it answers, and stop it at the end. This is
 what [`AppiumDriverLocalService`](api/io/appium/java_client/service/local/AppiumDriverLocalService.html) does. It is
@@ -10,7 +10,7 @@ in the core artifact `io.appium:java-client`.
     `npm install -g appium` and `appium driver install <name>`, see the
     [Appium documentation](https://appium.io/docs/en/latest/quickstart/install/).
 
-## Start with the defaults
+## Start with the Defaults
 
 ```java
 --8<-- "LocalServiceSnippets.java:default"
@@ -19,7 +19,7 @@ in the core artifact `io.appium:java-client`.
 `buildDefaultService()` is the same as `new AppiumServiceBuilder().build()`. The service is `Closeable`: `close()`
 calls `stop()`.
 
-## How the client finds Node.js and Appium
+## How the Client Finds Node.js and Appium
 
 The service runs `node <main.js> <arguments>`. It looks for both files in this order and uses the first one that
 exists:
@@ -40,7 +40,7 @@ location that it checked. The third way for Appium needs `npm` in `PATH`. A serv
 --8<-- "LocalServiceSnippets.java:paths"
 ```
 
-## Configure the server
+## Configure the Server
 
 ```java
 --8<-- "LocalServiceSnippets.java:builder"
@@ -69,7 +69,7 @@ method (`usingPort`, `withIPAddress`, `withLogFile`).
     The server listens on all interfaces by default. Use `withIPAddress("127.0.0.1")` if only the local machine
     needs it.
 
-### Server flags
+### Server Flags
 
 [`GeneralServerFlag`](api/io/appium/java_client/service/local/flags/GeneralServerFlag.html) lists the common server
 flags, for example `LOG_LEVEL`, `LOG_TIMESTAMP`, `SESSION_OVERRIDE`, `BASEPATH`, `USE_DRIVERS`, `USE_PLUGINS`,
@@ -87,7 +87,7 @@ space or start with a dash. `XCUITestServerFlag` in the XCUITest driver module i
 A flag that the server does not recognize fails the server startup, and `start()` throws. Check the flags against the
 [server CLI reference](https://appium.io/docs/en/latest/reference/cli/server/) of your Appium version.
 
-### Drivers, plugins and insecure features
+### Drivers, Plugins and Insecure Features
 
 Plugins must be installed on the server and activated. A feature that Appium treats as insecure must be allowed.
 
@@ -100,7 +100,7 @@ Plugins must be installed on the server and activated. A feature that Appium tre
     for all of them. A name without the prefix makes the server fail at startup. Appium 4 removed several
     server arguments that had no effect; passing one fails the startup too.
 
-### Default capabilities
+### Default Capabilities
 
 `withCapabilities` passes the options to the server as `--default-capabilities`. The server adds them to
 the capabilities of every session. A repeated call merges the capabilities.
@@ -122,7 +122,7 @@ not have, such as `ANDROID_HOME` or `APPIUM_HOME`. See [Troubleshooting and envi
 --8<-- "LocalServiceSnippets.java:environment"
 ```
 
-## Port and address
+## Port and Address
 
 `service.getUrl()` is the base URL of the server: the address, the port and the base path. The port is chosen when
 `build()` runs, so `getUrl()` has the real value even with `usingAnyFreePort()`.
@@ -136,7 +136,7 @@ With a base path, `getUrl()` includes it.
 --8<-- "LocalServiceSnippets.java:base-path"
 ```
 
-## Use the service with a driver
+## Use the Service with a Driver
 
 Every driver class accepts an `AppiumServiceBuilder` or an `AppiumDriverLocalService` in the constructor, in place
 of the server URL. The driver builds the service if needed, starts it when it creates the session, and stops it
@@ -179,7 +179,7 @@ something else.
 --8<-- "LocalServiceSnippets.java:slf4j"
 ```
 
-## Start, stop and timeouts
+## Start, Stop and Timeouts
 
 - `start()` runs the server and waits until `/status` answers. It returns at once if the server is running already.
   The wait is limited by `withTimeout` (20 seconds by default). On failure the process is destroyed and
@@ -191,7 +191,7 @@ something else.
 
 Increase `withTimeout` on slow machines, in CI, or when many drivers and plugins load at startup.
 
-## See also
+## See Also
 
 - [Sessions, options and capabilities](concepts/options.md)
 - [Troubleshooting and environment](environment.md)

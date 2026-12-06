@@ -1,9 +1,9 @@
-# Locator annotations
+# Locator Annotations
 
 A locator annotation on a field tells the page factory how to find the element. There are two families: the generic
 annotations of the core, and the annotations of each driver for its native content.
 
-## Generic annotations
+## Generic Annotations
 
 `@FindBy`, `@FindBys`, `@FindAll` and `@CacheLookup` are in the package `io.appium.java_client.support`. They keep the
 names and the attributes of the Selenium annotations.
@@ -24,7 +24,7 @@ Set exactly one locator in each `@FindBy`. A field can have only one of `@FindBy
 The generic annotations locate HTML in a browser or a WebView. A field that has no annotation of the driver uses them
 in native content too.
 
-## Annotations of a driver
+## Annotations of a Driver
 
 Each driver has its own `FindBy`, `FindBys` and `FindAll`, and `By` for the elements of `FindBys` and `FindAll`. They
 add the locators of the platform to the common ones.
@@ -81,7 +81,7 @@ runs on `UiAutomator2Driver`.
     pass the registration explicitly, see
     [Support for a driver of your own](custom.md#support-for-a-driver-of-your-own).
 
-## Web and native content
+## Web and Native Content
 
 A field can have the generic and the driver annotations together. The decorator checks the context of the session at
 every search and picks the locator:
@@ -111,7 +111,7 @@ of the annotations.
 --8<-- "PageObjectLocatorsSnippets.java:find-bys-all"
 ```
 
-## Priority and mixed groups
+## Priority and Mixed Groups
 
 The annotations of one driver on a field form a group: the single ones, the chains and the alternative sets. The group
 is chained by default. Each annotation has a `priority`, and the group is ordered by it: a lower number goes first, the
@@ -124,7 +124,7 @@ Set the priority when the order matters.
 --8<-- "PageObjectLocatorsSnippets.java:priority"
 ```
 
-## Group strategy
+## Group Strategy
 
 `LocatorGroupStrategy` decides how the group of a driver is used:
 
@@ -151,7 +151,7 @@ The strategy is taken from the first of these that is present:
 
 The group strategy applies to the annotations of the driver. It does not change `@FindBys` and `@FindAll`.
 
-## Locators as fields
+## Locators as Fields
 
 A field of the type `By` or `AppiumBy` gets the locator instead of an element. It is filled with the same rules as
 an element field.
@@ -166,7 +166,7 @@ an element field.
   warning.
 - A field that has a value already, a `final` field and a `static` field are not touched.
 
-## See also
+## See Also
 
 - [Widgets](widgets.md): the same annotations on classes.
 - [Advanced locators](../Advanced-By.md)

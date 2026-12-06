@@ -1,4 +1,4 @@
-# Settings and contexts
+# Settings and Contexts
 
 Two session-level features that every test with a hybrid app meets sooner or later: the settings of the session and
 the switching between native and web contexts. The examples use the UiAutomator2 and XCUITest drivers; the
@@ -30,7 +30,7 @@ All drivers have the methods of
 
 The methods return the driver, so they chain.
 
-### Setting constants
+### Setting Constants
 
 A [`Setting`](../api/io/appium/java_client/settings/Setting.html) is a name of a setting. The drivers and the plugins
 that have settings provide an enum that implements it:
@@ -85,7 +85,7 @@ The drivers that have contexts implement
 `context(...)` throws `NoSuchContextException` if the switch fails.
 `HasBrowserCheck.NATIVE_CONTEXT` is the constant for `NATIVE_APP`.
 
-### Switch to a web view
+### Switch to a Web View
 
 A web view may need a moment to appear after the app opens a page. Wait for it, switch, work with the web content, and
 switch back.
@@ -106,7 +106,7 @@ A web view in Android needs a Chromedriver that fits the web view version. Chrom
 options class of the driver (`setChromedriverExecutable`, `setChromedriverExecutableDir`, and others) and
 in the driver documentation.
 
-### Check the current context
+### Check the Current Context
 
 ```java
 --8<-- "SettingsAndContextSnippets.java:context-info"
@@ -116,7 +116,7 @@ in the driver documentation.
 browser session (a `browserName` capability is set and the page answers a script) and in a web context. The
 [page factory](../Page-objects.md) uses the same check to choose between the native and the web locators.
 
-## See also
+## See Also
 
 - [Sessions, options and capabilities](options.md)
 - [Page objects](../Page-objects.md) for the locators that depend on the context

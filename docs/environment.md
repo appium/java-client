@@ -1,10 +1,10 @@
-# Troubleshooting and environment
+# Troubleshooting and Environment
 
 This page helps with the usual failures: the server does not start, the session is not created, a variable or a
 binary is missing, or the versions of the libraries do not fit. It ends with the way to collect logs and to report an
 issue.
 
-## First checks
+## First Checks
 
 1. Is the server up? Open `http://127.0.0.1:4723/status` (use your host and port) in a browser or with `curl`. A
    running server answers with its build information. A refused connection means that nothing listens there.
@@ -14,9 +14,9 @@ issue.
    or Appium names, an `adb` or `xcodebuild` error) came from the server. Read the server log first. See
    [Logs](#logs).
 
-## Environment variables
+## Environment Variables
 
-### What the client reads
+### What the Client Reads
 
 The client reads only these, and only when it starts a [local server](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md):
 
@@ -29,7 +29,7 @@ The client reads only these, and only when it starts a [local server](The-starti
 `NODE_BINARY_PATH` and `APPIUM_BINARY_PATH` are read from the Java system property of the same name first
 (`-DAPPIUM_BINARY_PATH=...`), then from the environment.
 
-### What the server and its drivers read
+### What the Server and Its Drivers Read
 
 Everything else is read by the Appium server and its drivers, not by the client. The documentation of the driver
 lists them. For example, the UiAutomator2 driver needs `JAVA_HOME` and `ANDROID_HOME`. Appium itself reads
@@ -39,7 +39,7 @@ lists them. For example, the UiAutomator2 driver needs `JAVA_HOME` and `ANDROID_
 If the server is started by the client, it gets the environment of the Java process. If you start it yourself,
 it gets the environment of your shell.
 
-### How to verify what is missing
+### How to Verify What Is Missing
 
 Appium is a Node.js application and uses the environment of its `node` process. If an error mentions a missing
 variable or a binary (`ANDROID_HOME`, `adb`, `java`, `xcodebuild`, ...), check the environment of that process, not
@@ -52,7 +52,7 @@ shows it. Then check:
 - The variable is there and has the right value.
 - For a missing binary, the folder of the binary is in `PATH`, the binary exists, and you can run it from a terminal.
 
-### How to fix a missing variable
+### How to Fix a Missing Variable
 
 A server that is started from a terminal inherits the variables of that shell (`bash`, `zsh`, `cmd`). Check them with
 `env` on macOS and Linux or `set` on Windows.
@@ -65,7 +65,7 @@ A server that is started from a terminal inherits the variables of that shell (`
 - A variable can be set for one process only: `NAME=value appium` on macOS and Linux. This helps when Appium is
   started automatically with the operating system, before the usual environment is loaded.
 
-### The server started from your test code
+### The Server Started from Your Test Code
 
 When the client starts the server, the server is a child of the Java process. It does not see the variables of your
 shell, only those of the Java process. That is the reason of errors about missing variables even though they are
@@ -82,9 +82,9 @@ The builder starts from the environment of the Java process, `withEnvironment` a
 ways to find Node.js and Appium, see
 [how the client finds Node.js and Appium](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md#how-the-client-finds-nodejs-and-appium).
 
-## Typical errors
+## Typical Errors
 
-### The server is not found
+### The Server Is Not Found
 
 | Message | Cause and fix |
 |---|---|
@@ -95,7 +95,7 @@ ways to find Node.js and Appium, see
 
 All of them are `InvalidServerInstanceException`, thrown by `AppiumServiceBuilder.build()`.
 
-### The server does not start
+### The Server Does Not Start
 
 `AppiumServerHasNotBeenStartedLocallyException` carries the details: the URL, the Node.js path, the arguments and the
 last part of the server output.
@@ -109,7 +109,7 @@ If the output shows an error about an argument, check the flags against the serv
 [server flags](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md#server-flags). Node.js must
 also fit the server: Appium 3 needs Node.js 20.19 or newer, Appium 4 needs 22.22.2 or newer.
 
-### Connection refused
+### Connection Refused
 
 A refused connection is reported as a `WebDriverException`. The message tells which case it is:
 
@@ -122,7 +122,7 @@ A refused connection is reported as a `WebDriverException`. The message tells wh
 A server that the client starts listens on `0.0.0.0` by default, and the client connects to the URL with this address.
 Use `withIPAddress("127.0.0.1")` to make it a concrete address.
 
-### The session is not created
+### The Session Is Not Created
 
 `SessionNotCreatedException` has the reason of the server in its message. The usual ones:
 
@@ -137,7 +137,7 @@ Use `withIPAddress("127.0.0.1")` to make it a concrete address.
 `NoSuchSessionException` with `Session ID is null. Using WebDriver after calling quit()?` means the driver was used
 after `quit()`.
 
-### Versions of Selenium and of the modules
+### Versions of Selenium and of the Modules
 
 The client depends on `selenium-api` only, the version range is 4.50.0 up to (but not including) 5.0. Another version
 of Selenium on the classpath shows up as `NoSuchMethodError`, `NoClassDefFoundError` or `ClassNotFoundException` for
@@ -153,7 +153,7 @@ of Selenium on the classpath shows up as `NoSuchMethodError`, `NoClassDefFoundEr
 The modules of the client (core, drivers, plugins) have versions of their own. Import the BOM `io.appium:bom` and
 leave out the versions of the modules, so that a set that was released together is used.
 
-### InaccessibleObjectException on Java 16 and newer
+### InaccessibleObjectException on Java 16 and Newer
 
 The client reads and writes private members of your classes by reflection: the fields of page objects that the
 [page factory](Page-objects.md) fills, the constructors and methods of widgets, and the conversion methods
@@ -177,7 +177,7 @@ Downgrading Java is not needed.
 
 ## Logs
 
-### Client logs
+### Client Logs
 
 The client logs with the [SLF4J](https://www.slf4j.org) API and brings no logging implementation. Without one,
 SLF4J prints a notice and drops the messages. Add an implementation, for example `slf4j-simple`:
@@ -212,7 +212,7 @@ and its response (`AppiumRemoteWebDriver`), each HTTP request with its duration 
 and the retries (see `withRetries`). With Logback or Log4j, set the level of the logger `io.appium.java_client` in
 their configuration.
 
-### Server logs
+### Server Logs
 
 - Started by the client: the output of the server goes to `System.out`. Send it to a file or to your logger, or read it
   with `getStdOut()`, see [Logs](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md#logs).
@@ -226,7 +226,7 @@ their configuration.
 
 Keep the server log of the whole failed session. It is what the maintainers need first.
 
-## Report an issue
+## Report an Issue
 
 Check the [Appium issues](https://github.com/appium/appium/issues) first: the Java client only sends requests and
 receives responses, and most failures come from the server or the driver. If the problem is in the client, follow
@@ -234,7 +234,7 @@ receives responses, and most failures come from the server or the driver. If the
 of Appium and of the driver, a minimal code sample, the stack trace and the full server log, each as a gist or a
 file.
 
-## See also
+## See Also
 
 - [Starting a local Appium server](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)
 - [Sessions, options and capabilities](concepts/options.md)

@@ -1,9 +1,9 @@
-# Timeouts and options
+# Timeouts and Options
 
 The behavior of the page factory is set in three places: the `AppiumFieldDecorator` you create, `@WithTimeout` on
 fields and classes, and `@CacheLookup` on fields.
 
-## Decorator options
+## Decorator Options
 
 [`AppiumFieldDecorator`](../api/io/appium/java_client/pagefactory/AppiumFieldDecorator.html) takes the context to search
 in and, optionally, the waiting time, the default group strategy and the native locators.
@@ -73,7 +73,7 @@ A cached element is not searched again, so calls on an element that the app has 
 works for lists, which then keep the result of the first use, an empty result included. The Selenium annotation of the same name is
 accepted too, see [Custom locators and drivers](custom.md#selenium-annotations).
 
-## See also
+## See Also
 
 - [Locator annotations](locators.md#group-strategy): the group strategy annotations.
 - [Widgets](widgets.md)
