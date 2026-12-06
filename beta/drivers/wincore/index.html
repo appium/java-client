@@ -3295,8 +3295,8 @@ through <code>setCapability(String, Object)</code>.</p>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="p">.</span><span class="na">setPrerun</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PowerShellData</span><span class="p">().</span><span class="na">withCommand</span><span class="p">(</span><span class="s">"Remove-Item C:\\Temp\\notes.txt -ErrorAction Ignore"</span><span class="p">));</span>
 </span></code></pre></div>
 <h2 id="find-elements">Find Elements<a class="headerlink" href="#find-elements" title="Permanent link">&para;</a></h2>
-<p>Use <a href="../../api/io/appium/java_client/AppiumBy.html"><code>AppiumBy</code></a> for the shared strategies and <code>AppiumBy.of(strategy, value)</code>
-for the one that the driver adds. <code>WincoreDriver</code> has no locator class of its own.</p>
+<p>Use <a href="../../api/io/appium/java_client/AppiumBy.html"><code>AppiumBy</code></a> for the shared strategies and
+<a href="../../api/io/appium/java_client/drivers/wincore/WincoreLocators.html"><code>WincoreLocators</code></a> for the one that the driver adds.</p>
 <table>
 <thead>
 <tr>
@@ -3337,7 +3337,7 @@ for the one that the driver adds. <code>WincoreDriver</code> has no locator clas
 <td><code>Button[name='OK']</code>: a condition that the driver converts to a UI Automation one</td>
 </tr>
 <tr>
-<td><code>AppiumBy.of("-windows uiautomation", String)</code></td>
+<td><code>WincoreLocators.windowsUIAutomation(String)</code></td>
 <td><code>-windows uiautomation</code></td>
 <td>A <code>PropertyCondition</code>, <code>AndCondition</code>, <code>OrCondition</code> or <code>NotCondition</code> expression</td>
 </tr>
@@ -3353,7 +3353,7 @@ for the one that the driver adds. <code>WincoreDriver</code> has no locator clas
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">AppiumBy</span><span class="p">.</span><span class="na">className</span><span class="p">(</span><span class="s">"TextBlock"</span><span class="p">));</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">tagName</span><span class="p">(</span><span class="s">"Button"</span><span class="p">));</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">cssSelector</span><span class="p">(</span><span class="s">"Button[name='OK']"</span><span class="p">));</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">AppiumBy</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"-windows uiautomation"</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">WincoreLocators</span><span class="p">.</span><span class="na">windowsUIAutomation</span><span class="p">(</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="s">"new PropertyCondition(AutomationElement.NameProperty, 'OK')"</span><span class="p">));</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">By</span><span class="p">.</span><span class="na">xpath</span><span class="p">(</span><span class="s">"//Button[@Name='OK']"</span><span class="p">));</span>
 </span></code></pre></div>

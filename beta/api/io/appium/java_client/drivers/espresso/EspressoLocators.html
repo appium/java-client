@@ -106,13 +106,18 @@ loadScripts(document, 'script');</script>
 <div class="block">Locates elements by an Espresso data matcher (Espresso driver only).</div>
 </div>
 <div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="EspressoLocators.ByAndroidViewMatcher.html" class="type-name-link" title="class in io.appium.java_client.drivers.espresso">EspressoLocators.ByAndroidViewMatcher</a></code></div>
+<div class="col-second odd-row-color"><code><a href="EspressoLocators.ByAndroidText.html" class="type-name-link" title="class in io.appium.java_client.drivers.espresso">EspressoLocators.ByAndroidText</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Locates elements by an Espresso view matcher (Espresso driver only).</div>
+<div class="block">Locates elements by their exact text, which may be empty (Espresso driver only).</div>
 </div>
 <div class="col-first even-row-color"><code>static class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="EspressoLocators.ByAndroidViewTag.html" class="type-name-link" title="class in io.appium.java_client.drivers.espresso">EspressoLocators.ByAndroidViewTag</a></code></div>
+<div class="col-second even-row-color"><code><a href="EspressoLocators.ByAndroidViewMatcher.html" class="type-name-link" title="class in io.appium.java_client.drivers.espresso">EspressoLocators.ByAndroidViewMatcher</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Locates elements by an Espresso view matcher (Espresso driver only).</div>
+</div>
+<div class="col-first odd-row-color"><code>static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="EspressoLocators.ByAndroidViewTag.html" class="type-name-link" title="class in io.appium.java_client.drivers.espresso">EspressoLocators.ByAndroidViewTag</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Locates elements by an Android view tag (Espresso driver only).</div>
 </div>
 </div>
@@ -163,13 +168,19 @@ loadScripts(document, 'script');</script>
 <div class="block">This locator strategy is only available in Espresso Driver mode.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.openqa.selenium.By</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#androidViewMatcher(java.lang.String)" class="member-name-link">androidViewMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewMatcherString)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#androidText(java.lang.String)" class="member-name-link">androidText</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">This locator strategy is only available in Espresso Driver mode.</div>
+<div class="block">Matches the elements whose text is exactly equal to the given value: <code>TextView</code> elements
+ (Espresso <code>withText</code>) and Compose semantics nodes (<code>hasText</code>).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.openqa.selenium.By</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#androidViewTag(java.lang.String)" class="member-name-link">androidViewTag</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#androidViewMatcher(java.lang.String)" class="member-name-link">androidViewMatcher</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;viewMatcherString)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">This locator strategy is only available in Espresso Driver mode.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.openqa.selenium.By</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#androidViewTag(java.lang.String)" class="member-name-link">androidViewTag</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">This locator strategy is available in Espresso Driver mode.</div>
 </div>
 </div>
@@ -263,6 +274,20 @@ loadScripts(document, 'script');</script>
 <dd>an instance of <a href="EspressoLocators.ByAndroidViewTag.html" title="class in io.appium.java_client.drivers.espresso"><code>EspressoLocators.ByAndroidViewTag</code></a></dd>
 <dt>Since:</dt>
 <dd>Appium 1.8.2 beta</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="androidText(java.lang.String)">
+<h3>androidText</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">org.openqa.selenium.By</span>&nbsp;<span class="element-name">androidText</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Matches the elements whose text is exactly equal to the given value: <code>TextView</code> elements
+ (Espresso <code>withText</code>) and Compose semantics nodes (<code>hasText</code>). An empty string is allowed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - is the exact text of the element, may be empty</dd>
+<dt>Returns:</dt>
+<dd>an instance of <a href="EspressoLocators.ByAndroidText.html" title="class in io.appium.java_client.drivers.espresso"><code>EspressoLocators.ByAndroidText</code></a></dd>
 </dl>
 </section>
 </li>
