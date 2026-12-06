@@ -90,14 +90,14 @@ release of every module, so a mix from the BOM resolves.
 
 ## Without the BOM
 
-Name the versions yourself. The version of a driver is its own, look it up on Maven Central or in the
+Name the versions yourself (`X.Y.Z` below). The version of a driver is its own, look it up on Maven Central or in the
 [GitHub releases](https://github.com/appium/java-client/releases) (a driver release is tagged `<driver>-v<version>`).
 
 === "Gradle"
 
     ```groovy
     dependencies {
-        testImplementation 'io.appium:uiautomator2-driver:1.0.0'
+        testImplementation 'io.appium:uiautomator2-driver:X.Y.Z'
     }
     ```
 
@@ -107,7 +107,7 @@ Name the versions yourself. The version of a driver is its own, look it up on Ma
     <dependency>
         <groupId>io.appium</groupId>
         <artifactId>uiautomator2-driver</artifactId>
-        <version>1.0.0</version>
+        <version>X.Y.Z</version>
         <scope>test</scope>
     </dependency>
     ```

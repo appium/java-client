@@ -34,11 +34,11 @@ tasks.register('docsApi', Javadoc) {
     options.addBooleanOption('Xwerror', true)
 }
 
-// Multi-line Java in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
+// Java blocks of more than three lines in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
 // instead of the examples. Pages that predate this rule are listed in gradle/docs-legacy-inline-code.txt.
 tasks.register('docsCheckInlineCode') {
     group = 'documentation'
-    description = 'Fails if a docs page outside the legacy list has an inline multi-line ```java block.'
+    description = 'Fails if a docs page outside the legacy list has an inline ```java block of more than three lines.'
     def docsDir = file('docs')
     def legacyFile = file('gradle/docs-legacy-inline-code.txt')
     inputs.files(fileTree(docsDir) { include '**/*.md'; exclude 'api/**' })

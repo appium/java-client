@@ -28,5 +28,6 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 11  // the samples must compile for the minimum Java of the client
     options.compilerArgs += ['-Xlint:deprecation', '-Xlint:removal']
 }

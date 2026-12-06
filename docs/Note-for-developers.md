@@ -204,7 +204,7 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
   in section markers (`// --8<-- [start:name]` and `// --8<-- [end:name]`; the markers and the indentation are removed
   in the page) and include it in the page with a `java` fence that contains the single line `--8<-- "<Topic>Snippets.java:name"`.
   `docs-snippets` depends on the core and on every driver and plugin module, so a sample breaks the build when an API changes.
-- `./gradlew docsCheck` compiles the samples and fails for a new multi-line `java` block that is not an include. The
+- `./gradlew docsCheck` compiles the samples and fails for a new `java` block of more than three lines that is not an include. The
   pages that still have inline blocks are listed in `gradle/docs-legacy-inline-code.txt`; never add a page to it.
 - Use `URI.create("http://127.0.0.1:4723").toURL()` for the server URL (`new URL(String)` is deprecated).
 - Show Gradle and Maven side by side with tabs (`=== "Gradle"`); dependencies are written without a version,
