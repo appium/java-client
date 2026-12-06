@@ -52,6 +52,7 @@ nav:
       - Images: plugins/images.md
       - Execute driver: plugins/execute-driver.md
   - Extending the client:
+      - Overview: extending/index.md
       - Writing a driver client: extending/driver-client.md
       - Writing a plugin client: extending/plugin-client.md
   - Migration:
