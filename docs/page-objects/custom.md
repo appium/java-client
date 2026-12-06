@@ -1,9 +1,9 @@
-# Custom locators and drivers
+# Custom Locators and Drivers
 
 The page factory is open in three places: you can define your own locator annotations, keep using the Selenium
 annotations, and register the annotations of a driver of your own.
 
-## Custom locator annotations
+## Custom Locator Annotations
 
 An annotation that is marked with
 [`@PageFactoryFinder`](../api/io/appium/java_client/support/PageFactoryFinder.html) is a locator annotation. The
@@ -26,7 +26,7 @@ A driver without locator annotations, like Mac2, gets a short form of a locator 
 --8<-- "PageObjectCustomSnippets.java:accessibility-annotation"
 ```
 
-### The builder
+### The Builder
 
 - The class extends [`AbstractFindByBuilder<A>`](../api/io/appium/java_client/support/AbstractFindByBuilder.html) and
   has a constructor without parameters. The constructor and the class may be non-public.
@@ -37,7 +37,7 @@ A driver without locator annotations, like Mac2, gets a short form of a locator 
 - To let users repeat the annotation for a chain, declare it `@Repeatable` and mark the container annotation with its
   own `@PageFactoryFinder` builder that returns a chain of the single locators.
 
-### Combining the annotations
+### Combining the Annotations
 
 - A custom annotation gives the web locator, like `@FindBy`. Together with the annotations of a driver on the same
   field, the page factory uses the custom locator in a WebView or a browser and the one of the driver in native content.
@@ -46,7 +46,7 @@ A driver without locator annotations, like Mac2, gets a short form of a locator 
   `@FindBys`, `@FindAll`, then the custom ones by the name of the annotation, and goes on when a builder returns `null`.
 - A widget class takes the annotation of its own over the one of its superclass.
 
-## Selenium annotations
+## Selenium Annotations
 
 `AppiumFieldDecorator` also reads the annotations of `org.openqa.selenium.support`, when `selenium-support` is on the
 classpath: `@FindBy`, `@FindBys`, `@FindAll` and `@CacheLookup`. A field that has the Selenium and the Appium
@@ -56,7 +56,7 @@ Selenium's own `PageFactory.initElements(driver, page)` uses Selenium's decorato
 of the drivers. Use `io.appium.java_client.support.PageFactory` with an `AppiumFieldDecorator`, and the same
 `initElements` call as in [the first page object](../Page-objects.md#a-first-page-object).
 
-## Support for a driver of your own
+## Support for a Driver of Your Own
 
 A driver registers its annotations in a [`NativeLocators`](../api/io/appium/java_client/pagefactory/NativeLocators.html)
 object. The decorator reads it from a driver that implements `HasNativeLocators`. The drivers of this repository do it
@@ -93,7 +93,7 @@ If you cannot change the driver class, pass the registration to the decorator:
 --8<-- "PageObjectCustomSnippets.java:explicit-registration"
 ```
 
-## Lower-level extension points
+## Lower-Level Extension Points
 
 The core engine is in `io.appium.java_client.support.pagefactory`. `AppiumFieldDecorator` is a
 [`FieldDecorator`](../api/io/appium/java_client/support/pagefactory/FieldDecorator.html); you can write your own and pass
@@ -105,7 +105,7 @@ it to `PageFactory.initElements(FieldDecorator, page)`.
 | `ElementLocatorFactory` and `ElementLocator` | Create the locator of a field and search with it |
 | `DefaultFieldDecorator` | Decorates `WebElement` fields and lists that have a finder annotation (`@FindBy` or a custom one), without the annotations of a driver |
 
-## See also
+## See Also
 
 - [Locator annotations](locators.md)
 - [Widgets](widgets.md)

@@ -1,4 +1,4 @@
-# Flutter Integration driver
+# Flutter Integration Driver
 
 Automates [Flutter](https://flutter.dev) apps on Android and iOS: it finds widgets by their key, type, text or
 semantics label, and performs Flutter gestures, scrolling and waits on them. It is the client of the
@@ -9,7 +9,7 @@ driver, its prerequisites and the preparation of the app are described there, an
 The Flutter Integration driver is not the older [Appium Flutter driver](https://github.com/appium/appium-flutter-driver)
 (`automationName` `Flutter`), which this module does not support.
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -21,7 +21,7 @@ The Flutter Integration driver is not the older [Appium Flutter driver](https://
 | `automationName` | `FlutterIntegration` |
 | Platform | Android and iOS |
 
-## How it relates to the platform drivers
+## How It Relates to the Platform Drivers
 
 The Flutter Integration driver sits on top of a platform driver: UiAutomator2 on Android, XCUITest on iOS. The client
 mirrors that.
@@ -75,7 +75,7 @@ The artifact brings the core `io.appium:java-client`, `io.appium:uiautomator2-dr
 with it, as the two driver classes extend theirs. To keep the dependency tree under control, see
 [Transitive dependencies](../transitive-dependencies-management.md).
 
-## Start a session
+## Start a Session
 
 On Android, put the options of UiAutomator2 into `setUiAutomator2Options` and start a `FlutterAndroidDriver`.
 
@@ -122,7 +122,7 @@ platform (app, device, permissions, ...) are set on `UiAutomator2Options` or `XC
 
 The two `set...Options` methods return the merged options, so continue the chain with the returned object.
 
-## Find elements
+## Find Elements
 
 Widgets are found with the locators of [`FlutterBy`](../api/io/appium/java_client/drivers/flutterintegration/FlutterBy.html).
 They are normal `By` locators, so they work with `findElement`, `findElements` and in `WebElement.findElement`.
@@ -148,13 +148,13 @@ widget) and, for the descendant, `skipOffstage`.
 --8<-- "FlutterIntegrationSnippets.java:hierarchy"
 ```
 
-### Page objects
+### Page Objects
 
 There are no Flutter annotations: `FlutterBy` locators are used in code. The page-factory annotations of the platform
 driver are resolved because the driver classes extend `UiAutomator2Driver` and `XCUITestDriver`; see
 [Page objects](../Page-objects.md).
 
-## Common tasks
+## Common Tasks
 
 ### Gestures
 
@@ -164,7 +164,7 @@ Each gesture takes a parameter object that names the element, or an offset, to a
 --8<-- "FlutterIntegrationSnippets.java:gestures"
 ```
 
-### Scroll until a widget is visible
+### Scroll Until a Widget Is Visible
 
 `scrollTillVisible` scrolls until the widget of the `ScrollParameter` is visible and returns its element.
 `setScrollView` names the scrollable widget to use.
@@ -176,7 +176,7 @@ Each gesture takes a parameter object that names the element, or an offset, to a
 `ScrollParameter` has `setDelta`, `setMaxScrolls`, `setSettleBetweenScrollsTimeout` and `setDragDuration` too, and a
 `ScrollDirection` (`UP`, `RIGHT`, `DOWN`, `LEFT`).
 
-### Wait for a widget
+### Wait for a Widget
 
 `WaitParameter` takes an element or a `FlutterBy` locator and an optional timeout.
 
@@ -184,7 +184,7 @@ Each gesture takes a parameter object that names the element, or an offset, to a
 --8<-- "FlutterIntegrationSnippets.java:waiting"
 ```
 
-### Mock the camera
+### Mock the Camera
 
 Enable `flutterEnableMockCamera`, then inject PNG images and activate one.
 
@@ -195,7 +195,7 @@ Enable `flutterEnableMockCamera`, then inject PNG images and activate one.
 Any other Flutter command can be sent with `executeFlutterCommand(name, parameters)`, which runs the script
 `flutter: <name>`.
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `FlutterIntegrationTestDriver` is a `WebDriver` plus:
 
@@ -210,7 +210,7 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 `FlutterAndroidDriver` and `FlutterIOSDriver` add the interfaces of [`UiAutomator2Driver`](uiautomator2.md#interfaces-of-the-driver)
 and `XCUITestDriver`.
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The module needs both `uiautomator2-driver` and `xcuitest-driver` on the classpath (the artifact declares them), even
   if you automate one platform only.
@@ -228,7 +228,7 @@ and `XCUITestDriver`.
     `FlutterAndroidDriver` and `FlutterIOSDriver` keep their names, `FlutterBy` replaces the Flutter locators of
     `AppiumBy`. See the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [UiAutomator2 driver](uiautomator2.md), [XCUITest driver](xcuitest.md)
 - [Page objects](../Page-objects.md)

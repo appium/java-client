@@ -1,4 +1,4 @@
-# Wincore driver
+# Wincore Driver
 
 The Wincore driver automates Windows desktop applications (UWP, Win32, WinForms, WPF, and WebView2 or Chromium content)
 through Microsoft UI Automation. `WincoreDriver` is the Java client of the
@@ -6,7 +6,7 @@ through Microsoft UI Automation. `WincoreDriver` is the Java client of the
 [getting started page](https://appium.github.io/appium-wincore-driver/latest/getting-started/) and in the
 [Appium requirements](https://appium.io/docs/en/latest/quickstart/requirements/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -60,7 +60,7 @@ The artifact brings the core `io.appium:java-client` (and with it `selenium-api`
     [v11 to v12 migration guide](../v11-to-v12-migration-guide.md) and the
     [migration guide of the server driver](https://appium.github.io/appium-wincore-driver/latest/guides/migration-from-appium-windows-driver/).
 
-## Start a session
+## Start a Session
 
 `setApp` takes the path of an executable, the user model id of a UWP application, or `Root` for the whole desktop. The
 test below starts Windows Calculator.
@@ -98,7 +98,7 @@ Pointer input and the PowerShell hooks are set like this:
 --8<-- "WincoreSnippets.java:input"
 ```
 
-## Find elements
+## Find Elements
 
 Use [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html) for the shared strategies and `AppiumBy.of(strategy, value)`
 for the one that the driver adds. `WincoreDriver` has no locator class of its own.
@@ -121,7 +121,7 @@ for the one that the driver adds. `WincoreDriver` has no locator class of its ow
 See the [locator strategies](https://appium.github.io/appium-wincore-driver/latest/reference/locator-strategies/) page of the
 server driver for the speed of each strategy and for the supported CSS attributes and UI Automation properties.
 
-### Page objects
+### Page Objects
 
 `WincoreDriver` registers one annotation, `@WincoreOverrideWidget`, which chooses the widget class for the platform.
 It has no locator annotations of its own: use `@FindBy` of `io.appium.java_client.support` (`xpath`, `css`, ...), or
@@ -133,13 +133,13 @@ define a locator annotation with `@PageFactoryFinder`. The example adds `@Automa
 
 See [Page objects](../Page-objects.md) for widgets, timeouts and custom locator annotations.
 
-## Common tasks
+## Common Tasks
 
 `WincoreDriver` has typed methods for the application, the files and the contexts. The other commands are
 [`windows:` extensions](https://appium.github.io/appium-wincore-driver/latest/reference/execute-methods/) that you call
 with `driver.executeScript(name, args)`. The commands that work on one element take the element as the first argument.
 
-### Mouse and keyboard
+### Mouse and Keyboard
 
 `windows: click`, `hover`, `scroll`, `clickAndDrag` and `keys` send native input. The first four take an element id
 (`elementId`, `startElementId`, `endElementId`) or coordinates. `windows: keys` takes a list of actions: a pause, a text,
@@ -149,7 +149,7 @@ or a Windows virtual-key code (with `down` to press or release).
 --8<-- "WincoreSnippets.java:input-commands"
 ```
 
-### UI Automation patterns
+### UI Automation Patterns
 
 `windows: invoke`, `expand`, `collapse`, `toggle`, `select`, `setFocus`, `setValue`, `getValue` and the other pattern
 commands act on an element without the mouse.
@@ -158,7 +158,7 @@ commands act on an element without the mouse.
 --8<-- "WincoreSnippets.java:patterns"
 ```
 
-### Windows and the application
+### Windows and the Application
 
 `launchApp()` starts the application of `appium:app` again and `closeApp()` closes the current root window. To work with
 more windows, `windows: getWindows` lists all visible windows (including the ones without a title),
@@ -189,7 +189,7 @@ The script is the only argument. Each call starts a new `powershell.exe`, so put
 --8<-- "WincoreSnippets.java:files"
 ```
 
-### Web views
+### Web Views
 
 With `webviewEnabled`, the web content of a WebView2 or Chromium based application is available as a `WEBVIEW_*` context.
 The [hybrid mode guide](https://appium.github.io/appium-wincore-driver/latest/guides/hybrid/) of the server describes how
@@ -199,7 +199,7 @@ the debugging port is set for each kind of application.
 --8<-- "WincoreSnippets.java:webview"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `WincoreDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and implements:
 
@@ -217,7 +217,7 @@ The driver class adds `launchApp()` and `closeApp()`.
 The driver has no typed settings. `AppiumDriver` has the generic `setSetting(String, Object)`, `setSettings(Map)` and
 `getSettings()`. The server driver defines no settings.
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The Appium server and the application run on the same Windows machine (Windows 10 or 11, or Windows Server), in an
   interactive and unlocked desktop session. UI Automation and the input need a live desktop.
@@ -231,7 +231,7 @@ The driver has no typed settings. `AppiumDriver` has the generic `setSetting(Str
 - `windows: startRecordingScreen` needs `ffmpeg` (the driver downloads it on first use if it cannot find one). The module
   has no typed screen recording API: call the extension.
 
-## See also
+## See Also
 
 - [Page objects](../Page-objects.md)
 - [Local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)

@@ -38,7 +38,7 @@ when the TC or the reviewers change.
    takes 1-2 hours before they appear in
    [search results](https://central.sonatype.com/search?q=g:io.appium).
 
-### Options and notes
+### Options and Notes
 
 - The notes are generated from the PR titles, so they must follow the Conventional Commits format (checked by
   the `Conventional Commits` PR check, see [Proposing a PR](How-to-propose-a-PR.md#the-title)). Edit the generated entry
@@ -55,7 +55,7 @@ when the TC or the reviewers change.
 - The first release of a new major needs a breaking commit (`feat!:` or a `BREAKING CHANGE:` footer).
 - Release commits (`chore(release): <unit> <version>`) are never counted as changes.
 
-### Beta releases
+### Beta Releases
 
 The next major is developed on the long-lived `beta` branch. Run the workflow on that branch (with `dry_run` first) to
 publish prereleases of every unit that has releasable commits since its last tag:
@@ -114,7 +114,7 @@ A run publishes only the artifacts of the units it released. A driver depends on
 released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the
 client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); `--unit=<name>` / the `units` input limits a run.
 
-### If a run fails
+### If a Run Fails
 
 - Before the push (including a failed build or a rejected push): nothing was published and no tag exists
   remotely, run the workflow again.
@@ -135,7 +135,7 @@ client first when a driver needs its new API (the same holds for a driver that b
   run. Docs of a release are built from its `v<version>` tag. The `dev` version is published from `master` (and `beta`
   from the `beta` branch) on every change of the docs sources, so it needs no release step.
 
-### Manual release of the client (fallback)
+### Manual Release of the Client (Fallback)
 
 1. Update the [Changelog](https://github.com/appium/java-client/blob/master/CHANGELOG.md) for the given version based on previous commits.
 1. Bump the `appiumClient.version` number in [gradle.properties](https://github.com/appium/java-client/blob/master/gradle.properties)

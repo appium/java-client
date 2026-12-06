@@ -12,7 +12,7 @@ Documentation: <https://appium.github.io/java-client/>
 > **Version 12 (beta).** This branch is the next major version: the client is split into a core and one artifact per
 > Appium driver and plugin. Coming from version 11? See the [migration guide](docs/v11-to-v12-migration-guide.md).
 
-## Add Appium java client to your test framework
+## Add Appium Java Client to Your Test Framework
 
 Every Appium driver has its own artifact and its own version. The `io.appium:bom` platform keeps them together: add it once,
 then name the drivers you use without a version. The artifact of a driver brings the core, `io.appium:java-client`, with it.
@@ -53,7 +53,7 @@ dependencies {
 See [Installation](docs/getting-started/installation.md) for the list of artifacts, the builds without the BOM and
 JitPack, and [Compatibility](docs/compatibility.md) for the supported Java, Selenium and Appium server versions.
 
-## Drivers and plugins
+## Drivers and Plugins
 
 | Platform | Driver | Artifact |
 |---|---|---|
@@ -72,7 +72,7 @@ The clients of the Appium server plugins are artifacts too: [Storage](docs/plugi
 (`io.appium:execute-driver-plugin`). For a driver that has no module, use `AppiumDriver` from the core.
 A client for a driver or plugin that has no module is described in [Extending the client](docs/extending/index.md). Code that needs Selenium's `RemoteWebDriver` (the `Augmenter`, BiDi) can use [`io.appium:java-client-selenium-bridge`](docs/selenium-bridge.md).
 
-## Usage example
+## Usage Example
 
 ```java
 var options = new UiAutomator2Options()
@@ -90,7 +90,7 @@ try {
 The [first session](docs/getting-started/first-session.md) guide has the iOS variant, the local server, and what to do
 when a session does not start. The unit and integration tests of the modules have many more examples.
 
-## Migration guides
+## Migration Guides
 
 - [v11 to v12](docs/v11-to-v12-migration-guide.md): the drivers and plugins are artifacts and packages of their own;
   includes an [OpenRewrite](https://docs.openrewrite.org) recipe that moves most of the types

@@ -18,7 +18,7 @@ API that existed in Appium 2 and was removed or deprecated in Appium 3 is not gu
 The requirements of a platform (Xcode, the Android SDK, ...) are those of its Appium driver, see the
 [Appium driver docs](https://appium.io/docs/en/latest/ecosystem/drivers/).
 
-## Selenium versions of the older majors
+## Selenium Versions of the Older Majors
 
 | Appium Java Client | Selenium client |
 |---|---|
@@ -37,12 +37,12 @@ The requirements of a platform (Xcode, the Android SDK, ...) are those of its Ap
 | `8.3.0` | `4.7.0`, `4.7.1`, `4.7.2`, `4.8.0`, `4.8.1` |
 | `8.2.1` | `4.5.0`, `4.5.1`, `4.5.2`, `4.5.3`, `4.6.0` |
 
-### Why is it so complicated?
+### Why Is It So Complicated?
 
 Selenium client does not follow [Semantic Versioning](https://semver.org/), so breaking changes might be introduced
 even in patches, which requires the Appium team to update the Java client in response.
 
-### How to pin Selenium dependencies?
+### How to Pin Selenium Dependencies?
 
 Appium Java Client declares Selenium dependencies using an open version range which is handled differently by different
 build tools. Sometimes users may want to pin used Selenium dependencies for [various reasons](https://github.com/appium/java-client/issues/1823).

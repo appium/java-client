@@ -1,9 +1,9 @@
-# Proposing a pull request
+# Proposing a Pull Request
 
 Fork the repository, create a branch from `master` (or from `beta` for a change of the next major version) and open the
 pull request against it. [Development notes](Note-for-developers.md) tell how to build and test the project.
 
-## Before you open it
+## Before You Open It
 
 - Run `./gradlew check`. It runs the unit tests, checkstyle, Javadoc and the architecture guardrails.
 - Add tests for a new feature or a fix. Add or update the documentation page of the module you change
@@ -14,7 +14,7 @@ pull request against it. [Development notes](Note-for-developers.md) tell how to
 - Do not call classes from `internal` packages or types marked `@Internal` from a driver or plugin: the
   [architecture guardrails](Note-for-developers.md#modules) fail the build.
 
-## The title
+## The Title
 
 The title of the pull request must follow [Conventional Commits](https://www.conventionalcommits.org/):
 
@@ -45,7 +45,7 @@ docs: describe the Page Factory locators
 Each driver and plugin is released on its own, from the commits that change its folder, so a change of
 `drivers/xcuitest` is a change of `xcuitest-driver` only. Write what the user gets, not what you did in the code.
 
-## The description
+## The Description
 
 [PULL_REQUEST_TEMPLATE.md](https://github.com/appium/java-client/blob/master/PULL_REQUEST_TEMPLATE.md) is filled in when
 you open the pull request. It asks for:
@@ -56,7 +56,7 @@ you open the pull request. It asks for:
   [gist](https://gist.github.com).
 - The issue it closes (`Fixes #123`).
 
-## After you open it
+## After You Open It
 
 CI runs the build on several JDKs, the API compatibility check and the end-to-end jobs that your files can affect, see
 [End-to-end tests in CI](Note-for-developers.md#end-to-end-tests-in-ci). A reviewer from

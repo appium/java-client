@@ -1,9 +1,9 @@
-# Advanced By locators
+# Advanced By Locators
 
 This page covers the details behind the [locators](guides/locators.md): how a locator reaches the server, the syntax
 of the iOS and Android queries, and how a driver adds a locator strategy of its own.
 
-## How a locator works
+## How a Locator Works
 
 [`AppiumBy`](api/io/appium/java_client/AppiumBy.html) extends Selenium's `By` and implements `By.Remotable`. A
 locator is a pair: the name of the strategy (`using`) and the value. The driver sends both to the server as they
@@ -15,7 +15,7 @@ the constructor of `AppiumBy` throws `IllegalArgumentException` for an empty one
 
 `toString()` of a locator is `AppiumBy.<factory name>: <value>`, which is what shows up in the exceptions and logs.
 
-## The extensions in the modules
+## The Extensions in the Modules
 
 | Class | Module | Strategies |
 |---|---|---|
@@ -29,7 +29,7 @@ the constructor of `AppiumBy` throws `IllegalArgumentException` for an empty one
 The locator classes of the modules extend `AppiumBy` only to inherit its factories. They add nothing else, so
 `UiAutomator2Locators.id("...")` and `AppiumBy.id("...")` are the same locator.
 
-## XCUITest predicate strings and class chains
+## XCUITest Predicate Strings and Class Chains
 
 `XCUITestLocators.iOSNsPredicateString` takes an [NSPredicate](https://developer.apple.com/documentation/foundation/nspredicate)
 expression. `XCUITestLocators.iOSClassChain` takes a chain of element types, optionally restricted by predicates and
@@ -51,7 +51,7 @@ it in the other, or escape the quote. The Java string needs its own escaping on 
 --8<-- "LocatorSnippets.java:xcuitest-quotes"
 ```
 
-## UiAutomator2 predicate strings and class chains
+## UiAutomator2 Predicate Strings and Class Chains
 
 `UiAutomator2Locators.androidPredicateString` and `androidClassChain` are evaluated on the accessibility tree of
 the device. They are about as fast as the deprecated `UiSelector` and faster than XPath. The predicate syntax
@@ -68,7 +68,7 @@ server. The syntax is described in the
 [class chain guide](https://appium.github.io/appium-uiautomator2-driver/latest/guides/android-class-chain/) of
 the driver.
 
-## Add a locator strategy
+## Add a Locator Strategy
 
 A server driver can define a strategy that the client does not know. There are two ways to use it.
 
@@ -83,7 +83,7 @@ A server driver can define a strategy that the client does not know. There are t
 Use it for a one-off or for a strategy that is new on the server. The optional third argument is the name that
 `toString()` shows; it defaults to the name of the strategy.
 
-### With a class: extend AppiumBy
+### With a Class: Extend AppiumBy
 
 A client module of a driver should give its users named factories instead of strategy names. Extend `AppiumBy`,
 keep the strategy name in the constructor of a nested locator class, and add a static factory:
@@ -102,7 +102,7 @@ factory (`@FindBy`-style annotations for native content), the driver also implem
 returns a `NativeLocators` registration with the annotations and the strategies they use. See
 [Page objects](Page-objects.md).
 
-## See also
+## See Also
 
 - [Finding elements](guides/locators.md)
 - [Page objects](Page-objects.md)

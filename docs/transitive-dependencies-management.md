@@ -1,4 +1,4 @@
-# Transitive dependencies
+# Transitive Dependencies
 
 The client is a set of artifacts: the core, one artifact per driver and plugin, and the Selenium bridge. Each
 artifact declares the artifacts it needs, and your build resolves them. This page tells what comes in, and how to
@@ -53,7 +53,7 @@ Every artifact has its own version and its own release, so the BOM is the way to
 together. The core, the drivers and the plugins do not need to be upgraded in lockstep, but a driver
 declares the range of the core that it works with.
 
-## What an artifact brings
+## What an Artifact Brings
 
 You do not need to declare the core: every driver and plugin brings `io.appium:java-client`.
 
@@ -77,7 +77,7 @@ The compile scope is what you can use in your code without declaring it. `seleni
 `slf4j-api` is the only logging dependency. Add the binding of your choice (Logback, `slf4j-simple`, ...) to your
 build, the client does not bring one.
 
-## Versions of the Appium artifacts
+## Versions of the Appium Artifacts
 
 A driver or a plugin declares the core as a range, from the core version it was released with up to the next major
 version. In Gradle the range is strict and the lowest version is the preferred one. The BOM pins the version, so
@@ -93,7 +93,7 @@ implementation 'io.appium:java-client:X.Y.Z'
 
 A version outside the range fails the resolution in Gradle.
 
-## Selenium versions
+## Selenium Versions
 
 The core declares `selenium-api` with the range from 4.50.0 (the first beta of v12) to the next major version.
 The Selenium bridge declares `selenium-remote-driver` the same way.
@@ -137,7 +137,7 @@ The Selenium bridge declares `selenium-remote-driver` the same way.
 Use the same version for every `org.seleniumhq.selenium` artifact of your build. `selenium-support` and
 `selenium-remote-driver` are compiled against `selenium-api` of the same release.
 
-## Exclude what you do not need
+## Exclude What You Do Not Need
 
 The Flutter Integration driver brings both platform drivers. If you automate Android only, exclude the iOS one:
 
@@ -170,7 +170,7 @@ To take the Selenium artifact from somewhere else entirely (a snapshot of your o
 `org.seleniumhq.selenium:selenium-api` from the Appium artifact in the same way and declare it yourself.
 Do not exclude the runtime dependencies of the core (`gson`, `byte-buddy`, `slf4j-api`): it needs them.
 
-## Check what you get
+## Check What You Get
 
 === "Gradle"
 
@@ -185,7 +185,7 @@ Do not exclude the runtime dependencies of the core (`gson`, `byte-buddy`, `slf4
     mvn dependency:tree -Dincludes=org.seleniumhq.selenium,io.appium
     ```
 
-## See also
+## See Also
 
 - [Selenium interoperability](selenium-bridge.md)
 - [v11 to v12 migration guide](v11-to-v12-migration-guide.md)

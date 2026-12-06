@@ -1,4 +1,4 @@
-# Finding elements
+# Finding Elements
 
 A locator tells the server how to find an element. Selenium's `By` provides the standard ones (`By.xpath`,
 `By.cssSelector`, ...). The client adds the Appium ones as subclasses of
@@ -10,7 +10,7 @@ There are two groups:
   They work with every driver that supports them.
 - The strategies of one driver or plugin, in a locator class of its module.
 
-## The core locators
+## The Core Locators
 
 ```java
 --8<-- "LocatorSnippets.java:core"
@@ -28,7 +28,7 @@ There are two groups:
 The core knows no platform, so these factories do not check what the driver supports. A strategy that the server
 driver does not know fails with an error from the server.
 
-## The locators of a driver or a plugin
+## The Locators of a Driver or a Plugin
 
 Each module that has its own strategies has a locator class. The class extends `AppiumBy`, so one import gives
 you both the core and the module factories.
@@ -78,7 +78,7 @@ The server side has to support the strategy too: the `-image` strategy needs the
 the Flutter ones need the Flutter Integration driver, and so on. The syntax of a locator value belongs to the
 server driver, see its documentation.
 
-## Which one to use
+## Which One to Use
 
 1. Start with `accessibilityId`. It is the same locator for Android and iOS if the app sets the ids, and it is fast.
 2. Use `id` when the app has resource ids (Android) or names (iOS).
@@ -94,12 +94,12 @@ server driver, see its documentation.
     UiAutomator framework. Use `androidPredicateString` or `androidClassChain` to find elements and
     `mobile: scrollGesture` to scroll, see [Gestures](gestures.md).
 
-## Use locators in page objects
+## Use Locators in Page Objects
 
 The page factory takes the same strategies as annotations: `@UiAutomator2FindBy(androidClassChain = "...")`,
 `@XCUITestFindBy(iOSNsPredicate = "...")` and so on. See [Page objects](../Page-objects.md).
 
-## See also
+## See Also
 
 - [Advanced By locators](../Advanced-By.md): the syntax details and how to add a strategy of your own
 - [Page objects](../Page-objects.md)

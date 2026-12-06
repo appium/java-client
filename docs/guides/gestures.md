@@ -10,7 +10,7 @@ There are two ways to perform a gesture:
 Start with the `mobile:` gestures if your driver has the one you need. They are shorter, and the driver knows the
 platform. Use W3C actions for anything else.
 
-## W3C actions
+## W3C Actions
 
 Every driver is an `Interactive` driver of Selenium: `driver.perform(Collection<Sequence>)` sends the actions
 and `driver.resetInputState()` releases all the pressed keys and buttons. The core of the client has no helper
@@ -39,7 +39,7 @@ A swipe moves the pointer while it is down. The duration of the last move sets t
 --8<-- "GestureSnippets.java:swipe"
 ```
 
-### Relative to an element
+### Relative to an Element
 
 The origin of a move is the viewport, the current position of the pointer or an element. With an element,
 the offset is counted from its center:
@@ -62,7 +62,7 @@ to one `perform` call, so that they run at the same time.
 !!! note
     What a driver accepts as W3C actions depends on the driver. Check its documentation if a sequence has no effect.
 
-## mobile: commands
+## mobile: Commands
 
 The drivers of the Appium server publish their gestures as `mobile:` commands. The ones for gestures are not wrapped
 by the client modules: there is no typed `swipe` or `scroll` method in `UiAutomator2Driver` or `XCUITestDriver`.
@@ -91,7 +91,7 @@ An element goes into the arguments as the string `elementId`. Get it from `Appiu
 `executeScript` returns what the command returns: `null` for most gestures, or a value like the `boolean` of
 `flingGesture`.
 
-## Typed methods
+## Typed Methods
 
 Some `mobile:` commands that are not gestures have typed methods. They are default methods of the interfaces of a
 driver, so they are available on the driver class:
@@ -115,7 +115,7 @@ by `SupportsGestureOnFlutterElements` and `SupportsScrollingOfFlutterElements`:
 --8<-- "GestureSnippets.java:flutter"
 ```
 
-### Add a typed method for a mobile: command
+### Add a Typed Method for a mobile: Command
 
 The drivers write their methods as a default method of an interface over `ExecutesMethod`, and
 `CommandExecutionHelper.executeScript` builds the command. Do the same for the commands you use often:
@@ -135,7 +135,7 @@ only need the ones you call:
 --8<-- "GestureSnippets.java:typed-use"
 ```
 
-## See also
+## See Also
 
 - [Finding elements](locators.md)
 - [UiAutomator2 driver](../drivers/uiautomator2.md), [XCUITest driver](../drivers/xcuitest.md),

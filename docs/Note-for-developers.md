@@ -1,4 +1,4 @@
-# Development notes
+# Development Notes
 
 How to set up, build, test and document the Appium Java client. For the release process see
 [Release procedure](release.md); for the pull request and issue rules see [Proposing a PR](How-to-propose-a-PR.md) and
@@ -23,7 +23,7 @@ The project is a multi-module Gradle build. Open the root folder in an IDE as a 
 - Use the Gradle wrapper (`./gradlew`), there is nothing else to install. The documentation tasks also need
   [uv](https://docs.astral.sh/uv/), see [Documentation](#documentation).
 
-## Build and test
+## Build and Test
 
 | Command | What it does |
 |---|---|
@@ -45,12 +45,12 @@ The end-to-end suites (`e2e*`) are not part of `build` or `check`: they need a l
 **A new feature or a bug fix needs tests.** Unit tests go to `src/test` of the module. A test that needs an HTTP
 server uses the stub server of the `testkit` module.
 
-### Code coverage
+### Code Coverage
 
 JaCoCo covers the core: `./gradlew test` writes the report to `build/Reports/jacoco/index.html`. In IntelliJ IDEA you can
 also use "Run with Coverage" on a test.
 
-### End-to-end tests on your machine
+### End-to-End Tests on Your Machine
 
 Each driver and plugin module has an end-to-end suite named after it. A test starts a local Appium server with
 `AppiumServiceBuilder`, opens a session and checks the green path. Some suites use the fixed port 4723, so stop other
@@ -88,7 +88,7 @@ The setup of every CI job, including the versions, is in
 [`.github/e2e-matrix.json`](https://github.com/appium/java-client/blob/master/.github/e2e-matrix.json) and the composite
 actions in `.github/actions`.
 
-## Code style
+## Code Style
 
 The client follows [Google Java Style](https://google.github.io/styleguide/javaguide.html) with the changes of
 [`config/checkstyle/appium-style.xml`](https://github.com/appium/java-client/blob/master/config/checkstyle/appium-style.xml).
@@ -136,7 +136,7 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   a package across jars). The guardrails have no list of known violations: they must pass.
 - Add its page to `docs/drivers` (`docs/plugins` for a plugin) and to the matching section of the `nav` in `mkdocs.yml`.
 
-## End-to-end tests in CI
+## End-to-End Tests in CI
 
 A pull request runs only the end-to-end jobs that its files can affect (the `changes` job of `ci.yml`). The scope of a
 suite is every project on its runtime classpath (`./gradlew e2eScopes` prints it to `build/e2e-scopes.json`), so a change
@@ -165,7 +165,7 @@ The Gradle build cache is on (`org.gradle.caching`) and the modules build in par
 cache in CI and the pull requests restore it, so a pull request recompiles and retests only the modules it changes (and the ones that
 depend on them); `e2e*` suites are never cached, they need a live server.
 
-### Other jobs and workflows
+### Other Jobs and Workflows
 
 | Workflow or job | What it does |
 |---|---|
@@ -175,7 +175,7 @@ depend on them); `e2e*` suites are never cached, they need a live server.
 | `docs.yml` | `./gradlew docsCheck` for the pull requests that touch the docs; publishes the `dev` and `beta` versions of the site on pushes to `master` and `beta` |
 | `release.yml`, `publish.yml` | The release and the publication to Maven Central, see [Release procedure](release.md) |
 
-## API compatibility
+## API Compatibility
 
 `./gradlew apiCompatibility` (the `API compatibility` job of `ci.yml`) compares the public API of every released module with its
 last release: the `japicmp` task of a module compares its jar with the one of the last tag of its unit from Maven Central (a module
@@ -197,7 +197,7 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 - Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/path/to/uv` if `uv` is not on the PATH.
 - Link to sources and other repository files with absolute `https://github.com/appium/java-client/blob/master/...` URLs.
 
-### Writing pages
+### Writing Pages
 
 - Every code sample longer than three lines is compiled: put it in a class under
   `docs-snippets/src/main/java/io/appium/java_client/docs/` (one `<Topic>Snippets.java` per page), wrap the lines to show
@@ -215,13 +215,13 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 - Facts (class and method names, options, commands) are taken from the sources of this repository and the docs of the
   server driver, never from memory.
 
-### API reference
+### API Reference
 
 `./gradlew docsApi` generates the merged Javadoc of every module into `docs/api` (not committed); the site build and
 `docsServe` run it first, so every docs version contains the Javadoc of its own code. A new published module is
 included automatically when its project is named `<x>-driver` or `<x>-plugin`.
 
-### Published versions
+### Published Versions
 
 The site has the versions `dev` (pushes to `master`), `beta` (pushes to the `beta` branch, the next major under
 development), `<major>.<minor>` for each stable release, and the `latest` alias of the newest stable one. The site root

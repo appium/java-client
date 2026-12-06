@@ -1,4 +1,4 @@
-# Writing a plugin client
+# Writing a Plugin Client
 
 A plugin client is a Java module for one Appium server plugin. The modules in this repository
 ([`images-plugin`](../plugins/images.md), [`execute-driver-plugin`](../plugins/execute-driver.md),
@@ -8,7 +8,7 @@ A plugin client uses the same extension API as a [driver client](driver-client.m
 so read the first sections of that page first. This page shows what is specific to plugins. The samples build a client
 for an invented "notes" plugin that lets a test attach notes to a session.
 
-## What a server plugin can do, and what the client does
+## What a Server Plugin Can Do, and What the Client Does
 
 | The server plugin | The client |
 |---|---|
@@ -30,9 +30,9 @@ There are two shapes of client. Choose by the routes of the plugin.
 - Routes of the server (`/appium/...`), usable without a session: a client with its own HTTP client. See
   [`StorageClient`](../api/io/appium/java_client/plugins/storage/StorageClient.html).
 
-## A client for the routes of a session
+## A Client for the Routes of a Session
 
-### The commands
+### The Commands
 
 The routes are commands, described the same way as the routes of a driver (see
 [the routes of the driver](driver-client.md#step-2-the-routes-of-the-driver)):
@@ -44,7 +44,7 @@ The routes are commands, described the same way as the routes of a driver (see
 Commands are named and shaped by the server plugin. Give the names a prefix of the plugin so that they do not clash
 with the standard commands or with other plugins.
 
-### The typed methods
+### The Typed Methods
 
 Put the methods in an interface that extends `ExecutesMethod`:
 
@@ -56,7 +56,7 @@ The interface works with any object that can execute commands. A user can implem
 (`class MyDriver extends AcmeDriver implements HasNotes`), as long as that class registers
 `NotesCommands.COMMANDS`. That is easy to forget, so give users the wrapper below.
 
-### The plugin class
+### The Plugin Class
 
 The plugin class wraps a driver, registers the routes in it and offers the methods. It does not change the class of
 the driver:
@@ -111,7 +111,7 @@ plugins. For a setting that has no enum, `Setting.of("name")` creates one:
 
 `ImagesPlugin` also offers `setSetting(ImagesSetting, value)` so that users of the plugin need not reach for the driver.
 
-## A client for the routes of the server
+## A Client for the Routes of the Server
 
 Some plugin routes do not belong to a session: they exist before and after one. Such a client needs no driver. It
 needs the address of the server and the HTTP settings of the user (headers, proxy, timeouts), so take an
@@ -159,7 +159,7 @@ The same as for a [driver client](driver-client.md#packaging), with these differ
 - A plugin client depends on the core only, not on a driver module. It must work with every driver, so type its
   parameters by the interfaces it needs (`ExecutesMethod`, `CanAddCommands`, `HasSettings`) and not by a driver class.
 
-## See also
+## See Also
 
 - [Writing a driver client](driver-client.md)
 - The server side: [Build an Appium plugin](https://appium.io/docs/en/latest/developing/build-plugins/)

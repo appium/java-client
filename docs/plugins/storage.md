@@ -1,4 +1,4 @@
-# Storage plugin
+# Storage Plugin
 
 The [storage plugin](https://github.com/appium/appium/tree/master/packages/storage-plugin) gives the Appium server a
 folder for files, for example application packages. You upload a file once and every session of that server can use
@@ -11,7 +11,7 @@ appium plugin install storage
 appium --use-plugins=storage
 ```
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ Add the BOM once and name the module without a version.
 
 The module brings the core `io.appium:java-client` with it.
 
-## Add, list and delete files
+## Add, List and Delete Files
 
 The client needs the address of the server and no session.
 
@@ -80,7 +80,7 @@ checksums match. It waits for the confirmation for the time the server announces
 `IllegalStateException` after that. If the server reports an error, `add` throws a `WebDriverException` with its
 message.
 
-## Connect with a client config
+## Connect with a Client Config
 
 Use an `AppiumClientConfig` when the server is behind a base path, needs authentication or a proxy, or when you need
 other timeouts. The base URL of the config is the address of the server, with the base path if there is one.
@@ -89,7 +89,7 @@ other timeouts. The base URL of the config is the address of the server, with th
 --8<-- "StoragePluginSnippets.java:config"
 ```
 
-## Use the settings of a driver
+## Use the Settings of a Driver
 
 `new StorageClient(driver)` talks to the server of the driver the same way the driver does: the same address
 (the direct connect address when that is enabled), client config and HTTP client factory. The client does not use the
@@ -99,7 +99,7 @@ session, so it works after `driver.quit()` too.
 --8<-- "StoragePluginSnippets.java:driver"
 ```
 
-## What the server does
+## What the Server Does
 
 - One storage exists for the whole server process, shared by all sessions. It is a flat folder: no subfolders.
 - The files are kept in a new temporary folder. The server reads `APPIUM_STORAGE_ROOT` (another folder) and
@@ -120,7 +120,7 @@ session, so it works after `driver.quit()` too.
 Coming from v11? The package did not change, only the artifact is new, see the
 [migration guide](../v11-to-v12-migration-guide.md#the-plugins).
 
-## See also
+## See Also
 
 - [Storage plugin README](https://github.com/appium/appium/tree/master/packages/storage-plugin) and the
   [plugin API](https://appium.io/docs/en/latest/reference/api/plugins/#storage-plugin) on the server side
