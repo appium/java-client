@@ -25,7 +25,7 @@ Appium 3 or 4 server.
 
     ```gradle
     dependencies {
-        implementation 'io.appium:java-client:11.1.0'
+        implementation 'io.appium:java-client:{{ client_version }}'
     }
     ```
 
@@ -35,7 +35,7 @@ Appium 3 or 4 server.
     <dependency>
       <groupId>io.appium</groupId>
       <artifactId>java-client</artifactId>
-      <version>11.1.0</version>
+      <version>{{ client_version }}</version>
     </dependency>
     ```
 

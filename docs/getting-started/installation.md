@@ -11,13 +11,13 @@ for the code that needs Selenium's `RemoteWebDriver`.
 
 ## Add the Client
 
-The latest release is `11.1.0`.
+The latest release is `{{ client_version }}`.
 
 === "Gradle"
 
     ```groovy
     dependencies {
-        testImplementation 'io.appium:java-client:11.1.0'
+        testImplementation 'io.appium:java-client:{{ client_version }}'
     }
     ```
 
@@ -25,7 +25,7 @@ The latest release is `11.1.0`.
 
     ```kotlin
     dependencies {
-        testImplementation("io.appium:java-client:11.1.0")
+        testImplementation("io.appium:java-client:{{ client_version }}")
     }
     ```
 
@@ -35,7 +35,7 @@ The latest release is `11.1.0`.
     <dependency>
         <groupId>io.appium</groupId>
         <artifactId>java-client</artifactId>
-        <version>11.1.0</version>
+        <version>{{ client_version }}</version>
         <scope>test</scope>
     </dependency>
     ```

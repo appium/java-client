@@ -14,11 +14,13 @@ Documentation: <https://appium.github.io/java-client/>
 The client is one artifact, `io.appium:java-client`, with the classes of every driver and plugin inside. It needs Java 11
 or newer and `selenium-api` 4.50.0 or newer (it brings it in). The Appium server 3 or 4 is supported.
 
+Use the version of the latest release (the Maven Central badge above) as `X.Y.Z`.
+
 ### Gradle
 
 ```groovy
 dependencies {
-    testImplementation 'io.appium:java-client:11.1.0'
+    testImplementation 'io.appium:java-client:X.Y.Z'
 }
 ```
 
@@ -28,7 +30,7 @@ dependencies {
 <dependency>
     <groupId>io.appium</groupId>
     <artifactId>java-client</artifactId>
-    <version>11.1.0</version>
+    <version>X.Y.Z</version>
     <scope>test</scope>
 </dependency>
 ```

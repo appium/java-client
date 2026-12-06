@@ -17,7 +17,7 @@ The page factory needs nothing but the client (Java 11 or newer, Selenium 4.50.0
 
     ```gradle
     dependencies {
-        testImplementation 'io.appium:java-client:11.1.0'
+        testImplementation 'io.appium:java-client:{{ client_version }}'
     }
     ```
 
@@ -27,7 +27,7 @@ The page factory needs nothing but the client (Java 11 or newer, Selenium 4.50.0
     <dependency>
       <groupId>io.appium</groupId>
       <artifactId>java-client</artifactId>
-      <version>11.1.0</version>
+      <version>{{ client_version }}</version>
       <scope>test</scope>
     </dependency>
     ```

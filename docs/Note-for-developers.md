@@ -150,6 +150,9 @@ Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/p
   `docs-snippets` depends on the client and on the Selenium bridge, so a sample breaks the build when an API changes.
 - `./gradlew docsCheck` compiles the samples and fails for a `java` block of more than three lines that is not an
   include. The old migration guides are exempt, they are listed in `gradle/docs-legacy-inline-code.txt`; never add a page to it.
+- Never write the version of the client in an install sample: use `{{ client_version }}`. The site build replaces it with
+  the version of `gradle.properties` (`gradle/docs-ext/docs_versions.py`, fed by `gradle/docs.gradle`), so a release
+  updates the docs by itself. Versions in statements like "since 11.1.0" are facts and stay literal.
 - Show Gradle and Maven side by side with tabs (`=== "Gradle"`).
 - Link to other pages with relative `.md` links, to the API reference with relative `api/...` URLs, for example
   ``[`AppiumDriver`](api/io/appium/java_client/AppiumDriver.html)`` (`../api/...` from a folder). `docsCheck` fails

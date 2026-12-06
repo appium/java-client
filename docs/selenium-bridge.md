@@ -23,8 +23,8 @@ The bridge is released together with the client and has the same version. Add it
 
     ```gradle
     dependencies {
-        implementation 'io.appium:java-client:11.1.0'
-        implementation 'io.appium:java-client-selenium-bridge:11.1.0'
+        implementation 'io.appium:java-client:{{ client_version }}'
+        implementation 'io.appium:java-client-selenium-bridge:{{ client_version }}'
     }
     ```
 
@@ -35,12 +35,12 @@ The bridge is released together with the client and has the same version. Add it
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
-            <version>11.1.0</version>
+            <version>{{ client_version }}</version>
         </dependency>
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client-selenium-bridge</artifactId>
-            <version>11.1.0</version>
+            <version>{{ client_version }}</version>
         </dependency>
     </dependencies>
     ```

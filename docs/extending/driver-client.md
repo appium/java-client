@@ -258,8 +258,8 @@ An end-to-end suite against a real server and device is a separate test suite th
     dependencies {
         api('io.appium:java-client') {
             version {
-                strictly '[11.1.0,12)'
-                prefer '11.1.0'
+                strictly '[{{ client_version }},12)'
+                prefer '{{ client_version }}'
             }
         }
     }
@@ -273,7 +273,7 @@ An end-to-end suite against a real server and device is a separate test suite th
     <dependency>
         <groupId>io.appium</groupId>
         <artifactId>java-client</artifactId>
-        <version>[11.1.0,12)</version>
+        <version>[{{ client_version }},12)</version>
     </dependency>
     ```
 

@@ -22,7 +22,7 @@ so add it to your project:
 
     ```gradle
     dependencies {
-        implementation 'io.appium:java-client:11.1.0'
+        implementation 'io.appium:java-client:{{ client_version }}'
         implementation 'org.seleniumhq.selenium:selenium-support:A.B.C'
     }
     ```

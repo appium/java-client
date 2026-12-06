@@ -38,7 +38,7 @@ The client declares `selenium-api` with the range from 4.50.0 to the next major 
 
     ```gradle
     dependencies {
-        implementation 'io.appium:java-client:11.1.0'
+        implementation 'io.appium:java-client:{{ client_version }}'
         implementation 'org.seleniumhq.selenium:selenium-api:A.B.C'
         implementation 'org.seleniumhq.selenium:selenium-support:A.B.C'
     }
@@ -83,7 +83,7 @@ and declare it yourself:
 === "Gradle"
 
     ```gradle
-    implementation('io.appium:java-client:11.1.0') {
+    implementation('io.appium:java-client:{{ client_version }}') {
         exclude group: 'org.seleniumhq.selenium', module: 'selenium-api'
     }
     implementation 'org.seleniumhq.selenium:selenium-api:A.B.C'
@@ -95,7 +95,7 @@ and declare it yourself:
     <dependency>
         <groupId>io.appium</groupId>
         <artifactId>java-client</artifactId>
-        <version>11.1.0</version>
+        <version>{{ client_version }}</version>
         <exclusions>
             <exclusion>
                 <groupId>org.seleniumhq.selenium</groupId>

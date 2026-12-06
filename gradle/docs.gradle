@@ -6,6 +6,13 @@ def uvExe = (findProperty('docsUv') ?: 'uv').toString()
 def docsPython = findProperty('docsPython')
 def docsBranch = (findProperty('docsBranch') ?: 'docs-site').toString()
 
+// The pages use {{ client_version }} and the like (gradle/docs-ext/docs_versions.py replaces them while the site is built),
+// so that the versions in the install samples follow the build. Every task that runs the site generator gets them.
+def docsEnvironment = [
+        PYTHONPATH             : file('gradle/docs-ext').path,
+        DOCS_VAR_client_version: rootProject.version.toString(),
+]
+
 // uv run --no-project --with-requirements docs/requirements.txt [--python X] -- <command...>
 def uvRun = { List<String> command ->
     def cmd = [uvExe, 'run', '--no-project', '--with-requirements', 'docs/requirements.txt']
@@ -105,6 +112,7 @@ tasks.register('docsServe', Exec) {
     group = 'documentation'
     description = 'Serves the docs with live reload at http://127.0.0.1:8000.'
     dependsOn 'docsApi'
+    environment docsEnvironment
     commandLine uvRun(['zensical', 'serve', '-f', 'mkdocs.yml'])
 }
 
@@ -115,6 +123,7 @@ tasks.register('docsBuild', Exec) {
     inputs.dir('docs')
     inputs.file('mkdocs.yml')
     outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
+    environment docsEnvironment
     commandLine uvRun(['zensical', 'build', '--clean', '--strict', '-f', 'mkdocs.yml'])
 }
 
@@ -142,6 +151,7 @@ tasks.register('docsDeploy', Exec) {
         if (findProperty('docsAlias')) {
             cmd << findProperty('docsAlias').toString()
         }
+        environment docsEnvironment
         commandLine uvRun(cmd)  // uv puts the environment's bin (zensical, mike) on the PATH
     }
 }
@@ -157,6 +167,7 @@ tasks.register('docsSetDefault', Exec) {
             cmd << '--push'
         }
         cmd << (findProperty('docsDefault') ?: 'latest').toString()
+        environment docsEnvironment
         commandLine uvRun(cmd)
     }
 }
