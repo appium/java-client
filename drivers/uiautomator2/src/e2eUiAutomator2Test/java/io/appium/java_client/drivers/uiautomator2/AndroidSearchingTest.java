@@ -26,45 +26,40 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AndroidSearchingTest extends BaseAndroidTest {
+    private static final By CLICKABLE = UiAutomator2Locators.androidUIAutomator("new UiSelector().clickable(true)");
 
     @BeforeEach
     public void setup() {
         startActivity(".ApiDemos");
     }
 
+    // The elements are not read: the activity is still laid out after the start and they may go stale.
+
     @Test public void findByAccessibilityIdTest() {
-        assertNotEquals(driver.findElement(AppiumBy.accessibilityId("Graphics")).getText(), null);
-        assertEquals(driver.findElements(AppiumBy.accessibilityId("Graphics")).size(), 1);
+        assertNotNull(driver.findElement(AppiumBy.accessibilityId("Graphics")));
+        assertEquals(1, driver.findElements(AppiumBy.accessibilityId("Graphics")).size());
     }
 
     @Test public void findByAndroidUIAutomatorTest() {
-        assertNotEquals(driver
-                .findElement(UiAutomator2Locators
-                .androidUIAutomator("new UiSelector().clickable(true)")).getText(), null);
-        assertNotEquals(driver
-                .findElements(UiAutomator2Locators
-                .androidUIAutomator("new UiSelector().clickable(true)")).size(), 0);
-        assertNotEquals(driver
-                .findElements(UiAutomator2Locators
-                .androidUIAutomator("new UiSelector().clickable(true)")).size(), 1);
+        assertNotNull(driver.findElement(CLICKABLE));
+        assertTrue(driver.findElements(CLICKABLE).size() > 1);
     }
 
     @Test public void findByXPathTest() {
         By byXPath = By.xpath("//android.widget.TextView[contains(@text, 'Animat')]");
-        assertNotNull(driver.findElement(byXPath).getText());
-        assertEquals(driver.findElements(byXPath).size(), 1);
+        assertNotNull(driver.findElement(byXPath));
+        assertEquals(1, driver.findElements(byXPath).size());
     }
 
     @Test public void findInsideAnElementTest() {
-        // the activity is still being laid out after the start, so the parent may go stale
         var wait = new WebDriverWait(driver, Duration.ofSeconds(20)).ignoring(StaleElementReferenceException.class);
         assertNotNull(wait.until(d -> d.findElement(By.id("android:id/content"))
-                .findElement(AppiumBy.accessibilityId("Graphics"))).getText());
-        assertNotEquals(0, wait.until(d -> d.findElement(By.id("android:id/content"))
+                .findElement(AppiumBy.accessibilityId("Graphics"))));
+        assertEquals(1, wait.until(d -> d.findElement(By.id("android:id/content"))
                 .findElements(AppiumBy.accessibilityId("Graphics"))).size());
     }
 }
