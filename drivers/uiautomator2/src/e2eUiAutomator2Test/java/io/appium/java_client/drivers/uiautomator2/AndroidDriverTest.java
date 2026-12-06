@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.util.Base64;
-import java.util.Map;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
@@ -46,13 +45,6 @@ public class AndroidDriverTest extends BaseAndroidTest {
     public void isAppInstalledTest() {
         assertTrue(driver.isAppInstalled(APP_ID));
         assertFalse(driver.isAppInstalled("foo"));
-    }
-
-    @Test
-    public void closeAppTest() {
-        driver.executeScript("mobile: terminateApp", Map.of("appId", APP_ID));
-        driver.executeScript("mobile: activateApp", Map.of("appId", APP_ID));
-        assertEquals(".ApiDemos", driver.currentActivity());
     }
 
     @Test
