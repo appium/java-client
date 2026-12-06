@@ -100,8 +100,8 @@ Pointer input and the PowerShell hooks are set like this:
 
 ## Find Elements
 
-Use [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html) for the shared strategies and `AppiumBy.of(strategy, value)`
-for the one that the driver adds. `WincoreDriver` has no locator class of its own.
+Use [`AppiumBy`](../api/io/appium/java_client/AppiumBy.html) for the shared strategies and
+[`WincoreLocators`](../api/io/appium/java_client/drivers/wincore/WincoreLocators.html) for the one that the driver adds.
 
 | Locator | Strategy | Matches |
 |---|---|---|
@@ -111,7 +111,7 @@ for the one that the driver adds. `WincoreDriver` has no locator class of its ow
 | `AppiumBy.id(String)` | `id` | The `RuntimeId`, which changes between runs |
 | `By.tagName(String)` | `tag name` | The control type: `Button` (PascalCase) is the programmatic type and the fastest |
 | `By.cssSelector(String)` | `css selector` | `Button[name='OK']`: a condition that the driver converts to a UI Automation one |
-| `AppiumBy.of("-windows uiautomation", String)` | `-windows uiautomation` | A `PropertyCondition`, `AndCondition`, `OrCondition` or `NotCondition` expression |
+| `WincoreLocators.windowsUIAutomation(String)` | `-windows uiautomation` | A `PropertyCondition`, `AndCondition`, `OrCondition` or `NotCondition` expression |
 | `By.xpath(String)` | `xpath` | XPath 2.0 over the page source (the slowest) |
 
 ```java

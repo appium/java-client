@@ -47,7 +47,19 @@ public abstract class AppiumBy extends By implements Remotable {
      * @param locatorName the name of the factory method, used in the string representation
      */
     protected AppiumBy(String selector, String locatorString, String locatorName) {
-        if (locatorString == null || locatorString.isEmpty()) {
+        this(selector, locatorString, locatorName, false);
+    }
+
+    /**
+     * Creates a new locator.
+     *
+     * @param selector the name of the locator strategy
+     * @param locatorString the locator value
+     * @param locatorName the name of the factory method, used in the string representation
+     * @param allowEmpty whether an empty locator value is valid for this strategy
+     */
+    protected AppiumBy(String selector, String locatorString, String locatorName, boolean allowEmpty) {
+        if (locatorString == null || !allowEmpty && locatorString.isEmpty()) {
             throw new IllegalArgumentException("Must supply a not empty locator value.");
         }
         this.remoteParameters = new Parameters(selector, locatorString);

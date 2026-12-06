@@ -73,6 +73,17 @@ public abstract class EspressoLocators extends AppiumBy {
     }
 
     /**
+     * Matches the elements whose text is exactly equal to the given value: {@code TextView} elements
+     * (Espresso {@code withText}) and Compose semantics nodes ({@code hasText}). An empty string is allowed.
+     *
+     * @param text is the exact text of the element, may be empty
+     * @return an instance of {@link ByAndroidText}
+     */
+    public static By androidText(final String text) {
+        return new ByAndroidText(text);
+    }
+
+    /**
      * Locates elements by an Espresso data matcher (Espresso driver only).
      */
     public static class ByAndroidDataMatcher extends AppiumBy implements Serializable {
@@ -111,6 +122,20 @@ public abstract class EspressoLocators extends AppiumBy {
          */
         public ByAndroidViewTag(String tag) {
             super("-android viewtag", tag, "androidViewTag");
+        }
+    }
+
+    /**
+     * Locates elements by their exact text, which may be empty (Espresso driver only).
+     */
+    public static class ByAndroidText extends AppiumBy implements Serializable {
+        /**
+         * Creates a new instance for the given text.
+         *
+         * @param text the exact element text
+         */
+        protected ByAndroidText(String text) {
+            super("text", text, "androidText", true);
         }
     }
 }

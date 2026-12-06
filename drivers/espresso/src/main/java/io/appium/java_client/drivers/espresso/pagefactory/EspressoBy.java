@@ -16,6 +16,8 @@
 
 package io.appium.java_client.drivers.espresso.pagefactory;
 
+import io.appium.java_client.pagefactory.LocatorDefaults;
+
 /**
  * Used to build a complex Espresso locator.
  */
@@ -63,6 +65,14 @@ public @interface EspressoBy {
      * @return a desired view matcher expression
      */
     String androidViewMatcher() default "";
+
+    /**
+     * It is the exact text of the element. An empty string is a valid value
+     * and matches the elements with no text; the default means that the member is not set.
+     *
+     * @return the exact text of the element
+     */
+    String androidText() default LocatorDefaults.NOT_SET;
 
     /**
      * It is a xpath to the target element.
