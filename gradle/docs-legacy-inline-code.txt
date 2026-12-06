@@ -7,7 +7,6 @@ v8-to-v9-migration-guide.md
 v7-to-v8-migration-guide.md
 # To be rewritten
 Advanced-By.md
-Page-objects.md
 The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
 selenium-bridge.md
 The-event_firing.md
