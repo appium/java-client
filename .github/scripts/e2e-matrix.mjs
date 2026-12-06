@@ -3,7 +3,7 @@
 import {appendFile, readFile} from 'node:fs/promises';
 
 // Files that cannot change what an end-to-end suite does
-const IGNORED = [/\.md$/, /^docs\//, /^(LICENSE|NOTICE|\.gitignore|jitpack\.yml|mkdocs\.yml)$/, /^\.github\/(?!scripts\/|e2e-matrix\.json$|workflows\/ci\.yml$)/];
+const IGNORED = [/\.md$/, /^docs\//, /^(LICENSE|NOTICE|\.gitignore|jitpack\.yml|mkdocs\.yml)$/, /^\.github\/(?!actions\/|scripts\/|e2e-matrix\.json$|workflows\/ci\.yml$)/];
 
 function select({projects, scopes}, matrix, changedFiles) {
   const unknown = matrix.filter(({task}) => !(task in scopes)).map(({task}) => task);
@@ -20,7 +20,7 @@ function select({projects, scopes}, matrix, changedFiles) {
   let everything = false;
   for (const file of files.filter((f) => !IGNORED.some((re) => re.test(f)))) {
     const module = modules.find((dir) => file.startsWith(`${dir}/`));
-    // Core, the build logic, the Gradle files and the CI itself can change every suite
+    // Core, the build logic, the Gradle files and the CI itself (also its composite actions) can change every suite
     if (module) {
       touched.add(module);
     } else {
