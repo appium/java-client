@@ -14,6 +14,9 @@ exclude_docs: |
 
 nav:
   - Home: index.md
+  - Concepts:
+      - Sessions and options: concepts/options.md
+      - Settings and contexts: concepts/settings-and-contexts.md
   - Guides:
       - Page objects:
           - Overview: Page-objects.md
@@ -23,7 +26,7 @@ nav:
           - Custom locators and drivers: page-objects/custom.md
       - Advanced By locators: Advanced-By.md
       - Event listeners: The-event_firing.md
-      - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
+      - Starting a local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
       - Selenium interoperability: selenium-bridge.md
       - Transitive dependencies: transitive-dependencies-management.md
   - Drivers:
@@ -41,7 +44,7 @@ nav:
       - Images: plugins/images.md
       - Execute driver: plugins/execute-driver.md
   - Troubleshooting:
-      - Environment: environment.md
+      - Troubleshooting and environment: environment.md
   - Migration:
       - v11 to v12: v11-to-v12-migration-guide.md
       - v10 to v11: v10-to-v11-migration-guide.md
