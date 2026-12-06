@@ -37,36 +37,38 @@ nav:
       - Gestures: guides/gestures.md
       - Event listeners: The-event_firing.md
       - Transitive dependencies: transitive-dependencies-management.md
-  - Drivers:
-      - UiAutomator2: drivers/uiautomator2.md
-      - Espresso: drivers/espresso.md
-      - XCUITest: drivers/xcuitest.md
-      - Mac2: drivers/mac2.md
-      - Wincore: drivers/wincore.md
-      - Safari: drivers/safari.md
-      - Gecko: drivers/gecko.md
-      - Chromium: drivers/chromium.md
-      - Flutter Integration: drivers/flutter-integration.md
-  - Plugins:
-      - Storage: plugins/storage.md
-      - Images: plugins/images.md
-      - Execute driver: plugins/execute-driver.md
-  - Extending the client:
-      - Overview: extending/index.md
-      - Writing a driver client: extending/driver-client.md
-      - Writing a plugin client: extending/plugin-client.md
-  - Migration:
-      - v11 to v12: v11-to-v12-migration-guide.md
-      - v10 to v11: v10-to-v11-migration-guide.md
-      - v9 to v10: v9-to-v10-migration-guide.md
-      - v8 to v9: v8-to-v9-migration-guide.md
-      - v7 to v8: v7-to-v8-migration-guide.md
+      - Migration:
+          - v11 to v12: v11-to-v12-migration-guide.md
+          - v10 to v11: v10-to-v11-migration-guide.md
+          - v9 to v10: v9-to-v10-migration-guide.md
+          - v8 to v9: v8-to-v9-migration-guide.md
+          - v7 to v8: v7-to-v8-migration-guide.md
+  - Drivers and plugins:
+      - Drivers:
+          - UiAutomator2: drivers/uiautomator2.md
+          - Espresso: drivers/espresso.md
+          - XCUITest: drivers/xcuitest.md
+          - Mac2: drivers/mac2.md
+          - Wincore: drivers/wincore.md
+          - Safari: drivers/safari.md
+          - Gecko: drivers/gecko.md
+          - Chromium: drivers/chromium.md
+          - Flutter Integration: drivers/flutter-integration.md
+      - Plugins:
+          - Storage: plugins/storage.md
+          - Images: plugins/images.md
+          - Execute driver: plugins/execute-driver.md
+  - Extending and contributing:
+      - Extending the client:
+          - Overview: extending/index.md
+          - Writing a driver client: extending/driver-client.md
+          - Writing a plugin client: extending/plugin-client.md
+      - Contributing:
+          - Development notes: Note-for-developers.md
+          - Reporting an issue: How-to-report-an-issue.md
+          - Proposing a PR: How-to-propose-a-PR.md
+          - Release procedure: release.md
   - API reference: api/index.html
-  - Contributing:
-      - Development notes: Note-for-developers.md
-      - Reporting an issue: How-to-report-an-issue.md
-      - Proposing a PR: How-to-propose-a-PR.md
-      - Release procedure: release.md
 
 markdown_extensions:
   - admonition
