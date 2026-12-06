@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../v7-to-v8-migration-guide/">
+        <link rel="prev" href="../api/index.html">
       
       
         <link rel="next" href="../How-to-report-an-issue/">
@@ -320,6 +320,22 @@
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/index.html" class="md-tabs__link">
+        
+  
+  API
+
+      </a>
+    </li>
   
 
       
@@ -934,6 +950,32 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -965,10 +1007,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -986,8 +1028,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1278,6 +1320,22 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 <li>Use <code>-PdocsPython=3.13</code> (or a path) to pick the Python interpreter, <code>-PdocsUv=/path/to/uv</code> if <code>uv</code> is not on the PATH.</li>
 <li>Link to sources and other repository files with absolute <code>https://github.com/appium/java-client/blob/master/...</code> URLs.</li>
 </ul>
+<h2 id="code-samples">Code samples<a class="headerlink" href="#code-samples" title="Permanent link">&para;</a></h2>
+<p>Multi-line Java examples are compiled, so that an API change breaks the build instead of the docs:</p>
+<ol>
+<li>Put the example in a class under <code>docs-snippets/src/main/java/io/appium/java_client/docs/</code> and wrap the lines
+   are removed in the page).</li>
+<li>Include it in a page: a <code>java</code> fence containing the single line <code>--8&lt;-- "MyClass.java:name"</code>.</li>
+<li><code>./gradlew docsCheck</code> compiles the samples and fails for a new multi-line <code>java</code> block that is not an include.
+   The pages that still have inline blocks are listed in <code>gradle/docs-legacy-inline-code.txt</code>; remove a page from
+   the list when you rewrite it, and do not add new ones.</li>
+</ol>
+<h2 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h2>
+<p><code>./gradlew docsApi</code> generates the merged Javadoc of the published modules into <code>docs/api</code> (not committed); the site
+build and <code>docsServe</code> run it first, so every docs version contains the Javadoc of its own code. Link to it with a
+relative URL, for example <code>[`AppiumDriver`](api/io/appium/java_client/AppiumDriver.html)</code>. <code>docsCheck</code> fails if
+such a link points to a page that does not exist. A new published module has to be added to <code>apiModules</code> in
+<code>gradle/docs.gradle</code>.</p>
 
 
 
