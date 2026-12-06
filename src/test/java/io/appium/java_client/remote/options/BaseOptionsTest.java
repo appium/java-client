@@ -16,10 +16,12 @@
 
 package io.appium.java_client.remote.options;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class BaseOptionsTest {
 
@@ -36,5 +38,15 @@ class BaseOptionsTest {
     void verifyW3CMapping(String capName, String expected) {
         var w3cName = BaseOptions.toW3cName(capName);
         assertEquals(expected, w3cName);
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void deprecatedEventTimingsStillWork() {
+        var options = new BaseOptions<>();
+        assertFalse(options.doesEventTimings().isPresent());
+        options.eventTimings();
+        assertEquals(true, options.getCapability("appium:eventTimings"));
+        assertEquals(true, options.doesEventTimings().orElseThrow());
     }
 }

@@ -2207,8 +2207,6 @@ recipeList:
   - org.openrewrite.java.search.FindTypes:
       fullyQualifiedTypeName: io.appium.java_client.remote.LogBroadcastEndpoints
   - org.openrewrite.java.search.FindTypes:
-      fullyQualifiedTypeName: io.appium.java_client.remote.options.SupportsEventTimingsOption
-  - org.openrewrite.java.search.FindTypes:
       fullyQualifiedTypeName: io.appium.java_client.PerformsActions
   - org.openrewrite.java.search.FindTypes:
       fullyQualifiedTypeName: io.appium.java_client.remote.HideKeyboardStrategy
