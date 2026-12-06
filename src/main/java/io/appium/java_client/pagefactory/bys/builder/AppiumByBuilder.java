@@ -101,9 +101,13 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .filter(method -> {
                     try {
                         Object strategyParameter = method.invoke(mobileBy);
-                        return strategyParameter != null && !String.valueOf(strategyParameter).isEmpty();
+                        // A member counts as filled when it differs from its declared default
+                        Object declaredDefault = mobileBy.annotationType()
+                                .getMethod(method.getName(), DEFAULT_ANNOTATION_METHOD_ARGUMENTS)
+                                .getDefaultValue();
+                        return strategyParameter != null && !strategyParameter.equals(declaredDefault);
                     } catch (IllegalAccessException | IllegalArgumentException
-                             | InvocationTargetException e) {
+                             | InvocationTargetException | NoSuchMethodException e) {
                         throw new RuntimeException(e);
                     }
                 })

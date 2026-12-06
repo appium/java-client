@@ -14,16 +14,14 @@ dependencies {
 
 ## RemoteWebDriver
 
-`SeleniumBridge.asRemoteWebDriver` returns a Selenium `RemoteWebDriver` that works in the session of the Appium
+[`SeleniumBridge.asRemoteWebDriver`](api/io/appium/java_client/selenium/SeleniumBridge.html) returns a Selenium `RemoteWebDriver` that works in the session of the Appium
 driver. Both share the same session and the same HTTP client, so commands can be mixed freely. As long as the
 driver still has a session, the result is referenced, and its BiDi connection is not closed, the same instance is
 returned for the same Appium driver. Quitting either driver ends the session; a subsequent `asRemoteWebDriver`
 call evicts any remaining cached bridge and throws `IllegalStateException`.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options);
-RemoteWebDriver selenium = SeleniumBridge.asRemoteWebDriver(driver);
-WebDriver augmented = new Augmenter().augment(selenium);
+--8<-- "SeleniumBridgeSnippets.java:remote-web-driver"
 ```
 
 Elements are not interchangeable between the two drivers: an element that one driver found cannot be passed to
@@ -39,14 +37,7 @@ credentials, SSL context and HTTP version of the `AppiumClientConfig` of the dri
 BiDi modules fail with a `BiDiException`.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options.enableBiDi());
-var selenium = SeleniumBridge.asRemoteWebDriver(driver);
-try (var logInspector = new LogInspector(selenium)) {
-    logInspector.onGenericLog(entry -> System.out.println(entry.getText()));
-    driver.getPageSource();
-} finally {
-    selenium.closeBiDi();
-}
+--8<-- "SeleniumBridgeSnippets.java:bidi-logs"
 ```
 
 The connection stays open until `closeBiDi()` or `quit()`, so release it when you are done with the BiDi modules.
@@ -64,18 +55,7 @@ they are based on, are deprecated, as the Appium drivers deprecated the `mobile:
 connection of the session, so there is no need to know the host and the port of the Appium server.
 
 ```java
-var driver = new AndroidDriver(serverUrl, options.enableBiDi());
-var selenium = SeleniumBridge.asRemoteWebDriver(driver);
-try (var logInspector = new LogInspector(selenium)) {
-    logInspector.onGenericLog(entry -> {
-        if ("syslog".equals(entry.getType())) {
-            System.out.println(entry.getText());
-        }
-    });
-    // ...
-} finally {
-    selenium.closeBiDi();
-}
+--8<-- "SeleniumBridgeSnippets.java:syslog-listener"
 ```
 
 The `type` of a log entry tells the source of the log. Filter by `syslog` (used for both the Android logcat

@@ -18,3 +18,7 @@ classes/
 .classpath
 .project
 .vscode
+
+# MkDocs / mike scratch output
+/site/
+/docs/api/

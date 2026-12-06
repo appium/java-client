@@ -19,8 +19,10 @@ package io.appium.java_client.pagefactory;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.HasBrowserCheck;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
+import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfAListOfElements;
 import io.appium.java_client.pagefactory.interceptors.InterceptorOfASingleElement;
+import io.appium.java_client.pagefactory.locator.CacheableLocator;
 import io.appium.java_client.proxy.MethodCallListener;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.CapabilityType;
@@ -38,6 +40,8 @@ import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
 import java.time.Duration;
@@ -45,12 +49,16 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
+import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 import static io.appium.java_client.remote.options.SupportsAutomationNameOption.AUTOMATION_NAME_OPTION;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumFieldDecoratorTest {
@@ -501,5 +509,171 @@ class AppiumFieldDecoratorTest {
         assertInstanceOf(SampleWidget.class, rawGenericPage.singleTypeVarWidget);
         assertNotNull(rawGenericPage.typeVarWidgets);
         assertInstanceOf(SampleWidget.class, ((List<?>) rawGenericPage.typeVarWidgets).get(0));
+    }
+
+    public static class FoundElementWidget extends SampleWidget {
+        protected FoundElementWidget(FoundElement element) {
+            super(element);
+        }
+    }
+
+    public interface SampleWidgetContract {
+        Widget getSelfReference();
+    }
+
+    public static class ContractSampleWidget extends SampleWidget implements SampleWidgetContract {
+        protected ContractSampleWidget(WebElement element) {
+            super(element);
+        }
+    }
+
+    @SuppressWarnings("unused")
+    private static class WidgetListCachePage {
+        @CacheLookup
+        @FindBy(css = ".cached-widgets")
+        List<SampleWidget> cachedWidgets;
+
+        @FindBy(css = ".uncached-widgets")
+        List<SampleWidget> uncachedWidgets;
+
+        @CacheLookup
+        @FindBy(css = ".narrow-overridden-widgets")
+        @OverrideWidget(html = FoundElementWidget.class)
+        List<SampleWidget> narrowOverriddenWidgets;
+
+        @CacheLookup
+        @FindBy(css = ".cached-interface-widgets")
+        @OverrideWidget(html = ContractSampleWidget.class)
+        List<SampleWidgetContract> cachedInterfaceWidgets;
+
+        @FindBy(css = ".uncached-interface-widgets")
+        @OverrideWidget(html = ContractSampleWidget.class)
+        List<SampleWidgetContract> uncachedInterfaceWidgets;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<SampleWidget> createWidgetListProxy(
+            WebDriver driver,
+            AtomicReference<List<WebElement>> elementsRef,
+            boolean cached
+    ) throws NoSuchMethodException {
+        CacheableLocator locator = new CacheableLocator() {
+            @Override
+            public boolean isLookUpCached() {
+                return cached;
+            }
+
+            @Override
+            public WebElement findElement() {
+                throw new UnsupportedOperationException("findElement");
+            }
+
+            @Override
+            public List<WebElement> findElements() {
+                return elementsRef.get();
+            }
+        };
+        Map<ContentType, Constructor<? extends Widget>> instantiationMap = Map.of(
+                ContentType.HTML_OR_DEFAULT,
+                SampleWidget.class.getDeclaredConstructor(WebElement.class)
+        );
+        return getEnhancedProxy(
+                ArrayList.class,
+                new WidgetListInterceptor(
+                        locator,
+                        new WeakReference<>(driver),
+                        instantiationMap,
+                        SampleWidget.class,
+                        Duration.ofMillis(100)
+                )
+        );
+    }
+
+    @Test
+    void cachesLookupWidgetListsAndResolvesOverrideConstructorParameters() {
+        RecordingDriver recorder = new RecordingDriver();
+        WidgetListCachePage page = new WidgetListCachePage();
+        PageFactory.initElements(new AppiumFieldDecorator(recorder.driver, Duration.ofMillis(100)), page);
+
+        SampleWidget firstCached = page.cachedWidgets.get(0);
+        SampleWidget secondCached = page.cachedWidgets.get(0);
+        assertSame(firstCached, secondCached);
+        assertEquals(2, page.cachedWidgets.size());
+        assertEquals(1, recorder.locators.size());
+
+        SampleWidget firstUncached = page.uncachedWidgets.get(0);
+        SampleWidget secondUncached = page.uncachedWidgets.get(0);
+        assertNotSame(firstUncached, secondUncached);
+        assertEquals(3, recorder.locators.size());
+
+        SampleWidget firstOverridden = page.narrowOverriddenWidgets.get(0);
+        assertInstanceOf(FoundElementWidget.class, firstOverridden.getSelfReference());
+        assertSame(firstOverridden, page.narrowOverriddenWidgets.get(0));
+        assertEquals(4, recorder.locators.size());
+
+        SampleWidgetContract firstContract = page.cachedInterfaceWidgets.get(0);
+        assertInstanceOf(ContractSampleWidget.class, firstContract.getSelfReference());
+        assertSame(firstContract, page.cachedInterfaceWidgets.get(0));
+        assertEquals(5, recorder.locators.size());
+    }
+
+    @Test
+    void recreatesUncachedInterfaceTypedWidgetLists() {
+        RecordingDriver recorder = new RecordingDriver();
+        WidgetListCachePage page = new WidgetListCachePage();
+        PageFactory.initElements(new AppiumFieldDecorator(recorder.driver, Duration.ofMillis(100)), page);
+
+        SampleWidgetContract first = page.uncachedInterfaceWidgets.get(0);
+        SampleWidgetContract second = page.uncachedInterfaceWidgets.get(0);
+        assertInstanceOf(ContractSampleWidget.class, first.getSelfReference());
+        assertInstanceOf(ContractSampleWidget.class, second.getSelfReference());
+        assertNotSame(first, second);
+        assertEquals(2, recorder.locators.size());
+    }
+
+    @Test
+    void handlesEmptyWidgetLists() throws NoSuchMethodException {
+        RecordingDriver recorder = new RecordingDriver();
+        AtomicReference<List<WebElement>> elementsRef = new AtomicReference<>(List.of());
+        List<SampleWidget> widgets = createWidgetListProxy(recorder.driver, elementsRef, false);
+
+        assertTrue(widgets.isEmpty());
+        assertEquals(0, widgets.size());
+
+        WebElement firstElement = new FoundElement(recorder.driver);
+        elementsRef.set(List.of(firstElement));
+        assertEquals(1, widgets.size());
+        assertSame(firstElement, widgets.get(0).getWrappedElement());
+    }
+
+    @Test
+    void invalidatesCachedWidgetListWhenElementsChange() throws NoSuchMethodException {
+        RecordingDriver recorder = new RecordingDriver();
+        WebElement first = new FoundElement(recorder.driver);
+        WebElement second = new FoundElement(recorder.driver);
+        WebElement replacement = new FoundElement(recorder.driver);
+        AtomicReference<List<WebElement>> elementsRef = new AtomicReference<>(List.of(first, second));
+        List<SampleWidget> widgets = createWidgetListProxy(recorder.driver, elementsRef, true);
+
+        SampleWidget cachedFirst = widgets.get(0);
+        SampleWidget cachedSecond = widgets.get(1);
+        assertSame(cachedFirst, widgets.get(0));
+        assertSame(cachedSecond, widgets.get(1));
+
+        elementsRef.set(List.of(first, replacement));
+        SampleWidget afterIdentityFirst = widgets.get(0);
+        SampleWidget afterIdentitySecond = widgets.get(1);
+        assertNotSame(cachedFirst, afterIdentityFirst);
+        assertNotSame(cachedSecond, afterIdentitySecond);
+        assertSame(replacement, afterIdentitySecond.getWrappedElement());
+        assertSame(afterIdentitySecond, widgets.get(1));
+
+        elementsRef.set(List.of(first));
+        assertEquals(1, widgets.size());
+        assertNotSame(afterIdentityFirst, widgets.get(0));
+
+        elementsRef.set(List.of());
+        assertTrue(widgets.isEmpty());
+        assertEquals(0, widgets.size());
     }
 }

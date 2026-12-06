@@ -1,0 +1,116 @@
+site_name: Appium Java Client
+site_description: Java language bindings for writing Appium tests
+site_url: https://appium.github.io/java-client/
+repo_name: appium/java-client
+repo_url: https://github.com/appium/java-client
+edit_uri: edit/master/docs/
+copyright: Apache-2.0 licensed
+
+docs_dir: docs
+site_dir: build/docs-site
+# Tooling file, not a page
+exclude_docs: |
+  requirements.txt
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Page objects: Page-objects.md
+      - Advanced By locators: Advanced-By.md
+      - Event listeners: The-event_firing.md
+      - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
+      - Selenium interoperability: selenium-bridge.md
+      - Transitive dependencies: transitive-dependencies-management.md
+  - Troubleshooting:
+      - Environment: environment.md
+  - Migration:
+      - v10 to v11: v10-to-v11-migration-guide.md
+      - v9 to v10: v9-to-v10-migration-guide.md
+      - v8 to v9: v8-to-v9-migration-guide.md
+      - v7 to v8: v7-to-v8-migration-guide.md
+  - API: api/index.html
+  - Contributing:
+      - Development notes: Note-for-developers.md
+      - Reporting an issue: How-to-report-an-issue.md
+      - Proposing a PR: How-to-propose-a-PR.md
+      - Release procedure: release.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - meta
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets:
+      # Compiled samples: docs-snippets/src/main/java/io/appium/java_client/docs/, included as
+      # --8<-- "File.java:section"
+      base_path:
+        - docs-snippets/src/main/java/io/appium/java_client/docs
+      check_paths: true
+      dedent_subsections: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+theme:
+  palette:
+    - media: '(prefers-color-scheme)'
+      primary: deep purple
+      toggle:
+        icon: material/theme-light-dark
+        name: Switch to light mode
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: deep purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - content.action.edit
+    - content.code.annotate
+    - content.code.copy
+    - navigation.indexes
+    - navigation.path
+    - navigation.sections
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+    - toc.follow
+
+extra:
+  version:
+    provider: mike

@@ -1,0 +1,26 @@
+// Compile-only code samples that the docs include (pymdownx.snippets). Nothing here is published or run:
+// an API change that breaks an example fails the build of the PR that made it.
+plugins {
+    id 'java-library'
+}
+
+evaluationDependsOn(':')
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+def seleniumVersion = rootProject.ext.seleniumVersion
+
+dependencies {
+    implementation project(':')
+    implementation project(':selenium-bridge')
+    // EventFiringDecorator and the other selenium-support classes the docs mention
+    implementation "org.seleniumhq.selenium:selenium-support:${seleniumVersion}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:deprecation', '-Xlint:removal']
+}

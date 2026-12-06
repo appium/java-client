@@ -20,7 +20,7 @@ classes that the client does not extend or expose anymore, and the usages of the
 ## Migration steps
 
 1. Update the client to `11.x` and Selenium to `4.50.0` or newer. Selenium versions below 4.50.0 won't work with
-Appium java client 11+. Check the [Compatibility Matrix](../README.md#compatibility-matrix) for more details.
+Appium java client 11+. Check the [Compatibility Matrix](https://github.com/appium/java-client#compatibility-matrix) for more details.
 Use Appium server 3 or newer and the drivers and plugins that are compatible with it, see
 [the Appium server](#the-appium-server).
 2. Declare the Selenium modules your own code uses. They are not brought by the client anymore:
