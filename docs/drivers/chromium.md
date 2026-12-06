@@ -1,4 +1,4 @@
-# Chromium driver
+# Chromium Driver
 
 `ChromiumDriver` automates Chrome, Microsoft Edge and other Chromium-based desktop browsers. It talks to the
 [Appium Chromium driver](https://appium.github.io/appium-chromium-driver) on the server, which starts `chromedriver`
@@ -8,7 +8,7 @@ Install the driver on the server first, see the
 [getting started guide](https://appium.github.io/appium-chromium-driver/latest/getting-started/) of the server driver
 for its requirements.
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -58,7 +58,7 @@ Add the BOM once and name the module without a version.
 The module brings the core `io.appium:java-client` with it. Install the driver on the server with
 `appium driver install chromium`.
 
-## Start a session
+## Start a Session
 
 ```java
 --8<-- "ChromiumSnippets.java:session"
@@ -82,7 +82,7 @@ Driver binary and log options together:
 --8<-- "ChromiumSnippets.java:options"
 ```
 
-## Find elements
+## Find Elements
 
 The locators are the ones of the W3C WebDriver: CSS selector, link text, partial link text, tag name and XPath. The
 server driver defines no other strategies.
@@ -96,9 +96,9 @@ server driver defines no other strategies.
     the CSS selector `#main`. `AppiumBy.id` sends the `id` strategy itself, which is not in the list of strategies of the
     server driver.
 
-## Common tasks
+## Common Tasks
 
-### Open a page and work with it
+### Open a Page and Work with It
 
 `ChromiumDriver` is a Selenium `WebDriver`, so the page API is the one you know: navigation, forms, scripts,
 screenshots.
@@ -115,7 +115,7 @@ Set the browser name to `MicrosoftEdge`. The server downloads a compatible `msed
 --8<-- "ChromiumSnippets.java:edge"
 ```
 
-### Run sessions in parallel
+### Run Sessions in Parallel
 
 One server can run several sessions. Give each session its own `chromedriverPort`, otherwise a new session ends the
 `chromedriver` process that listens on the same port.
@@ -124,7 +124,7 @@ One server can run several sessions. Give each session its own `chromedriverPort
 --8<-- "ChromiumSnippets.java:parallel"
 ```
 
-### Implemented interfaces
+### Implemented Interfaces
 
 `ChromiumDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and adds one interface.
 
@@ -142,7 +142,7 @@ The server driver defines no endpoints of its own, so there is no browser-specif
 no Java API for DevTools (CDP) or WebDriver BiDi. The [execute-driver plugin](../plugins/execute-driver.md) works with
 this driver; its end-to-end test runs against it.
 
-## Requirements and limitations
+## Requirements and Limitations
 
 - The server needs the Chromium driver (`appium driver install chromium`) and a Chromium-based browser on the host.
   `chromedriver` or `msedgedriver` is downloaded at session start unless you turn that off. The script
@@ -157,7 +157,7 @@ this driver; its end-to-end test runs against it.
 Coming from v11? The package moved from `io.appium.java_client.chromium` to `io.appium.java_client.drivers.chromium`,
 see the [migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [Chromium driver documentation](https://appium.github.io/appium-chromium-driver) (capabilities, guides, scripts)
 - [Page objects](../Page-objects.md)

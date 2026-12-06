@@ -1,4 +1,4 @@
-# Extending the client
+# Extending the Client
 
 The Appium Java client is built for extension. The core artifact `io.appium:java-client` has the protocol, the session
 and a set of documented extension points, and it knows no platform. Every driver and plugin module of this repository

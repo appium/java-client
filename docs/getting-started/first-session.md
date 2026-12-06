@@ -1,9 +1,9 @@
-# First session
+# First Session
 
 A session is one run of one app (or browser) on one device, driven through an Appium server. This page starts one, finds
 an element, clicks it and ends the session.
 
-## Before you start
+## Before You Start
 
 1. [Add the client](installation.md) to your build: the BOM and the driver artifact of your platform.
 2. Install [Appium](https://appium.io/docs/en/latest/quickstart/install/) and the driver of your platform, then start the server:
@@ -18,7 +18,7 @@ an element, clicks it and ends the session.
     [local server](#let-the-client-start-the-server).
 3. Prepare a device or an emulator, as the page of your [driver](../index.md#choose-the-artifacts) describes.
 
-## Start, use and quit
+## Start, Use and Quit
 
 Describe what you want with the **options** class of the driver, pass it with the server address to the **driver**
 class, and always quit the session, so that the device is released.
@@ -43,7 +43,7 @@ class, and always quit the session, so that the device is released.
   strategies are in [locators](../guides/locators.md).
 - `quit()` ends the session. Put it in `finally`, or in the teardown of your test framework.
 
-## Let the client start the server { #let-the-client-start-the-server }
+## Let the Client Start the Server { #let-the-client-start-the-server }
 
 `AppiumDriverLocalService` starts Appium on your machine and stops it again, so a test run needs no manual step. The
 drivers accept the service instead of the URL.
@@ -55,7 +55,7 @@ drivers accept the service instead of the URL.
 The service finds Node.js on the `PATH` and Appium in the global `node_modules` of npm (the environment variables
 `NODE_BINARY_PATH` and `APPIUM_BINARY_PATH` override both). Its options are in [Starting a local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md).
 
-## A platform that has no module
+## A Platform That Has No Module
 
 Any Appium driver works with the generic `AppiumDriver` from the core, with the capabilities you pass in.
 
@@ -63,12 +63,12 @@ Any Appium driver works with the generic `AppiumDriver` from the core, with the 
 --8<-- "FirstSessionSnippets.java:generic"
 ```
 
-## If the session does not start
+## If the Session Does Not Start
 
 Read the message of the exception first: the server reports a missing driver, an unknown capability or a device it
 cannot find. [Troubleshooting](../environment.md) lists the usual causes.
 
-## What next
+## What Next
 
 - [Locators](../guides/locators.md) and [page objects](../Page-objects.md) organize the tests.
 - The page of your driver, for example [UiAutomator2](../drivers/uiautomator2.md) or [XCUITest](../drivers/xcuitest.md), shows what else the driver can do.

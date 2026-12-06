@@ -1,4 +1,4 @@
-# XCUITest driver
+# XCUITest Driver
 
 The XCUITest driver automates native iOS, iPadOS and tvOS apps, web views and Safari on a simulator or a real device.
 `XCUITestDriver` is the Java client of the [Appium XCUITest driver](https://appium.github.io/appium-xcuitest-driver);
@@ -6,7 +6,7 @@ the prerequisites of the server side (macOS, Xcode, WebDriverAgent) are describe
 [system requirements](https://appium.github.io/appium-xcuitest-driver/latest/getting-started/system-requirements/)
 and in the [Appium requirements](https://appium.io/docs/en/latest/quickstart/requirements/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -60,7 +60,7 @@ examples on this page.
     The iOS classes of v11 are in this module under new names. See the
     [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## Start a session
+## Start a Session
 
 Create the options, pass them to the driver with the Appium server URL, and always quit the driver.
 
@@ -124,7 +124,7 @@ Safari. The [Safari driver](safari.md) is the alternative that talks to Apple's 
 --8<-- "XCUITestSnippets.java:safari"
 ```
 
-## Find elements
+## Find Elements
 
 The locators of the driver are in
 [`XCUITestLocators`](../api/io/appium/java_client/drivers/xcuitest/XCUITestLocators.html), which extends `AppiumBy`.
@@ -148,7 +148,7 @@ faster. The syntax is described in the server docs for the
 [predicate](https://appium.github.io/appium-xcuitest-driver/latest/reference/ios-predicate/) and the
 [class chain](https://appium.github.io/appium-xcuitest-driver/latest/reference/ios-class-chain/) strategies.
 
-### Page objects
+### Page Objects
 
 `XCUITestDriver` registers its annotations for `AppiumFieldDecorator`. The annotations are in
 `io.appium.java_client.drivers.xcuitest.pagefactory`:
@@ -167,13 +167,13 @@ faster. The syntax is described in the server docs for the
 
 See [Page objects](../Page-objects.md) for widgets, timeouts and the other annotations.
 
-## Common tasks
+## Common Tasks
 
 `XCUITestDriver` has typed methods for the frequent commands. For the others, call a
 [`mobile:` extension](https://appium.github.io/appium-xcuitest-driver/latest/reference/execute-methods/) with
 `driver.executeScript(name, Map)`.
 
-### Manage apps
+### Manage Apps
 
 ```java
 --8<-- "XCUITestSnippets.java:apps"
@@ -190,7 +190,7 @@ named button, use `mobile: alert`.
 --8<-- "XCUITestSnippets.java:alerts"
 ```
 
-### Gestures and buttons
+### Gestures and Buttons
 
 The gestures are `mobile:` extensions that take the element id and the arguments of the server docs.
 
@@ -198,7 +198,7 @@ The gestures are `mobile:` extensions that take the element id and the arguments
 --8<-- "XCUITestSnippets.java:gestures"
 ```
 
-### Device state, biometrics and permissions
+### Device State, Biometrics and Permissions
 
 ```java
 --8<-- "XCUITestSnippets.java:device"
@@ -216,13 +216,13 @@ The remote path of a file inside an app container is `@<bundle id>:<container ty
 --8<-- "XCUITestSnippets.java:files"
 ```
 
-### Screen recording
+### Screen Recording
 
 ```java
 --8<-- "XCUITestSnippets.java:recording"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `XCUITestDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and implements:
 
@@ -258,7 +258,7 @@ The remote path of a file inside an app container is `@<bundle id>:<container ty
 --8<-- "XCUITestSnippets.java:settings"
 ```
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - The Appium server runs on macOS with Xcode. See the
   [system requirements](https://appium.github.io/appium-xcuitest-driver/latest/getting-started/system-requirements/)
@@ -275,7 +275,7 @@ The remote path of a file inside an app container is `@<bundle id>:<container ty
   options, or call the `mobile:` extension.
 - The module has no typed API for the BiDi events of the driver.
 
-## See also
+## See Also
 
 - [Page objects](../Page-objects.md)
 - [Local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)

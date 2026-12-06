@@ -1,4 +1,4 @@
-# Gecko driver
+# Gecko Driver
 
 `GeckoDriver` automates Firefox and other Gecko-based browsers, on the machine that runs Appium and on Android. It
 talks to the [Appium Gecko driver](https://appium.github.io/appium-geckodriver) on the server, which wraps Mozilla's
@@ -8,7 +8,7 @@ Install the driver on the server first, see the
 [getting started guide](https://appium.github.io/appium-geckodriver/latest/getting-started/) of the server driver for
 its requirements (Firefox and the `geckodriver` binary).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -58,7 +58,7 @@ Add the BOM once and name the module without a version.
 The module brings the core `io.appium:java-client` with it. Install the driver on the server with
 `appium driver install gecko`.
 
-## Start a session
+## Start a Session
 
 ```java
 --8<-- "GeckoSnippets.java:session"
@@ -81,7 +81,7 @@ Options in one place:
 --8<-- "GeckoSnippets.java:options"
 ```
 
-## Find elements
+## Find Elements
 
 The locators are the ones of the W3C WebDriver: CSS selector, link text, partial link text, tag name and XPath. The
 server driver defines no other strategies.
@@ -95,9 +95,9 @@ server driver defines no other strategies.
     the CSS selector `#main`. `AppiumBy.id` sends the `id` strategy itself. The server driver lets `id` and `name`
     reach `geckodriver`, which rejects them (a comment in the driver source says so), so the lookup fails.
 
-## Common tasks
+## Common Tasks
 
-### Open a page and work with it
+### Open a Page and Work with It
 
 `GeckoDriver` is a Selenium `WebDriver`, so the page API is the one you know: navigation, forms, scripts, screenshots.
 
@@ -116,7 +116,7 @@ Set the Android options in `moz:firefoxOptions`. The platform name stays the OS 
 The device needs `adb` access, see the [Android guide](https://appium.github.io/appium-geckodriver/latest/guides/android/)
 of the server driver. `geckodriver` rejects `noReset` together with `androidPackage`.
 
-### Attach to a running Firefox
+### Attach to a Running Firefox
 
 Start Firefox with the `-marionette` flag, then connect with `noReset`.
 
@@ -124,7 +124,7 @@ Start Firefox with the `-marionette` flag, then connect with `noReset`.
 --8<-- "GeckoSnippets.java:existing"
 ```
 
-### Call the Firefox-specific endpoints
+### Call the Firefox-Specific Endpoints
 
 The server driver adds endpoints for the browsing context (`content` or `chrome`), for installing and uninstalling
 add-ons and for a full-page screenshot. The client has no methods for them. Register the route and call it by name:
@@ -137,7 +137,7 @@ The routes and parameters are listed in the
 [endpoints reference](https://appium.github.io/appium-geckodriver/latest/reference/endpoints/). They are not covered
 by the tests of this module.
 
-### Implemented interfaces
+### Implemented Interfaces
 
 `GeckoDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and adds one interface.
 
@@ -154,7 +154,7 @@ by the tests of this module.
 The driver does not implement `SupportsContextSwitching`: there are no native app contexts, use the Firefox context
 endpoints above.
 
-## Requirements and limitations
+## Requirements and Limitations
 
 - The server needs the Gecko driver (`appium driver install gecko`) and the `geckodriver` binary reachable from the
   host. The server driver ships the script `appium driver run gecko install-geckodriver`.
@@ -169,7 +169,7 @@ endpoints above.
 Coming from v11? The package moved from `io.appium.java_client.gecko` to `io.appium.java_client.drivers.gecko`, see the
 [migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [Gecko driver documentation](https://appium.github.io/appium-geckodriver) (capabilities, endpoints, guides)
 - [Page objects](../Page-objects.md)

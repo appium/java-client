@@ -1,9 +1,9 @@
-# Reporting an issue
+# Reporting an Issue
 
 The Appium Java client is a thin layer: it sends WebDriver requests to the Appium server and reads the responses. Many
 problems are in the server or in a driver, so find the right place first.
 
-## Where to report
+## Where to Report
 
 | The problem | Report it in |
 |---|---|
@@ -16,7 +16,7 @@ newer version of the module exists, try it.
 
 A feature request describes the use case and the way the feature should work.
 
-## What a good report has
+## What a Good Report Has
 
 [ISSUE_TEMPLATE.md](https://github.com/appium/java-client/blob/master/ISSUE_TEMPLATE.md) is filled in when you open the
 issue. It asks for:

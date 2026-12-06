@@ -121,7 +121,7 @@ The client depends on `selenium-api` only, with an open range, so your build pic
 use classes of other Selenium libraries (`WebDriverWait`, `ExpectedConditions`, `RemoteWebDriver`), see
 [Transitive dependencies](../transitive-dependencies-management.md).
 
-## Betas and unreleased code
+## Betas and Unreleased Code
 
 A beta of the new major is a regular release on Maven Central, the version of the BOM ends with `-beta.N`.
 
@@ -130,6 +130,6 @@ repository `https://jitpack.io` and use the group `com.github.appium` and the co
 JitPack builds the core (`com.github.appium:java-client`) from the sources. A driver or a plugin from JitPack still
 depends on a released range of the core from Maven Central.
 
-## What next
+## What Next
 
 [Start your first session](first-session.md).

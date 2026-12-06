@@ -1,10 +1,10 @@
-# Sessions, options and capabilities
+# Sessions, Options and Capabilities
 
 A driver object is a session. The constructor sends the capabilities to the server, the server starts the session,
 and `quit()` ends it. The capabilities come from an options object: a typed builder for the capabilities of one
 driver.
 
-## Create a session
+## Create a Session
 
 Every driver module has its own options class. Use the setters instead of capability names.
 
@@ -43,7 +43,7 @@ The driver classes fill in a missing `platformName` and `automationName` themsel
 After the session starts, `driver.getCapabilities()` returns the capabilities that the server reported back, not the
 ones you sent.
 
-## Typed setters and mixins
+## Typed Setters and Mixins
 
 The setters of an options class come from small interfaces, one per capability. They are named
 `Supports<Capability>Option` and live next to the options class. The generic ones are in
@@ -79,7 +79,7 @@ The capabilities that exist only for one driver are in the options class of that
     `printPageSourceOnFindFailure`, browser name and `webSocketUrl` mixins. A mixin such as `SupportsAppOption` is
     added by the options class of each driver that has the capability.
 
-## Custom and vendor capabilities
+## Custom and Vendor Capabilities
 
 A capability without a setter is set by name with `amend` (it returns the options object) or `setCapability`.
 
@@ -101,7 +101,7 @@ without `appium:`.
 Cloud providers usually take their own capabilities under a prefix of their own. Set them the same way, with the
 prefix in the name.
 
-## Options from a map or a file
+## Options from a Map or a File
 
 Every options class has constructors that copy a `Capabilities` object or a `Map`. To load a capabilities file, parse
 the JSON with the library of your project and pass the map.
@@ -120,7 +120,7 @@ values are ignored. `clone()` makes a deep copy. Use them for a common set that 
 --8<-- "OptionsSnippets.java:merge"
 ```
 
-## Options of a driver without a module
+## Options of a Driver Without a Module
 
 `BaseOptions` is the base of all options classes. It is enough for a server driver that has no module, with the core
 `AppiumDriver`.
@@ -136,7 +136,7 @@ A typed class of your own extends `BaseOptions`. It must have a constructor that
 --8<-- "OptionsSnippets.java:custom-options"
 ```
 
-## Client configuration
+## Client Configuration
 
 The options describe the session. [`AppiumClientConfig`](../api/io/appium/java_client/AppiumClientConfig.html)
 describes how the client talks to the server: the address, the timeouts, the proxy and the filters. Every driver
@@ -175,7 +175,7 @@ so call it before `withRetries`.
 With `withRetries`, a request that fails to connect is repeated up to 3 times, a request that gets an empty 500 or a 503
 response up to 2 times.
 
-### Direct connect
+### Direct Connect
 
 Some grids answer the session request with the address of the node that runs the session. With `directConnect(true)`
 the client sends the following commands to that address. The server reports it in the `directConnectProtocol`,
@@ -189,7 +189,7 @@ Only `https` is accepted. Any other protocol fails the session creation with `Se
 also refuses a loopback, link-local, unspecified or multicast address. If the response has no direct connect values,
 the client stays on the original address.
 
-### HTTP client
+### HTTP Client
 
 The default transport is based on `java.net.http`. To use another HTTP stack, implement
 [`HttpClient.Factory`](../api/io/appium/java_client/http/HttpClient.Factory.html) and pass it to the constructor
@@ -201,7 +201,7 @@ to the same server.
 --8<-- "OptionsSnippets.java:http-factory"
 ```
 
-## Quit and session reuse
+## Quit and Session Reuse
 
 Always end the session. `quit()` sends the command and releases the HTTP client. If the driver started the local
 Appium service (see [Starting a local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)),
@@ -219,7 +219,7 @@ capabilities, except for the platform and automation names that the driver class
 --8<-- "OptionsSnippets.java:reuse"
 ```
 
-## See also
+## See Also
 
 - [Settings and contexts](settings-and-contexts.md)
 - [Starting a local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)

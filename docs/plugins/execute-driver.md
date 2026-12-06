@@ -1,4 +1,4 @@
-# Execute driver plugin
+# Execute Driver Plugin
 
 The [execute-driver plugin](https://github.com/appium/appium/tree/master/packages/execute-driver-plugin) runs a
 WebdriverIO script on the Appium server, in the session you send it from. The script makes many WebDriver commands in
@@ -13,7 +13,7 @@ appium plugin install execute-driver
 appium --use-plugins=execute-driver --allow-insecure=<driver>:execute_driver_script
 ```
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -61,7 +61,7 @@ Add the BOM once and name the module without a version.
 
 The module brings the core `io.appium:java-client` with it.
 
-## Run a script
+## Run a Script
 
 Wrap the driver of the session. The wrapper registers the command of the plugin in the driver and does not change the
 driver class: `scripts.driver()` returns the driver as the exact type you gave.
@@ -73,7 +73,7 @@ driver class: `scripts.driver()` returns the driver as the exact type you gave.
 In the script, `driver` is a WebdriverIO driver attached to your session. Use `await`, and `return` the value you want
 back.
 
-## Read the result and the logs
+## Read the Result and the Logs
 
 `executeDriverScript(script)` returns a `ScriptValue`. `getResult()` is the value the script returned, as plain JSON
 data: a string, a number, a boolean, a list or a map. `getLogs()` maps the console levels `log`, `warn` and `error` to
@@ -90,7 +90,7 @@ Pass `ScriptOptions` to set the script type and a timeout:
 | `withScriptType(ScriptType)` | The script flavour. `WEBDRIVERIO` is the only value, and the default. |
 | `withTimeout(long)` | The time in milliseconds the server gives the script. The server default is one hour. |
 
-## What the server needs
+## What the Server Needs
 
 - The plugin enabled with `--use-plugins=execute-driver`.
 - The insecure feature `execute_driver_script` allowed for the driver of the session, in the form
@@ -121,7 +121,7 @@ Coming from v11? `AppiumDriver` no longer has `executeDriverScript`. Wrap the dr
 `ExecutesDriverScript` on your own driver class and register `ExecuteDriverCommands.COMMANDS` in its constructor. See
 the [migration guide](../v11-to-v12-migration-guide.md#the-plugins).
 
-## See also
+## See Also
 
 - [Execute driver plugin README](https://github.com/appium/appium/tree/master/packages/execute-driver-plugin) and the
   [plugin API](https://appium.io/docs/en/latest/reference/api/plugins/#execute-driver-plugin) on the server side

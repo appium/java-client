@@ -1,4 +1,4 @@
-# Writing a driver client
+# Writing a Driver Client
 
 A driver client is a Java module for one Appium server driver: its options class, its driver class, and typed methods
 for the commands, locators and settings of that driver. The modules in this repository
@@ -8,7 +8,7 @@ and so can yours be, for a driver that has no module here.
 This page builds a small driver client for an invented driver called "Acme" and says what to use and what to avoid.
 Every sample is compiled with the documentation build, and the steps were run against a stub server.
 
-## Do you need a module?
+## Do You Need a Module?
 
 Maybe not. `AppiumDriver` talks to any Appium driver. Options, scripts and locators have generic forms:
 
@@ -19,7 +19,7 @@ Maybe not. `AppiumDriver` talks to any Appium driver. Options, scripts and locat
 A module adds what these calls lack: typed options, typed methods for the driver's routes, settings and locators with
 names, page-factory annotations. Write one when you or your team use the driver in many tests.
 
-## What the core promises
+## What the Core Promises
 
 `io.appium.java_client` (the core) is built for this use. It has no platform or driver in it, and its types are marked:
 
@@ -56,7 +56,7 @@ The extension API, by task:
 The core knows no driver names: there is no `AutomationName` or `MobilePlatform` constant to extend. Your module
 defines its own automation name.
 
-## Step 1: options
+## Step 1: Options
 
 The options class sets the capabilities of the session. It extends
 [`BaseOptions`](../api/io/appium/java_client/remote/options/BaseOptions.html), which already has the base-driver
@@ -85,7 +85,7 @@ The options class collects the mixins and sets the platform and automation names
 - `BaseOptions` copies options with `clone` and `merge`, which call the public constructor that takes `Capabilities`.
   Without it the options cannot be merged.
 
-## Step 2: the routes of the driver
+## Step 2: The Routes of the Driver
 
 A driver adds HTTP routes to the base protocol. Describe each as a command: a name, a method and a URL template.
 
@@ -100,7 +100,7 @@ A driver adds HTTP routes to the base protocol. Describe each as a command: a na
 - Command names share one namespace with the standard commands of the driver. Give yours a prefix of the driver (here
   `acme`) so that they cannot clash.
 
-## Step 3: typed methods
+## Step 3: Typed Methods
 
 A capability interface turns a command into a method. It extends
 [`ExecutesMethod`](../api/io/appium/java_client/ExecutesMethod.html) and uses the helper:
@@ -119,7 +119,7 @@ A capability interface turns a command into a method. It extends
 
 An interface per feature keeps the driver class small and lets users pick features in their own driver subclasses.
 
-## Step 4: the driver class
+## Step 4: The Driver Class
 
 The driver extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html), implements the feature interfaces,
 and registers its commands.
@@ -161,7 +161,7 @@ table of the base-driver routes, shared by all drivers.
 If you build the `AppiumCommandExecutor` yourself, pass your commands together with `AppiumCommand.commandRepository`
 to its constructor instead.
 
-## Step 5: locators
+## Step 5: Locators
 
 A locator strategy is a name that the server driver understands, and a value. `AppiumBy.of` creates it for any name:
 
@@ -174,7 +174,7 @@ Offer a named factory like `AcmeLocators.label(...)` and a constant for the stra
 `className`, `name`), so one import is enough. The result works with `driver.findElement`, with
 `element.findElement` and in the page factory. The value must not be empty.
 
-## Step 6: settings
+## Step 6: Settings
 
 An enum with the names of the driver settings makes them discoverable:
 
@@ -187,7 +187,7 @@ An enum with the names of the driver settings makes them discoverable:
 in an interface that extends [`HasSettings`](../api/io/appium/java_client/settings/HasSettings.html) when they
 are worth it, as `HasXCUITestSettings` does.
 
-## Step 7: page-factory support
+## Step 7: Page-Factory Support
 
 Page objects need to know the locator annotations of your driver. Register them in a
 [`NativeLocators`](../api/io/appium/java_client/pagefactory/NativeLocators.html) object and return it from
@@ -248,14 +248,14 @@ Page objects then work as usual:
 --8<-- "ExtendingDriverSnippets.java:initPage"
 ```
 
-## Step 8: server arguments
+## Step 8: Server Arguments
 
 A driver on a local server may have command line arguments (`--driver-<name>-<flag>`). Offer them as an enum that
 implements [`ServerArgument`](../api/io/appium/java_client/service/local/flags/ServerArgument.html), like
 `XCUITestServerFlag`. A user passes it to `AppiumServiceBuilder.withArgument`, or uses
 `withDriverArgument("acme", "flag", "value")` without any enum.
 
-## Using the result
+## Using the Result
 
 ```java
 --8<-- "ExtendingDriverSnippets.java:usage"
@@ -355,7 +355,7 @@ need `selenium-remote-driver`, and neither should you; if users need a Selenium 
 Your artifact is not in the `io.appium:bom`, so users name its version. The core version comes from your range, or from
 the BOM they use already.
 
-## What to avoid
+## What to Avoid
 
 - Everything in an `io.appium.java_client.internal` package, and everything marked `@Internal`. This includes public
   classes of the page-factory machinery (`internal.pagefactory`) and members such as
@@ -373,7 +373,7 @@ the BOM they use already.
     `io.appium.java_client.settings`, `AutomationName` and `MobilePlatform` no longer exist. See the
     [migration guide](../v11-to-v12-migration-guide.md).
 
-## See also
+## See Also
 
 - [Writing a plugin client](plugin-client.md)
 - The server side: [Build an Appium driver](https://appium.io/docs/en/latest/developing/build-drivers/)

@@ -1,4 +1,4 @@
-# Safari driver
+# Safari Driver
 
 The Safari driver automates the Safari browser on macOS, iOS and iPadOS. `SafariDriver` is the Java client of the
 [Appium Safari driver](https://appium.github.io/appium-safari-driver), which proxies Apple's `safaridriver`; the server
@@ -6,7 +6,7 @@ prerequisites are described in its
 [getting started page](https://appium.github.io/appium-safari-driver/latest/getting-started/) and in the
 [Appium requirements](https://appium.io/docs/en/latest/quickstart/requirements/).
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ The artifact brings the core `io.appium:java-client` (and with it `selenium-api`
     The Safari classes moved to `io.appium.java_client.drivers.safari`. See the
     [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
-## Start a session
+## Start a Session
 
 `SafariOptions` and `SafariDriver` default to the platform `iOS`. For Safari on macOS set the platform name to `mac`.
 On macOS a session can start only when Safari is not running.
@@ -112,18 +112,18 @@ The options class has no typed setter for `appium:permissions` (simulator only),
 --8<-- "SafariSnippets.java:untyped"
 ```
 
-## Find elements
+## Find Elements
 
 Safari is a browser: the locators are the standard WebDriver ones (`By.cssSelector`, `By.xpath`, `By.id`, ...). The
 driver adds none.
 
-### Page objects
+### Page Objects
 
 `SafariDriver` registers no native annotations, because there is no native content. The page factory works with the
 HTML locators of the core: `@FindBy`, `@FindBys`, `@FindAll` and `@CacheLookup` from `io.appium.java_client.support`.
 See [Page objects](../Page-objects.md).
 
-## Common tasks
+## Common Tasks
 
 `SafariDriver` adds no methods to `AppiumDriver`: the commands are the standard WebDriver ones.
 
@@ -131,7 +131,7 @@ See [Page objects](../Page-objects.md).
 --8<-- "SafariSnippets.java:tasks"
 ```
 
-### Interfaces of the driver
+### Interfaces of the Driver
 
 `SafariDriver` extends [`AppiumDriver`](../api/io/appium/java_client/AppiumDriver.html) and implements:
 
@@ -142,7 +142,7 @@ See [Page objects](../Page-objects.md).
 `AppiumDriver` itself brings the W3C commands, [`HasSettings`](../api/io/appium/java_client/settings/HasSettings.html),
 `getExecuteMethod` and `addCommand` for the custom commands.
 
-## Requirements and known limitations
+## Requirements and Known Limitations
 
 - macOS: the `safaridriver` binary must be on the `PATH`. It is pre-installed but must be enabled once with
   `safaridriver --enable` (it asks for an administrator password).
@@ -156,7 +156,7 @@ See [Page objects](../Page-objects.md).
 - On a real device the permission prompts (geolocation, ...) are granted by hand in the device settings. The
   `appium:permissions` capability works on simulators only.
 
-## See also
+## See Also
 
 - [XCUITest driver](xcuitest.md), which also automates Safari on iOS
 - [Page objects](../Page-objects.md)

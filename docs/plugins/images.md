@@ -1,4 +1,4 @@
-# Images plugin
+# Images Plugin
 
 The [images plugin](https://github.com/appium/appium/tree/master/packages/images-plugin) does image work on the Appium
 server with OpenCV. It does two things: it compares two images (similarity, an image inside another image, matching
@@ -11,7 +11,7 @@ appium plugin install images
 appium --use-plugins=images
 ```
 
-## At a glance
+## At a Glance
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ Add the BOM once and name the module without a version.
 
 The module brings the core `io.appium:java-client` with it.
 
-## Wrap the driver
+## Wrap the Driver
 
 `ImagesPlugin` wraps the driver of a session. It registers the comparison command in the driver and keeps the driver
 class: `images.driver()` returns the driver as the exact type you gave. The driver must implement `HasSettings` and
@@ -71,7 +71,7 @@ class: `images.driver()` returns the driver as the exact type you gave. The driv
 
 The second form sets the image settings of the session when the plugin is created, see [Settings](#settings).
 
-## Find an element by image
+## Find an Element by Image
 
 `ImagesBy.image(...)` is a locator with the `-image` strategy. The template is a base64 string or a `File`, which the
 method reads and encodes.
@@ -88,7 +88,7 @@ supported. A click is a tap in the middle of the region.
 --8<-- "ImagesPluginSnippets.java:element"
 ```
 
-## Compare images
+## Compare Images
 
 `ImagesPlugin` implements [`ComparesImages`](../api/io/appium/java_client/plugins/images/ComparesImages.html). Each of
 the three methods has two forms: `File` arguments, which the client reads and encodes, and `byte[]` arguments, which
@@ -109,7 +109,7 @@ PNG as `byte[]`) and `storeVisualization(File)`. Without it, these methods throw
 --8<-- "ImagesPluginSnippets.java:similarity"
 ```
 
-### Occurrence of an image
+### Occurrence of an Image
 
 `withThreshold` sets the minimum match and `enableMultiple` returns all matches. `withMatchNeighbourThreshold` is the
 pixel distance between matches that count as one (10 by default, only with multiple matches). With `enableMultiple`,
@@ -120,7 +120,7 @@ result has.
 --8<-- "ImagesPluginSnippets.java:occurrence"
 ```
 
-### Matched features
+### Matched Features
 
 The options pick the OpenCV detector (`FeatureDetector`), the matching function (`MatchingFunction`) and the good
 matches factor, which must be greater than 1. The result has the count of matched points, the total count and the
@@ -157,7 +157,7 @@ What each setting does is described in the
 [server docs](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md#related-settings).
 `TapStrategy` has `W3C_ACTIONS` and `TOUCH_ACTIONS`; use the second only if the driver cannot do W3C actions.
 
-## Wait for the screen to change
+## Wait for the Screen to Change
 
 `ScreenshotState` compares the screen now with a remembered screenshot, using the similarity score of the plugin. It
 needs a `ComparesImages` and a supplier of the current screenshot.
@@ -170,7 +170,7 @@ needs a `ComparesImages` and a supplier of the current screenshot.
 `minScore`. On a timeout they throw `ScreenshotState.ScreenshotComparisonTimeout`, which has the last score
 (`getCurrentScore()`). The interval between the comparisons is 500 ms, `setComparisonInterval` changes it.
 
-## What the server needs
+## What the Server Needs
 
 - The plugin installed and enabled (`--use-plugins=images`).
 - OpenCV on the server side: the plugin depends on the `@appium/opencv` package. The Javadoc of `ImagesBy` says the
@@ -189,7 +189,7 @@ needs a `ComparesImages` and a supplier of the current screenshot.
 Coming from v11? `AppiumDriver` no longer has the image methods, `Setting.IMAGE_*` became `ImagesSetting`, and the image
 locator moved to `ImagesBy`. See the [migration guide](../v11-to-v12-migration-guide.md#the-plugins).
 
-## See also
+## See Also
 
 - [Image comparison](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/image-comparison.md) and
   [find by image](https://github.com/appium/appium/blob/master/packages/images-plugin/docs/find-by-image.md) in the

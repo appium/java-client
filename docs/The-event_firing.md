@@ -1,4 +1,4 @@
-# Event listeners
+# Event Listeners
 
 The client offers three ways to watch what a test does:
 
@@ -41,7 +41,7 @@ project:
 Use the Selenium version that the rest of your build resolves, see
 [Transitive dependencies](transitive-dependencies-management.md).
 
-### The listener
+### The Listener
 
 A `WebDriverListener` has an empty default for every method, so override only the events you need. There are
 three kinds of events:
@@ -61,7 +61,7 @@ a public `setOrientation` method of the driver gives `beforeSetOrientation(WebDr
 !!! warning
     The listener class and its event methods must be public.
 
-### Decorate a driver
+### Decorate a Driver
 
 ```java
 --8<-- "EventListenerSnippets.java:event-firing-decorator"
@@ -70,7 +70,7 @@ a public `setOrientation` method of the driver gives `beforeSetOrientation(WebDr
 Use the decorated driver in the test, not the original one. The decorated object implements the same interfaces as
 the original driver (`WebDriver`, `JavascriptExecutor`, and the interfaces of the driver class).
 
-### A class cannot be the type of a decorated driver
+### A Class Cannot Be the Type of a Decorated Driver
 
 The decorator returns a proxy of the interfaces of the driver, so it is not an instance of the driver class.
 This cast fails:
@@ -81,7 +81,7 @@ This cast fails:
 
 Cast to an interface instead, or use a method call listener, which proxies the class itself.
 
-## Method call listeners
+## Method Call Listeners
 
 `createProxy` of [`Helpers`](api/io/appium/java_client/proxy/Helpers.html) creates an instance of a class (or of
 a public interface) and calls your [`MethodCallListener`](api/io/appium/java_client/proxy/MethodCallListener.html)
@@ -114,7 +114,7 @@ The listeners are called in the order they are passed. For `call`, the first lis
 --8<-- "EventListenerSnippets.java:replace-call"
 ```
 
-### Listen to the elements
+### Listen to the Elements
 
 A listener on the driver does not see the calls on the elements that the driver returns.
 [`ElementAwareWebDriverListener`](api/io/appium/java_client/proxy/ElementAwareWebDriverListener.html) wraps every
@@ -127,7 +127,7 @@ listener sees the calls on both:
 
 Do not override `call` in a subclass: it does the wrapping.
 
-## Server events
+## Server Events
 
 Appium keeps a timeline of the session: when each command started and finished, and the events of the server.
 Every driver of the client (`AppiumDriver` implements `LogsEvents`) can read it, and add events of your own, for
@@ -153,7 +153,7 @@ The timestamps are in milliseconds.
     see [Selenium interoperability](selenium-bridge.md#bidi). To read the logs on request, use
     `driver.manage().logs().get(logType)`.
 
-## See also
+## See Also
 
 - [Selenium interoperability](selenium-bridge.md): BiDi events
 - [Transitive dependencies](transitive-dependencies-management.md)
