@@ -120,7 +120,8 @@ server driver for the speed of each strategy and for the supported CSS attribute
 ### Page Objects
 
 `WincoreDriver` has no locator annotations of its own: use `@FindBy` of `io.appium.java_client.support` (`xpath`,
-`css`, ...), or define a locator annotation with `@PageFactoryFinder`. The example adds `@AutomationId`:
+`css`, ...), or define a locator annotation with `@PageFactoryFinder`, which was added after the release 11.1.0 and
+comes with the next release of the client. The example adds `@AutomationId`:
 
 ```java
 --8<-- "WincoreSnippets.java:page-object"

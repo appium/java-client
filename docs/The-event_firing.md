@@ -23,7 +23,7 @@ so add it to your project:
     ```gradle
     dependencies {
         implementation 'io.appium:java-client:11.1.0'
-        implementation 'org.seleniumhq.selenium:selenium-support:4.50.0'
+        implementation 'org.seleniumhq.selenium:selenium-support:A.B.C'
     }
     ```
 
@@ -33,11 +33,11 @@ so add it to your project:
     <dependency>
         <groupId>org.seleniumhq.selenium</groupId>
         <artifactId>selenium-support</artifactId>
-        <version>4.50.0</version>
+        <version>A.B.C</version>
     </dependency>
     ```
 
-Use the Selenium version that the rest of your build resolves, see
+Replace `A.B.C` with the Selenium version that the rest of your build resolves, see
 [Transitive Dependencies](transitive-dependencies-management.md).
 
 ### The Listener

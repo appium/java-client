@@ -32,10 +32,12 @@ with an error from the server.
 | Driver | Factories |
 |---|---|
 | UiAutomator2 | `androidPredicateString`, `androidClassChain`, `androidUIAutomator` (deprecated) |
-| Espresso | `androidDataMatcher`, `androidViewMatcher`, `androidViewTag`, `androidText` |
+| Espresso | `androidDataMatcher`, `androidViewMatcher`, `androidViewTag`, `androidText` (*) |
 | XCUITest | `iOSNsPredicateString`, `iOSClassChain` |
-| Wincore | `windowsUIAutomation` |
+| Wincore | `windowsUIAutomation` (*) |
 | Flutter Integration | `flutterKey`, `flutterType`, `flutterText`, `flutterTextContaining`, `flutterSemanticsLabel`, `flutterDescendant`, `flutterAncestor` |
+
+(*) Added after the release 11.1.0, comes with the next release of the client.
 
 The Mac2, Wincore, Safari, Gecko and Chromium drivers have no locators of their own. Use the core and the standard
 ones with them.

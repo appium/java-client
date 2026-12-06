@@ -139,7 +139,8 @@ have a variant with `matchRoot` (include the root widget) and, for the descendan
 There are no Flutter annotations. The page-factory annotations of the platform (`@AndroidFindBy`, `@iOSXCUITFindBy`) are
 resolved because the driver classes extend `AndroidDriver` and `IOSDriver`, but they cannot express a Flutter locator.
 Use the `AppiumBy.flutter...` locators in code, or define a locator annotation that builds them with
-`@PageFactoryFinder`, see [Custom locators](../page-objects/custom.md) and [Page objects](../Page-objects.md).
+`@PageFactoryFinder` (added after the release 11.1.0, it comes with the next release of the client), see
+[Custom locators](../page-objects/custom.md) and [Page objects](../Page-objects.md).
 
 ## Common Tasks
 

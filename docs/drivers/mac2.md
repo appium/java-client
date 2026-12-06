@@ -103,6 +103,9 @@ server lists the speed of each strategy and the supported attributes. XPath is t
 with `xpath` or `className`, for example) or with a locator annotation that you define with `@PageFactoryFinder`.
 See [Page objects](../Page-objects.md).
 
+!!! note
+    `@PageFactoryFinder` was added after the release 11.1.0 and comes with the next release of the client.
+
 ## Common Tasks
 
 `Mac2Driver` has typed methods for the screen recording only. Everything else is a

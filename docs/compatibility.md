@@ -19,7 +19,7 @@ API that existed in Appium 2 and was removed or deprecated in Appium 3 is not gu
 The requirements of a platform (Xcode, the Android SDK, ...) are those of its Appium driver, see the
 [Appium driver docs](https://appium.io/docs/en/latest/ecosystem/drivers/).
 
-## Selenium Versions of the Older Majors
+## Selenium Versions by Release
 
 | Appium Java Client | Selenium client |
 |---|---|

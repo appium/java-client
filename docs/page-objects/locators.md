@@ -40,7 +40,7 @@ Android and iOS have their own `FindBy`, `FindBys` and `FindAll`, and `By` for t
 | `androidClassChain` | yes | |
 | `uiAutomator` (deprecated) | yes | |
 | `androidDataMatcher`, `androidViewMatcher` | yes (Espresso) | |
-| `androidText` | yes (Espresso) | |
+| `androidText` (added after 11.1.0) | yes (Espresso) | |
 | `iOSNsPredicate`, `iOSClassChain` | | yes |
 | `priority` | yes | yes |
 
