@@ -15,7 +15,12 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Guides:
-      - Page objects: Page-objects.md
+      - Page objects:
+          - Overview: Page-objects.md
+          - Locator annotations: page-objects/locators.md
+          - Widgets: page-objects/widgets.md
+          - Timeouts and options: page-objects/configuration.md
+          - Custom locators and drivers: page-objects/custom.md
       - Advanced By locators: Advanced-By.md
       - Event listeners: The-event_firing.md
       - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
