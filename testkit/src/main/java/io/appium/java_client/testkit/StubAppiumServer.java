@@ -114,6 +114,15 @@ public final class StubAppiumServer implements AutoCloseable {
         return new ArrayList<>(requests);
     }
 
+    /**
+     * Returns the JSON bodies of all requests, in the same order as {@link #requests()}.
+     *
+     * @return a copy of the list, an empty map for a request without a body
+     */
+    public synchronized List<Map<String, Object>> bodies() {
+        return new ArrayList<>(bodies);
+    }
+
     @Override
     public void close() {
         server.stop(0);

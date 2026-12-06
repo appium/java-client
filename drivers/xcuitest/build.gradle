@@ -11,6 +11,7 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.15.0'
     compileOnly 'org.projectlombok:lombok:1.18.48'
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
+    testImplementation project(':testkit')
 }
 
 testing {
@@ -26,15 +27,11 @@ testing {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
-                implementation project(':images-plugin')
             }
 
             targets.configureEach {
                 testTask.configure {
                     shouldRunAfter(test)
-                    filter {
-                        exclude '**/ImagesComparisonTest.class'
-                    }
                 }
             }
         }
