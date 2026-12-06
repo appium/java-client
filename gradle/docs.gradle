@@ -70,7 +70,7 @@ tasks.register('docsCheckInlineCode') {
             }
         }
         if (violations) {
-            throw new GradleException('Multi-line Java blocks must be included from docs-snippets ' +
+            throw new GradleException('Java blocks of more than three lines must be included from docs-snippets ' +
                     '(--8<-- "File.java:section"):\n  ' + violations.join('\n  '))
         }
     }
