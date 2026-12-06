@@ -26,8 +26,6 @@ testing {
             dependencies {
                 implementation project()
                 implementation project(':testkit')
-                implementation project(':images-plugin')
-                implementation project(':execute-driver-plugin')
                 implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
                     exclude group: 'org.seleniumhq.selenium'
                 }
@@ -36,24 +34,6 @@ testing {
             targets.configureEach {
                 testTask.configure {
                     shouldRunAfter(test)
-                    filter {
-                        // The following tests fail and should be reviewed/fixed
-                        exclude '**/AndroidAbilityToUseSupplierTest.class'
-                        exclude '**/AndroidConnectionTest.class'
-                        exclude '**/AndroidContextTest.class'
-                        exclude '**/AndroidDriverTest.class'
-                        exclude '**/AndroidElementTest.class'
-                        exclude '**/AndroidFunctionTest.class'
-                        exclude '**/AndroidSearchingTest.class'
-                        exclude '**/ExecuteCDPCommandTest.class'
-                        exclude '**/ExecuteDriverScriptTest.class'
-                        exclude '**/FingerPrintTest.class'
-                        exclude '**/ImagesComparisonTest.class'
-                        exclude '**/KeyCodeTest.class'
-                        exclude '**/UIAutomator2Test.class'
-                        exclude '**/AndroidPageObjectTest.class'
-                        exclude '**/MobileBrowserCompatibilityTest.class'
-                    }
                 }
             }
         }

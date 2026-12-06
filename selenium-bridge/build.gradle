@@ -78,6 +78,8 @@ testing {
             targets.configureEach {
                 testTask.configure {
                     shouldRunAfter(test)
+                    // both suites use the one emulator and the Appium server port of BaseAndroidTest
+                    mustRunAfter(':uiautomator2-driver:e2eUiAutomator2Test')
                 }
             }
         }
