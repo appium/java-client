@@ -79,5 +79,7 @@ The plugins of the Appium server have clients too: [Storage](plugins/storage.md)
 - [Locators](guides/locators.md), [page objects](Page-objects.md) and [gestures](guides/gestures.md) cover writing the tests.
 - [Options and capabilities](concepts/options.md) and [starting a local server](The-starting-of-an-app-using-Appium-node-server-started-programmatically.md) cover the setup.
 - [Troubleshooting](environment.md) helps when a session does not start.
+- To write a client for a driver or a plugin that has no module, see [Extending the client](extending/index.md).
+- To contribute, read the [development notes](Note-for-developers.md) and how to [propose a PR](How-to-propose-a-PR.md).
 - The [API reference](api/index.html) (Javadoc of every module) lists everything else, and
   [CHANGELOG](https://github.com/appium/java-client/blob/beta/CHANGELOG.md) has the changes between versions.
