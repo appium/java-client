@@ -44,6 +44,7 @@ import static java.util.Collections.unmodifiableMap;
 public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities implements
         CanSetCapability<T>,
         SupportsAutomationNameOption<T>,
+        SupportsEventTimingsOption<T>,
         SupportsPrintPageSourceOnFindFailureOption<T>,
         SupportsNoResetOption<T>,
         SupportsFullResetOption<T>,
