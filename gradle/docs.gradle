@@ -6,6 +6,31 @@ def uvExe = (findProperty('docsUv') ?: 'uv').toString()
 def docsPython = findProperty('docsPython')
 def docsBranch = (findProperty('docsBranch') ?: 'docs-site').toString()
 
+// The pages use {{ bom_version }} (gradle/docs-ext/docs_versions.py replaces it while the site is built), so that the
+// version in the install samples follows the releases. Every task that runs the site generator gets the variables.
+// The BOM version is the highest bom-v* tag (prereleases included); until the first BOM is released it is the first beta.
+def firstBomVersion = '12.0.0-beta.1'
+def latestBomVersion = {
+    def tags = providers.exec {
+        commandLine 'git', 'tag', '--list', 'bom-v*'
+        workingDir = rootDir
+        ignoreExitValue = true
+    }.standardOutput.asText.get().readLines()
+    def key = { String v ->
+        def m = v =~ /^(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z]+\.(\d+))?$/
+        // a stable version is above the prereleases of the same line
+        m.matches() ? [m.group(1) as int, m.group(2) as int, m.group(3) as int, m.group(4) == null ? 1 : 0, (m.group(4) ?: '0') as int] : null
+    }
+    def versions = tags.collect { it.trim() - 'bom-v' }.findAll { key(it) }
+    versions.isEmpty() ? firstBomVersion : versions.max { a, b ->
+        def ka = key(a), kb = key(b)
+        (0..<ka.size()).collect { ka[it] <=> kb[it] }.find { it != 0 } ?: 0
+    }
+}
+def docsEnvironment = {
+    [PYTHONPATH: file('gradle/docs-ext').path, DOCS_VAR_bom_version: latestBomVersion()]
+}
+
 // uv run --no-project --with-requirements docs/requirements.txt [--python X] -- <command...>
 def uvRun = { List<String> command ->
     def cmd = [uvExe, 'run', '--no-project', '--with-requirements', 'docs/requirements.txt']
@@ -107,6 +132,7 @@ tasks.register('docsServe', Exec) {
     group = 'documentation'
     description = 'Serves the docs with live reload at http://127.0.0.1:8000.'
     dependsOn 'docsApi'
+    environment docsEnvironment()
     commandLine uvRun(['zensical', 'serve', '-f', 'mkdocs.yml'])
 }
 
@@ -116,7 +142,10 @@ tasks.register('docsBuild', Exec) {
     dependsOn 'docsApi'
     inputs.dir('docs')
     inputs.file('mkdocs.yml')
+    inputs.dir('gradle/docs-ext')
+    inputs.property('docsVariables') { docsEnvironment().toString() }
     outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
+    environment docsEnvironment()
     commandLine uvRun(['zensical', 'build', '--clean', '--strict', '-f', 'mkdocs.yml'])
 }
 
@@ -144,6 +173,7 @@ tasks.register('docsDeploy', Exec) {
         if (findProperty('docsAlias')) {
             cmd << findProperty('docsAlias').toString()
         }
+        environment docsEnvironment()
         commandLine uvRun(cmd)  // uv puts the environment's bin (zensical, mike) on the PATH
     }
 }

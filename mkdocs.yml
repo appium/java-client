@@ -73,6 +73,7 @@ nav:
 markdown_extensions:
   - admonition
   - attr_list
+  - docs_versions
   - footnotes
   - md_in_html
   - meta

@@ -31,7 +31,7 @@ Add the BOM once and name the module without a version.
 
     ```gradle
     dependencies {
-        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation platform('io.appium:bom:{{ bom_version }}')
         implementation 'io.appium:execute-driver-plugin'
     }
     ```
@@ -44,7 +44,7 @@ Add the BOM once and name the module without a version.
         <dependency>
           <groupId>io.appium</groupId>
           <artifactId>bom</artifactId>
-          <version>12.0.0-beta.1</version>
+          <version>{{ bom_version }}</version>
           <type>pom</type>
           <scope>import</scope>
         </dependency>

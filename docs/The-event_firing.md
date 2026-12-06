@@ -22,7 +22,7 @@ project:
 
     ```gradle
     dependencies {
-        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation platform('io.appium:bom:{{ bom_version }}')
         implementation 'io.appium:uiautomator2-driver'
         implementation 'org.seleniumhq.selenium:selenium-support:4.50.0'
     }

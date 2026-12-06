@@ -17,11 +17,13 @@ Documentation: <https://appium.github.io/java-client/>
 Every Appium driver has its own artifact and its own version. The `io.appium:bom` platform keeps them together: add it once,
 then name the drivers you use without a version. The artifact of a driver brings the core, `io.appium:java-client`, with it.
 
+Use the version of the latest BOM (see [Maven Central](https://central.sonatype.com/artifact/io.appium/bom)) as `X.Y.Z`.
+
 ### Gradle
 
 ```groovy
 dependencies {
-    testImplementation platform('io.appium:bom:12.0.0-beta.1')
+    testImplementation platform('io.appium:bom:X.Y.Z')
     testImplementation 'io.appium:uiautomator2-driver'
 }
 ```
@@ -34,7 +36,7 @@ dependencies {
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>bom</artifactId>
-            <version>12.0.0-beta.1</version>
+            <version>X.Y.Z</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>

@@ -17,7 +17,7 @@ all of them, so you write one version and none for the modules. The first beta o
 
     ```groovy
     dependencies {
-        testImplementation platform('io.appium:bom:12.0.0-beta.1')
+        testImplementation platform('io.appium:bom:{{ bom_version }}')
 
         testImplementation 'io.appium:uiautomator2-driver'
         testImplementation 'io.appium:xcuitest-driver'
@@ -28,7 +28,7 @@ all of them, so you write one version and none for the modules. The first beta o
 
     ```kotlin
     dependencies {
-        testImplementation(platform("io.appium:bom:12.0.0-beta.1"))
+        testImplementation(platform("io.appium:bom:{{ bom_version }}"))
 
         testImplementation("io.appium:uiautomator2-driver")
         testImplementation("io.appium:xcuitest-driver")
@@ -43,7 +43,7 @@ all of them, so you write one version and none for the modules. The first beta o
             <dependency>
                 <groupId>io.appium</groupId>
                 <artifactId>bom</artifactId>
-                <version>12.0.0-beta.1</version>
+                <version>{{ bom_version }}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
