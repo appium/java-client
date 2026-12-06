@@ -24,7 +24,7 @@ The bridge is released together with the core and is in the BOM. Add it next to 
 
     ```gradle
     dependencies {
-        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation platform('io.appium:bom:{{ bom_version }}')
         implementation 'io.appium:uiautomator2-driver'
         implementation 'io.appium:java-client-selenium-bridge'
     }
@@ -38,7 +38,7 @@ The bridge is released together with the core and is in the BOM. Add it next to 
             <dependency>
                 <groupId>io.appium</groupId>
                 <artifactId>bom</artifactId>
-                <version>12.0.0-beta.1</version>
+                <version>{{ bom_version }}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

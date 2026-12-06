@@ -15,7 +15,7 @@ Add the BOM and the drivers you test with. The drivers bring the core with them.
 
     ```gradle
     dependencies {
-        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation platform('io.appium:bom:{{ bom_version }}')
         implementation 'io.appium:uiautomator2-driver'
         implementation 'io.appium:xcuitest-driver'
     }
@@ -29,7 +29,7 @@ Add the BOM and the drivers you test with. The drivers bring the core with them.
         <dependency>
           <groupId>io.appium</groupId>
           <artifactId>bom</artifactId>
-          <version>12.0.0-beta.1</version>
+          <version>{{ bom_version }}</version>
           <type>pom</type>
           <scope>import</scope>
         </dependency>

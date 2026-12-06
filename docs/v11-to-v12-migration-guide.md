@@ -35,7 +35,7 @@ version, the one of the BOM, and name the modules without a version. The first b
         // before
         // testImplementation 'io.appium:java-client:11.1.0'
 
-        testImplementation platform('io.appium:bom:12.0.0-beta.1')
+        testImplementation platform('io.appium:bom:{{ bom_version }}')
         testImplementation 'io.appium:uiautomator2-driver'   // was AndroidDriver
         testImplementation 'io.appium:xcuitest-driver'       // was IOSDriver
     }
@@ -49,7 +49,7 @@ version, the one of the BOM, and name the modules without a version. The first b
             <dependency>
                 <groupId>io.appium</groupId>
                 <artifactId>bom</artifactId>
-                <version>12.0.0-beta.1</version>
+                <version>{{ bom_version }}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

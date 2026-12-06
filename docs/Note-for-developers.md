@@ -207,6 +207,9 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 - `./gradlew docsCheck` compiles the samples and fails for a new `java` block of more than three lines that is not an include. The
   pages that still have inline blocks are listed in `gradle/docs-legacy-inline-code.txt`; never add a page to it.
 - Use `URI.create("http://127.0.0.1:4723").toURL()` for the server URL (`new URL(String)` is deprecated).
+- Never write the version of the BOM in an install sample: use `{{ bom_version }}`. The site build replaces it with the
+  version of the latest `bom-v*` tag (`gradle/docs-ext/docs_versions.py`, fed by `gradle/docs.gradle`), so a release
+  updates the docs by itself. Versions in statements like "the first beta" are facts and stay literal.
 - Show Gradle and Maven side by side with tabs (`=== "Gradle"`); dependencies are written without a version,
   the version comes from the `io.appium:bom` platform.
 - Link to other pages with relative `.md` links, to the API reference with relative `api/...` URLs, for example
