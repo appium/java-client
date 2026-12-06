@@ -121,6 +121,30 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 - Use `-PdocsPython=3.13` (or a path) to pick the Python interpreter, `-PdocsUv=/path/to/uv` if `uv` is not on the PATH.
 - Link to sources and other repository files with absolute `https://github.com/appium/java-client/blob/master/...` URLs.
 
+## Writing pages
+
+- Every code sample longer than three lines is compiled: put it in a class under
+  `docs-snippets/src/main/java/io/appium/java_client/docs/` (one `<Topic>Snippets.java` per page), wrap the lines to show
+  in section markers (`// --8<-- [start:name]` and `// --8<-- [end:name]`; the markers and the indentation are removed
+  in the page) and include it in the page with a `java` fence that contains the single line `--8<-- "<Topic>Snippets.java:name"`.
+  `docs-snippets` depends on the core and on every driver and plugin module, so a sample breaks the build when an API changes.
+- `./gradlew docsCheck` compiles the samples and fails for a new multi-line `java` block that is not an include. The
+  pages that still have inline blocks are listed in `gradle/docs-legacy-inline-code.txt`; never add a page to it.
+- Use `URI.create("http://127.0.0.1:4723").toURL()` for the server URL (`new URL(String)` is deprecated).
+- Show Gradle and Maven side by side with tabs (`=== "Gradle"`); dependencies are written without a version,
+  the version comes from the `io.appium:bom` platform.
+- Link to other pages with relative `.md` links, to the API reference with relative `api/...` URLs, for example
+  ``[`AppiumDriver`](api/io/appium/java_client/AppiumDriver.html)`` (`../api/...` from a folder). `docsCheck` fails
+  if such a link points to a page that does not exist.
+- Facts (class and method names, options, commands) are taken from the sources of this repository and the docs of the
+  server driver, never from memory.
+
+## API reference
+
+`./gradlew docsApi` generates the merged Javadoc of every module into `docs/api` (not committed); the site build and
+`docsServe` run it first, so every docs version contains the Javadoc of its own code. A new published module is
+included automatically when its project is named `<x>-driver` or `<x>-plugin`.
+
 Published versions of the site: `dev` (pushes to `master`), `beta` (pushes to the `beta` branch, the next major under
 development), `<major>.<minor>` for each stable release, and the `latest` alias of the newest stable one. The site root
 redirects to `latest`.

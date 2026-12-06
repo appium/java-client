@@ -16,15 +16,104 @@ def uvRun = { List<String> command ->
     cmd + command
 }
 
+// Javadoc of all published modules in one tree, generated into docs/api (git-ignored) so that every
+// docs version carries the API reference of its own code. Every driver and plugin module is included.
+def apiModules = { [rootProject, project(':selenium-bridge')] + rootProject.subprojects.findAll {
+    it.name.endsWith('-driver') || it.name.endsWith('-plugin')
+} }
+tasks.register('docsApi', Javadoc) {
+    group = 'documentation'
+    description = 'Generates the merged Javadoc into docs/api (the API reference of the site).'
+    dependsOn { apiModules().collect { it.tasks.named('classes') } }
+    source = files { apiModules().collect { it.sourceSets.main.allJava } }
+    classpath = files { apiModules().collect { it.sourceSets.main.compileClasspath + it.sourceSets.main.output } }
+    destinationDir = file('docs/api')
+    title = 'Appium Java Client API'
+    options.addStringOption('encoding', 'UTF-8')
+    options.addBooleanOption('notimestamp', true)  // keeps the docs-site history small and diffs stable
+    options.addBooleanOption('Xwerror', true)
+}
+
+// Multi-line Java in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
+// instead of the examples. Pages that predate this rule are listed in gradle/docs-legacy-inline-code.txt.
+tasks.register('docsCheckInlineCode') {
+    group = 'documentation'
+    description = 'Fails if a docs page outside the legacy list has an inline multi-line ```java block.'
+    def docsDir = file('docs')
+    def legacyFile = file('gradle/docs-legacy-inline-code.txt')
+    inputs.files(fileTree(docsDir) { include '**/*.md'; exclude 'api/**' })
+    inputs.file(legacyFile)
+    doLast {
+        def legacy = legacyFile.readLines().collect { it.trim() }.findAll { it && !it.startsWith('#') } as Set
+        def violations = []
+        docsDir.eachFileRecurse { f ->
+            if (!f.name.endsWith('.md') || legacy.contains(docsDir.toPath().relativize(f.toPath()).toString())) {
+                return
+            }
+            def inJava = false
+            def start = 0
+            def body = []
+            f.readLines().eachWithIndex { line, i ->
+                if (!inJava && line.trim().startsWith('```java')) {
+                    inJava = true
+                    start = i + 1
+                    body = []
+                } else if (inJava && line.trim().startsWith('```')) {
+                    inJava = false
+                    def isInclude = body.size() == 1 && body[0].trim().startsWith('--8<--')
+                    if (body.size() > 3 && !isInclude) {
+                        violations << "${docsDir.toPath().relativize(f.toPath())}:${start}: ${body.size()} lines"
+                    }
+                } else if (inJava) {
+                    body << line
+                }
+            }
+        }
+        if (violations) {
+            throw new GradleException('Multi-line Java blocks must be included from docs-snippets ' +
+                    '(--8<-- "File.java:section"):\n  ' + violations.join('\n  '))
+        }
+    }
+}
+
+// The site generator only validates links to pages, so links into the generated API reference are checked here
+tasks.register('docsCheckApiLinks') {
+    group = 'documentation'
+    description = 'Fails if a docs page links to a Javadoc page (api/...) that was not generated.'
+    dependsOn 'docsApi'
+    def docsDir = file('docs')
+    inputs.files(fileTree(docsDir) { include '**/*.md'; exclude 'api/**' })
+    doLast {
+        def broken = []
+        docsDir.eachFileRecurse { f ->
+            if (!f.name.endsWith('.md')) {
+                return
+            }
+            f.eachLine { line, n ->
+                (line =~ /\]\((?:\.\.\/|\.\/)*(api\/[^)#\s]+)/).each { m ->
+                    if (!new File(docsDir, m[1]).isFile()) {
+                        broken << "${docsDir.toPath().relativize(f.toPath())}:${n}: ${m[1]}"
+                    }
+                }
+            }
+        }
+        if (broken) {
+            throw new GradleException("Links to missing API pages:\n  " + broken.join('\n  '))
+        }
+    }
+}
+
 tasks.register('docsServe', Exec) {
     group = 'documentation'
     description = 'Serves the docs with live reload at http://127.0.0.1:8000.'
+    dependsOn 'docsApi'
     commandLine uvRun(['zensical', 'serve', '-f', 'mkdocs.yml'])
 }
 
 tasks.register('docsBuild', Exec) {
     group = 'documentation'
     description = 'Builds the docs site into build/docs-site; broken links and nav entries fail the build.'
+    dependsOn 'docsApi'
     inputs.dir('docs')
     inputs.file('mkdocs.yml')
     outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
@@ -33,14 +122,15 @@ tasks.register('docsBuild', Exec) {
 
 tasks.register('docsCheck') {
     group = 'documentation'
-    description = 'Validates the docs (strict build).'
-    dependsOn 'docsBuild'
+    description = 'Validates the docs: strict site build (with the API reference) and compiled snippets.'
+    dependsOn 'docsBuild', 'docsCheckApiLinks', 'docsCheckInlineCode', ':docs-snippets:compileJava'
 }
 
 // ./gradlew docsDeploy -PdocsVersion=dev [-PdocsAlias=latest] [-PdocsPush=false] [-PdocsBranch=docs-site]
 tasks.register('docsDeploy', Exec) {
     group = 'documentation'
     description = 'Publishes a docs version to the docs-site branch (-PdocsBranch) with mike.'
+    dependsOn 'docsApi'
     doFirst {
         def version = findProperty('docsVersion')
         if (!version) {

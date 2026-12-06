@@ -43,6 +43,7 @@ nav:
       - v9 to v10: v9-to-v10-migration-guide.md
       - v8 to v9: v8-to-v9-migration-guide.md
       - v7 to v8: v7-to-v8-migration-guide.md
+  - API reference: api/index.html
   - Contributing:
       - Development notes: Note-for-developers.md
       - Reporting an issue: How-to-report-an-issue.md
@@ -69,7 +70,12 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.snippets:
+      # Compiled samples: docs-snippets/src/main/java/io/appium/java_client/docs/, included as
+      # --8<-- "File.java:section"
+      base_path:
+        - docs-snippets/src/main/java/io/appium/java_client/docs
       check_paths: true
+      dedent_subsections: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

@@ -1,0 +1,22 @@
+# Pages that may contain multi-line ```java blocks that are not compiled snippets.
+# Never add a page; remove it when it is rewritten to use docs-snippets.
+# The old migration guides are kept as they are, they describe APIs that no longer exist.
+v10-to-v11-migration-guide.md
+v9-to-v10-migration-guide.md
+v8-to-v9-migration-guide.md
+v7-to-v8-migration-guide.md
+# To be rewritten
+Advanced-By.md
+Page-objects.md
+The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
+selenium-bridge.md
+The-event_firing.md
+drivers/chromium.md
+drivers/espresso.md
+drivers/flutter-integration.md
+drivers/gecko.md
+drivers/mac2.md
+drivers/safari.md
+drivers/uiautomator2.md
+drivers/wincore.md
+drivers/xcuitest.md
