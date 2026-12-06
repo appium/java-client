@@ -11,10 +11,8 @@ Page-objects.md
 The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
 selenium-bridge.md
 The-event_firing.md
-drivers/chromium.md
 drivers/espresso.md
 drivers/flutter-integration.md
-drivers/gecko.md
 drivers/mac2.md
 drivers/safari.md
 drivers/uiautomator2.md

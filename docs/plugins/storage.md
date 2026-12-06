@@ -1,40 +1,128 @@
 # Storage plugin
 
-Client of the [Appium storage plugin](https://github.com/appium/appium/tree/master/packages/storage-plugin) that keeps files on the Appium server.
+The [storage plugin](https://github.com/appium/appium/tree/master/packages/storage-plugin) gives the Appium server a
+folder for files, for example application packages. You upload a file once and every session of that server can use
+it. `StorageClient` uploads, lists and deletes the files from Java.
+
+Install the plugin on the server and start the server with it:
+
+```bash
+appium plugin install storage
+appium --use-plugins=storage
+```
+
+## At a glance
 
 | | |
 |---|---|
 | Artifact | `io.appium:storage-plugin` |
-| Packages | `io.appium.java_client.plugins.storage` and its subpackages |
-| Java module name | `io.appium.java_client.plugins.storage` |
-| Core | `io.appium:java-client` 12 (the artifact declares the range it works with) |
-| API reference | [Javadoc](https://www.javadoc.io/doc/io.appium/storage-plugin) |
+| Package | `io.appium.java_client.plugins.storage` |
+| Main class | [`StorageClient`](../api/io/appium/java_client/plugins/storage/StorageClient.html) |
+| Item class | [`StorageItem`](../api/io/appium/java_client/plugins/storage/StorageItem.html) (name, path on the server, size in bytes) |
+| Server plugin name | `storage` |
 
-The module has its own version line and its own releases (tags `storage-plugin-v<version>`), independent of
-`java-client`. Its releases are listed on the
-[GitHub releases](https://github.com/appium/java-client/releases?q=storage-plugin) page.
+## Installation
 
-## Setup
+Add the BOM once and name the module without a version.
 
-```gradle
-dependencies {
-    implementation('io.appium:storage-plugin:X.Y.Z')
-}
-```
+=== "Gradle"
 
-The artifact brings `java-client` with it. To pick the core version yourself, add the dependency on it, as long as
-it is inside the range of the plugin.
+    ```gradle
+    dependencies {
+        implementation platform('io.appium:bom:12.0.0-beta.1')
+        implementation 'io.appium:storage-plugin'
+    }
+    ```
 
-## Usage
+=== "Maven"
+
+    ```xml
+    <dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>io.appium</groupId>
+          <artifactId>bom</artifactId>
+          <version>12.0.0-beta.1</version>
+          <type>pom</type>
+          <scope>import</scope>
+        </dependency>
+      </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+      <dependency>
+        <groupId>io.appium</groupId>
+        <artifactId>storage-plugin</artifactId>
+      </dependency>
+    </dependencies>
+    ```
+
+The module brings the core `io.appium:java-client` with it.
+
+## Add, list and delete files
+
+The client needs the address of the server and no session.
 
 ```java
-var storage = new StorageClient(new URL("http://127.0.0.1:4723"));
-storage.add(new File("/path/to/app.apk"));
-storage.list().forEach(item -> System.out.println(item.getName()));
+--8<-- "StoragePluginSnippets.java:manage"
 ```
 
-## Notes
+| Method | What it does |
+|---|---|
+| `add(File)` | Uploads the file under its own name. |
+| `add(File, String)` | Uploads the file under the given name. An item with that name is replaced. |
+| `list()` | Returns the items as `List<StorageItem>`. |
+| `delete(String)` | Deletes the item by name and returns `true`, or `false` if the server did not delete anything. |
+| `reset()` | Removes all items. |
 
-- The plugin must be enabled on the server (`--use-plugins=storage`).
-- It needs no session: `new StorageClient(url)`; `new StorageClient(driver)` talks to the server of the driver in the same way (address, client config) and stays usable after the driver is quit.
-- The package did not change since version 11 (`io.appium.java_client.plugins.storage`).
+`add` sends the SHA-1 of the file, streams the content over a web socket and returns when the server confirms that the
+checksums match. It waits for the confirmation for the time the server announces for the upload and throws an
+`IllegalStateException` after that. If the server reports an error, `add` throws a `WebDriverException` with its
+message.
+
+## Connect with a client config
+
+Use an `AppiumClientConfig` when the server is behind a base path, needs authentication or a proxy, or when you need
+other timeouts. The base URL of the config is the address of the server, with the base path if there is one.
+
+```java
+--8<-- "StoragePluginSnippets.java:config"
+```
+
+## Use the settings of a driver
+
+`new StorageClient(driver)` talks to the server of the driver the same way the driver does: the same address
+(the direct connect address when that is enabled), client config and HTTP client factory. The client does not use the
+session, so it works after `driver.quit()` too.
+
+```java
+--8<-- "StoragePluginSnippets.java:driver"
+```
+
+## What the server does
+
+- One storage exists for the whole server process, shared by all sessions. It is a flat folder: no subfolders.
+- The files are kept in a new temporary folder. The server reads `APPIUM_STORAGE_ROOT` (another folder) and
+  `APPIUM_STORAGE_KEEP_ALL` (keep the files on `reset`) from its environment.
+- `StorageItem.getPath()` is the full path of the item on the file system of the server.
+- Several uploads can run in parallel, up to 20.
+- The routes are mounted at `/appium/storage` under the base path of the server. The client also tries the older
+  layouts of the plugin (without the base path, and the legacy `/storage` prefix) and keeps the first that answers.
+
+## Limitations
+
+- Everything on the server side comes from the plugin; the client adds no storage features of its own.
+- The plugin is meant for servers in private networks. The server docs advise to check the setup with your security
+  team before you enable it on a public server.
+- The end-to-end test of the module (`./gradlew e2eStorageTest`) starts a local server with the plugin and adds, lists,
+  deletes and resets files.
+
+Coming from v11? The package did not change, only the artifact is new, see the
+[migration guide](../v11-to-v12-migration-guide.md#the-plugins).
+
+## See also
+
+- [Storage plugin README](https://github.com/appium/appium/tree/master/packages/storage-plugin) and the
+  [plugin API](https://appium.io/docs/en/latest/reference/api/plugins/#storage-plugin) on the server side
+- [Local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)
+- [Images plugin](images.md), [Execute driver plugin](execute-driver.md)
