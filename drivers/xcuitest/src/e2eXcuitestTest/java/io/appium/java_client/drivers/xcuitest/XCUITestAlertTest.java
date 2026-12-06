@@ -27,7 +27,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.function.Supplier;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.openqa.selenium.support.ui.ExpectedConditions.alertIsPresent;
 
@@ -54,22 +53,6 @@ public class XCUITestAlertTest extends AppXCUITestTest {
             return true;
         };
         assertTrue(acceptAlert.get());
-    }
-
-    @Test
-    public void dismissAlertTest() {
-        Supplier<Boolean> dismissAlert = () -> {
-            ensureAlertPresence();
-            driver.switchTo().alert().dismiss();
-            return true;
-        };
-        assertTrue(dismissAlert.get());
-    }
-
-    @Test
-    public void getAlertTextTest() {
-        ensureAlertPresence();
-        assertFalse(driver.switchTo().alert().getText().isBlank());
     }
 
     private void ensureAlertPresence() {

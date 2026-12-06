@@ -58,6 +58,8 @@ testing {
             targets.configureEach {
                 testTask.configure {
                     shouldRunAfter(test)
+                    // both suites use the one simulator and the Appium server port of BaseXCUITestTest
+                    mustRunAfter(':xcuitest-driver:e2eXcuitestTest')
                 }
             }
         }

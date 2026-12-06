@@ -35,7 +35,6 @@ public class AppXCUITestTest extends BaseXCUITestTest {
     protected static final By LOGIN_LINK_ID = accessibilityId("login");
     protected static final By USERNAME_EDIT_PREDICATE = iOSNsPredicateString("name == \"username\"");
     protected static final By PASSWORD_EDIT_PREDICATE = iOSNsPredicateString("name == \"password\"");
-    protected static final By SLIDER_MENU_ITEM_PREDICATE = iOSNsPredicateString("name == \"slider1\"");
     protected static final By VODQA_LOGO_CLASS_CHAIN = iOSClassChain(
             "**/XCUIElementTypeImage[`name CONTAINS \"vodqa\"`]"
     );
