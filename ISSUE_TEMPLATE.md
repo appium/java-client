@@ -1,34 +1,39 @@
+<!--
+Report a problem of the Appium server or of a driver (an error from the server, a wrong behavior of the app or of the device)
+in the repository of the driver or in https://github.com/appium/appium/issues. Questions go to
+https://github.com/appium/appium/discussions.
+-->
+
 ## Description
 
-Please describe the issue. If it is a bug, please briefly describe the steps to reproduce and the actual vs expected behavior.
-If there is a feature that you would like to see added to the Appium Java client, please describe the necessity of this feature and the way that it should work.
+Describe the issue. For a bug, describe the actual and the expected behavior and the steps to reproduce it.
+For a feature request, describe the use case and the way the feature should work.
 
 ## Environment
 
-* Java client build version or git revision if you use some snapshot:
-* Appium server version or git revision if you use some snapshot:
-* Desktop OS/version used to run Appium if necessary:
-* Node.js version (unless using Appium.app|exe) or Appium CLI or Appium.app|exe:
-* Mobile platform/version under test:
+* Appium Java client: the version of `io.appium:bom` and of the modules you use (or the git revision):
+* Java version:
+* Selenium version:
+* Appium server version:
+* Appium driver and its version (`appium driver list --installed`):
+* OS and version that runs the Appium server:
+* Platform and version under test:
 * Real device or emulator/simulator:
 
 ## Details
 
-Please provide more details, if necessary.
+Provide more details, if necessary.
 
+## Code to reproduce the issue [ Good to have ]
 
-## Code To Reproduce Issue [ Good To Have ]
+The smallest piece of code that shows the problem, with the capabilities or options of the session.
+Long code can go to a [gist](https://gist.github.com).
 
-Please remember: it's easier to reproduce and fix the bug with sample code.
-You can git clone https://github.com/appium/appium/tree/master/sample-code or https://github.com/appium/appium/tree/master/sample-code/apps and reproduce an issue using Java and sample apps.
-Also you can create a [gist](https://gist.github.com) with pasted java code sample or put it here using markdown. About markdown please read [Mastering markdown](https://guides.github.com/features/mastering-markdown/) and 
-[Writing on GitHub](https://help.github.com/categories/writing-on-github/)
+## Exception stack trace
 
-## Exception Stacktraces
+The full stack trace of the exception (a [gist](https://gist.github.com) for a long one).
 
-Please create a [gist](https://gist.github.com) with the pasted stacktrace of the exception thrown by java.
+## Appium logs
 
-## Link To Appium Logs
-
-Please create a [gist](https://gist.github.com) which is a paste of your _full_ Appium logs, and link them here. Do _not_ paste your full Appium logs here, as it will make this issue very long and hard to read! 
-If you are reporting a bug, _always_ include Appium logs as linked gists! It helps to define the problem correctly and clearly. 
+A [gist](https://gist.github.com) or a file with the _full_ Appium server log of the failed session. Do _not_ paste the
+log here, it makes the issue very long and hard to read. Always include it when you report a bug.

@@ -1,20 +1,30 @@
+<!--
+The title of the pull request must follow Conventional Commits, e.g. `feat: add ...`, `fix: ...`, `refactor!: ...`
+(`!` or a `BREAKING CHANGE:` footer for a breaking change). It becomes the commit and the release note.
+See https://appium.github.io/java-client/ (Contributing > Proposing a PR).
+-->
+
 ## Change list
 
-Please provide briefly described change list which are you going to propose. 
- 
+Briefly describe the changes and the modules they touch (core, a driver, a plugin, the BOM, the docs).
+
 ## Types of changes
 
-What types of changes are you proposing/introducing to Java client?
 _Put an `x` in the boxes that apply_
 
-- [ ] No changes in production code.
+- [ ] No changes in production code (tests, docs, build, CI).
 - [ ] Bugfix (non-breaking change which fixes an issue)
 - [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected; the title has `!`)
 
+## Checklist
+
+- [ ] The title follows Conventional Commits.
+- [ ] `./gradlew check` passes.
+- [ ] Tests are added or updated for a new feature or a fix.
+- [ ] The documentation page of the module is updated (`./gradlew docsCheck` passes).
 
 ## Details
 
-Please provide more details about changes if it is necessary. If there are new features you can provide code samples which show the way they
-work and possible use cases. Also you can create [gists](https://gist.github.com) with pasted java code samples or put them here using markdown. 
-About markdown please read [Mastering markdown](https://guides.github.com/features/mastering-markdown/) and [Writing on GitHub](https://help.github.com/categories/writing-on-github/) 
+Provide more details if necessary: the reason for the change, how it works, a code sample for a new feature.
+Long samples can go to a [gist](https://gist.github.com). Link the issue it closes (`Fixes #123`).
