@@ -7,8 +7,14 @@ on:
     - beta
     paths:
     - 'docs/**'
+    - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
+    - 'gradle/docs-legacy-inline-code.txt'
+    - 'src/main/**'
+    - 'drivers/*/src/main/**'
+    - 'plugins/*/src/main/**'
+    - 'selenium-bridge/src/main/**'
     - '.github/workflows/docs.yml'
   # Publishes the `dev` version of the docs from master and the `beta` version from the beta branch
   push:
@@ -17,8 +23,14 @@ on:
     - beta
     paths:
     - 'docs/**'
+    - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
+    - 'gradle/docs-legacy-inline-code.txt'
+    - 'src/main/**'
+    - 'drivers/*/src/main/**'
+    - 'plugins/*/src/main/**'
+    - 'selenium-bridge/src/main/**'
     - '.github/workflows/docs.yml'
   workflow_dispatch:
     inputs:

@@ -13,16 +13,63 @@ For Appium 3 and newer servers nothing changes on the wire, with the exceptions 
 values as in v11. What you need to adapt are the imports and the class names of the drivers, plus the usages of the
 removed APIs.
 
-This guide covers the source level changes. The dependency changes (the split of the client into the core artifact and
-driver and plugin artifacts) are added to it with the Gradle split.
-
 ## Migration steps
 
 1. Run the [OpenRewrite recipe](#automated-migration) with the v11 client still on the classpath. It moves most of the
 types and marks the code that needs a manual change.
-2. Update the client to `12.x`.
+2. Change the [dependencies](#dependencies): the BOM and one artifact per driver and plugin you use.
 3. Fix what is left of the compilation errors using the [tables](#what-moved) below.
 4. Check the [behavior changes](#behavior-changes), they do not break the compilation.
+
+## Dependencies
+
+Version 11 was one artifact, `io.appium:java-client`, with every driver in it. In version 12 the core is still
+`io.appium:java-client` and has no driver in it; every driver and every server plugin is an artifact of its own, with its
+own version and its own releases. The `io.appium:bom` platform lists the latest version of each module, so you write one
+version, the one of the BOM, and name the modules without a version. The first beta is `12.0.0-beta.1`.
+
+=== "Gradle"
+
+    ```groovy
+    dependencies {
+        // before
+        // testImplementation 'io.appium:java-client:11.1.0'
+
+        testImplementation platform('io.appium:bom:12.0.0-beta.1')
+        testImplementation 'io.appium:uiautomator2-driver'   // was AndroidDriver
+        testImplementation 'io.appium:xcuitest-driver'       // was IOSDriver
+    }
+    ```
+
+=== "Maven"
+
+    ```xml
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.appium</groupId>
+                <artifactId>bom</artifactId>
+                <version>12.0.0-beta.1</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.appium</groupId>
+            <artifactId>uiautomator2-driver</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    ```
+
+Pick the artifact by the driver you automate, see [what moved](#the-drivers) for the list. The driver artifacts bring the
+core with them, the plugins work with any driver (add `io.appium:images-plugin`, `io.appium:execute-driver-plugin` or
+`io.appium:storage-plugin` for the plugin you use), and `io.appium:java-client-selenium-bridge` keeps its name. A project that
+used the generic `AppiumDriver` only keeps `io.appium:java-client`. The [installation page](getting-started/installation.md)
+has the details, including the build without the BOM.
 
 ## Automated migration
 

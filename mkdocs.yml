@@ -14,35 +14,54 @@ exclude_docs: |
 
 nav:
   - Home: index.md
-  - Guides:
-      - Page objects: Page-objects.md
-      - Advanced By locators: Advanced-By.md
-      - Event listeners: The-event_firing.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - First session: getting-started/first-session.md
+      - Compatibility: compatibility.md
+      - Troubleshooting: environment.md
+  - Concepts:
+      - Architecture: concepts/architecture.md
+      - Sessions and options: concepts/options.md
+      - Settings and contexts: concepts/settings-and-contexts.md
       - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
       - Selenium interoperability: selenium-bridge.md
+  - Guides:
+      - Finding elements: guides/locators.md
+      - Advanced By locators: Advanced-By.md
+      - Page objects:
+          - Overview: Page-objects.md
+          - Locator annotations: page-objects/locators.md
+          - Widgets: page-objects/widgets.md
+          - Timeouts and options: page-objects/configuration.md
+          - Custom locators and drivers: page-objects/custom.md
+      - Gestures: guides/gestures.md
+      - Event listeners: The-event_firing.md
       - Transitive dependencies: transitive-dependencies-management.md
   - Drivers:
-      - Mac2: drivers/mac2.md
-      - Wincore: drivers/wincore.md
-      - Flutter Integration: drivers/flutter-integration.md
-      - XCUITest: drivers/xcuitest.md
       - UiAutomator2: drivers/uiautomator2.md
       - Espresso: drivers/espresso.md
+      - XCUITest: drivers/xcuitest.md
+      - Mac2: drivers/mac2.md
+      - Wincore: drivers/wincore.md
       - Safari: drivers/safari.md
       - Gecko: drivers/gecko.md
       - Chromium: drivers/chromium.md
+      - Flutter Integration: drivers/flutter-integration.md
   - Plugins:
       - Storage: plugins/storage.md
       - Images: plugins/images.md
       - Execute driver: plugins/execute-driver.md
-  - Troubleshooting:
-      - Environment: environment.md
+  - Extending the client:
+      - Overview: extending/index.md
+      - Writing a driver client: extending/driver-client.md
+      - Writing a plugin client: extending/plugin-client.md
   - Migration:
       - v11 to v12: v11-to-v12-migration-guide.md
       - v10 to v11: v10-to-v11-migration-guide.md
       - v9 to v10: v9-to-v10-migration-guide.md
       - v8 to v9: v8-to-v9-migration-guide.md
       - v7 to v8: v7-to-v8-migration-guide.md
+  - API reference: api/index.html
   - Contributing:
       - Development notes: Note-for-developers.md
       - Reporting an issue: How-to-report-an-issue.md
@@ -69,7 +88,12 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.snippets:
+      # Compiled samples: docs-snippets/src/main/java/io/appium/java_client/docs/, included as
+      # --8<-- "File.java:section"
+      base_path:
+        - docs-snippets/src/main/java/io/appium/java_client/docs
       check_paths: true
+      dedent_subsections: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

@@ -1,0 +1,7 @@
+# Pages that may contain multi-line ```java blocks that are not compiled snippets.
+# Never add a page.
+# The old migration guides are kept as they are, they describe APIs that no longer exist.
+v10-to-v11-migration-guide.md
+v9-to-v10-migration-guide.md
+v8-to-v9-migration-guide.md
+v7-to-v8-migration-guide.md
