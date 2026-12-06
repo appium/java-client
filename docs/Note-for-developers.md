@@ -75,7 +75,7 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
 A pull request runs only the end-to-end jobs that its files can affect (the `changes` job of `ci.yml`). The scope of a
 suite is every project on its runtime classpath (`./gradlew e2eScopes` prints it to `build/e2e-scopes.json`), so a change
 of `drivers/uiautomator2` runs the Android job and the Flutter ones, a change of `drivers/mac2` none. A change of the
-core, of the build (`build.gradle`, `gradle`, `build-logic`, ...) or of `ci.yml` runs all of them; markdown, `jitpack.yml`, `mkdocs.yml`, `.gitignore` and
+core, of the build (`build.gradle`, `gradle`, `build-logic`, ...) or of `ci.yml` or of a composite action in `.github/actions` runs all of them; markdown, `jitpack.yml`, `mkdocs.yml`, `.gitignore` and
 the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json`; an entry says all a job needs, and
 `ci.yml` has no step per driver:
 
