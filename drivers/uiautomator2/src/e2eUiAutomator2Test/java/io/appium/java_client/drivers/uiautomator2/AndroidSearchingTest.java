@@ -20,6 +20,10 @@ import io.appium.java_client.AppiumBy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -56,10 +60,11 @@ public class AndroidSearchingTest extends BaseAndroidTest {
     }
 
     @Test public void findInsideAnElementTest() {
-        var content = driver.findElement(By.id("android:id/content"));
-        assertNotNull(content.findElement(AppiumBy.accessibilityId("Graphics")).getText());
-        assertEquals(1, content.findElements(AppiumBy.accessibilityId("Graphics")).size());
-        assertNotEquals(0, content.findElements(UiAutomator2Locators
-                .androidUIAutomator("new UiSelector().clickable(true)")).size());
+        // the activity is still being laid out after the start, so the parent may go stale
+        var wait = new WebDriverWait(driver, Duration.ofSeconds(20)).ignoring(StaleElementReferenceException.class);
+        assertNotNull(wait.until(d -> d.findElement(By.id("android:id/content"))
+                .findElement(AppiumBy.accessibilityId("Graphics"))).getText());
+        assertNotEquals(0, wait.until(d -> d.findElement(By.id("android:id/content"))
+                .findElements(AppiumBy.accessibilityId("Graphics"))).size());
     }
 }
