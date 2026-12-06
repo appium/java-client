@@ -5,3 +5,4 @@ pluginManagement {
 rootProject.name = 'java-client'
 
 include 'selenium-bridge'
+include 'docs-snippets'
