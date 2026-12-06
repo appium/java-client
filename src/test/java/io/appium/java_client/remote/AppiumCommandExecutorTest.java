@@ -1,6 +1,7 @@
 package io.appium.java_client.remote;
 
 import io.appium.java_client.AppiumClientConfig;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileCommand;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
@@ -11,6 +12,7 @@ import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.Message;
 import io.appium.java_client.http.WebSocket;
+import io.appium.java_client.internal.json.WireJson;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -18,6 +20,12 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.ImmutableCapabilities;
+import org.openqa.selenium.Platform;
 import org.openqa.selenium.SessionNotCreatedException;
 
 import java.io.File;
@@ -30,7 +38,10 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BiFunction;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -52,6 +63,7 @@ class AppiumCommandExecutorTest {
         private final AtomicBoolean closed = new AtomicBoolean(false);
         private final String sessionCapabilitiesJson;
         private final List<String> socketUris = new ArrayList<>();
+        private final List<String> sessionRequestBodies = new ArrayList<>();
 
         RecordingHttpClient(ClientConfig config, String sessionCapabilitiesJson) {
             this.config = config;
@@ -60,6 +72,9 @@ class AppiumCommandExecutorTest {
 
         @Override
         public HttpResponse execute(HttpRequest request) {
+            if ("/session".equals(request.getUri())) {
+                sessionRequestBodies.add(Contents.string(request));
+            }
             String body = "/session".equals(request.getUri())
                     ? "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":" + sessionCapabilitiesJson + "}}"
                     : "{\"value\":null}";
@@ -600,6 +615,72 @@ class AppiumCommandExecutorTest {
                     ),
                     clients.get(1).socketUris
             );
+        } finally {
+            driver.quit();
+        }
+    }
+
+    private static Stream<Arguments> iosPlatformNameCases() {
+        return Stream.of(
+                Arguments.of("XCUITestOptions custom platform",
+                        new XCUITestOptions().setPlatformName(MobilePlatform.TVOS), MobilePlatform.TVOS),
+                Arguments.of("ImmutableCapabilities custom platform",
+                        new ImmutableCapabilities("platformName", MobilePlatform.TVOS), MobilePlatform.TVOS),
+                Arguments.of("empty string platformName defaults to IOS",
+                        new ImmutableCapabilities("platformName", ""), "IOS"),
+                Arguments.of("Platform.ANY defaults to IOS",
+                        new ImmutableCapabilities("platformName", Platform.ANY), "IOS"),
+                Arguments.of("blank platformName defaults to IOS",
+                        new ImmutableCapabilities("platformName", "  "), "IOS"),
+                Arguments.of("missing platformName defaults to IOS",
+                        new ImmutableCapabilities("appium:automationName", AutomationName.IOS_XCUI_TEST), "IOS")
+        );
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("iosPlatformNameCases")
+    void iosDriverResolvesPlatformName(String description, Capabilities caps, String expected)
+            throws MalformedURLException {
+        assertEquals(expected, sentPlatformName(IOSDriver::new, caps));
+    }
+
+    private static Stream<Arguments> androidPlatformNameCases() {
+        return Stream.of(
+                Arguments.of("custom platform preserved",
+                        new ImmutableCapabilities("platformName", "HarmonyOS"), "HarmonyOS"),
+                Arguments.of("empty string platformName defaults to ANDROID",
+                        new ImmutableCapabilities("platformName", ""), "ANDROID"),
+                Arguments.of("missing platformName defaults to ANDROID",
+                        new ImmutableCapabilities("appium:automationName", AutomationName.ANDROID_UIAUTOMATOR2),
+                        "ANDROID")
+        );
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("androidPlatformNameCases")
+    void androidDriverResolvesPlatformName(String description, Capabilities caps, String expected)
+            throws MalformedURLException {
+        assertEquals(expected, sentPlatformName(AndroidDriver::new, caps));
+    }
+
+    @SuppressWarnings("unchecked")
+    private String sentPlatformName(
+            BiFunction<AppiumCommandExecutor, Capabilities, AppiumDriver> driverFactory,
+            Capabilities caps
+    ) throws MalformedURLException {
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            var client = new RecordingHttpClient(cfg, "{\"platformName\":\"tvOS\"}");
+            clients.add(client);
+            return client;
+        };
+        var cfg = AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL));
+        var executor = new AppiumCommandExecutor(MobileCommand.commandRepository, null, factory, cfg);
+        AppiumDriver driver = driverFactory.apply(executor, caps);
+        try {
+            var payload = (Map<String, Object>) WireJson.fromJson(clients.get(0).sessionRequestBodies.get(0));
+            var sentCaps = (Map<String, Object>) payload.get("capabilities");
+            return (String) ((List<Map<String, Object>>) sentCaps.get("firstMatch")).get(0).get("platformName");
         } finally {
             driver.quit();
         }

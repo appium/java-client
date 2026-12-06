@@ -16,6 +16,7 @@
 
 package io.appium.java_client.ios.options;
 
+import io.appium.java_client.internal.CapabilityHelpers;
 import io.appium.java_client.ios.options.app.SupportsAppInstallStrategyOption;
 import io.appium.java_client.ios.options.app.SupportsAppPushTimeoutOption;
 import io.appium.java_client.ios.options.app.SupportsAppTimeZoneOption;
@@ -291,7 +292,9 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(MobilePlatform.IOS);
+        if (!CapabilityHelpers.hasPlatformName(this)) {
+            setPlatformName(MobilePlatform.IOS);
+        }
         setAutomationName(AutomationName.IOS_XCUI_TEST);
     }
 }
