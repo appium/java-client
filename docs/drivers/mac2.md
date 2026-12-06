@@ -74,25 +74,14 @@ To let the client start a local Appium server, pass the service or the builder i
 --8<-- "Mac2Snippets.java:service"
 ```
 
-### The most used options
+### Options
 
-The values are documented in the
-[capabilities reference](https://appium.github.io/appium-mac2-driver/latest/reference/capabilities/) of the server.
-
-| Setter | Capability | Use |
-|---|---|---|
-| `setBundleId(String)` | `bundleId` | The application to start or attach to; `com.apple.finder` by default |
-| `setArguments(List<String>)` | `arguments` | The command line arguments of the application |
-| `setEnvironment(Map<String, String>)` | `environment` | The environment variables of the application |
-| `skipAppKill()` | `skipAppKill` | Do not terminate the application when the session ends |
-| `setServerStartupTimeout(Duration)` | `serverStartupTimeout` | How long to wait for WebDriverAgentMac to start |
-| `setSystemPort(int)`, `setSystemHost(String)` | `systemPort`, `systemHost` | Where WebDriverAgentMac listens |
-| `setWebDriverAgentMacUrl(URL)` | `webDriverAgentMacUrl` | Connect to a WebDriverAgentMac that already runs |
-| `setBootstrapRoot(String)` | `bootstrapRoot` | The folder with the `WebDriverAgentMac.xcodeproj` project |
-| `showServerLogs()` | `showServerLogs` | Add the `xcodebuild` output of WebDriverAgentMac to the server log |
-| `noReset()` | `noReset` | Attach to the application in its current state instead of relaunching it |
-| `setPrerun(AppleScriptData)`, `setPostrun(AppleScriptData)` | `prerun`, `postrun` | An AppleScript command or script before and after the session |
-| `setNewCommandTimeout(Duration)` | `newCommandTimeout` | How long the server waits for the next command |
+`Mac2Options` has a method for the capabilities of the driver, named after the capability (`setBundleId`,
+`skipAppKill`, ...), and a getter that returns an `Optional`. What each capability does and the values it takes are in
+the [capabilities reference](https://appium.github.io/appium-mac2-driver/latest/reference/capabilities/) of the server
+driver, the methods are in the [Javadoc of the options
+class](../api/io/appium/java_client/drivers/mac2/options/Mac2Options.html). A capability without a method goes through
+`setCapability(String, Object)`.
 
 `prerun` and `postrun` need the `apple_script` insecure feature on the server (see
 [AppleScript](#applescript)).

@@ -89,26 +89,17 @@ A real device, found by its UDID (without a UDID the driver uses the first conne
 --8<-- "SafariSnippets.java:ios-device"
 ```
 
-### The most used options
+### Options
 
-The values are documented in the
-[capabilities reference](https://appium.github.io/appium-safari-driver/latest/reference/capabilities/) of the server.
-The options class has the W3C browser options and the `safari:` and `webkit:` ones.
+`SafariOptions` has a method for the capabilities of the driver, named after the capability (`safariUseSimulator`,
+`setSafariDeviceName`, ...), and a getter that returns an `Optional`. What each capability does and the values it
+takes are in the [capabilities reference](https://appium.github.io/appium-safari-
+driver/latest/reference/capabilities/) of the server driver, the methods are in the [Javadoc of the options
+class](../api/io/appium/java_client/drivers/safari/options/SafariOptions.html). A capability without a method goes
+through `setCapability(String, Object)`. The class also has the W3C browser options (`setAcceptInsecureCerts`,
+`setPageLoadStrategy`, `setProxy`, ...), and the `safari:` and `webkit:` ones.
 
-| Setter | Capability | Use |
-|---|---|---|
-| `safariUseSimulator()` | `safari:useSimulator` | Run on an iOS or iPadOS simulator (Xcode needed) |
-| `setSafariDeviceName(String)` | `safari:deviceName` | Allow only a device with this name |
-| `setSafariDeviceUdid(String)` | `safari:deviceUDID` | Allow only a device with this UDID |
-| `setSafariDeviceType(String)` | `safari:deviceType` | `iPhone` or `iPad` |
-| `setSafariPlatformVersion(String)` | `safari:platformVersion` | Allow only this OS version (a prefix) |
-| `setSafariPlatformBuildVersion(String)` | `safari:platformBuildVersion` | Allow only this OS build version |
-| `safariAutomaticInspection()` | `safari:automaticInspection` | Preload Web Inspector and the debugger |
-| `safariAutomaticProfiling()` | `safari:automaticProfiling` | Preload Web Inspector and start a timeline recording |
-| `setWebkitWebrtc(WebrtcData)` | `webkit:WebRTC` | The WebRTC and media capture policies |
-| `setBrowserVersion(String)` | `browserVersion` | Allow only this Safari version (a prefix) |
-| `setAcceptInsecureCerts(boolean)` | `acceptInsecureCerts` | Accept the certificates that are not trusted |
-| `setPageLoadStrategy(PageLoadStrategy)`, `setProxy(Proxy)`, `setUnhandledPromptBehavior(...)`, `setWindowRect(boolean)` | W3C capabilities | As in any WebDriver |
+The WebRTC policies are an object:
 
 ```java
 --8<-- "SafariSnippets.java:webrtc"

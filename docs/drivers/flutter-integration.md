@@ -111,19 +111,14 @@ pass its URL to the driver. See
 
 ### Options
 
-`FlutterDriverOptions` has the setters of the Flutter driver below, each one with a getter returning an `Optional`,
-plus the options that every driver has (`setNoReset`, `setNewCommandTimeout`, ...; it extends `BaseOptions`). The
-options of the platform (app, device, permissions, ...) are set on `UiAutomator2Options` or `XCUITestOptions`; see
-their pages.
+`FlutterDriverOptions` extends `BaseOptions` and has the setters of the Flutter driver (`setFlutterServerLaunchTimeout`,
+`setFlutterSystemPort`, `setFlutterElementWaitTimeout`, `setFlutterEnableMockCamera`), each one with a getter that returns an
+`Optional`; the capabilities are described in the documentation of the
+[Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver). The options of the
+platform (app, device, permissions, ...) are set on `UiAutomator2Options` or `XCUITestOptions`, see their pages, and merged in:
 
-| Setter | Capability | Purpose |
-|---|---|---|
-| `setUiAutomator2Options(UiAutomator2Options)` | | Merge the Android options; use with `FlutterAndroidDriver` |
-| `setXCUITestOptions(XCUITestOptions)` | | Merge the iOS options; use with `FlutterIOSDriver` |
-| `setFlutterServerLaunchTimeout(Duration)` | `flutterServerLaunchTimeout` | Time to wait until the Flutter server in the app answers |
-| `setFlutterSystemPort(int)` | `flutterSystemPort` | Port of the Flutter server; set a different one per parallel session |
-| `setFlutterElementWaitTimeout(Duration)` | `flutterElementWaitTimeout` | How long to wait for an element to be found |
-| `setFlutterEnableMockCamera(boolean)` | `flutterEnableMockCamera` | Enable the camera mocking commands |
+* `setUiAutomator2Options(UiAutomator2Options)` for `FlutterAndroidDriver`
+* `setXCUITestOptions(XCUITestOptions)` for `FlutterIOSDriver`
 
 The two `set...Options` methods return the merged options, so continue the chain with the returned object.
 

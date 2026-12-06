@@ -64,23 +64,11 @@ The module brings the core `io.appium:java-client` with it. Install the driver o
 --8<-- "GeckoSnippets.java:session"
 ```
 
-`GeckoOptions` sets the automation name for you. The most used options:
-
-| Method | Capability | Notes |
-|---|---|---|
-| `setPlatformName(String)` | `platformName` | The OS of the host that runs the browser: `mac`, `linux` or `windows`. Also when you test on Android. |
-| `withBrowserName(String)` | `browserName` | The server driver changes any value to `firefox`. |
-| `setMozFirefoxOptions(Map)` | `moz:firefoxOptions` | `binary`, `args`, `prefs`, and the Android options. See [MDN](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Reference/Capabilities/firefoxOptions). |
-| `setVerbosity(Verbosity)` | `appium:verbosity` | `DEBUG` or `TRACE`, the logging of `geckodriver`. |
-| `setSystemPort(int)` | `appium:systemPort` | The port of `geckodriver`, unique for each session. Without it the server uses the first free port from 5200 to 5300. |
-| `setNoReset(boolean)` | `appium:noReset` | `true` connects to a running browser instead of starting one. |
-| `setMarionettePort(int)` | `appium:marionettePort` | The Marionette port of that browser, 2828 when `noReset` is set. |
-| `setAndroidStorage(String)` | `appium:androidStorage` | `auto`, `app`, `internal` or `sdcard`. Deprecated by `geckodriver`. |
-
-The options class also takes the W3C options `setAcceptInsecureCerts`, `setPageLoadStrategy`, `setProxy`,
-`setWindowRect`, `setUnhandledPromptBehavior`, `setBrowserVersion` and
-`setNewCommandTimeout`. The full list is in the
+`GeckoOptions` sets the automation name for you and has a method for the capabilities of the driver (`setSystemPort`,
+`setNoReset`, `setMozFirefoxOptions`, ...), see the
 [capabilities reference](https://appium.github.io/appium-geckodriver/latest/reference/capabilities/) of the server driver.
+`setPlatformName` is the operating system of the host that runs the browser (`mac`, `linux` or `windows`), also when you test
+on Android.
 
 A capability that the class has no method for goes through `options.setCapability(name, value)`; a name without a
 vendor prefix gets `appium:` added. For example `options.setCapability("geckodriverExecutable", path)` sets

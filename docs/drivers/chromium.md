@@ -64,25 +64,14 @@ The module brings the core `io.appium:java-client` with it. Install the driver o
 --8<-- "ChromiumSnippets.java:session"
 ```
 
-`ChromiumOptions` sets the automation name for you. The most used options:
-
-| Method | Capability | Notes |
-|---|---|---|
-| `setPlatformName(String)` | `platformName` | The OS of the host that runs the browser: `mac`, `linux` or `windows`. |
-| `withBrowserName(String)` | `browserName` | `MicrosoftEdge` (case-sensitive) for Edge. Can be left unset for the other Chromium-based browsers. |
-| `setChromeDriverPort(int)` | `appium:chromedriverPort` | The port of `chromedriver`/`msedgedriver`, 9515 by default. Unique for each parallel session. |
-| `setExecutable(String)` | `appium:executable` | A custom `chromedriver`/`msedgedriver` binary. |
-| `setExecutableDir(String)` | `appium:executableDir` | A directory with such binaries. |
-| `setAutodownloadEnabled(boolean)` | `appium:autodownloadEnabled` | Download a compatible driver binary when the session starts, `true` by default. |
-| `setBuildCheckDisabled(boolean)` | `appium:disableBuildCheck` | Skip the check that the driver binary and the browser versions match. |
-| `setVerbose(boolean)` | `appium:verbose` | Forward the output of the binary to the server debug log. |
-| `setLogPath(String)` | `appium:logPath` | Write the log of the binary to a file. |
-| `setUseSystemExecutable(boolean)` | `appium:useSystemExecutable` | Use the `chromedriver` bundled with the server driver. Relevant for old server driver versions. |
+`ChromiumOptions` sets the automation name for you and has a method for the capabilities of the driver
+(`setChromeDriverPort`, `setExecutable`, `setAutodownloadEnabled`, ...), see the
+[capabilities reference](https://appium.github.io/appium-chromium-driver/latest/reference/capabilities/) of the server driver.
+`setPlatformName` is the operating system of the host that runs the browser (`mac`, `linux` or `windows`), and
+`withBrowserName("MicrosoftEdge")` (case-sensitive) selects Edge.
 
 `goog:chromeOptions` and `ms:edgeOptions` (browser binary, arguments, extensions) have no method in the class. Set them
-with `options.setCapability(name, map)`; a name with a vendor prefix is kept as it is. The
-[capabilities reference](https://appium.github.io/appium-chromium-driver/latest/reference/capabilities/) of the server
-driver lists everything.
+with `options.setCapability(name, map)`; a name with a vendor prefix is kept as it is.
 
 The server verifies each custom binary (`executable`, `executableDir`) against known checksums. A binary with an unknown
 checksum needs the server flag `--allow-insecure chromium:chromedriver_allow_any_executable`.

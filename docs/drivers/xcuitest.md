@@ -81,37 +81,15 @@ The server flag of the driver (`--driver-xcuitest-webdriveragent-port`) has a ty
 --8<-- "XCUITestSnippets.java:server-flag"
 ```
 
-### The most used options
+### Options
 
-`XCUITestOptions` has a typed setter for the capabilities of the driver, grouped in the mixins of the
-[`options`](../api/io/appium/java_client/drivers/xcuitest/options/package-summary.html) packages. The values of the
-`appium:` prefixed capabilities are documented in the
-[capabilities reference](https://appium.github.io/appium-xcuitest-driver/latest/reference/capabilities/) of the server.
-
-| Setter | Capability | Use |
-|---|---|---|
-| `setPlatformVersion(String)` | `platformVersion` | The OS version of the device or the simulator |
-| `setDeviceName(String)` | `deviceName` | The name of the simulator |
-| `setUdid(String)` | `udid` | The device to use (a real device or a simulator) |
-| `setApp(String)`, `setApp(URL)` | `app` | The `.app`, `.ipa` or `.zip` to install and start, a path or a URL |
-| `setBundleId(String)` | `bundleId` | The app to start (already installed) |
-| `noReset()`, `fullReset()` | `noReset`, `fullReset` | Keep or wipe the app state between sessions |
-| `setNewCommandTimeout(Duration)` | `newCommandTimeout` | How long the server waits for the next command |
-| `setWdaLaunchTimeout(Duration)` | `wdaLaunchTimeout` | How long to wait for WebDriverAgent to start |
-| `setXcodeCertificate(XcodeCertificate)` | `xcodeOrgId`, `xcodeSigningId` | The signing identity of WebDriverAgent (real devices) |
-| `setUpdatedWdaBundleId(String)` | `updatedWDABundleId` | The bundle id of WebDriverAgent that your provisioning profile covers |
-| `setWebDriverAgentUrl(URL)` | `webDriverAgentUrl` | Connect to a WebDriverAgent that already runs |
-| `usePrebuiltWda()`, `setDerivedDataPath(String)` | `usePrebuiltWDA`, `derivedDataPath` | Skip building WebDriverAgent |
-| `usePreinstalledWda()`, `setPrebuiltWdaPath(String)` | `usePreinstalledWDA`, `prebuiltWDAPath` | Start a WebDriverAgent that is installed on the device |
-| `autoAcceptAlerts()`, `autoDismissAlerts()` | `autoAcceptAlerts`, `autoDismissAlerts` | Handle the system alerts automatically |
-| `setPermissions(Permissions)` | `permissions` | Grant app permissions before the start (simulator only) |
-| `setProcessArguments(ProcessArguments)` | `processArguments` | The arguments and the environment of the app process |
-| `setLanguage(String)`, `setLocale(String)` | `language`, `locale` | The language and the locale of the simulator |
-| `setOrientation(ScreenOrientation)` | `orientation` | The initial orientation |
-| `setSimulatorStartupTimeout(Duration)` | `simulatorStartupTimeout` | How long to wait for the simulator to boot |
-| `setCommandTimeouts(CommandTimeouts)` | `commandTimeouts` | Timeouts of the WebDriverAgent commands |
-| `autoWebview()` | `autoWebview` | Enter the web view context after the start |
-| `skipLogCapture()` | `skipLogCapture` | Do not collect the device logs |
+`XCUITestOptions` has a method for the capabilities of the driver, named after the capability (`setBundleId`,
+`autoAcceptAlerts`, ...), and a getter that returns an `Optional`. What each capability does and the values it takes
+are in the [capabilities reference](https://appium.github.io/appium-xcuitest-driver/latest/reference/capabilities/) of
+the server driver, the methods are in the [Javadoc of the options
+class](../api/io/appium/java_client/drivers/xcuitest/options/XCUITestOptions.html). A capability without a method goes
+through `setCapability(String, Object)`. The methods are grouped in the mixins of the
+[`options`](../api/io/appium/java_client/drivers/xcuitest/options/package-summary.html) packages.
 
 A real device needs a signed WebDriverAgent, see [Requirements](#requirements-and-known-limitations):
 

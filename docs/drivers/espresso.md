@@ -83,33 +83,12 @@ pass its URL to the driver. See
 
 ### Options
 
-`EspressoOptions` has a typed setter for the capabilities of the driver, each one with a getter returning an
-`Optional`. The server driver documents them in its
-[capabilities reference](https://appium.github.io/appium-espresso-driver/latest/reference/capabilities/). The most
-used ones:
-
-| Setter | Capability | Purpose |
-|---|---|---|
-| `setApp(String)` | `app` | Path or URL of the `.apk` to install and start |
-| `setAppPackage(String)`, `setAppActivity(String)` | `appPackage`, `appActivity` | Start an installed app (or a given activity) |
-| `setAppWaitActivity(String)` | `appWaitActivity` | Activity to wait for after the launch |
-| `setIntentOptions(IntentOptions)` | `intentOptions` | The intent that starts the main activity |
-| `setActivityOptions(ActivityOptions)` | `activityOptions` | Options of the launched activity, such as the display |
-| `setUdid(String)` | `udid` | Serial of the device or emulator to use |
-| `setDeviceName(String)` | `deviceName` | Not used to select the device: use `udid` or `avd` |
-| `setAutoGrantPermissions(boolean)` | `autoGrantPermissions` | Grant the runtime permissions of the app on install |
-| `setNoReset(boolean)`, `setFullReset(boolean)` | `noReset`, `fullReset` | Control the app state between sessions |
-| `setNewCommandTimeout(Duration)` | `newCommandTimeout` | Idle time after which the server ends the session |
-| `setSystemPort(int)` | `systemPort` | Host port that forwards to the Espresso server; unique per parallel session |
-| `setEspressoServerLaunchTimeout(Duration)` | `espressoServerLaunchTimeout` | Time to wait for the Espresso server to start |
-| `setForceEspressoRebuild(boolean)` | `forceEspressoRebuild` | Rebuild the server even if a matching one exists |
-| `setShowGradleLog(boolean)` | `showGradleLog` | Show the output of the server build |
-| `setEspressoBuildConfig(EspressoBuildConfig)` | `espressoBuildConfig` | Versions of the build tools, extra dependencies |
-| `setSkipServerInstallation(boolean)` | `skipServerInstallation` | Do not install the Espresso server again |
-| `setAppLocale(AppLocale)` | `appLocale` | Locale of the app under test |
-
-The groups of the other options live in the subpackages of `...espresso.options` (`adb`, `app`, `avd`, `context`,
-`locking`, `server`, `signing`, ...). A capability without a setter goes through `setCapability(String, Object)`.
+`EspressoOptions` has a method for the capabilities of the driver, named after the capability (`setAppPackage`,
+`setForceEspressoRebuild`, ...), and a getter that returns an `Optional`. What each capability does and the values it
+takes are in the [capabilities reference](https://appium.github.io/appium-espresso-
+driver/latest/reference/capabilities/) of the server driver, the methods are in the [Javadoc of the options
+class](../api/io/appium/java_client/drivers/espresso/options/EspressoOptions.html). A capability without a method goes
+through `setCapability(String, Object)`.
 
 `EspressoBuildConfig` describes how the server is built.
 

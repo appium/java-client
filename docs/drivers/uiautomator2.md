@@ -84,31 +84,12 @@ pass its URL. See [Local Appium server](../The-starting-of-an-app-using-Appium-n
 
 ### Options
 
-`UiAutomator2Options` has a typed setter for the capabilities of the driver, each one with a getter returning an
-`Optional`. The server driver documents them in its
-[capabilities reference](https://appium.github.io/appium-uiautomator2-driver/latest/reference/capabilities/). The most
-used ones:
-
-| Setter | Capability | Purpose |
-|---|---|---|
-| `setApp(String)` | `app` | Path or URL of the app to install and start |
-| `setAppPackage(String)`, `setAppActivity(String)` | `appPackage`, `appActivity` | Start an installed app (or a given activity) |
-| `setAppWaitActivity(String)` | `appWaitActivity` | Activity to wait for after the launch |
-| `setDeviceName(String)` | `deviceName` | Not used to select the device: use `udid` (real device) or `avd` (emulator) |
-| `setUdid(String)` | `udid` | Serial of the device or emulator to use |
-| `setAvd(String)`, `setAvdLaunchTimeout(Duration)` | `avd`, `avdLaunchTimeout` | Start an emulator by AVD name |
-| `setAutoGrantPermissions(boolean)` | `autoGrantPermissions` | Grant the runtime permissions of the app on install |
-| `setNoReset(boolean)`, `setFullReset(boolean)` | `noReset`, `fullReset` | Control the app state between sessions |
-| `setNewCommandTimeout(Duration)` | `newCommandTimeout` | Idle time after which the server ends the session |
-| `setSystemPort(int)` | `systemPort` | Host port that forwards to the UiAutomator2 server; unique per parallel session |
-| `setSkipServerInstallation(boolean)` | `skipServerInstallation` | Do not install the UiAutomator2 server apps again |
-| `setChromedriverExecutable(String)` | `chromedriverExecutable` | Chromedriver for WebView and browser sessions |
-| `setAutoWebview(boolean)` | `autoWebview` | Switch to the first WebView context on start |
-| `setOrientation(ScreenOrientation)` | `orientation` | Initial screen orientation |
-| `setLocale(String)`, `setLanguage(String)` | `locale`, `language` | Locale of the device |
-
-Options of one group live in the subpackages of `...uiautomator2.options` (`adb`, `app`, `avd`, `context`, `locking`,
-`server`, `signing`, ...). A capability without a setter goes through `setCapability(String, Object)`.
+`UiAutomator2Options` has a method for the capabilities of the driver, named after the capability (`setAppPackage`,
+`setAutoGrantPermissions`, ...), and a getter that returns an `Optional`. What each capability does and the values it
+takes are in the [capabilities reference](https://appium.github.io/appium-
+uiautomator2-driver/latest/reference/capabilities/) of the server driver, the methods are in the [Javadoc of the
+options class](../api/io/appium/java_client/drivers/uiautomator2/options/UiAutomator2Options.html). A capability
+without a method goes through `setCapability(String, Object)`.
 
 To automate a browser, set the browser name (`UiAutomator2Options.BROWSER_CHROME`, `BROWSER_CHROMIUM` or
 `BROWSER_DEFAULT`) and leave `app` out.

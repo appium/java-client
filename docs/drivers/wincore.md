@@ -83,30 +83,16 @@ An application that is already running is attached by its window handle, and `Ro
 --8<-- "WincoreSnippets.java:attach"
 ```
 
-### The most used options
+### Options
 
-The values are documented in the
-[capabilities reference](https://appium.github.io/appium-wincore-driver/latest/reference/capabilities/) of the server.
+`WincoreOptions` has a method for the capabilities of the driver, named after the capability (`setApp`,
+`setAppArguments`, ...), and a getter that returns an `Optional`. What each capability does and the values it takes
+are in the [capabilities reference](https://appium.github.io/appium-wincore-driver/latest/reference/capabilities/) of
+the server driver, the methods are in the [Javadoc of the options
+class](../api/io/appium/java_client/drivers/wincore/options/WincoreOptions.html). A capability without a method goes
+through `setCapability(String, Object)`.
 
-| Setter | Capability | Use |
-|---|---|---|
-| `setApp(String)` | `app` | An `.exe` path, a UWP application user model id, or `Root` |
-| `setAppTopLevelWindow(String)` | `appTopLevelWindow` | The handle of an open window to attach to (instead of `app`) |
-| `setAppArguments(String)` | `appArguments` | The command line arguments of the application |
-| `setAppWorkingDir(String)` | `appWorkingDir` | The working directory of the application |
-| `setWaitForAppLaunch(Duration)` | `ms:waitForAppLaunch` | How long to wait for the application window |
-| `setShouldCloseApp(boolean)` | `shouldCloseApp` | Close the application when the session ends (default `true`) |
-| `setForceQuit(boolean)` | `ms:forcequit` | Kill the application process instead of closing its window |
-| `setSmoothPointerMove(String)` | `smoothPointerMove` | The easing of the mouse moves, for example `ease-in-out` |
-| `setDelayBeforeClick(Duration)`, `setDelayAfterClick(Duration)` | `delayBeforeClick`, `delayAfterClick` | The pointer move time before a click and the wait after it |
-| `setPrerun(PowerShellData)`, `setPostrun(PowerShellData)` | `prerun`, `postrun` | A PowerShell command or script before the start and after the end |
-| `setIsolatedScriptExecution(boolean)` | `isolatedScriptExecution` | Run the PowerShell scripts without the user profile |
-| `setWebviewEnabled(boolean)` | `webviewEnabled` | Enable the automation of WebView2, Chrome and Edge content |
-| `setWebviewDevtoolsPort(int)` | `webviewDevtoolsPort` | The remote debugging port of an application that already exposes one |
-| `setChromedriverExecutablePath(String)`, `setEdgedriverExecutablePath(String)` | `chromedriverExecutablePath`, `edgedriverExecutablePath` | The web view driver executables |
-| `setFfmpegExecutablePath(String)` | `ffmpegExecutablePath` | The `ffmpeg` of the screen recording |
-| `setPerfMetrics(boolean)`, `setLogFile(String)` | `perfMetrics`, `logFile` | Diagnostics of the driver |
-| `setNewCommandTimeout(Duration)` | `newCommandTimeout` | How long the server waits for the next command |
+Pointer input and the PowerShell hooks are set like this:
 
 ```java
 --8<-- "WincoreSnippets.java:input"
