@@ -111,7 +111,7 @@ The generic `@FindBy`, `@FindBys` and `@FindAll` work with every driver. A drive
 use them or a [custom locator annotation](page-objects/custom.md).
 
 !!! note "Annotations that are gone"
-    `@iOSFindBy`, `@SelendroidFindBy`, `TimeOutDuration` and the `AppiumFieldDecorator` constructors that take a
+    `@iOSFindBy`, `TimeOutDuration` and the `AppiumFieldDecorator` constructors that take a
     `TimeUnit` do not exist in v11. There is no `@WindowsFindBy` or `@Mac2FindBy` either.
 
 ## In This Section
