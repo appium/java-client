@@ -446,7 +446,7 @@ public class JdkHttpClient implements HttpClient {
         }
     }
 
-    private final class JdkWebSocket implements WebSocket {
+    final class JdkWebSocket implements WebSocket {
         private final java.net.http.WebSocket socket;
         private final CompletableFuture<Integer> closed;
 
@@ -487,6 +487,12 @@ public class JdkHttpClient implements HttpClient {
                 } catch (CancellationException e) {
                     throw new WebDriverException(e.getMessage(), e);
                 } catch (ExecutionException e) {
+                    // The server may close the connection right after the check above, and the JDK
+                    // answers its close frame with its own one, so ours has nothing left to do
+                    if (message instanceof CloseMessage && socket.isOutputClosed()) {
+                        LOG.debug("The output was closed while sending the close message", e.getCause());
+                        return this;
+                    }
                     throw new WebDriverException(e.getCause() == null ? e : e.getCause());
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
