@@ -39,16 +39,20 @@ import io.appium.java_client.windows.options.WindowsOptions;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.Platform;
+import org.openqa.selenium.Proxy;
 
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
+import static io.appium.java_client.remote.options.SupportsProxyOption.PROXY_OPTION;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("ConstantConditions")
@@ -273,5 +277,44 @@ public class OptionsBuildingTest {
         assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", Platform.ANY)).getPlatformName());
         assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "  ")).getPlatformName());
         assertEquals(Platform.IOS, new XCUITestOptions(Map.of("appium:udid", "tv-1")).getPlatformName());
+    }
+
+    @Test
+    public void canRoundTripProxyOptions() {
+        assertTrue(new SafariOptions().getProxy().isEmpty());
+
+        Proxy httpProxy = new Proxy()
+                .setHttpProxy("127.0.0.1:8080")
+                .setSslProxy("127.0.0.1:8443")
+                .setNoProxy("localhost, 127.0.0.1");
+        assertEquals(Optional.of(httpProxy), new SafariOptions().setProxy(httpProxy).getProxy());
+
+        Proxy socksProxy = new Proxy().setSocksProxy("127.0.0.1:1080").setSocksVersion(5);
+        assertEquals(Optional.of(socksProxy), new GeckoOptions().setProxy(socksProxy).getProxy());
+
+        Proxy pacProxy = new Proxy().setProxyAutoconfigUrl("http://example.com/proxy.pac");
+        assertEquals(Optional.of(pacProxy), new SafariOptions().setProxy(pacProxy).getProxy());
+    }
+
+    @Test
+    public void canReadDirectProxyAndJsonStringCapabilities() {
+        Proxy direct = new Proxy().setHttpProxy("127.0.0.1:8080");
+        SafariOptions options = new SafariOptions();
+        options.setCapability(PROXY_OPTION, direct);
+        Proxy read = options.getProxy().orElseThrow();
+        assertEquals(direct, read);
+        assertNotSame(direct, read);
+        read.setHttpProxy("127.0.0.1:9999");
+        assertEquals("127.0.0.1:8080", options.getProxy().orElseThrow().getHttpProxy());
+
+        options.setCapability(
+                PROXY_OPTION,
+                "{\"proxyType\":\"manual\",\"socksProxy\":\"127.0.0.1:1080\",\"socksVersion\":5}"
+        );
+        Proxy expected = new Proxy().setSocksProxy("127.0.0.1:1080").setSocksVersion(5);
+        assertEquals(Optional.of(expected), options.getProxy());
+
+        options.setCapability(PROXY_OPTION, "null");
+        assertTrue(options.getProxy().isEmpty());
     }
 }
