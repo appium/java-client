@@ -230,7 +230,7 @@ testing {
         configureEach {
             useJUnitJupiter()
             dependencies {
-                implementation 'org.junit.jupiter:junit-jupiter:5.14.4'
+                implementation 'org.junit.jupiter:junit-jupiter:5.14.5'
                 runtimeOnly 'org.junit.platform:junit-platform-launcher'
                 implementation 'org.hamcrest:hamcrest:3.0'
                 implementation "org.seleniumhq.selenium:selenium-support:${seleniumVersion}"
