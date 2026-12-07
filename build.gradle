@@ -286,7 +286,7 @@ testing {
             dependencies {
                 implementation project()
                 implementation(sourceSets.test.output)
-                implementation('io.github.bonigarcia:webdrivermanager:6.4.0') {
+                implementation('io.github.bonigarcia:webdrivermanager:6.4.1') {
                     exclude group: 'org.seleniumhq.selenium'
                 }
             }
