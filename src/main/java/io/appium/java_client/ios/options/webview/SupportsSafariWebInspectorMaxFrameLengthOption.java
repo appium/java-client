@@ -40,7 +40,8 @@ public interface SupportsSafariWebInspectorMaxFrameLengthOption<T extends BaseOp
      * The maximum size in bytes of a single data frame for the Web Inspector.
      * Too high values could introduce slowness and/or memory leaks.
      * Too low values could introduce possible buffer overflow exceptions.
-     * Defaults to 20MB (20*1024*1024).
+     * Defaults to 20MB (20*1024*1024). Only applies to simulators. It has no effect on real devices
+     * since version 13.0.0 of the XCUITest driver.
      *
      * @param length Max size of a single data frame.
      * @return self instance for chaining.
