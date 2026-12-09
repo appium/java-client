@@ -67,8 +67,9 @@ public class ScrollParameter extends FlutterCommandParameter {
                 .ifPresent(timeout -> params.put("settleBetweenScrollsTimeout", settleBetweenScrollsTimeout));
         Optional.ofNullable(scrollDirection)
                 .ifPresent(direction -> params.put("scrollDirection", direction.getDirection()));
+        // The server takes the drag duration in milliseconds
         Optional.ofNullable(dragDuration)
-                .ifPresent(direction -> params.put("dragDuration", dragDuration.getSeconds()));
+                .ifPresent(dragDuration -> params.put("dragDuration", dragDuration.toMillis()));
 
         return Collections.unmodifiableMap(params);
     }
