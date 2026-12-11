@@ -14,30 +14,65 @@ exclude_docs: |
 
 nav:
   - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - First Session: getting-started/first-session.md
+      - Compatibility: compatibility.md
+      - Troubleshooting: environment.md
+  - Concepts:
+      - Architecture: concepts/architecture.md
+      - Sessions and Options: concepts/options.md
+      - Settings and Contexts: concepts/settings-and-contexts.md
+      - Local Appium Server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
+      - Selenium Interoperability: selenium-bridge.md
+  - Drivers and Plugins:
+      - Drivers:
+          - UiAutomator2: drivers/uiautomator2.md
+          - Espresso: drivers/espresso.md
+          - XCUITest: drivers/xcuitest.md
+          - Mac2: drivers/mac2.md
+          - Wincore: drivers/wincore.md
+          - Safari: drivers/safari.md
+          - Gecko: drivers/gecko.md
+          - Chromium: drivers/chromium.md
+          - Flutter Integration: drivers/flutter-integration.md
+      - Plugins:
+          - Storage: plugins/storage.md
+          - Images: plugins/images.md
+          - Execute Driver: plugins/execute-driver.md
+  - API Reference: api/index.html
   - Guides:
-      - Page objects: Page-objects.md
-      - Advanced By locators: Advanced-By.md
-      - Event listeners: The-event_firing.md
-      - Local Appium server: The-starting-of-an-app-using-Appium-node-server-started-programmatically.md
-      - Selenium interoperability: selenium-bridge.md
-      - Transitive dependencies: transitive-dependencies-management.md
-  - Troubleshooting:
-      - Environment: environment.md
-  - Migration:
-      - v10 to v11: v10-to-v11-migration-guide.md
-      - v9 to v10: v9-to-v10-migration-guide.md
-      - v8 to v9: v8-to-v9-migration-guide.md
-      - v7 to v8: v7-to-v8-migration-guide.md
-  - API: api/index.html
-  - Contributing:
-      - Development notes: Note-for-developers.md
-      - Reporting an issue: How-to-report-an-issue.md
-      - Proposing a PR: How-to-propose-a-PR.md
-      - Release procedure: release.md
+      - Finding Elements: guides/locators.md
+      - Advanced By Locators: Advanced-By.md
+      - Page Objects:
+          - Overview: Page-objects.md
+          - Locator Annotations: page-objects/locators.md
+          - Widgets: page-objects/widgets.md
+          - Timeouts and Options: page-objects/configuration.md
+          - Custom Locators and Drivers: page-objects/custom.md
+      - Gestures: guides/gestures.md
+      - Event Listeners: The-event_firing.md
+      - Transitive Dependencies: transitive-dependencies-management.md
+      - Migration:
+          - v10 to v11: v10-to-v11-migration-guide.md
+          - v9 to v10: v9-to-v10-migration-guide.md
+          - v8 to v9: v8-to-v9-migration-guide.md
+          - v7 to v8: v7-to-v8-migration-guide.md
+  - Extending and Contributing:
+      - Extending the Client:
+          - Overview: extending/index.md
+          - Writing a Driver Client: extending/driver-client.md
+          - Writing a Plugin Client: extending/plugin-client.md
+      - Contributing:
+          - Development Notes: Note-for-developers.md
+          - Reporting an Issue: How-to-report-an-issue.md
+          - Proposing a PR: How-to-propose-a-PR.md
+          - Release Procedure: release.md
 
 markdown_extensions:
   - admonition
   - attr_list
+  - docs_versions
   - footnotes
   - md_in_html
   - meta

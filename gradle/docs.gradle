@@ -6,6 +6,13 @@ def uvExe = (findProperty('docsUv') ?: 'uv').toString()
 def docsPython = findProperty('docsPython')
 def docsBranch = (findProperty('docsBranch') ?: 'docs-site').toString()
 
+// The pages use {{ client_version }} and the like (gradle/docs-ext/docs_versions.py replaces them while the site is built),
+// so that the versions in the install samples follow the build. Every task that runs the site generator gets them.
+def docsEnvironment = [
+        PYTHONPATH             : file('gradle/docs-ext').path,
+        DOCS_VAR_client_version: rootProject.version.toString(),
+]
+
 // uv run --no-project --with-requirements docs/requirements.txt [--python X] -- <command...>
 def uvRun = { List<String> command ->
     def cmd = [uvExe, 'run', '--no-project', '--with-requirements', 'docs/requirements.txt']
@@ -16,16 +23,15 @@ def uvRun = { List<String> command ->
     cmd + command
 }
 
-// Javadoc of all published modules in one tree, generated into docs/api (git-ignored) so that every
-// docs version carries the API reference of its own code. Add new modules to `apiModules`.
-def apiModules = [project(':'), project(':selenium-bridge')]
+// Javadoc of the published modules (the client and the Selenium bridge) in one tree, generated into docs/api
+// (git-ignored) so that every docs version carries the API reference of its own code.
+def apiModules = { [rootProject, project(':selenium-bridge')] }
 tasks.register('docsApi', Javadoc) {
     group = 'documentation'
     description = 'Generates the merged Javadoc into docs/api (the API reference of the site).'
-    apiModules.each { dependsOn it.tasks.named('classes') }
-    source = files(apiModules.collect { it.sourceSets.main.allJava })
-    classpath = files(apiModules.collect { it.sourceSets.main.compileClasspath }) +
-            files(apiModules.collect { it.sourceSets.main.output })
+    dependsOn { apiModules().collect { it.tasks.named('classes') } }
+    source = files { apiModules().collect { it.sourceSets.main.allJava } }
+    classpath = files { apiModules().collect { it.sourceSets.main.compileClasspath + it.sourceSets.main.output } }
     destinationDir = file('docs/api')
     title = 'Appium Java Client API'
     options.addStringOption('encoding', 'UTF-8')
@@ -33,11 +39,11 @@ tasks.register('docsApi', Javadoc) {
     options.addBooleanOption('Xwerror', true)
 }
 
-// Multi-line Java in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
+// Java blocks of more than three lines in the docs must be a compiled snippet (docs-snippets), so that API changes break the build
 // instead of the examples. Pages that predate this rule are listed in gradle/docs-legacy-inline-code.txt.
 tasks.register('docsCheckInlineCode') {
     group = 'documentation'
-    description = 'Fails if a docs page outside the legacy list has an inline multi-line ```java block.'
+    description = 'Fails if a docs page outside the legacy list has an inline ```java block of more than three lines.'
     def docsDir = file('docs')
     def legacyFile = file('gradle/docs-legacy-inline-code.txt')
     inputs.files(fileTree(docsDir) { include '**/*.md'; exclude 'api/**' })
@@ -69,7 +75,7 @@ tasks.register('docsCheckInlineCode') {
             }
         }
         if (violations) {
-            throw new GradleException('Multi-line Java blocks must be included from docs-snippets ' +
+            throw new GradleException('Java blocks of more than three lines must be included from docs-snippets ' +
                     '(--8<-- "File.java:section"):\n  ' + violations.join('\n  '))
         }
     }
@@ -106,6 +112,7 @@ tasks.register('docsServe', Exec) {
     group = 'documentation'
     description = 'Serves the docs with live reload at http://127.0.0.1:8000.'
     dependsOn 'docsApi'
+    environment docsEnvironment
     commandLine uvRun(['zensical', 'serve', '-f', 'mkdocs.yml'])
 }
 
@@ -115,7 +122,10 @@ tasks.register('docsBuild', Exec) {
     dependsOn 'docsApi'
     inputs.dir('docs')
     inputs.file('mkdocs.yml')
+    inputs.dir('gradle/docs-ext')
+    inputs.property('docsVariables', docsEnvironment.toString())
     outputs.dir(layout.buildDirectory.dir('docs-site'))  // site_dir in mkdocs.yml
+    environment docsEnvironment
     commandLine uvRun(['zensical', 'build', '--clean', '--strict', '-f', 'mkdocs.yml'])
 }
 
@@ -143,6 +153,7 @@ tasks.register('docsDeploy', Exec) {
         if (findProperty('docsAlias')) {
             cmd << findProperty('docsAlias').toString()
         }
+        environment docsEnvironment
         commandLine uvRun(cmd)  // uv puts the environment's bin (zensical, mike) on the PATH
     }
 }
@@ -158,6 +169,7 @@ tasks.register('docsSetDefault', Exec) {
             cmd << '--push'
         }
         cmd << (findProperty('docsDefault') ?: 'latest').toString()
+        environment docsEnvironment
         commandLine uvRun(cmd)
     }
 }

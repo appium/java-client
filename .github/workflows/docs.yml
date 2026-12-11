@@ -9,6 +9,10 @@ on:
     - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
+    - 'gradle/docs-ext/**'
+    - 'gradle/docs-legacy-inline-code.txt'
+    - 'src/main/**'
+    - 'selenium-bridge/src/main/**'
     - '.github/workflows/docs.yml'
   # Publishes the `dev` version of the docs
   push:
@@ -19,6 +23,10 @@ on:
     - 'docs-snippets/**'
     - 'mkdocs.yml'
     - 'gradle/docs.gradle'
+    - 'gradle/docs-ext/**'
+    - 'gradle/docs-legacy-inline-code.txt'
+    - 'src/main/**'
+    - 'selenium-bridge/src/main/**'
     - '.github/workflows/docs.yml'
   workflow_dispatch:
     inputs:
