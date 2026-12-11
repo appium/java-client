@@ -22,7 +22,7 @@ class FlutterIntegrationDriverTest {
         var options = new FlutterDriverOptions().setPlatformName("Android");
         var flutter = new FlutterIntegrationDriver(server.url(), options);
 
-        var nativeDriver = flutter.makeNativeDriver(AppiumDriver.class);
+        var nativeDriver = flutter.unwrap(AppiumDriver.class);
         server.respond("GET /session/s1/source", "{\"value\":\"<hierarchy/>\"}");
 
         assertEquals(flutter.getSessionId(), nativeDriver.getSessionId());
@@ -34,7 +34,7 @@ class FlutterIntegrationDriverTest {
     @Test
     void attachedDriverDoesNotQuitTheSession() {
         var flutter = new FlutterIntegrationDriver(server.url(), new FlutterDriverOptions().setPlatformName("Android"));
-        var nativeDriver = flutter.makeNativeDriver(AppiumDriver.class);
+        var nativeDriver = flutter.unwrap(AppiumDriver.class);
 
         assertThrows(UnsupportedOperationException.class, nativeDriver::quit);
         flutter.quit();
@@ -46,6 +46,6 @@ class FlutterIntegrationDriverTest {
         var flutter = new FlutterIntegrationDriver(server.url(), new FlutterDriverOptions().setPlatformName("Android"));
 
         assertThrows(IllegalArgumentException.class,
-                () -> flutter.makeNativeDriver(FlutterIntegrationDriver.class));
+                () -> flutter.unwrap(FlutterIntegrationDriver.class));
     }
 }

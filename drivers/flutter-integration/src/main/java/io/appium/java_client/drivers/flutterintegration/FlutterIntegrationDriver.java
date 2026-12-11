@@ -152,7 +152,7 @@ public class FlutterIntegrationDriver extends AppiumDriver implements FlutterInt
      * the embedded driver. For example:
      *
      * <pre>
-     * UiAutomator2Driver android = driver.makeNativeDriver(UiAutomator2Driver.class);
+     * UiAutomator2Driver android = driver.unwrap(UiAutomator2Driver.class);
      * android.installApp("/path/to/app.apk");
      * </pre>
      *
@@ -167,7 +167,7 @@ public class FlutterIntegrationDriver extends AppiumDriver implements FlutterInt
      * @return the platform driver bound to the session of this driver
      * @throws IllegalArgumentException if the class has no public {@code (AppiumDriver)} constructor
      */
-    public <D extends AppiumDriver> D makeNativeDriver(Class<D> driverClass) {
+    public <D extends AppiumDriver> D unwrap(Class<D> driverClass) {
         try {
             return driverClass.getConstructor(AppiumDriver.class).newInstance(this);
         } catch (NoSuchMethodException e) {

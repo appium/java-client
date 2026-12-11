@@ -148,11 +148,11 @@ class FlutterIntegrationSnippets {
     void platformDriver(FlutterIntegrationDriver driver) {
         // --8<-- [start:native-driver]
         // the same session, with the commands of the platform driver
-        UiAutomator2Driver android = driver.makeNativeDriver(UiAutomator2Driver.class);
+        UiAutomator2Driver android = driver.unwrap(UiAutomator2Driver.class);
         android.installApp("/path/to/other.apk");
 
-        XCUITestDriver ios = driver.makeNativeDriver(XCUITestDriver.class);
-        Mac2Driver mac = driver.makeNativeDriver(Mac2Driver.class);
+        XCUITestDriver ios = driver.unwrap(XCUITestDriver.class);
+        Mac2Driver mac = driver.unwrap(Mac2Driver.class);
         // --8<-- [end:native-driver]
     }
 }

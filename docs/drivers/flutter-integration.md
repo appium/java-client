@@ -201,7 +201,7 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 ### Call the Platform Driver
 
 To use the commands of UiAutomator2, XCUITest or Mac2 that `FlutterIntegrationDriver` does not have, create the platform
-driver for the same session with `makeNativeDriver(Class)`. It calls the `(AppiumDriver)` constructor of the driver class
+driver for the same session with `unwrap(Class)`. It calls the `(AppiumDriver)` constructor of the driver class
 (so `new UiAutomator2Driver(driver)` does the same), which shares the session and the command executor of the Flutter driver. The platform driver module has to be on your classpath.
 
 ```java
@@ -225,7 +225,7 @@ HTTP client and its configuration with the Flutter driver. Each call creates a n
 | [`CanExecuteFlutterScripts`](../api/io/appium/java_client/drivers/flutterintegration/CanExecuteFlutterScripts.html) | `executeFlutterCommand`; the base of the four above |
 
 The driver does not add the interfaces of the platform drivers (apps, keys, files, ...), as they depend on the platform.
-Get them with [`makeNativeDriver`](#call-the-platform-driver), or call the `mobile:` scripts with `executeScript`.
+Get them with [`unwrap`](#call-the-platform-driver), or call the `mobile:` scripts with `executeScript`.
 
 ## Requirements and Known Limitations
 
