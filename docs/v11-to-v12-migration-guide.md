@@ -346,7 +346,7 @@ as the Espresso driver does not have these features.
 - It marks, but does not rewrite, `@HowToUseLocators` and `@OverrideWidget` (the per-driver attributes are gone), the removed
   `GeneralServerFlag` constants and the removed XCUITest mixins.
 - It does not change calls of the platform drivers on `FlutterAndroidDriver` and `FlutterIOSDriver` (`installApp`,
-  `pressKey`, ...): `FlutterIntegrationDriver` has none of them, use `driver.nativeDriver(UiAutomator2Driver::new)` (or `XCUITestDriver::new`) or `executeScript("mobile: ...")` instead. It also does
+  `pressKey`, ...): `FlutterIntegrationDriver` has none of them, use `driver.getNativeDriver(UiAutomator2Driver::new)` (or `XCUITestDriver::new`) or `executeScript("mobile: ...")` instead. It also does
   not add the `platformName` that the old classes defaulted: `FlutterDriverOptions` needs the platform from the merged
   `UiAutomator2Options`, `XCUITestOptions` or `Mac2Options`, or from `setPlatformName`.
 - It does not change the dependencies in your build files.

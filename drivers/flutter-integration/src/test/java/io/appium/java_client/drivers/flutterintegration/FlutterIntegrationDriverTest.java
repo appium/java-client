@@ -18,11 +18,11 @@ class FlutterIntegrationDriverTest {
     }
 
     @Test
-    void nativeDriverTalksToTheSameSession() {
+    void attachedDriverTalksToTheSameSession() {
         var options = new FlutterDriverOptions().setPlatformName("Android");
         var flutter = new FlutterIntegrationDriver(server.url(), options);
 
-        var nativeDriver = flutter.nativeDriver(AppiumDriver::new);
+        var nativeDriver = flutter.getNativeDriver(AppiumDriver::new);
         server.respond("GET /session/s1/source", "{\"value\":\"<hierarchy/>\"}");
 
         assertEquals(flutter.getSessionId(), nativeDriver.getSessionId());
@@ -32,9 +32,9 @@ class FlutterIntegrationDriverTest {
     }
 
     @Test
-    void nativeDriverDoesNotQuitTheSession() {
+    void attachedDriverDoesNotQuitTheSession() {
         var flutter = new FlutterIntegrationDriver(server.url(), new FlutterDriverOptions().setPlatformName("Android"));
-        var nativeDriver = flutter.nativeDriver(AppiumDriver::new);
+        var nativeDriver = flutter.getNativeDriver(AppiumDriver::new);
 
         assertThrows(UnsupportedOperationException.class, nativeDriver::quit);
         flutter.quit();

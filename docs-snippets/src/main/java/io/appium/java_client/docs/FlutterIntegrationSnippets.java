@@ -145,14 +145,14 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:camera]
     }
 
-    void nativeDriver(FlutterIntegrationDriver driver) {
+    void platformDriver(FlutterIntegrationDriver driver) {
         // --8<-- [start:native-driver]
         // the same session, with the commands of the platform driver
-        UiAutomator2Driver android = driver.nativeDriver(UiAutomator2Driver::new);
+        UiAutomator2Driver android = driver.getNativeDriver(UiAutomator2Driver::new);
         android.installApp("/path/to/other.apk");
 
-        XCUITestDriver ios = driver.nativeDriver(XCUITestDriver::new);
-        Mac2Driver mac = driver.nativeDriver(Mac2Driver::new);
+        XCUITestDriver ios = driver.getNativeDriver(XCUITestDriver::new);
+        Mac2Driver mac = driver.getNativeDriver(Mac2Driver::new);
         // --8<-- [end:native-driver]
     }
 }
