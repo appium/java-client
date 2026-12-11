@@ -157,7 +157,7 @@ public class FlutterIntegrationDriver extends AppiumDriver implements FlutterInt
      *
      * <p>The platform driver module has to be on your classpath. The returned driver shares the
      * command executor of this driver, so it uses the same HTTP client and configuration. It does not
-     * own the session: do not call {@code quit()} on it, quit this driver instead. A new instance
+     * own the session: its {@code quit()} throws, quit this driver instead. A new instance
      * is created on every call.</p>
      *
      * @param factory creates the platform driver from this driver, typically its

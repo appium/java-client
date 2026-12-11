@@ -208,7 +208,8 @@ shares the session and the command executor of the Flutter driver. The platform 
 --8<-- "FlutterIntegrationSnippets.java:native-driver"
 ```
 
-The returned driver does not own the session: quit the `FlutterIntegrationDriver`, not the returned one. It shares the
+The returned driver does not own the session: its `quit()` throws `UnsupportedOperationException`, quit the
+`FlutterIntegrationDriver` instead. It shares the
 HTTP client and its configuration with the Flutter driver. Each call creates a new instance.
 
 ### Interfaces of the Driver

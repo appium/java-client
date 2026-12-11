@@ -187,7 +187,7 @@ public class XCUITestDriver extends AppiumDriver implements
     /**
      * Creates a driver for the <b>same session</b> as the given driver, with its command executor
      * (the HTTP client and its configuration). It is meant for the sessions of a driver that embeds
-     * this one, such as the Flutter Integration driver. Do not call {@code quit()} on it: the given driver
+     * this one, such as the Flutter Integration driver. Its {@code quit()} throws: the given driver
      * owns the session.
      *
      * @param source the driver of the running session to share

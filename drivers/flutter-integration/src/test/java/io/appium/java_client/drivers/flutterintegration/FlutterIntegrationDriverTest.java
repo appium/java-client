@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class FlutterIntegrationDriverTest {
     private final StubAppiumServer server = new StubAppiumServer("Android");
@@ -28,5 +29,15 @@ class FlutterIntegrationDriverTest {
         assertSame(flutter.getCommandExecutor(), nativeDriver.getCommandExecutor());
         assertEquals("<hierarchy/>", nativeDriver.getPageSource());
         assertEquals("GET /session/s1/source", server.lastRequest());
+    }
+
+    @Test
+    void nativeDriverDoesNotQuitTheSession() {
+        var flutter = new FlutterIntegrationDriver(server.url(), new FlutterDriverOptions().setPlatformName("Android"));
+        var nativeDriver = flutter.nativeDriver(AppiumDriver::new);
+
+        assertThrows(UnsupportedOperationException.class, nativeDriver::quit);
+        flutter.quit();
+        assertEquals("DELETE /session/s1", server.lastRequest());
     }
 }
