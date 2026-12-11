@@ -7,9 +7,10 @@ import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.WebDriverException;
 
+import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
-import java.util.function.Function;
 
 /**
  * The driver of the Appium Flutter Integration driver. One class serves all the platforms:
@@ -151,21 +152,34 @@ public class FlutterIntegrationDriver extends AppiumDriver implements FlutterInt
      * the embedded driver. For example:
      *
      * <pre>
-     * UiAutomator2Driver android = driver.makeNativeDriver(UiAutomator2Driver::new);
+     * UiAutomator2Driver android = driver.makeNativeDriver(UiAutomator2Driver.class);
      * android.installApp("/path/to/app.apk");
      * </pre>
      *
-     * <p>The platform driver module has to be on your classpath. The returned driver shares the
-     * command executor of this driver, so it uses the same HTTP client and configuration. It does not
-     * own the session: its {@code quit()} throws, quit this driver instead. A new instance
-     * is created on every call.</p>
+     * <p>It calls the {@code (AppiumDriver)} constructor of the class, which every driver of
+     * this repository has, so {@code new UiAutomator2Driver(driver)} does the same. The platform driver
+     * module has to be on your classpath. The returned driver shares the command executor of this driver,
+     * so it uses the same HTTP client and configuration. It does not own the session: its {@code quit()}
+     * throws, quit this driver instead. A new instance is created on every call.</p>
      *
-     * @param factory creates the platform driver from this driver, typically its
-     *                {@code (AppiumDriver)} constructor
+     * @param driverClass the class of the platform driver
      * @param <D> the type of the platform driver
      * @return the platform driver bound to the session of this driver
+     * @throws IllegalArgumentException if the class has no public {@code (AppiumDriver)} constructor
      */
-    public <D extends AppiumDriver> D makeNativeDriver(Function<AppiumDriver, D> factory) {
-        return factory.apply(this);
+    public <D extends AppiumDriver> D makeNativeDriver(Class<D> driverClass) {
+        try {
+            return driverClass.getConstructor(AppiumDriver.class).newInstance(this);
+        } catch (NoSuchMethodException e) {
+            throw new IllegalArgumentException(String.format(
+                    "%s has no public constructor that takes an AppiumDriver", driverClass.getName()), e);
+        } catch (InvocationTargetException e) {
+            if (e.getCause() instanceof RuntimeException) {
+                throw (RuntimeException) e.getCause();
+            }
+            throw new WebDriverException(e.getCause());
+        } catch (InstantiationException | IllegalAccessException e) {
+            throw new WebDriverException(e);
+        }
     }
 }
