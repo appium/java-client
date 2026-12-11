@@ -90,6 +90,21 @@ public class BaseOptions<T extends BaseOptions<T>> extends MutableCapabilities i
         return amend(CapabilityType.PLATFORM_NAME, platform);
     }
 
+    /**
+     * Checks whether the given capabilities contain a non-empty {@code platformName}.
+     * Treats {@code null}, blank strings, and {@link Platform#ANY} (produced by
+     * Selenium for empty-string values) as unset.
+     *
+     * @param caps the capabilities to inspect
+     * @return {@code true} if an explicit platform name is present
+     */
+    public static boolean hasPlatformName(Capabilities caps) {
+        Object platformName = caps.getCapability(CapabilityType.PLATFORM_NAME);
+        return platformName != null
+                && platformName != Platform.ANY
+                && !String.valueOf(platformName).isBlank();
+    }
+
     @Override
     @Nullable
     public Platform getPlatformName() {

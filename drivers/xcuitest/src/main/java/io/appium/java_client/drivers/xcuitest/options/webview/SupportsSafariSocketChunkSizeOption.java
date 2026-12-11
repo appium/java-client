@@ -27,7 +27,9 @@ import java.util.Optional;
  * Provides getters and setters for the {@code safariSocketChunkSize} capability.
  *
  * @param <T> options type, used for chaining.
+ * @deprecated The capability has been removed from the XCUITest driver (since version 13.0.0) and has no effect.
  */
+@Deprecated
 public interface SupportsSafariSocketChunkSizeOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
     /**

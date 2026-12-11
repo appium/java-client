@@ -266,7 +266,9 @@ public class XCUITestOptions extends BaseOptions<XCUITestOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(PLATFORM_NAME);
+        if (!hasPlatformName(this)) {
+            setPlatformName(PLATFORM_NAME);
+        }
         setAutomationName(AUTOMATION_NAME);
     }
 }
