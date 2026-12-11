@@ -81,7 +81,9 @@ public class SafariOptions extends BaseOptions<SafariOptions> implements
     }
 
     private void setCommonOptions() {
-        setPlatformName(Platform.IOS.toString());
+        if (!hasPlatformName(this)) {
+            setPlatformName(Platform.IOS.toString());
+        }
         setAutomationName(AUTOMATION_NAME);
     }
 }

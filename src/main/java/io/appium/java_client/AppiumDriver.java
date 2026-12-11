@@ -415,9 +415,9 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
      */
     protected static Capabilities ensurePlatformName(
             Capabilities originalCapabilities, String defaultName) {
-        return originalCapabilities.getPlatformName() == null
-                ? originalCapabilities.merge(new ImmutableCapabilities(PLATFORM_NAME, defaultName))
-                : originalCapabilities;
+        return BaseOptions.hasPlatformName(originalCapabilities)
+                ? originalCapabilities
+                : originalCapabilities.merge(new ImmutableCapabilities(PLATFORM_NAME, defaultName));
     }
 
     /**

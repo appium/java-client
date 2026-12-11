@@ -19,6 +19,7 @@ package io.appium.java_client.drivers.xcuitest.options;
 import io.appium.java_client.drivers.xcuitest.options.other.CommandTimeouts;
 import io.appium.java_client.drivers.xcuitest.options.simulator.Permissions;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.Platform;
 
 import java.net.MalformedURLException;
@@ -53,5 +54,18 @@ public class XCUITestOptionsTest {
         assertEquals(10L, (long) options.getSafariSocketChunkSize().orElse(0));
         assertEquals(1L, options.getCommandTimeouts().orElse(null).left()
                 .getCommandTimeout("yolo").orElse(null).getSeconds());
+    }
+
+    @Test
+    public void preservesCustomPlatformName() {
+        var tvOpts = new XCUITestOptions().setPlatformName("tvOS");
+        assertEquals(tvOpts, tvOpts.clone());
+        assertEquals("tvOS", tvOpts.merge(new ImmutableCapabilities("appium:udid", "tv-1"))
+                .getCapability("platformName"));
+        assertEquals("tvOS", new XCUITestOptions(Map.of("platformName", "tvOS")).getCapability("platformName"));
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "")).getPlatformName());
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", Platform.ANY)).getPlatformName());
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("platformName", "  ")).getPlatformName());
+        assertEquals(Platform.IOS, new XCUITestOptions(Map.of("appium:udid", "tv-1")).getPlatformName());
     }
 }

@@ -19,9 +19,11 @@ package io.appium.java_client.drivers.safari;
 import io.appium.java_client.drivers.safari.options.SafariOptions;
 import io.appium.java_client.drivers.safari.options.WebrtcData;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.Platform;
 
 import java.time.Duration;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -45,5 +47,16 @@ class SafariOptionsTest {
                 .doesDisableIceCandidateFiltering().orElse(false));
         assertTrue(options.getWebkitWebrtc().orElse(null)
                 .doesDisableInsecureMediaCapture().orElse(false));
+    }
+
+    @Test
+    void preservesCustomPlatformName() {
+        var macSafari = new SafariOptions().setPlatformName(Platform.MAC.toString());
+        assertEquals(macSafari, macSafari.clone());
+        assertEquals(Platform.MAC, macSafari.merge(new ImmutableCapabilities("browserVersion", "17"))
+                .getPlatformName());
+        assertEquals(Platform.MAC, new SafariOptions(Map.of("platformName", "Mac")).getPlatformName());
+        assertEquals(Platform.IOS, new SafariOptions(Map.of("platformName", "")).getPlatformName());
+        assertEquals(Platform.IOS, new SafariOptions(Map.of("platformName", "  ")).getPlatformName());
     }
 }

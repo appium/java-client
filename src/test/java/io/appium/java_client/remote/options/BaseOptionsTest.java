@@ -19,9 +19,12 @@ package io.appium.java_client.remote.options;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.openqa.selenium.ImmutableCapabilities;
+import org.openqa.selenium.Platform;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BaseOptionsTest {
 
@@ -38,6 +41,15 @@ class BaseOptionsTest {
     void verifyW3CMapping(String capName, String expected) {
         var w3cName = BaseOptions.toW3cName(capName);
         assertEquals(expected, w3cName);
+    }
+
+    @Test
+    void hasPlatformNameIgnoresUnsetValues() {
+        assertFalse(BaseOptions.hasPlatformName(new ImmutableCapabilities()));
+        assertFalse(BaseOptions.hasPlatformName(new ImmutableCapabilities("platformName", "")));
+        assertFalse(BaseOptions.hasPlatformName(new ImmutableCapabilities("platformName", "  ")));
+        assertFalse(BaseOptions.hasPlatformName(new ImmutableCapabilities("platformName", Platform.ANY)));
+        assertTrue(BaseOptions.hasPlatformName(new ImmutableCapabilities("platformName", "tvOS")));
     }
 
     @Test
