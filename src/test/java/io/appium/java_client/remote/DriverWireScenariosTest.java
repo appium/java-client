@@ -73,7 +73,7 @@ class DriverWireScenariosTest {
     private static final String JSON = "application/json; charset=utf-8";
     private static final String SESSION_RESPONSE = "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":"
             + "{\"platformName\":\"Alpha\",\"appium:automationName\":\"Alpha\",\"appium:width\":1080}}}";
-    private static final Pattern VERSION = Pattern.compile("\\d+\\.\\d+\\.\\d+(-SNAPSHOT)?");
+    private static final Pattern VERSION = Pattern.compile("\\d+\\.\\d+\\.\\d+(-SNAPSHOT|-[A-Za-z]+\\.\\d+)?");
     private static final Pattern UUID_PATTERN = Pattern.compile("[0-9a-f]{8}-[0-9a-f-]{27}");
 
     private static final class Route {
