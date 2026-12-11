@@ -43,7 +43,7 @@ public class XCUITestOptionsTest {
                 .setPermissions(new Permissions()
                         .withAppPermissions("com.apple.MobileSafari",
                                 Map.of("calendar", "YES")))
-                .setSafariSocketChunkSize(10)
+                .setSafariWebInspectorMaxFrameLength(10)
                 .setCommandTimeouts(new CommandTimeouts()
                         .withCommandTimeout("yolo", Duration.ofSeconds(1)));
         assertEquals(Duration.ofSeconds(10), options.getNewCommandTimeout().orElse(null));
@@ -51,7 +51,7 @@ public class XCUITestOptionsTest {
         assertNotNull(options.getPermissions()
                 .map(v -> v.getAppPermissions("com.apple.MobileSafari"))
                 .orElse(null));
-        assertEquals(10L, (long) options.getSafariSocketChunkSize().orElse(0));
+        assertEquals(10L, (long) options.getSafariWebInspectorMaxFrameLength().orElse(0));
         assertEquals(1L, options.getCommandTimeouts().orElse(null).left()
                 .getCommandTimeout("yolo").orElse(null).getSeconds());
     }
