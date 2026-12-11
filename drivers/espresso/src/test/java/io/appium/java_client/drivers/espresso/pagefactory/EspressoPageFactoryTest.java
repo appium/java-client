@@ -29,6 +29,7 @@ import java.util.stream.StreamSupport;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EspressoPageFactoryTest {
     private static void assertLocator(By by, String strategy, String value) {
@@ -104,7 +105,8 @@ class EspressoPageFactoryTest {
         assertLocator(build("emptyText"), "text", "");
         assertLocator(build("okText"), "text", "OK");
         assertLocator(build("byId"), "id", "x");
-        assertThrows(IllegalArgumentException.class, () -> build("nothing"));
+        var e = assertThrows(IllegalArgumentException.class, () -> build("nothing"));
+        assertTrue(e.getMessage().startsWith("@EspressoFindBy: one of "), e.getMessage());
     }
 
     @Test

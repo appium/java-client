@@ -136,7 +136,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .map(Method::getName)
                 .orElseThrow(() -> new IllegalArgumentException(
                         String.format("@%s: one of %s should be filled",
-                                strategyAnnotation.getClass().getSimpleName(), strategyNames())
+                                strategyAnnotation.annotationType().getSimpleName(), strategyNames())
                 ));
     }
 
@@ -151,7 +151,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
         if (factory == null) {
             throw new IllegalArgumentException(
                     String.format("@%s: There is an unknown strategy %s",
-                            annotation.getClass().getSimpleName(), valueName));
+                            annotation.annotationType().getSimpleName(), valueName));
         }
         try {
             return factory.apply(annotation.getClass().getMethod(valueName, DEFAULT_ANNOTATION_METHOD_ARGUMENTS)
