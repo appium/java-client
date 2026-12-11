@@ -3252,8 +3252,8 @@ never released: <code>testkit</code> (test helpers), <code>architecture-tests</c
   platform, which <code>./gradlew check</code> verifies) and a <code>description</code>, an
   <code>Automatic-Module-Name</code> and the dependencies of the module to its <code>build.gradle</code>. A module with its own version
   depends on the published range of core (<code>api</code> on <code>io.appium:java-client</code> comes from the plugin), a build uses the
-  sources of core. A module that builds on another one (Flutter on UiAutomator2) names it with <code>requiresModule
-  'uiautomator2-driver'</code> in its <code>build.gradle</code>: the POM gets its range, and publishing needs its tag.</li>
+  sources of core. A module that builds on another one names it with <code>requiresModule
+  '&lt;module&gt;-driver'</code> in its <code>build.gradle</code>: the POM gets its range, and publishing needs its tag.</li>
 <li>Register the release unit in the <code>release { units }</code> block of the root <code>build.gradle</code>, named like the project (the
   tag prefix is <code>&lt;project&gt;-v</code>, <code>paths</code> and <code>changelogFile</code> point into the folder); <code>release.yml</code> and <code>publish.yml</code> publish a unit by its name.</li>
 <li>Tests of the module live in the module; <code>testImplementation project(':testkit')</code> gives a stub Appium server (<code>StubAppiumServer</code>) for

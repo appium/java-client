@@ -1484,6 +1484,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#call-the-platform-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Call the Platform Driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interfaces-of-the-driver" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2911,6 +2922,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#call-the-platform-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Call the Platform Driver
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interfaces-of-the-driver" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3109,7 +3131,7 @@
 
 
 <h1 id="flutter-integration-driver">Flutter Integration Driver<a class="headerlink" href="#flutter-integration-driver" title="Permanent link">&para;</a></h1>
-<p>Automates <a href="https://flutter.dev">Flutter</a> apps on Android and iOS: it finds widgets by their key, type, text or
+<p>Automates <a href="https://flutter.dev">Flutter</a> apps on Android, iOS and macOS: it finds widgets by their key, type, text or
 semantics label, and performs Flutter gestures, scrolling and waits on them. It is the client of the
 <a href="https://github.com/AppiumTestDistribution/appium-flutter-integration-driver">Appium Flutter Integration driver</a>; the
 driver, its prerequisites and the preparation of the app are described there, and the Appium server in the
@@ -3131,11 +3153,11 @@ driver, its prerequisites and the preparation of the app are described there, an
 </tr>
 <tr>
 <td>Packages</td>
-<td><code>io.appium.java_client.drivers.flutterintegration</code> and its subpackages (<code>android</code>, <code>ios</code>, <code>commands</code>, <code>options</code>)</td>
+<td><code>io.appium.java_client.drivers.flutterintegration</code> and its subpackages (<code>commands</code>, <code>options</code>)</td>
 </tr>
 <tr>
-<td>Driver classes</td>
-<td><a href="../../api/io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html"><code>FlutterAndroidDriver</code></a>, <a href="../../api/io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html"><code>FlutterIOSDriver</code></a>, both implement <a href="../../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationTestDriver.html"><code>FlutterIntegrationTestDriver</code></a></td>
+<td>Driver class</td>
+<td><a href="../../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html"><code>FlutterIntegrationDriver</code></a>, which implements <a href="../../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationTestDriver.html"><code>FlutterIntegrationTestDriver</code></a></td>
 </tr>
 <tr>
 <td>Options class</td>
@@ -3151,22 +3173,24 @@ driver, its prerequisites and the preparation of the app are described there, an
 </tr>
 <tr>
 <td>Platform</td>
-<td>Android and iOS</td>
+<td>Android, iOS and macOS</td>
 </tr>
 </tbody>
 </table>
 <h2 id="how-it-relates-to-the-platform-drivers">How It Relates to the Platform Drivers<a class="headerlink" href="#how-it-relates-to-the-platform-drivers" title="Permanent link">&para;</a></h2>
-<p>The Flutter Integration driver sits on top of a platform driver: UiAutomator2 on Android, XCUITest on iOS. The client
+<p>The Flutter Integration driver is one Appium driver for all the platforms. The server starts an embedded UiAutomator2,
+XCUITest or Mac2 session, depending on <code>platformName</code>, and passes the capabilities of that driver through. The client
 mirrors that.</p>
 <ul>
-<li><code>FlutterAndroidDriver</code> extends <a href="../uiautomator2/"><code>UiAutomator2Driver</code></a>, so everything that driver does (apps, keys,
-  files, screen recording, ...) works on it.</li>
-<li><code>FlutterIOSDriver</code> extends <code>XCUITestDriver</code> (see <a href="../xcuitest/">XCUITest driver</a>), with the same effect on iOS.</li>
-<li>The options of the platform go into <code>FlutterDriverOptions</code>: <code>setUiAutomator2Options(UiAutomator2Options)</code> or
-  <code>setXCUITestOptions(XCUITestOptions)</code> merge them in and set the <code>FlutterIntegration</code> automation name.</li>
+<li><code>FlutterIntegrationDriver</code> is a single class on top of the core <code>AppiumDriver</code>. It does not depend on the platform
+  driver modules, so the artifact brings the core only.</li>
+<li>The options of the platform go through <code>FlutterDriverOptions.merge(...)</code>: build them with <code>UiAutomator2Options</code>,
+  <code>XCUITestOptions</code> or <code>Mac2Options</code> (see <a href="../uiautomator2/">UiAutomator2</a>, <a href="../xcuitest/">XCUITest</a> and
+  <a href="../mac2/">Mac2</a>; add that module to your build) and merge them in. The <code>FlutterIntegration</code> automation name stays.</li>
+<li>The Flutter commands (gestures, scrolling, waits, camera mocking) are the same on every platform.</li>
+<li>The native locators of the platform (<code>xpath</code>, <code>id</code>, <code>accessibility id</code>, <code>-android uiautomator</code>, the iOS strategies)
+  are accepted by the server, and work with the standard <code>By</code> and <code>AppiumBy</code> locators of the core.</li>
 </ul>
-<p>The Flutter commands (gestures, scrolling, waits, camera mocking) are the same on both, and are in
-<code>FlutterIntegrationTestDriver</code>. Write the tests against this interface to run them on both platforms.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p>Add the BOM once and name the module without a version.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Gradle</label><label for="__tabbed_1_2">Maven</label></div>
@@ -3201,47 +3225,44 @@ mirrors that.</p>
 </div>
 </div>
 </div>
-<p>The artifact brings the core <code>io.appium:java-client</code>, <code>io.appium:uiautomator2-driver</code> and <code>io.appium:xcuitest-driver</code>
-with it, as the two driver classes extend theirs. To keep the dependency tree under control, see
+<p>The artifact brings the core <code>io.appium:java-client</code> with it. Add the module of the platform driver
+(<code>io.appium:uiautomator2-driver</code>, <code>io.appium:xcuitest-driver</code> or <code>io.appium:mac2-driver</code>) only if you use its options
+class. To keep the dependency tree under control, see
 <a href="../../transitive-dependencies-management/">Transitive dependencies</a>.</p>
 <h2 id="start-a-session">Start a Session<a class="headerlink" href="#start-a-session" title="Permanent link">&para;</a></h2>
-<p>On Android, put the options of UiAutomator2 into <code>setUiAutomator2Options</code> and start a <code>FlutterAndroidDriver</code>.</p>
+<p>The <code>platformName</code> is required and selects the platform driver: the client does not default it. Merging the options of
+UiAutomator2, XCUITest or Mac2 into <code>FlutterDriverOptions</code> sets it. On Android, these are the options of UiAutomator2.</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterDriverOptions</span><span class="p">()</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="p">.</span><span class="na">setFlutterElementWaitTimeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="p">.</span><span class="na">setUiAutomator2Options</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">()</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">()</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">                </span><span class="p">.</span><span class="na">setApp</span><span class="p">(</span><span class="s">"/path/to/app-debug.apk"</span><span class="p">)</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">                </span><span class="p">.</span><span class="na">setAutoGrantPermissions</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterAndroidDriver</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723"</span><span class="p">).</span><span class="na">toURL</span><span class="p">(),</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIntegrationDriver</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723"</span><span class="p">).</span><span class="na">toURL</span><span class="p">(),</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">FlutterBy</span><span class="p">.</span><span class="na">flutterText</span><span class="p">(</span><span class="s">"Login"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="n">driver</span><span class="p">.</span><span class="na">quit</span><span class="p">();</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>On iOS, use <code>setXCUITestOptions</code> and <code>FlutterIOSDriver</code>.</p>
+<p>On iOS, merge the options of XCUITest.</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterDriverOptions</span><span class="p">()</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="p">.</span><span class="na">setXCUITestOptions</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XCUITestOptions</span><span class="p">()</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XCUITestOptions</span><span class="p">()</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">                </span><span class="p">.</span><span class="na">setApp</span><span class="p">(</span><span class="s">"/path/to/Runner.app"</span><span class="p">)</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">                </span><span class="p">.</span><span class="na">setDeviceName</span><span class="p">(</span><span class="s">"iPhone 15"</span><span class="p">)</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">                </span><span class="p">.</span><span class="na">setPlatformVersion</span><span class="p">(</span><span class="s">"17.5"</span><span class="p">));</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIOSDriver</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723"</span><span class="p">).</span><span class="na">toURL</span><span class="p">(),</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIntegrationDriver</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"http://127.0.0.1:4723"</span><span class="p">).</span><span class="na">toURL</span><span class="p">(),</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">FlutterBy</span><span class="p">.</span><span class="na">flutterText</span><span class="p">(</span><span class="s">"Login"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="n">driver</span><span class="p">.</span><span class="na">quit</span><span class="p">();</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>A test that runs on both platforms picks the class and keeps the interface.</p>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">flutterOptions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterDriverOptions</span><span class="p">()</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="p">.</span><span class="na">setFlutterServerLaunchTimeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="p">.</span><span class="na">setFlutterSystemPort</span><span class="p">(</span><span class="mi">9999</span><span class="p">);</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">android</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterAndroidDriver</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">flutterOptions</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">            </span><span class="p">.</span><span class="na">setUiAutomator2Options</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UiAutomator2Options</span><span class="p">().</span><span class="na">setApp</span><span class="p">(</span><span class="s">"/path/to/app-debug.apk"</span><span class="p">)));</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">}</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIOSDriver</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">flutterOptions</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="p">.</span><span class="na">setXCUITestOptions</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XCUITestOptions</span><span class="p">().</span><span class="na">setApp</span><span class="p">(</span><span class="s">"/path/to/Runner.app"</span><span class="p">)));</span>
+<p>On macOS, merge the options of Mac2.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterDriverOptions</span><span class="p">()</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="p">.</span><span class="na">merge</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Mac2Options</span><span class="p">().</span><span class="na">setBundleId</span><span class="p">(</span><span class="s">"com.example.myFlutterApp"</span><span class="p">));</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIntegrationDriver</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 </span></code></pre></div>
+<p>The session class is the same everywhere, so a test that runs on several platforms only picks the options.</p>
 <p>Let the client start the Appium server for the session with
 <a href="../../api/io/appium/java_client/service/local/AppiumServiceBuilder.html"><code>AppiumServiceBuilder</code></a>. The server stops
 when the driver quits. The example enables <code>adb_shell</code>, as the end-to-end tests of the client do for the camera mocking,
@@ -3251,7 +3272,7 @@ which sets permissions of the app.</p>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="p">.</span><span class="na">usingPort</span><span class="p">(</span><span class="mi">4723</span><span class="p">)</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="p">.</span><span class="na">withArgument</span><span class="p">(</span><span class="n">GeneralServerFlag</span><span class="p">.</span><span class="na">ALLOW_INSECURE</span><span class="p">,</span><span class="w"> </span><span class="s">"*:adb_shell"</span><span class="p">);</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1">// the driver starts the server on the first command and stops it on quit()</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterAndroidDriver</span><span class="p">(</span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlutterIntegrationDriver</span><span class="p">(</span><span class="n">builder</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="n">driver</span><span class="p">.</span><span class="na">findElement</span><span class="p">(</span><span class="n">FlutterBy</span><span class="p">.</span><span class="na">flutterText</span><span class="p">(</span><span class="s">"Login"</span><span class="p">)).</span><span class="na">click</span><span class="p">();</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
@@ -3267,12 +3288,10 @@ pass its URL to the driver. See
 <code>setFlutterSystemPort</code>, <code>setFlutterElementWaitTimeout</code>, <code>setFlutterEnableMockCamera</code>), each one with a getter that returns an
 <code>Optional</code>; the capabilities are described in the documentation of the
 <a href="https://github.com/AppiumTestDistribution/appium-flutter-integration-driver">Flutter Integration driver</a>. The options of the
-platform (app, device, permissions, ...) are set on <code>UiAutomator2Options</code> or <code>XCUITestOptions</code>, see their pages, and merged in:</p>
-<ul>
-<li><code>setUiAutomator2Options(UiAutomator2Options)</code> for <code>FlutterAndroidDriver</code></li>
-<li><code>setXCUITestOptions(XCUITestOptions)</code> for <code>FlutterIOSDriver</code></li>
-</ul>
-<p>The two <code>set...Options</code> methods return the merged options, so continue the chain with the returned object.</p>
+platform (app, device, permissions, ...) are set on <code>UiAutomator2Options</code>, <code>XCUITestOptions</code> or <code>Mac2Options</code>, see their
+pages, and merged in with <code>merge(Capabilities)</code>. It returns the merged options, so continue the chain with the returned
+object. Raw <code>Capabilities</code> (for example <code>ImmutableCapabilities</code>) merge the same way, so the platform driver module is
+optional.</p>
 <h2 id="find-elements">Find Elements<a class="headerlink" href="#find-elements" title="Permanent link">&para;</a></h2>
 <p>Widgets are found with the locators of <a href="../../api/io/appium/java_client/drivers/flutterintegration/FlutterBy.html"><code>FlutterBy</code></a>.
 They are normal <code>By</code> locators, so they work with <code>findElement</code>, <code>findElements</code> and in <code>WebElement.findElement</code>.</p>
@@ -3338,8 +3357,8 @@ widget) and, for the descendant, <code>skipOffstage</code>.</p>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="n">FlutterBy</span><span class="p">.</span><span class="na">flutterType</span><span class="p">(</span><span class="s">"Card"</span><span class="p">)));</span>
 </span></code></pre></div>
 <h3 id="page-objects">Page Objects<a class="headerlink" href="#page-objects" title="Permanent link">&para;</a></h3>
-<p>There are no Flutter annotations: <code>FlutterBy</code> locators are used in code. The page-factory annotations of the platform
-driver are resolved because the driver classes extend <code>UiAutomator2Driver</code> and <code>XCUITestDriver</code>; see
+<p>There are no Flutter annotations: <code>FlutterBy</code> locators are used in code. The driver has no annotations of its own,
+as the platform is chosen by the session; the generic <code>@FindBy</code>, <code>@FindBys</code> and <code>@FindAll</code> work. See
 <a href="../../Page-objects/">Page objects</a>.</p>
 <h2 id="common-tasks">Common Tasks<a class="headerlink" href="#common-tasks" title="Permanent link">&para;</a></h2>
 <h3 id="gestures">Gestures<a class="headerlink" href="#gestures" title="Permanent link">&para;</a></h3>
@@ -3379,8 +3398,22 @@ driver are resolved because the driver classes extend <code>UiAutomator2Driver</
 </span></code></pre></div>
 <p>Any other Flutter command can be sent with <code>executeFlutterCommand(name, parameters)</code>, which runs the script
 <code>flutter: &lt;name&gt;</code>.</p>
+<h3 id="call-the-platform-driver">Call the Platform Driver<a class="headerlink" href="#call-the-platform-driver" title="Permanent link">&para;</a></h3>
+<p>To use the commands of UiAutomator2, XCUITest or Mac2 that <code>FlutterIntegrationDriver</code> does not have, create the platform
+driver for the same session with <code>unwrap(Class)</code>. It calls the <code>(AppiumDriver)</code> constructor of the driver class
+(so <code>new UiAutomator2Driver(driver)</code> does the same), which shares the session and the command executor of the Flutter driver. The platform driver module has to be on your classpath.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1">// the same session, with the commands of the platform driver</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">UiAutomator2Driver</span><span class="w"> </span><span class="n">android</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">unwrap</span><span class="p">(</span><span class="n">UiAutomator2Driver</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">android</span><span class="p">.</span><span class="na">installApp</span><span class="p">(</span><span class="s">"/path/to/other.apk"</span><span class="p">);</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">XCUITestDriver</span><span class="w"> </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">unwrap</span><span class="p">(</span><span class="n">XCUITestDriver</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="n">Mac2Driver</span><span class="w"> </span><span class="n">mac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">driver</span><span class="p">.</span><span class="na">unwrap</span><span class="p">(</span><span class="n">Mac2Driver</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+</span></code></pre></div>
+<p>The returned driver does not own the session: its <code>quit()</code> throws <code>UnsupportedOperationException</code>, quit the
+<code>FlutterIntegrationDriver</code> instead. It shares the
+HTTP client and its configuration with the Flutter driver. Each call creates a new instance.</p>
 <h3 id="interfaces-of-the-driver">Interfaces of the Driver<a class="headerlink" href="#interfaces-of-the-driver" title="Permanent link">&para;</a></h3>
-<p><code>FlutterIntegrationTestDriver</code> is a <code>WebDriver</code> plus:</p>
+<p><code>FlutterIntegrationDriver</code> is a <code>WebDriver</code> (through <code>AppiumDriver</code>) and implements <code>FlutterIntegrationTestDriver</code>, which is a <code>WebDriver</code> plus:</p>
 <table>
 <thead>
 <tr>
@@ -3411,30 +3444,27 @@ driver are resolved because the driver classes extend <code>UiAutomator2Driver</
 </tr>
 </tbody>
 </table>
-<p><code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> add the interfaces of <a href="../uiautomator2/#interfaces-of-the-driver"><code>UiAutomator2Driver</code></a>
-and <code>XCUITestDriver</code>.</p>
+<p>The driver does not add the interfaces of the platform drivers (apps, keys, files, ...), as they depend on the platform.
+Get them with <a href="#call-the-platform-driver"><code>unwrap</code></a>, or call the <code>mobile:</code> scripts with <code>executeScript</code>.</p>
 <h2 id="requirements-and-known-limitations">Requirements and Known Limitations<a class="headerlink" href="#requirements-and-known-limitations" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The module needs both <code>uiautomator2-driver</code> and <code>xcuitest-driver</code> on the classpath (the artifact declares them), even
-  if you automate one platform only.</li>
 <li>The app under test has to be prepared for the driver (it runs a server inside the app). Follow the instructions of the
   <a href="https://github.com/AppiumTestDistribution/appium-flutter-integration-driver">Flutter Integration driver</a>.</li>
 <li>The end-to-end tests of the client start the Appium server with <code>*:adb_shell</code> allowed (<code>GeneralServerFlag.ALLOW_INSECURE</code>)
   for the camera mocking on Android.</li>
-<li>The prerequisites of the platform driver apply as well; see <a href="../uiautomator2/#requirements-and-known-limitations">UiAutomator2</a>
-  and <a href="../xcuitest/">XCUITest</a>.</li>
-<li><code>new FlutterAndroidDriver(URL, String)</code> and <code>new FlutterIOSDriver(URL)</code> with the address of a running session are for
-  debugging only.</li>
+<li>The prerequisites of the platform driver apply as well; see <a href="../uiautomator2/#requirements-and-known-limitations">UiAutomator2</a>,
+  <a href="../xcuitest/">XCUITest</a> and <a href="../mac2/">Mac2</a>.</li>
+<li><code>new FlutterIntegrationDriver(URL, String platformName)</code> with the address of a running session is for debugging only.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Coming from v11</p>
 <p>The types of <code>io.appium.java_client.flutter</code> are in <code>io.appium.java_client.drivers.flutterintegration</code>;
-<code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> keep their names, <code>FlutterBy</code> replaces the Flutter locators of
-<code>AppiumBy</code>. See the <a href="../../v11-to-v12-migration-guide/">v11 to v12 migration guide</a>.</p>
+<code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> are replaced by the single <code>FlutterIntegrationDriver</code>, and
+<code>setUiAutomator2Options</code>/<code>setXCUITestOptions</code> by <code>merge</code>. <code>FlutterBy</code> replaces the Flutter locators of <code>AppiumBy</code>. See the <a href="../../v11-to-v12-migration-guide/">v11 to v12 migration guide</a>.</p>
 </div>
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../uiautomator2/">UiAutomator2 driver</a>, <a href="../xcuitest/">XCUITest driver</a></li>
+<li><a href="../uiautomator2/">UiAutomator2 driver</a>, <a href="../xcuitest/">XCUITest driver</a>, <a href="../mac2/">Mac2 driver</a></li>
 <li><a href="../../Page-objects/">Page objects</a></li>
 <li><a href="https://github.com/AppiumTestDistribution/appium-flutter-integration-driver">Appium Flutter Integration driver</a></li>
 </ul>

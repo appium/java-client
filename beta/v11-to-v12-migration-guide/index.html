@@ -3217,7 +3217,7 @@ your build files.</p>
 </tr>
 <tr>
 <td><code>io.appium.java_client.flutter.*</code></td>
-<td><code>io.appium.java_client.drivers.flutterintegration.*</code> (<code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> keep their names)</td>
+<td><code>io.appium.java_client.drivers.flutterintegration.*</code> (<code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> are the single <code>FlutterIntegrationDriver</code>; <code>setUiAutomator2Options</code> and <code>setXCUITestOptions</code> of <code>FlutterDriverOptions</code> are <code>merge</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -3294,7 +3294,7 @@ option types it shared with <code>WindowsDriver</code> (<code>PowerShellData</co
 (<code>SupportsCreateSessionTimeoutOption</code>, <code>SupportsMsExperimentalWebDriverOption</code>, <code>SupportsMsWaitForAppLaunchOption</code>,
 <code>SupportsSystemPortOption</code>) and <code>WindowsStart/StopScreenRecordingOptions</code> are removed.</p>
 <p>Constructors: the debugging constructor <code>UiAutomator2Driver(URL, String automationName)</code> is <code>UiAutomator2Driver(URL)</code> (the
-same for <code>EspressoDriver</code>; <code>FlutterAndroidDriver</code> keeps <code>(URL, String)</code>). The drivers add their own <code>automationName</code>, next
+same for <code>EspressoDriver</code>; the <code>(URL, String)</code> of <code>FlutterAndroidDriver</code> is <code>FlutterIntegrationDriver(URL, String platformName)</code>: its string is the platform now, not the automation name). The drivers add their own <code>automationName</code>, next
 to the <code>platformName</code>, when it is missing.</p>
 <h3 id="the-plugins">The Plugins<a class="headerlink" href="#the-plugins" title="Permanent link">&para;</a></h3>
 <p>The images and execute-driver plugins are not part of <code>AppiumDriver</code> anymore. <code>AppiumDriver</code> does not implement
@@ -3693,6 +3693,10 @@ as the Espresso driver does not have these features.</p>
   <code>AppiumBy.FlutterByHierarchy</code> and <code>AppiumBy.ByImage</code> (now <code>ImagesBy</code>) are moved.</li>
 <li>It marks, but does not rewrite, <code>@HowToUseLocators</code> and <code>@OverrideWidget</code> (the per-driver attributes are gone), the removed
   <code>GeneralServerFlag</code> constants and the removed XCUITest mixins.</li>
+<li>It does not change calls of the platform drivers on <code>FlutterAndroidDriver</code> and <code>FlutterIOSDriver</code> (<code>installApp</code>,
+  <code>pressKey</code>, ...): <code>FlutterIntegrationDriver</code> has none of them, use <code>driver.unwrap(UiAutomator2Driver.class)</code> (or <code>XCUITestDriver.class</code>) or <code>executeScript("mobile: ...")</code> instead. It also does
+  not add the <code>platformName</code> that the old classes defaulted: <code>FlutterDriverOptions</code> needs the platform from the merged
+  <code>UiAutomator2Options</code>, <code>XCUITestOptions</code> or <code>Mac2Options</code>, or from <code>setPlatformName</code>.</li>
 <li>It does not change the dependencies in your build files.</li>
 </ul>
 

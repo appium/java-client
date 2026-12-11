@@ -969,6 +969,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new instance based on the HTTP client configuration and <code>capabilities</code>.</div>
 </dd>
+<dt><a href="io/appium/java_client/AppiumDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">AppiumDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.<a href="io/appium/java_client/AppiumDriver.html" title="class in io.appium.java_client">AppiumDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver: it shares its command executor,
+ so the HTTP client, its configuration and the direct connection are the same, and its session
+ identifier.</div>
+</dd>
 <dt><a href="io/appium/java_client/AppiumDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.<a href="io/appium/java_client/AppiumDriver.html" title="class in io.appium.java_client">AppiumDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
@@ -2990,6 +2996,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">ChromiumDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.chromium.<a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html" title="class in io.appium.java_client.drivers.chromium">ChromiumDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">ChromiumDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.chromium.<a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html" title="class in io.appium.java_client.drivers.chromium">ChromiumDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">ChromiumDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.chromium.<a href="io/appium/java_client/drivers/chromium/ChromiumDriver.html" title="class in io.appium.java_client.drivers.chromium">ChromiumDriver</a></dt>
 <dd>
@@ -5201,6 +5212,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
 </dd>
+<dt><a href="io/appium/java_client/drivers/espresso/EspressoDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">EspressoDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.espresso.<a href="io/appium/java_client/drivers/espresso/EspressoDriver.html" title="class in io.appium.java_client.drivers.espresso">EspressoDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
+</dd>
 <dt><a href="io/appium/java_client/drivers/espresso/EspressoDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">EspressoDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.espresso.<a href="io/appium/java_client/drivers/espresso/EspressoDriver.html" title="class in io.appium.java_client.drivers.espresso">EspressoDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on HTTP client factory and <code>capabilities</code>.</div>
@@ -6020,57 +6036,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">This locator strategy is available in FlutterIntegration Driver mode since version 1.4.0.</div>
 </dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" class="type-name-link" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a> - Class in <a href="io/appium/java_client/drivers/flutterintegration/android/package-summary.html">io.appium.java_client.drivers.flutterintegration.android</a></dt>
-<dd>
-<div class="block">Custom UiAutomator2Driver implementation with additional Flutter-specific capabilities.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the HTTP client configuration and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.remote.AppiumCommandExecutor,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumCommandExecutor, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on command <code>executor</code> and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumDriverLocalService, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service, a custom HTTP client factory
- and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumDriverLocalService, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumServiceBuilder, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service builder, a custom HTTP client
- factory and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(AppiumServiceBuilder, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service builder and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(java.net.URL,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(URL, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the server address, a custom HTTP client factory
- and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(java.net.URL,java.lang.String)" class="member-name-link">FlutterAndroidDriver(URL, String)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Connects to a running session at the given address.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(java.net.URL,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(URL, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the server address and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html#%3Cinit%3E(org.openqa.selenium.Capabilities)" class="member-name-link">FlutterAndroidDriver(Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.android.<a href="io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.android">FlutterAndroidDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on <code>capabilities</code> using the default local Appium service.</div>
-</dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterBy.html" class="type-name-link" title="class in io.appium.java_client.drivers.flutterintegration">FlutterBy</a> - Class in <a href="io/appium/java_client/drivers/flutterintegration/package-summary.html">io.appium.java_client.drivers.flutterintegration</a></dt>
 <dd>
 <div class="block">The locator strategies of the Flutter integration driver.</div>
@@ -6147,62 +6112,62 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new instance from the given capabilities with the default Flutter driver options.</div>
 </dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" class="type-name-link" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a> - Class in <a href="io/appium/java_client/drivers/flutterintegration/package-summary.html">io.appium.java_client.drivers.flutterintegration</a></dt>
+<dd>
+<div class="block">The driver of the Appium Flutter Integration driver.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the HTTP client configuration and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.remote.AppiumCommandExecutor,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumCommandExecutor, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on command <code>executor</code> and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumDriverLocalService, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the local Appium service, a custom HTTP client factory
+ and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumDriverLocalService, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the local Appium service and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumServiceBuilder, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the local Appium service builder, a custom HTTP client
+ factory and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(AppiumServiceBuilder, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the local Appium service builder and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(java.net.URL,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(URL, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the server address, a custom HTTP client factory
+ and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(java.net.URL,java.lang.String)" class="member-name-link">FlutterIntegrationDriver(URL, String)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Connects to a running session at the given address.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(java.net.URL,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(URL, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on the server address and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#%3Cinit%3E(org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIntegrationDriver(Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a new instance based on <code>capabilities</code> using the default local Appium service.</div>
+</dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationTestDriver.html" class="type-name-link" title="interface in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationTestDriver</a> - Interface in <a href="io/appium/java_client/drivers/flutterintegration/package-summary.html">io.appium.java_client.drivers.flutterintegration</a></dt>
 <dd>
 <div class="block">The <code>FlutterDriver</code> interface represents a driver that controls interactions with
  Flutter applications, extending WebDriver and providing additional capabilities for
  interacting with Flutter-specific elements and behaviors.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" class="type-name-link" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a> - Class in <a href="io/appium/java_client/drivers/flutterintegration/ios/package-summary.html">io.appium.java_client.drivers.flutterintegration.ios</a></dt>
-<dd>
-<div class="block">Custom XCUITestDriver implementation with additional Flutter-specific capabilities.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the HTTP client configuration and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.remote.AppiumCommandExecutor,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumCommandExecutor, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on command <code>executor</code> and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumDriverLocalService, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service, a custom HTTP client factory
- and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumDriverLocalService, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumServiceBuilder, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service builder, a custom HTTP client
- factory and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(AppiumServiceBuilder, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the local Appium service builder and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(java.net.URL)" class="member-name-link">FlutterIOSDriver(URL)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Connects to a running session at the given address.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(java.net.URL,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(URL, HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the server address, a custom HTTP client factory
- and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(java.net.URL,org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(URL, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on the server address and <code>capabilities</code>.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html#%3Cinit%3E(org.openqa.selenium.Capabilities)" class="member-name-link">FlutterIOSDriver(Capabilities)</a> - Constructor for class io.appium.java_client.drivers.flutterintegration.ios.<a href="io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html" title="class in io.appium.java_client.drivers.flutterintegration.ios">FlutterIOSDriver</a></dt>
-<dd>
-<div class="block">Creates a new instance based on <code>capabilities</code> using the default local Appium service.</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterBy.html#flutterKey(java.lang.String)" class="member-name-link">flutterKey(String)</a> - Static method in class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterBy.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterBy</a></dt>
 <dd>
@@ -6407,6 +6372,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/appium/java_client/drivers/gecko/GeckoDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">GeckoDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.gecko.<a href="io/appium/java_client/drivers/gecko/GeckoDriver.html" title="class in io.appium.java_client.drivers.gecko">GeckoDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/gecko/GeckoDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">GeckoDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.gecko.<a href="io/appium/java_client/drivers/gecko/GeckoDriver.html" title="class in io.appium.java_client.drivers.gecko">GeckoDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/gecko/GeckoDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">GeckoDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.gecko.<a href="io/appium/java_client/drivers/gecko/GeckoDriver.html" title="class in io.appium.java_client.drivers.gecko">GeckoDriver</a></dt>
 <dd>
@@ -9485,11 +9455,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/package-summary.html">io.appium.java_client.drivers.flutterintegration</a> - package io.appium.java_client.drivers.flutterintegration</dt>
 <dd>&nbsp;</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/android/package-summary.html">io.appium.java_client.drivers.flutterintegration.android</a> - package io.appium.java_client.drivers.flutterintegration.android</dt>
-<dd>&nbsp;</dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/commands/package-summary.html">io.appium.java_client.drivers.flutterintegration.commands</a> - package io.appium.java_client.drivers.flutterintegration.commands</dt>
-<dd>&nbsp;</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/ios/package-summary.html">io.appium.java_client.drivers.flutterintegration.ios</a> - package io.appium.java_client.drivers.flutterintegration.ios</dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/appium/java_client/drivers/flutterintegration/options/package-summary.html">io.appium.java_client.drivers.flutterintegration.options</a> - package io.appium.java_client.drivers.flutterintegration.options</dt>
 <dd>&nbsp;</dd>
@@ -10597,6 +10563,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
 </dd>
+<dt><a href="io/appium/java_client/drivers/mac2/Mac2Driver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">Mac2Driver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.mac2.<a href="io/appium/java_client/drivers/mac2/Mac2Driver.html" title="class in io.appium.java_client.drivers.mac2">Mac2Driver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
+</dd>
 <dt><a href="io/appium/java_client/drivers/mac2/Mac2Driver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">Mac2Driver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.mac2.<a href="io/appium/java_client/drivers/mac2/Mac2Driver.html" title="class in io.appium.java_client.drivers.mac2">Mac2Driver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on HTTP client factory and <code>capabilities</code>.</div>
@@ -10908,6 +10879,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/appium/java_client/drivers/uiautomator2/nativekey/AndroidKey.html#MENU" class="member-name-link">MENU</a> - Enum constant in enum class io.appium.java_client.drivers.uiautomator2.nativekey.<a href="io/appium/java_client/drivers/uiautomator2/nativekey/AndroidKey.html" title="enum class in io.appium.java_client.drivers.uiautomator2.nativekey">AndroidKey</a></dt>
 <dd>
 <div class="block">Key code constant: Menu key.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html#merge(org.openqa.selenium.Capabilities)" class="member-name-link">merge(Capabilities)</a> - Method in class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></dt>
+<dd>
+<div class="block">Merges the given capabilities, for example the options of UiAutomator2, XCUITest or Mac2 that the
+ server passes to the platform driver.</div>
 </dd>
 <dt><a href="io/appium/java_client/remote/options/BaseOptions.html#merge(org.openqa.selenium.Capabilities)" class="member-name-link">merge(Capabilities)</a> - Method in class io.appium.java_client.remote.options.<a href="io/appium/java_client/remote/options/BaseOptions.html" title="class in io.appium.java_client.remote.options">BaseOptions</a></dt>
 <dd>&nbsp;</dd>
@@ -12460,6 +12436,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Queries the state of an application.</div>
 </dd>
+<dt><a href="io/appium/java_client/AppiumDriver.html#quit()" class="member-name-link">quit()</a> - Method in class io.appium.java_client.<a href="io/appium/java_client/AppiumDriver.html" title="class in io.appium.java_client">AppiumDriver</a></dt>
+<dd>
+<div class="block">Ends the session.</div>
+</dd>
 <dt><a href="io/appium/java_client/remote/AppiumRemoteWebDriver.html#quit()" class="member-name-link">quit()</a> - Method in class io.appium.java_client.remote.<a href="io/appium/java_client/remote/AppiumRemoteWebDriver.html" title="class in io.appium.java_client.remote">AppiumRemoteWebDriver</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="io/appium/java_client/selenium/BridgedRemoteWebDriver.html#quit()" class="member-name-link">quit()</a> - Method in class io.appium.java_client.selenium.<a href="io/appium/java_client/selenium/BridgedRemoteWebDriver.html" title="class in io.appium.java_client.selenium">BridgedRemoteWebDriver</a></dt>
@@ -12946,6 +12926,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/appium/java_client/drivers/safari/SafariDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">SafariDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.safari.<a href="io/appium/java_client/drivers/safari/SafariDriver.html" title="class in io.appium.java_client.drivers.safari">SafariDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/safari/SafariDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">SafariDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.safari.<a href="io/appium/java_client/drivers/safari/SafariDriver.html" title="class in io.appium.java_client.drivers.safari">SafariDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/safari/SafariDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">SafariDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.safari.<a href="io/appium/java_client/drivers/safari/SafariDriver.html" title="class in io.appium.java_client.drivers.safari">SafariDriver</a></dt>
 <dd>
@@ -15156,10 +15141,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Set the id of the device.</div>
 </dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html#setUiAutomator2Options(io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options)" class="member-name-link">setUiAutomator2Options(UiAutomator2Options)</a> - Method in class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></dt>
-<dd>
-<div class="block">Merges the given UiAutomator2 options into these options.</div>
-</dd>
 <dt><a href="io/appium/java_client/drivers/espresso/options/server/SupportsEspressoServerLaunchTimeoutOption.html#setUiautomator2ServerInstallTimeout(java.time.Duration)" class="member-name-link">setUiautomator2ServerInstallTimeout(Duration)</a> - Method in interface io.appium.java_client.drivers.espresso.options.server.<a href="io/appium/java_client/drivers/espresso/options/server/SupportsEspressoServerLaunchTimeoutOption.html" title="interface in io.appium.java_client.drivers.espresso.options.server">SupportsEspressoServerLaunchTimeoutOption</a></dt>
 <dd>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
@@ -15399,10 +15380,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="io/appium/java_client/drivers/xcuitest/options/wda/SupportsXcodeCertificateOptions.html#setXcodeCertificate(io.appium.java_client.drivers.xcuitest.options.wda.XcodeCertificate)" class="member-name-link">setXcodeCertificate(XcodeCertificate)</a> - Method in interface io.appium.java_client.drivers.xcuitest.options.wda.<a href="io/appium/java_client/drivers/xcuitest/options/wda/SupportsXcodeCertificateOptions.html" title="interface in io.appium.java_client.drivers.xcuitest.options.wda">SupportsXcodeCertificateOptions</a></dt>
 <dd>
 <div class="block">Provides a signing certificate for WebDriverAgent compilation.</div>
-</dd>
-<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html#setXCUITestOptions(io.appium.java_client.drivers.xcuitest.options.XCUITestOptions)" class="member-name-link">setXCUITestOptions(XCUITestOptions)</a> - Method in class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></dt>
-<dd>
-<div class="block">Merges the given XCUITest options into these options.</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/xcuitest/ShakesDevice.html#shake()" class="member-name-link">shake()</a> - Method in interface io.appium.java_client.drivers.xcuitest.<a href="io/appium/java_client/drivers/xcuitest/ShakesDevice.html" title="interface in io.appium.java_client.drivers.xcuitest">ShakesDevice</a></dt>
 <dd>
@@ -18494,6 +18471,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
 </dd>
+<dt><a href="io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">UiAutomator2Driver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.uiautomator2.<a href="io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.html" title="class in io.appium.java_client.drivers.uiautomator2">UiAutomator2Driver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
+</dd>
 <dt><a href="io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">UiAutomator2Driver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.uiautomator2.<a href="io/appium/java_client/drivers/uiautomator2/UiAutomator2Driver.html" title="class in io.appium.java_client.drivers.uiautomator2">UiAutomator2Driver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on HTTP client factory and <code>capabilities</code>.</div>
@@ -18784,6 +18766,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Repeatedly applies this instance's input value to the given function until one of the following
  occurs: the function returns neither null nor false, the function throws an unignored exception,
  or the timeout expires.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html#unwrap(java.lang.Class)" class="member-name-link">unwrap(Class&lt;D&gt;)</a> - Method in class io.appium.java_client.drivers.flutterintegration.<a href="io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></dt>
+<dd>
+<div class="block">Creates a driver of the platform that talks to the <b>same session</b>, to call the commands
+ of UiAutomator2, XCUITest or Mac2 that this driver does not have.</div>
 </dd>
 <dt><a href="io/appium/java_client/internal/ElementHelpers.html#unwrapElement(java.lang.Object)" class="member-name-link">unwrapElement(Object)</a> - Static method in class io.appium.java_client.internal.<a href="io/appium/java_client/internal/ElementHelpers.html" title="class in io.appium.java_client.internal">ElementHelpers</a></dt>
 <dd>
@@ -19889,6 +19876,11 @@ the order they are declared.</div>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
 </dd>
+<dt><a href="io/appium/java_client/drivers/wincore/WincoreDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">WincoreDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.wincore.<a href="io/appium/java_client/drivers/wincore/WincoreDriver.html" title="class in io.appium.java_client.drivers.wincore">WincoreDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
+</dd>
 <dt><a href="io/appium/java_client/drivers/wincore/WincoreDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">WincoreDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.wincore.<a href="io/appium/java_client/drivers/wincore/WincoreDriver.html" title="class in io.appium.java_client.drivers.wincore">WincoreDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on HTTP client factory and <code>capabilities</code>.</div>
@@ -20875,6 +20867,11 @@ the order they are declared.</div>
 <dt><a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html#%3Cinit%3E(io.appium.java_client.AppiumClientConfig,org.openqa.selenium.Capabilities)" class="member-name-link">XCUITestDriver(AppiumClientConfig, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.xcuitest.<a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html" title="class in io.appium.java_client.drivers.xcuitest">XCUITestDriver</a></dt>
 <dd>
 <div class="block">Creates a new instance based on the given AppiumClientConfig and <code>capabilities</code>.</div>
+</dd>
+<dt><a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">XCUITestDriver(AppiumDriver)</a> - Constructor for class io.appium.java_client.drivers.xcuitest.<a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html" title="class in io.appium.java_client.drivers.xcuitest">XCUITestDriver</a></dt>
+<dd>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver, with its command executor
+ (the HTTP client and its configuration).</div>
 </dd>
 <dt><a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">XCUITestDriver(HttpClient.Factory, Capabilities)</a> - Constructor for class io.appium.java_client.drivers.xcuitest.<a href="io/appium/java_client/drivers/xcuitest/XCUITestDriver.html" title="class in io.appium.java_client.drivers.xcuitest">XCUITestDriver</a></dt>
 <dd>

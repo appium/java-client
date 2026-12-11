@@ -2900,11 +2900,6 @@ declares the range of the core that it works with.</p>
 <td><code>jspecify</code>; <code>gson</code> for <code>xcuitest-driver</code>, <code>flutter-integration-driver</code> and <code>storage-plugin</code></td>
 </tr>
 <tr>
-<td><code>io.appium:flutter-integration-driver</code></td>
-<td>also <code>io.appium:uiautomator2-driver</code> and <code>io.appium:xcuitest-driver</code></td>
-<td></td>
-</tr>
-<tr>
 <td><code>io.appium:java-client-selenium-bridge</code></td>
 <td><code>io.appium:java-client</code>, <code>org.seleniumhq.selenium:selenium-remote-driver</code></td>
 <td><code>slf4j-api</code>, <code>jspecify</code></td>
@@ -2971,23 +2966,26 @@ Pin the version in <code>dependencyManagement</code>, next to the import of the 
 <p>Use the same version for every <code>org.seleniumhq.selenium</code> artifact of your build. <code>selenium-support</code> and
 <code>selenium-remote-driver</code> are compiled against <code>selenium-api</code> of the same release.</p>
 <h2 id="exclude-what-you-do-not-need">Exclude What You Do Not Need<a class="headerlink" href="#exclude-what-you-do-not-need" title="Permanent link">&para;</a></h2>
-<p>The Flutter Integration driver brings both platform drivers. If you automate Android only, exclude the iOS one:</p>
+<p>Every driver brings the core and nothing else of this repository. To take the Selenium artifact from somewhere else
+entirely (a snapshot of your own, for example), exclude <code>org.seleniumhq.selenium:selenium-api</code> from the Appium artifact
+and declare it yourself.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Gradle</label><label for="__tabbed_3_2">Maven</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>implementation('io.appium:flutter-integration-driver') {
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    exclude group: 'io.appium', module: 'xcuitest-driver'
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>implementation('io.appium:uiautomator2-driver') {
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    exclude group: 'org.seleniumhq.selenium', module: 'selenium-api'
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>}
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>implementation 'org.seleniumhq.selenium:selenium-api:A.B.C'
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-xml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;dependency&gt;</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">&lt;groupId&gt;</span>io.appium<span class="nt">&lt;/groupId&gt;</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>flutter-integration-driver<span class="nt">&lt;/artifactId&gt;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>uiautomator2-driver<span class="nt">&lt;/artifactId&gt;</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">&lt;exclusions&gt;</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="nt">&lt;exclusion&gt;</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">            </span><span class="nt">&lt;groupId&gt;</span>io.appium<span class="nt">&lt;/groupId&gt;</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>xcuitest-driver<span class="nt">&lt;/artifactId&gt;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">            </span><span class="nt">&lt;groupId&gt;</span>org.seleniumhq.selenium<span class="nt">&lt;/groupId&gt;</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>selenium-api<span class="nt">&lt;/artifactId&gt;</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="nt">&lt;/exclusion&gt;</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">&lt;/exclusions&gt;</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="nt">&lt;/dependency&gt;</span>
@@ -2995,10 +2993,7 @@ Pin the version in <code>dependencyManagement</code>, next to the import of the 
 </div>
 </div>
 </div>
-<p>Then use <code>FlutterAndroidDriver</code> only.</p>
-<p>To take the Selenium artifact from somewhere else entirely (a snapshot of your own, for example), exclude
-<code>org.seleniumhq.selenium:selenium-api</code> from the Appium artifact in the same way and declare it yourself.
-Do not exclude the runtime dependencies of the core (<code>gson</code>, <code>byte-buddy</code>, <code>slf4j-api</code>): it needs them.</p>
+<p>Do not exclude the runtime dependencies of the core (<code>gson</code>, <code>byte-buddy</code>, <code>slf4j-api</code>): it needs them.</p>
 <h2 id="check-what-you-get">Check What You Get<a class="headerlink" href="#check-what-you-get" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Gradle</label><label for="__tabbed_4_2">Maven</label></div>
 <div class="tabbed-content">

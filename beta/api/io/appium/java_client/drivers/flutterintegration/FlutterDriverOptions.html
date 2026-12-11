@@ -89,6 +89,9 @@ loadScripts(document, 'script');</script>
 implements <a href="options/SupportsFlutterSystemPortOption.html" title="interface in io.appium.java_client.drivers.flutterintegration.options">SupportsFlutterSystemPortOption</a>&lt;<a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a>&gt;, <a href="options/SupportsFlutterServerLaunchTimeoutOption.html" title="interface in io.appium.java_client.drivers.flutterintegration.options">SupportsFlutterServerLaunchTimeoutOption</a>&lt;<a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a>&gt;, <a href="options/SupportsFlutterElementWaitTimeoutOption.html" title="interface in io.appium.java_client.drivers.flutterintegration.options">SupportsFlutterElementWaitTimeoutOption</a>&lt;<a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a>&gt;, <a href="options/SupportsFlutterEnableMockCamera.html" title="interface in io.appium.java_client.drivers.flutterintegration.options">SupportsFlutterEnableMockCamera</a>&lt;<a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a>&gt;</span></div>
 <div class="block">Provides options specific to the Appium Flutter Integration Driver.
 
+ <p>The platform options (app, device, ...) are set on the options of the platform driver
+ and added with <a href="#merge(org.openqa.selenium.Capabilities)"><code>merge(Capabilities)</code></a>.</p>
+
  <p>For more details, refer to the
  <a href="https://github.com/AppiumTestDistribution/appium-flutter-integration-driver#capabilities-for-appium-flutter-integration-driver">capabilities documentation</a></p></div>
 <dl class="notes">
@@ -196,21 +199,17 @@ implements <a href="options/SupportsFlutterSystemPortOption.html" title="interfa
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUiAutomator2Options(io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options)" class="member-name-link">setUiAutomator2Options</a><wbr>(<a href="../uiautomator2/options/UiAutomator2Options.html" title="class in io.appium.java_client.drivers.uiautomator2.options">UiAutomator2Options</a>&nbsp;uiAutomator2Options)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#merge(org.openqa.selenium.Capabilities)" class="member-name-link">merge</a><wbr>(org.openqa.selenium.Capabilities&nbsp;extraCapabilities)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Merges the given UiAutomator2 options into these options.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setXCUITestOptions(io.appium.java_client.drivers.xcuitest.options.XCUITestOptions)" class="member-name-link">setXCUITestOptions</a><wbr>(<a href="../xcuitest/options/XCUITestOptions.html" title="class in io.appium.java_client.drivers.xcuitest.options">XCUITestOptions</a>&nbsp;xcuiTestOptions)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Merges the given XCUITest options into these options.</div>
+<div class="block">Merges the given capabilities, for example the options of UiAutomator2, XCUITest or Mac2 that the
+ server passes to the platform driver.</div>
 </div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-io.appium.java_client.remote.options.BaseOptions">Methods inherited from class&nbsp;io.appium.java_client.remote.options.<a href="../../remote/options/BaseOptions.html" title="class in io.appium.java_client.remote.options">BaseOptions</a></h3>
-<code><a href="../../remote/options/BaseOptions.html#asMap()">asMap</a>, <a href="../../remote/options/BaseOptions.html#clone()">clone</a>, <a href="../../remote/options/BaseOptions.html#getCapability(java.lang.String)">getCapability</a>, <a href="../../remote/options/BaseOptions.html#getPlatformName()">getPlatformName</a>, <a href="../../remote/options/BaseOptions.html#merge(org.openqa.selenium.Capabilities)">merge</a>, <a href="../../remote/options/BaseOptions.html#setCapability(java.lang.String,java.lang.Object)">setCapability</a>, <a href="../../remote/options/BaseOptions.html#setPlatformName(java.lang.String)">setPlatformName</a>, <a href="../../remote/options/BaseOptions.html#toW3cName(java.lang.String)">toW3cName</a></code></div>
+<code><a href="../../remote/options/BaseOptions.html#asMap()">asMap</a>, <a href="../../remote/options/BaseOptions.html#clone()">clone</a>, <a href="../../remote/options/BaseOptions.html#getCapability(java.lang.String)">getCapability</a>, <a href="../../remote/options/BaseOptions.html#getPlatformName()">getPlatformName</a>, <a href="../../remote/options/BaseOptions.html#setCapability(java.lang.String,java.lang.Object)">setCapability</a>, <a href="../../remote/options/BaseOptions.html#setPlatformName(java.lang.String)">setPlatformName</a>, <a href="../../remote/options/BaseOptions.html#toW3cName(java.lang.String)">toW3cName</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.openqa.selenium.MutableCapabilities">Methods inherited from class&nbsp;org.openqa.selenium.MutableCapabilities</h3>
 <code>equals, getCapabilityNames, hashCode, setCapability, setCapability, setCapability, toJson, toString</code></div>
@@ -222,7 +221,7 @@ implements <a href="options/SupportsFlutterSystemPortOption.html" title="interfa
 <code><a href="../../remote/options/CanSetCapability.html#amend(java.lang.String,java.lang.Object)">amend</a>, <a href="../../remote/options/CanSetCapability.html#setCapability(java.lang.String,java.lang.Object)">setCapability</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.openqa.selenium.Capabilities">Methods inherited from interface&nbsp;org.openqa.selenium.Capabilities</h3>
-<code>asMap, get, getBrowserName, getBrowserVersion, getCapability, getCapabilityNames, getPlatformName, is, merge, required</code></div>
+<code>asMap, get, getBrowserName, getBrowserVersion, getCapability, getCapabilityNames, getPlatformName, is, required</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-io.appium.java_client.remote.options.SupportsAutomationNameOption">Methods inherited from interface&nbsp;io.appium.java_client.remote.options.<a href="../../remote/options/SupportsAutomationNameOption.html" title="interface in io.appium.java_client.remote.options">SupportsAutomationNameOption</a></h3>
 <code><a href="../../remote/options/SupportsAutomationNameOption.html#getAutomationName()">getAutomationName</a>, <a href="../../remote/options/SupportsAutomationNameOption.html#setAutomationName(java.lang.String)">setAutomationName</a></code></div>
@@ -334,28 +333,20 @@ implements <a href="options/SupportsFlutterSystemPortOption.html" title="interfa
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="setUiAutomator2Options(io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options)">
-<h3>setUiAutomator2Options</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></span>&nbsp;<span class="element-name">setUiAutomator2Options</span><wbr><span class="parameters">(<a href="../uiautomator2/options/UiAutomator2Options.html" title="class in io.appium.java_client.drivers.uiautomator2.options">UiAutomator2Options</a>&nbsp;uiAutomator2Options)</span></div>
-<div class="block">Merges the given UiAutomator2 options into these options.</div>
+<section class="detail" id="merge(org.openqa.selenium.Capabilities)">
+<h3>merge</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></span>&nbsp;<span class="element-name">merge</span><wbr><span class="parameters">(org.openqa.selenium.Capabilities&nbsp;extraCapabilities)</span></div>
+<div class="block">Merges the given capabilities, for example the options of UiAutomator2, XCUITest or Mac2 that the
+ server passes to the platform driver. The automation name stays <code>FlutterIntegration</code>.</div>
 <dl class="notes">
+<dt>Specified by:</dt>
+<dd><code>merge</code>&nbsp;in interface&nbsp;<code>org.openqa.selenium.Capabilities</code></dd>
+<dt>Overrides:</dt>
+<dd><code><a href="../../remote/options/BaseOptions.html#merge(org.openqa.selenium.Capabilities)">merge</a></code>&nbsp;in class&nbsp;<code><a href="../../remote/options/BaseOptions.html" title="class in io.appium.java_client.remote.options">BaseOptions</a>&lt;<a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a>&gt;</code></dd>
 <dt>Parameters:</dt>
-<dd><code>uiAutomator2Options</code> - the Android options to merge</dd>
+<dd><code>extraCapabilities</code> - the capabilities to merge</dd>
 <dt>Returns:</dt>
-<dd>self instance for chaining</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="setXCUITestOptions(io.appium.java_client.drivers.xcuitest.options.XCUITestOptions)">
-<h3>setXCUITestOptions</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FlutterDriverOptions.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterDriverOptions</a></span>&nbsp;<span class="element-name">setXCUITestOptions</span><wbr><span class="parameters">(<a href="../xcuitest/options/XCUITestOptions.html" title="class in io.appium.java_client.drivers.xcuitest.options">XCUITestOptions</a>&nbsp;xcuiTestOptions)</span></div>
-<div class="block">Merges the given XCUITest options into these options.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>xcuiTestOptions</code> - the iOS options to merge</dd>
-<dt>Returns:</dt>
-<dd>self instance for chaining</dd>
+<dd>the merged options</dd>
 </dl>
 </section>
 </li>

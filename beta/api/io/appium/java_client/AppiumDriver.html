@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="drivers/chromium/ChromiumDriver.html" title="class in io.appium.java_client.drivers.chromium">ChromiumDriver</a></code>, <code><a href="drivers/espresso/EspressoDriver.html" title="class in io.appium.java_client.drivers.espresso">EspressoDriver</a></code>, <code><a href="drivers/gecko/GeckoDriver.html" title="class in io.appium.java_client.drivers.gecko">GeckoDriver</a></code>, <code><a href="drivers/mac2/Mac2Driver.html" title="class in io.appium.java_client.drivers.mac2">Mac2Driver</a></code>, <code><a href="drivers/safari/SafariDriver.html" title="class in io.appium.java_client.drivers.safari">SafariDriver</a></code>, <code><a href="drivers/uiautomator2/UiAutomator2Driver.html" title="class in io.appium.java_client.drivers.uiautomator2">UiAutomator2Driver</a></code>, <code><a href="drivers/wincore/WincoreDriver.html" title="class in io.appium.java_client.drivers.wincore">WincoreDriver</a></code>, <code><a href="drivers/xcuitest/XCUITestDriver.html" title="class in io.appium.java_client.drivers.xcuitest">XCUITestDriver</a></code></dd>
+<dd><code><a href="drivers/chromium/ChromiumDriver.html" title="class in io.appium.java_client.drivers.chromium">ChromiumDriver</a></code>, <code><a href="drivers/espresso/EspressoDriver.html" title="class in io.appium.java_client.drivers.espresso">EspressoDriver</a></code>, <code><a href="drivers/flutterintegration/FlutterIntegrationDriver.html" title="class in io.appium.java_client.drivers.flutterintegration">FlutterIntegrationDriver</a></code>, <code><a href="drivers/gecko/GeckoDriver.html" title="class in io.appium.java_client.drivers.gecko">GeckoDriver</a></code>, <code><a href="drivers/mac2/Mac2Driver.html" title="class in io.appium.java_client.drivers.mac2">Mac2Driver</a></code>, <code><a href="drivers/safari/SafariDriver.html" title="class in io.appium.java_client.drivers.safari">SafariDriver</a></code>, <code><a href="drivers/uiautomator2/UiAutomator2Driver.html" title="class in io.appium.java_client.drivers.uiautomator2">UiAutomator2Driver</a></code>, <code><a href="drivers/wincore/WincoreDriver.html" title="class in io.appium.java_client.drivers.wincore">WincoreDriver</a></code>, <code><a href="drivers/xcuitest/XCUITestDriver.html" title="class in io.appium.java_client.drivers.xcuitest">XCUITestDriver</a></code></dd>
 </dl>
 <hr>
 <div class="type-signature"><span class="annotations"><a href="annotations/ExtensionApi.html" title="annotation interface in io.appium.java_client.annotations">@ExtensionApi</a>
@@ -131,60 +131,66 @@ implements <a href="ExecutesMethod.html" title="interface in io.appium.java_clie
 <div class="col-last even-row-color">
 <div class="block">Creates a new instance based on the HTTP client configuration and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
- org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.AppiumDriver)" class="member-name-link">AppiumDriver</a><wbr>(<a href="AppiumDriver.html" title="class in io.appium.java_client">AppiumDriver</a>&nbsp;source)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver: it shares its command executor,
+ so the HTTP client, its configuration and the direct connection are the same, and its session
+ identifier.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.remote.AppiumCommandExecutor,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="remote/AppiumCommandExecutor.html" title="class in io.appium.java_client.remote">AppiumCommandExecutor</a>&nbsp;executor,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
  org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new instance based on command <code>executor</code> and <code>capabilities</code>.</div>
+<div class="block">Creates a new instance based on a custom HTTP client factory and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumDriverLocalService.html" title="class in io.appium.java_client.service.local">AppiumDriverLocalService</a>&nbsp;service,
- <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.remote.AppiumCommandExecutor,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="remote/AppiumCommandExecutor.html" title="class in io.appium.java_client.remote">AppiumCommandExecutor</a>&nbsp;executor,
  org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Creates a new instance based on command <code>executor</code> and <code>capabilities</code>.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumDriverLocalService.html" title="class in io.appium.java_client.service.local">AppiumDriverLocalService</a>&nbsp;service,
+ <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+ org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance based on the local Appium service, a custom HTTP client factory
  and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumDriverLocalService.html" title="class in io.appium.java_client.service.local">AppiumDriverLocalService</a>&nbsp;service,
- org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a new instance based on the local Appium service and <code>capabilities</code>.</div>
-</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumServiceBuilder.html" title="class in io.appium.java_client.service.local">AppiumServiceBuilder</a>&nbsp;builder,
- <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumDriverLocalService,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumDriverLocalService.html" title="class in io.appium.java_client.service.local">AppiumDriverLocalService</a>&nbsp;service,
  org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Creates a new instance based on the local Appium service and <code>capabilities</code>.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumServiceBuilder.html" title="class in io.appium.java_client.service.local">AppiumServiceBuilder</a>&nbsp;builder,
+ <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+ org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance based on the builder of a local Appium service, a custom HTTP client
  factory and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumServiceBuilder.html" title="class in io.appium.java_client.service.local">AppiumServiceBuilder</a>&nbsp;builder,
- org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates a new instance based on the builder of a local Appium service and <code>capabilities</code>.</div>
-</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.net.URL,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteAddress,
- <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.service.local.AppiumServiceBuilder,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="service/local/AppiumServiceBuilder.html" title="class in io.appium.java_client.service.local">AppiumServiceBuilder</a>&nbsp;builder,
  org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Creates a new instance based on the builder of a local Appium service and <code>capabilities</code>.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.net.URL,io.appium.java_client.http.HttpClient.Factory,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteAddress,
+ <a href="http/HttpClient.Factory.html" title="interface in io.appium.java_client.http">HttpClient.Factory</a>&nbsp;httpClientFactory,
+ org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance based on the address of the server, a custom HTTP client factory
  and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.net.URL,java.lang.String,java.lang.String)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteSessionAddress,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.net.URL,java.lang.String,java.lang.String)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteSessionAddress,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;platformName,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;automationName)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last odd-row-color">
 <div class="block">This is a special constructor used to connect to a running driver instance.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.net.URL,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteAddress,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.net.URL,org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;remoteAddress,
  org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Creates a new instance based on the address of the server and <code>capabilities</code>.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
-<div class="col-last even-row-color">
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.openqa.selenium.Capabilities)" class="member-name-link">AppiumDriver</a><wbr>(org.openqa.selenium.Capabilities&nbsp;capabilities)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates a new instance based on <code>capabilities</code> using the default local Appium service.</div>
 </div>
 </div>
@@ -278,9 +284,14 @@ implements <a href="ExecutesMethod.html" title="interface in io.appium.java_clie
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">This method is used to get build version status of running Appium server.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startSession(org.openqa.selenium.Capabilities)" class="member-name-link">startSession</a><wbr>(org.openqa.selenium.Capabilities&nbsp;requestCapabilities)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#quit()" class="member-name-link">quit</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Ends the session.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startSession(org.openqa.selenium.Capabilities)" class="member-name-link">startSession</a><wbr>(org.openqa.selenium.Capabilities&nbsp;requestCapabilities)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Starts a session with the given capabilities.</div>
 </div>
 </div>
@@ -288,7 +299,7 @@ implements <a href="ExecutesMethod.html" title="interface in io.appium.java_clie
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-io.appium.java_client.remote.AppiumRemoteWebDriver">Methods inherited from class&nbsp;io.appium.java_client.remote.<a href="remote/AppiumRemoteWebDriver.html" title="class in io.appium.java_client.remote">AppiumRemoteWebDriver</a></h3>
-<code><a href="remote/AppiumRemoteWebDriver.html#addVirtualAuthenticator(org.openqa.selenium.virtualauthenticator.VirtualAuthenticatorOptions)">addVirtualAuthenticator</a>, <a href="remote/AppiumRemoteWebDriver.html#close()">close</a>, <a href="remote/AppiumRemoteWebDriver.html#execute(io.appium.java_client.remote.CommandPayload)">execute</a>, <a href="remote/AppiumRemoteWebDriver.html#executeAsyncScript(java.lang.String,java.lang.Object...)">executeAsyncScript</a>, <a href="remote/AppiumRemoteWebDriver.html#executeScript(java.lang.String,java.lang.Object...)">executeScript</a>, <a href="remote/AppiumRemoteWebDriver.html#findElement(org.openqa.selenium.By)">findElement</a>, <a href="remote/AppiumRemoteWebDriver.html#findElements(org.openqa.selenium.By)">findElements</a>, <a href="remote/AppiumRemoteWebDriver.html#findElements(org.openqa.selenium.SearchContext,java.util.function.BiFunction,org.openqa.selenium.By)">findElements</a>, <a href="remote/AppiumRemoteWebDriver.html#get(java.lang.String)">get</a>, <a href="remote/AppiumRemoteWebDriver.html#getCapabilities()">getCapabilities</a>, <a href="remote/AppiumRemoteWebDriver.html#getCommandExecutor()">getCommandExecutor</a>, <a href="remote/AppiumRemoteWebDriver.html#getCurrentUrl()">getCurrentUrl</a>, <a href="remote/AppiumRemoteWebDriver.html#getErrorHandler()">getErrorHandler</a>, <a href="remote/AppiumRemoteWebDriver.html#getFederatedCredentialManagementDialog()">getFederatedCredentialManagementDialog</a>, <a href="remote/AppiumRemoteWebDriver.html#getPageSource()">getPageSource</a>, <a href="remote/AppiumRemoteWebDriver.html#getSessionId()">getSessionId</a>, <a href="remote/AppiumRemoteWebDriver.html#getTitle()">getTitle</a>, <a href="remote/AppiumRemoteWebDriver.html#getWindowHandle()">getWindowHandle</a>, <a href="remote/AppiumRemoteWebDriver.html#getWindowHandles()">getWindowHandles</a>, <a href="remote/AppiumRemoteWebDriver.html#manage()">manage</a>, <a href="remote/AppiumRemoteWebDriver.html#navigate()">navigate</a>, <a href="remote/AppiumRemoteWebDriver.html#perform(java.util.Collection)">perform</a>, <a href="remote/AppiumRemoteWebDriver.html#print(org.openqa.selenium.print.PrintOptions)">print</a>, <a href="remote/AppiumRemoteWebDriver.html#quit()">quit</a>, <a href="remote/AppiumRemoteWebDriver.html#removeVirtualAuthenticator(org.openqa.selenium.virtualauthenticator.VirtualAuthenticator)">removeVirtualAuthenticator</a>, <a href="remote/AppiumRemoteWebDriver.html#resetCooldown()">resetCooldown</a>, <a href="remote/AppiumRemoteWebDriver.html#resetInputState()">resetInputState</a>, <a href="remote/AppiumRemoteWebDriver.html#setCommandExecutor(io.appium.java_client.remote.CommandExecutor)">setCommandExecutor</a>, <a href="remote/AppiumRemoteWebDriver.html#setDelayEnabled(boolean)">setDelayEnabled</a>, <a href="remote/AppiumRemoteWebDriver.html#setErrorHandler(io.appium.java_client.remote.ErrorHandler)">setErrorHandler</a>, <a href="remote/AppiumRemoteWebDriver.html#setSessionId(java.lang.String)">setSessionId</a>, <a href="remote/AppiumRemoteWebDriver.html#switchTo()">switchTo</a>, <a href="remote/AppiumRemoteWebDriver.html#toString()">toString</a></code></div>
+<code><a href="remote/AppiumRemoteWebDriver.html#addVirtualAuthenticator(org.openqa.selenium.virtualauthenticator.VirtualAuthenticatorOptions)">addVirtualAuthenticator</a>, <a href="remote/AppiumRemoteWebDriver.html#close()">close</a>, <a href="remote/AppiumRemoteWebDriver.html#execute(io.appium.java_client.remote.CommandPayload)">execute</a>, <a href="remote/AppiumRemoteWebDriver.html#executeAsyncScript(java.lang.String,java.lang.Object...)">executeAsyncScript</a>, <a href="remote/AppiumRemoteWebDriver.html#executeScript(java.lang.String,java.lang.Object...)">executeScript</a>, <a href="remote/AppiumRemoteWebDriver.html#findElement(org.openqa.selenium.By)">findElement</a>, <a href="remote/AppiumRemoteWebDriver.html#findElements(org.openqa.selenium.By)">findElements</a>, <a href="remote/AppiumRemoteWebDriver.html#findElements(org.openqa.selenium.SearchContext,java.util.function.BiFunction,org.openqa.selenium.By)">findElements</a>, <a href="remote/AppiumRemoteWebDriver.html#get(java.lang.String)">get</a>, <a href="remote/AppiumRemoteWebDriver.html#getCapabilities()">getCapabilities</a>, <a href="remote/AppiumRemoteWebDriver.html#getCommandExecutor()">getCommandExecutor</a>, <a href="remote/AppiumRemoteWebDriver.html#getCurrentUrl()">getCurrentUrl</a>, <a href="remote/AppiumRemoteWebDriver.html#getErrorHandler()">getErrorHandler</a>, <a href="remote/AppiumRemoteWebDriver.html#getFederatedCredentialManagementDialog()">getFederatedCredentialManagementDialog</a>, <a href="remote/AppiumRemoteWebDriver.html#getPageSource()">getPageSource</a>, <a href="remote/AppiumRemoteWebDriver.html#getSessionId()">getSessionId</a>, <a href="remote/AppiumRemoteWebDriver.html#getTitle()">getTitle</a>, <a href="remote/AppiumRemoteWebDriver.html#getWindowHandle()">getWindowHandle</a>, <a href="remote/AppiumRemoteWebDriver.html#getWindowHandles()">getWindowHandles</a>, <a href="remote/AppiumRemoteWebDriver.html#manage()">manage</a>, <a href="remote/AppiumRemoteWebDriver.html#navigate()">navigate</a>, <a href="remote/AppiumRemoteWebDriver.html#perform(java.util.Collection)">perform</a>, <a href="remote/AppiumRemoteWebDriver.html#print(org.openqa.selenium.print.PrintOptions)">print</a>, <a href="remote/AppiumRemoteWebDriver.html#removeVirtualAuthenticator(org.openqa.selenium.virtualauthenticator.VirtualAuthenticator)">removeVirtualAuthenticator</a>, <a href="remote/AppiumRemoteWebDriver.html#resetCooldown()">resetCooldown</a>, <a href="remote/AppiumRemoteWebDriver.html#resetInputState()">resetInputState</a>, <a href="remote/AppiumRemoteWebDriver.html#setCommandExecutor(io.appium.java_client.remote.CommandExecutor)">setCommandExecutor</a>, <a href="remote/AppiumRemoteWebDriver.html#setDelayEnabled(boolean)">setDelayEnabled</a>, <a href="remote/AppiumRemoteWebDriver.html#setErrorHandler(io.appium.java_client.remote.ErrorHandler)">setErrorHandler</a>, <a href="remote/AppiumRemoteWebDriver.html#setSessionId(java.lang.String)">setSessionId</a>, <a href="remote/AppiumRemoteWebDriver.html#switchTo()">switchTo</a>, <a href="remote/AppiumRemoteWebDriver.html#toString()">toString</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;java.lang.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -480,6 +491,22 @@ implements <a href="ExecutesMethod.html" title="interface in io.appium.java_clie
 </dl>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(io.appium.java_client.AppiumDriver)">
+<h3>AppiumDriver</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AppiumDriver</span><wbr><span class="parameters">(<a href="AppiumDriver.html" title="class in io.appium.java_client">AppiumDriver</a>&nbsp;source)</span></div>
+<div class="block">Creates a driver for the <b>same session</b> as the given driver: it shares its command executor,
+ so the HTTP client, its configuration and the direct connection are the same, and its session
+ identifier. It is meant to use the commands of a driver that the given one embeds, for example
+ of UiAutomator2 in a session of the Flutter Integration driver.
+
+ <p>The new driver does not own the session: its <a href="#quit()"><code>quit()</code></a> throws, quit the given driver instead.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the driver of the running session to share</dd>
+</dl>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -488,6 +515,22 @@ implements <a href="ExecutesMethod.html" title="interface in io.appium.java_clie
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="quit()">
+<h3>quit</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">quit</span>()</div>
+<div class="block">Ends the session. A driver that shares the session of another one does not own it
+ and throws: quit the driver that owns the session.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code>quit</code>&nbsp;in interface&nbsp;<code>org.openqa.selenium.WebDriver</code></dd>
+<dt>Overrides:</dt>
+<dd><code><a href="remote/AppiumRemoteWebDriver.html#quit()">quit</a></code>&nbsp;in class&nbsp;<code><a href="remote/AppiumRemoteWebDriver.html" title="class in io.appium.java_client.remote">AppiumRemoteWebDriver</a></code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if this driver shares the session of another one</dd>
+</dl>
+</section>
+</li>
 <li>
 <section class="detail" id="getRemoteAddress()">
 <h3>getRemoteAddress</h3>

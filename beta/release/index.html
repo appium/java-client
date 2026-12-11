@@ -3073,7 +3073,7 @@ same run as the units, with the tag <code>bom-v&lt;version&gt;</code>; the GitHu
 </ul>
 <p>A run publishes only the artifacts of the units it released. A driver depends on the range of <code>java-client</code> it was
 released with (<code>[&lt;core minor&gt;, &lt;next major&gt;)</code>, for a prerelease of the core: from that prerelease), so release the
-client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
+client first when a driver needs its new API (the same holds for a driver that builds on another one, see <code>requiresModule</code>); <code>--unit=&lt;name&gt;</code> / the <code>units</code> input limits a run.</p>
 <h3 id="if-a-run-fails">If a Run Fails<a class="headerlink" href="#if-a-run-fails" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Before the push (including a failed build or a rejected push): nothing was published and no tag exists
