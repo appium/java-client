@@ -8,8 +8,11 @@ import io.appium.java_client.drivers.flutterintegration.commands.DragAndDropPara
 import io.appium.java_client.drivers.flutterintegration.commands.LongPressParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.WaitParameter;
+import io.appium.java_client.drivers.mac2.Mac2Driver;
 import io.appium.java_client.drivers.mac2.options.Mac2Options;
+import io.appium.java_client.drivers.uiautomator2.UiAutomator2Driver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
+import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
@@ -140,5 +143,16 @@ class FlutterIntegrationSnippets {
         String imageId = driver.injectMockImage(new File("qr-code.png"));
         driver.activateInjectedImage(imageId);
         // --8<-- [end:camera]
+    }
+
+    void nativeDriver(FlutterIntegrationDriver driver) {
+        // --8<-- [start:native-driver]
+        // the same session, with the commands of the platform driver
+        UiAutomator2Driver android = driver.nativeDriver(UiAutomator2Driver::new);
+        android.installApp("/path/to/other.apk");
+
+        XCUITestDriver ios = driver.nativeDriver(XCUITestDriver::new);
+        Mac2Driver mac = driver.nativeDriver(Mac2Driver::new);
+        // --8<-- [end:native-driver]
     }
 }

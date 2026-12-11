@@ -198,6 +198,19 @@ Enable `flutterEnableMockCamera`, then inject PNG images and activate one.
 Any other Flutter command can be sent with `executeFlutterCommand(name, parameters)`, which runs the script
 `flutter: <name>`.
 
+### Call the Platform Driver
+
+To use the commands of UiAutomator2, XCUITest or Mac2 that `FlutterIntegrationDriver` does not have, create the platform
+driver for the same session with `nativeDriver`. It takes the `(URL)` constructor of the driver class, which attaches to a
+running session. The platform driver module has to be on your classpath.
+
+```java
+--8<-- "FlutterIntegrationSnippets.java:native-driver"
+```
+
+The returned driver does not own the session: quit the `FlutterIntegrationDriver`, not the returned one. It uses the
+default HTTP client, so the custom client of the Flutter driver is not applied to it. Each call creates a new instance.
+
 ### Interfaces of the Driver
 
 `FlutterIntegrationDriver` is a `WebDriver` (through `AppiumDriver`) and implements `FlutterIntegrationTestDriver`, which is a `WebDriver` plus:
@@ -211,7 +224,7 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 | [`CanExecuteFlutterScripts`](../api/io/appium/java_client/drivers/flutterintegration/CanExecuteFlutterScripts.html) | `executeFlutterCommand`; the base of the four above |
 
 The driver does not add the interfaces of the platform drivers (apps, keys, files, ...), as they depend on the platform.
-Call the `mobile:` scripts of the platform driver with `executeScript`; the server forwards them.
+Get them with [`nativeDriver`](#call-the-platform-driver), or call the `mobile:` scripts with `executeScript`.
 
 ## Requirements and Known Limitations
 
