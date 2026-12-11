@@ -1,6 +1,6 @@
 # Flutter Integration Driver
 
-Automates [Flutter](https://flutter.dev) apps on Android and iOS: it finds widgets by their key, type, text or
+Automates [Flutter](https://flutter.dev) apps on Android, iOS and macOS: it finds widgets by their key, type, text or
 semantics label, and performs Flutter gestures, scrolling and waits on them. It is the client of the
 [Appium Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver); the
 driver, its prerequisites and the preparation of the app are described there, and the Appium server in the
@@ -14,26 +14,27 @@ The Flutter Integration driver is not the older [Appium Flutter driver](https://
 | | |
 |---|---|
 | Artifact | `io.appium:flutter-integration-driver` |
-| Packages | `io.appium.java_client.drivers.flutterintegration` and its subpackages (`android`, `ios`, `commands`, `options`) |
-| Driver classes | [`FlutterAndroidDriver`](../api/io/appium/java_client/drivers/flutterintegration/android/FlutterAndroidDriver.html), [`FlutterIOSDriver`](../api/io/appium/java_client/drivers/flutterintegration/ios/FlutterIOSDriver.html), both implement [`FlutterIntegrationTestDriver`](../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationTestDriver.html) |
+| Packages | `io.appium.java_client.drivers.flutterintegration` and its subpackages (`commands`, `options`) |
+| Driver class | [`FlutterIntegrationDriver`](../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationDriver.html), which implements [`FlutterIntegrationTestDriver`](../api/io/appium/java_client/drivers/flutterintegration/FlutterIntegrationTestDriver.html) |
 | Options class | [`FlutterDriverOptions`](../api/io/appium/java_client/drivers/flutterintegration/FlutterDriverOptions.html) |
 | Locators | [`FlutterBy`](../api/io/appium/java_client/drivers/flutterintegration/FlutterBy.html) |
 | `automationName` | `FlutterIntegration` |
-| Platform | Android and iOS |
+| Platform | Android, iOS and macOS |
 
 ## How It Relates to the Platform Drivers
 
-The Flutter Integration driver sits on top of a platform driver: UiAutomator2 on Android, XCUITest on iOS. The client
+The Flutter Integration driver is one Appium driver for all the platforms. The server starts an embedded UiAutomator2,
+XCUITest or Mac2 session, depending on `platformName`, and passes the capabilities of that driver through. The client
 mirrors that.
 
-- `FlutterAndroidDriver` extends [`UiAutomator2Driver`](uiautomator2.md), so everything that driver does (apps, keys,
-  files, screen recording, ...) works on it.
-- `FlutterIOSDriver` extends `XCUITestDriver` (see [XCUITest driver](xcuitest.md)), with the same effect on iOS.
-- The options of the platform go into `FlutterDriverOptions`: `setUiAutomator2Options(UiAutomator2Options)` or
-  `setXCUITestOptions(XCUITestOptions)` merge them in and set the `FlutterIntegration` automation name.
-
-The Flutter commands (gestures, scrolling, waits, camera mocking) are the same on both, and are in
-`FlutterIntegrationTestDriver`. Write the tests against this interface to run them on both platforms.
+- `FlutterIntegrationDriver` is a single class on top of the core `AppiumDriver`. It does not depend on the platform
+  driver modules, so the artifact brings the core only.
+- The options of the platform go through `FlutterDriverOptions.merge(...)`: build them with `UiAutomator2Options`,
+  `XCUITestOptions` or `Mac2Options` (see [UiAutomator2](uiautomator2.md), [XCUITest](xcuitest.md) and
+  [Mac2](mac2.md); add that module to your build) and merge them in. The `FlutterIntegration` automation name stays.
+- The Flutter commands (gestures, scrolling, waits, camera mocking) are the same on every platform.
+- The native locators of the platform (`xpath`, `id`, `accessibility id`, `-android uiautomator`, the iOS strategies)
+  are accepted by the server, and work with the standard `By` and `AppiumBy` locators of the core.
 
 ## Installation
 
@@ -71,29 +72,33 @@ Add the BOM once and name the module without a version.
     </dependencies>
     ```
 
-The artifact brings the core `io.appium:java-client`, `io.appium:uiautomator2-driver` and `io.appium:xcuitest-driver`
-with it, as the two driver classes extend theirs. To keep the dependency tree under control, see
+The artifact brings the core `io.appium:java-client` with it. Add the module of the platform driver
+(`io.appium:uiautomator2-driver`, `io.appium:xcuitest-driver` or `io.appium:mac2-driver`) only if you use its options
+class. To keep the dependency tree under control, see
 [Transitive dependencies](../transitive-dependencies-management.md).
 
 ## Start a Session
 
-On Android, put the options of UiAutomator2 into `setUiAutomator2Options` and start a `FlutterAndroidDriver`.
+Set the `platformName` and merge the options of the platform driver into `FlutterDriverOptions`. On Android, these are
+the options of UiAutomator2.
 
 ```java
 --8<-- "FlutterIntegrationSnippets.java:android-session"
 ```
 
-On iOS, use `setXCUITestOptions` and `FlutterIOSDriver`.
+On iOS, merge the options of XCUITest.
 
 ```java
 --8<-- "FlutterIntegrationSnippets.java:ios-session"
 ```
 
-A test that runs on both platforms picks the class and keeps the interface.
+On macOS, merge the options of Mac2.
 
 ```java
---8<-- "FlutterIntegrationSnippets.java:cross-platform"
+--8<-- "FlutterIntegrationSnippets.java:mac-session"
 ```
+
+The session class is the same everywhere, so a test that runs on several platforms only picks the options.
 
 Let the client start the Appium server for the session with
 [`AppiumServiceBuilder`](../api/io/appium/java_client/service/local/AppiumServiceBuilder.html). The server stops
@@ -115,12 +120,10 @@ pass its URL to the driver. See
 `setFlutterSystemPort`, `setFlutterElementWaitTimeout`, `setFlutterEnableMockCamera`), each one with a getter that returns an
 `Optional`; the capabilities are described in the documentation of the
 [Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver). The options of the
-platform (app, device, permissions, ...) are set on `UiAutomator2Options` or `XCUITestOptions`, see their pages, and merged in:
-
-* `setUiAutomator2Options(UiAutomator2Options)` for `FlutterAndroidDriver`
-* `setXCUITestOptions(XCUITestOptions)` for `FlutterIOSDriver`
-
-The two `set...Options` methods return the merged options, so continue the chain with the returned object.
+platform (app, device, permissions, ...) are set on `UiAutomator2Options`, `XCUITestOptions` or `Mac2Options`, see their
+pages, and merged in with `merge(Capabilities)`. It returns the merged options, so continue the chain with the returned
+object. Raw capabilities (a `Map` or `ImmutableCapabilities`) merge the same way, so the platform driver module is
+optional.
 
 ## Find Elements
 
@@ -150,8 +153,8 @@ widget) and, for the descendant, `skipOffstage`.
 
 ### Page Objects
 
-There are no Flutter annotations: `FlutterBy` locators are used in code. The page-factory annotations of the platform
-driver are resolved because the driver classes extend `UiAutomator2Driver` and `XCUITestDriver`; see
+There are no Flutter annotations: `FlutterBy` locators are used in code. The driver has no annotations of its own,
+as the platform is chosen by the session; the generic `@FindBy`, `@FindBys` and `@FindAll` work. See
 [Page objects](../Page-objects.md).
 
 ## Common Tasks
@@ -197,7 +200,7 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 
 ### Interfaces of the Driver
 
-`FlutterIntegrationTestDriver` is a `WebDriver` plus:
+`FlutterIntegrationDriver` is a `WebDriver` (through `AppiumDriver`) and implements `FlutterIntegrationTestDriver`, which is a `WebDriver` plus:
 
 | Interface | What it gives |
 |---|---|
@@ -207,29 +210,26 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 | [`SupportsFlutterCameraMocking`](../api/io/appium/java_client/drivers/flutterintegration/SupportsFlutterCameraMocking.html) | `injectMockImage`, `activateInjectedImage` |
 | [`CanExecuteFlutterScripts`](../api/io/appium/java_client/drivers/flutterintegration/CanExecuteFlutterScripts.html) | `executeFlutterCommand`; the base of the four above |
 
-`FlutterAndroidDriver` and `FlutterIOSDriver` add the interfaces of [`UiAutomator2Driver`](uiautomator2.md#interfaces-of-the-driver)
-and `XCUITestDriver`.
+The driver does not add the interfaces of the platform drivers (apps, keys, files, ...), as they depend on the platform.
+Call the `mobile:` scripts of the platform driver with `executeScript`; the server forwards them.
 
 ## Requirements and Known Limitations
 
-- The module needs both `uiautomator2-driver` and `xcuitest-driver` on the classpath (the artifact declares them), even
-  if you automate one platform only.
 - The app under test has to be prepared for the driver (it runs a server inside the app). Follow the instructions of the
   [Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver).
 - The end-to-end tests of the client start the Appium server with `*:adb_shell` allowed (`GeneralServerFlag.ALLOW_INSECURE`)
   for the camera mocking on Android.
-- The prerequisites of the platform driver apply as well; see [UiAutomator2](uiautomator2.md#requirements-and-known-limitations)
-  and [XCUITest](xcuitest.md).
-- `new FlutterAndroidDriver(URL, String)` and `new FlutterIOSDriver(URL)` with the address of a running session are for
-  debugging only.
+- The prerequisites of the platform driver apply as well; see [UiAutomator2](uiautomator2.md#requirements-and-known-limitations),
+  [XCUITest](xcuitest.md) and [Mac2](mac2.md).
+- `new FlutterIntegrationDriver(URL, String platformName)` with the address of a running session is for debugging only.
 
 !!! note "Coming from v11"
     The types of `io.appium.java_client.flutter` are in `io.appium.java_client.drivers.flutterintegration`;
-    `FlutterAndroidDriver` and `FlutterIOSDriver` keep their names, `FlutterBy` replaces the Flutter locators of
-    `AppiumBy`. See the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
+    `FlutterAndroidDriver` and `FlutterIOSDriver` are replaced by the single `FlutterIntegrationDriver`, and
+    `setUiAutomator2Options`/`setXCUITestOptions` by `merge`. `FlutterBy` replaces the Flutter locators of `AppiumBy`. See the [v11 to v12 migration guide](../v11-to-v12-migration-guide.md).
 
 ## See Also
 
-- [UiAutomator2 driver](uiautomator2.md), [XCUITest driver](xcuitest.md)
+- [UiAutomator2 driver](uiautomator2.md), [XCUITest driver](xcuitest.md), [Mac2 driver](mac2.md)
 - [Page objects](../Page-objects.md)
 - [Appium Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver)

@@ -1,8 +1,7 @@
-package io.appium.java_client.drivers.flutterintegration.ios;
+package io.appium.java_client.drivers.flutterintegration;
 
 import io.appium.java_client.AppiumClientConfig;
-import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationTestDriver;
-import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.http.HttpClient;
 import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -12,9 +11,18 @@ import org.openqa.selenium.Capabilities;
 import java.net.URL;
 
 /**
- * Custom XCUITestDriver implementation with additional Flutter-specific capabilities.
+ * The driver of the Appium Flutter Integration driver. One class serves all the platforms:
+ * the server starts a UiAutomator2, XCUITest or Mac2 session inside, depending on the
+ * {@code platformName} capability, and passes the capabilities of that driver through.
+ * Set them next to the Flutter ones, for example with
+ * {@link FlutterDriverOptions#merge(Capabilities)}.
  */
-public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrationTestDriver {
+public class FlutterIntegrationDriver extends AppiumDriver implements FlutterIntegrationTestDriver {
+    private static final String AUTOMATION_NAME = FlutterDriverOptions.AUTOMATION_NAME;
+
+    private static Capabilities withDefaultNames(Capabilities capabilities) {
+        return ensureAutomationName(capabilities, AUTOMATION_NAME);
+    }
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
@@ -22,8 +30,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param executor the command executor that sends the commands to the server
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(AppiumCommandExecutor executor, Capabilities capabilities) {
-        super(executor, capabilities);
+    public FlutterIntegrationDriver(AppiumCommandExecutor executor, Capabilities capabilities) {
+        super(executor, withDefaultNames(capabilities));
     }
 
     /**
@@ -32,8 +40,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param remoteAddress the address of the remote Appium server
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(URL remoteAddress, Capabilities capabilities) {
-        super(remoteAddress, capabilities);
+    public FlutterIntegrationDriver(URL remoteAddress, Capabilities capabilities) {
+        super(remoteAddress, withDefaultNames(capabilities));
     }
 
     /**
@@ -44,8 +52,9 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(URL remoteAddress, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
-        super(remoteAddress, httpClientFactory, capabilities);
+    public FlutterIntegrationDriver(
+            URL remoteAddress, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
+        super(remoteAddress, httpClientFactory, withDefaultNames(capabilities));
     }
 
     /**
@@ -54,8 +63,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param service the local Appium service to start and connect to
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(AppiumDriverLocalService service, Capabilities capabilities) {
-        super(service, capabilities);
+    public FlutterIntegrationDriver(AppiumDriverLocalService service, Capabilities capabilities) {
+        super(service, withDefaultNames(capabilities));
     }
 
     /**
@@ -66,9 +75,9 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(
+    public FlutterIntegrationDriver(
             AppiumDriverLocalService service, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
-        super(service, httpClientFactory, capabilities);
+        super(service, httpClientFactory, withDefaultNames(capabilities));
     }
 
     /**
@@ -77,8 +86,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param builder the builder of the local Appium service to start and connect to
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(AppiumServiceBuilder builder, Capabilities capabilities) {
-        super(builder, capabilities);
+    public FlutterIntegrationDriver(AppiumServiceBuilder builder, Capabilities capabilities) {
+        super(builder, withDefaultNames(capabilities));
     }
 
     /**
@@ -89,9 +98,9 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(
+    public FlutterIntegrationDriver(
             AppiumServiceBuilder builder, HttpClient.Factory httpClientFactory, Capabilities capabilities) {
-        super(builder, httpClientFactory, capabilities);
+        super(builder, httpClientFactory, withDefaultNames(capabilities));
     }
 
     /**
@@ -101,8 +110,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param httpClientFactory the factory that creates the HTTP client
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(HttpClient.Factory httpClientFactory, Capabilities capabilities) {
-        super(httpClientFactory, capabilities);
+    public FlutterIntegrationDriver(HttpClient.Factory httpClientFactory, Capabilities capabilities) {
+        super(httpClientFactory, withDefaultNames(capabilities));
     }
 
     /**
@@ -111,18 +120,8 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      * @param appiumClientConfig the HTTP client configuration
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(AppiumClientConfig appiumClientConfig, Capabilities capabilities) {
-        super(appiumClientConfig, capabilities);
-    }
-
-    /**
-     * Connects to a running session at the given address.
-     * This API is supposed to be used for <b>debugging purposes only</b>.
-     *
-     * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
-     */
-    public FlutterIOSDriver(URL remoteSessionAddress) {
-        super(remoteSessionAddress);
+    public FlutterIntegrationDriver(AppiumClientConfig appiumClientConfig, Capabilities capabilities) {
+        super(appiumClientConfig, withDefaultNames(capabilities));
     }
 
     /**
@@ -130,7 +129,18 @@ public class FlutterIOSDriver extends XCUITestDriver implements FlutterIntegrati
      *
      * @param capabilities the capabilities of the session to create
      */
-    public FlutterIOSDriver(Capabilities capabilities) {
-        super(capabilities);
+    public FlutterIntegrationDriver(Capabilities capabilities) {
+        super(withDefaultNames(capabilities));
+    }
+
+    /**
+     * Connects to a running session at the given address.
+     * This API is supposed to be used for <b>debugging purposes only</b>.
+     *
+     * @param remoteSessionAddress the address of the <b>running</b> session including the session identifier
+     * @param platformName the platform of the session, for example {@code Android}, {@code iOS} or {@code Mac}
+     */
+    public FlutterIntegrationDriver(URL remoteSessionAddress, String platformName) {
+        super(remoteSessionAddress, platformName, AUTOMATION_NAME);
     }
 }

@@ -126,7 +126,7 @@ your build files.
 | `io.appium.java_client.mac.*`                                                                        | `io.appium.java_client.drivers.mac2.*`                                                            |
 | `io.appium.java_client.windows.*`, `WindowsDriver`, `WindowsOptions`                                 | `io.appium.java_client.drivers.wincore.*`, `WincoreDriver`, `WincoreOptions`                      |
 | `io.appium.java_client.{wincore,safari,gecko,chromium}.*`                                            | `io.appium.java_client.drivers.{wincore,safari,gecko,chromium}.*`                                 |
-| `io.appium.java_client.flutter.*`                                                                    | `io.appium.java_client.drivers.flutterintegration.*` (`FlutterAndroidDriver` and `FlutterIOSDriver` keep their names) |
+| `io.appium.java_client.flutter.*`                                                                    | `io.appium.java_client.drivers.flutterintegration.*` (`FlutterAndroidDriver` and `FlutterIOSDriver` are the single `FlutterIntegrationDriver`; `setUiAutomator2Options` and `setXCUITestOptions` of `FlutterDriverOptions` are `merge`) |
 
 Each driver is its own artifact, with its own version. The recipe renames the packages but does not change your build
 files: add the dependency of every driver you use (the artifact brings `java-client` with it).
@@ -162,7 +162,7 @@ option types it shared with `WindowsDriver` (`PowerShellData`, `SupportsAppArgum
 `SupportsSystemPortOption`) and `WindowsStart/StopScreenRecordingOptions` are removed.
 
 Constructors: the debugging constructor `UiAutomator2Driver(URL, String automationName)` is `UiAutomator2Driver(URL)` (the
-same for `EspressoDriver`; `FlutterAndroidDriver` keeps `(URL, String)`). The drivers add their own `automationName`, next
+same for `EspressoDriver`; `FlutterIntegrationDriver` has `(URL, String platformName)`). The drivers add their own `automationName`, next
 to the `platformName`, when it is missing.
 
 ### The Plugins

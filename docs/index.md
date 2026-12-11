@@ -52,7 +52,7 @@ once, and name the drivers (and plugins) you use without a version.
 | Safari | `SafariDriver` | `io.appium:safari-driver` | [Safari](drivers/safari.md) |
 | Firefox | `GeckoDriver` | `io.appium:gecko-driver` | [Gecko](drivers/gecko.md) |
 | Chrome, Edge | `ChromiumDriver` | `io.appium:chromium-driver` | [Chromium](drivers/chromium.md) |
-| Flutter apps | `FlutterAndroidDriver`, `FlutterIOSDriver` | `io.appium:flutter-integration-driver` | [Flutter Integration](drivers/flutter-integration.md) |
+| Flutter apps | `FlutterIntegrationDriver` | `io.appium:flutter-integration-driver` | [Flutter Integration](drivers/flutter-integration.md) |
 | Any other driver | `AppiumDriver` | `io.appium:java-client` | [Architecture](concepts/architecture.md) |
 
 The plugins of the Appium server have clients too: [Storage](plugins/storage.md), [Images](plugins/images.md) and

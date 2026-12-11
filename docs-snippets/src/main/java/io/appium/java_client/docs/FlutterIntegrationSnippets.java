@@ -2,14 +2,13 @@ package io.appium.java_client.docs;
 
 import io.appium.java_client.drivers.flutterintegration.FlutterBy;
 import io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions;
-import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationTestDriver;
-import io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver;
+import io.appium.java_client.drivers.flutterintegration.FlutterIntegrationDriver;
 import io.appium.java_client.drivers.flutterintegration.commands.DoubleClickParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.DragAndDropParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.LongPressParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
 import io.appium.java_client.drivers.flutterintegration.commands.WaitParameter;
-import io.appium.java_client.drivers.flutterintegration.ios.FlutterIOSDriver;
+import io.appium.java_client.drivers.mac2.options.Mac2Options;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
@@ -29,11 +28,12 @@ class FlutterIntegrationSnippets {
     void androidSession() throws MalformedURLException {
         // --8<-- [start:android-session]
         var options = new FlutterDriverOptions()
+                .setPlatformName("Android")
                 .setFlutterElementWaitTimeout(Duration.ofSeconds(10))
-                .setUiAutomator2Options(new UiAutomator2Options()
+                .merge(new UiAutomator2Options()
                         .setApp("/path/to/app-debug.apk")
                         .setAutoGrantPermissions(true));
-        var driver = new FlutterAndroidDriver(URI.create("http://127.0.0.1:4723").toURL(), options);
+        var driver = new FlutterIntegrationDriver(URI.create("http://127.0.0.1:4723").toURL(), options);
         try {
             driver.findElement(FlutterBy.flutterText("Login")).click();
         } finally {
@@ -45,11 +45,12 @@ class FlutterIntegrationSnippets {
     void iosSession() throws MalformedURLException {
         // --8<-- [start:ios-session]
         var options = new FlutterDriverOptions()
-                .setXCUITestOptions(new XCUITestOptions()
+                .setPlatformName("iOS")
+                .merge(new XCUITestOptions()
                         .setApp("/path/to/Runner.app")
                         .setDeviceName("iPhone 15")
                         .setPlatformVersion("17.5"));
-        var driver = new FlutterIOSDriver(URI.create("http://127.0.0.1:4723").toURL(), options);
+        var driver = new FlutterIntegrationDriver(URI.create("http://127.0.0.1:4723").toURL(), options);
         try {
             driver.findElement(FlutterBy.flutterText("Login")).click();
         } finally {
@@ -58,18 +59,13 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:ios-session]
     }
 
-    FlutterIntegrationTestDriver crossPlatform(URL server, boolean android) {
-        // --8<-- [start:cross-platform]
-        var flutterOptions = new FlutterDriverOptions()
-                .setFlutterServerLaunchTimeout(Duration.ofMinutes(2))
-                .setFlutterSystemPort(9999);
-        if (android) {
-            return new FlutterAndroidDriver(server, flutterOptions
-                    .setUiAutomator2Options(new UiAutomator2Options().setApp("/path/to/app-debug.apk")));
-        }
-        return new FlutterIOSDriver(server, flutterOptions
-                .setXCUITestOptions(new XCUITestOptions().setApp("/path/to/Runner.app")));
-        // --8<-- [end:cross-platform]
+    FlutterIntegrationDriver macSession(URL server) {
+        // --8<-- [start:mac-session]
+        var options = new FlutterDriverOptions()
+                .setPlatformName("Mac")
+                .merge(new Mac2Options().setBundleId("com.example.myFlutterApp"));
+        return new FlutterIntegrationDriver(server, options);
+        // --8<-- [end:mac-session]
     }
 
     void localService(FlutterDriverOptions options) {
@@ -79,7 +75,7 @@ class FlutterIntegrationSnippets {
                 .usingPort(4723)
                 .withArgument(GeneralServerFlag.ALLOW_INSECURE, "*:adb_shell");
         // the driver starts the server on the first command and stops it on quit()
-        var driver = new FlutterAndroidDriver(builder, options);
+        var driver = new FlutterIntegrationDriver(builder, options);
         try {
             driver.findElement(FlutterBy.flutterText("Login")).click();
         } finally {
@@ -88,7 +84,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:local-service]
     }
 
-    void locators(FlutterIntegrationTestDriver driver) {
+    void locators(FlutterIntegrationDriver driver) {
         // --8<-- [start:locators]
         WebElement byText = driver.findElement(FlutterBy.flutterText("Login"));
         WebElement byPartialText = driver.findElement(FlutterBy.flutterTextContaining("Success"));
@@ -98,7 +94,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:locators]
     }
 
-    void hierarchy(FlutterIntegrationTestDriver driver) {
+    void hierarchy(FlutterIntegrationDriver driver) {
         // --8<-- [start:hierarchy]
         WebElement title = driver.findElement(FlutterBy.flutterDescendant(
                 FlutterBy.flutterKey("settings_card"),
@@ -109,7 +105,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:hierarchy]
     }
 
-    void gestures(FlutterIntegrationTestDriver driver) {
+    void gestures(FlutterIntegrationDriver driver) {
         // --8<-- [start:gestures]
         WebElement button = driver.findElement(FlutterBy.flutterKey("double_tap_button"));
         driver.performDoubleClick(new DoubleClickParameter().setElement(button).setOffset(new Point(10, 2)));
@@ -120,7 +116,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:gestures]
     }
 
-    void scrolling(FlutterIntegrationTestDriver driver) {
+    void scrolling(FlutterIntegrationDriver driver) {
         // --8<-- [start:scrolling]
         WebElement item = driver.scrollTillVisible(new ScrollParameter(
                 FlutterBy.flutterText("Playwright"), ScrollParameter.ScrollDirection.DOWN)
@@ -130,7 +126,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:scrolling]
     }
 
-    void waiting(FlutterIntegrationTestDriver driver) {
+    void waiting(FlutterIntegrationDriver driver) {
         // --8<-- [start:waiting]
         var message = new WaitParameter()
                 .setLocator(FlutterBy.flutterKey("message_field"))
@@ -140,7 +136,7 @@ class FlutterIntegrationSnippets {
         // --8<-- [end:waiting]
     }
 
-    void camera(FlutterDriverOptions options, FlutterIntegrationTestDriver driver) throws IOException {
+    void camera(FlutterDriverOptions options, FlutterIntegrationDriver driver) throws IOException {
         // --8<-- [start:camera]
         options.setFlutterEnableMockCamera(true);
         // ... start the session, then:
