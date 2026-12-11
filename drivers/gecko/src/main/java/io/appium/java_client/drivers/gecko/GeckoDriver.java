@@ -132,6 +132,18 @@ public class GeckoDriver extends AppiumDriver implements HasNativeLocators {
     }
 
     /**
+     * Creates a driver for the <b>same session</b> as the given driver, with its command executor
+     * (the HTTP client and its configuration). It is meant for the sessions of a driver that embeds
+     * this one, such as the Flutter Integration driver. Its {@code quit()} throws: the given driver
+     * owns the session.
+     *
+     * @param source the driver of the running session to share
+     */
+    public GeckoDriver(AppiumDriver source) {
+        super(source);
+    }
+
+    /**
      * This is a special constructor used to connect to a running driver instance.
      * It does not do any necessary verifications, but rather assumes the given
      * driver session is already running at `remoteSessionAddress`.

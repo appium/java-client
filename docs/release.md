@@ -112,7 +112,7 @@ same run as the units, with the tag `bom-v<version>`; the GitHub release lists i
 
 A run publishes only the artifacts of the units it released. A driver depends on the range of `java-client` it was
 released with (`[<core minor>, <next major>)`, for a prerelease of the core: from that prerelease), so release the
-client first when a driver needs its new API (the same holds for a driver that builds on another one, like Flutter on UiAutomator2); `--unit=<name>` / the `units` input limits a run.
+client first when a driver needs its new API (the same holds for a driver that builds on another one, see `requiresModule`); `--unit=<name>` / the `units` input limits a run.
 
 ### If a Run Fails
 

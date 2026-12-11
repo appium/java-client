@@ -67,7 +67,7 @@ JitPack, and [Compatibility](docs/compatibility.md) for the supported Java, Sele
 | Safari | [Safari](docs/drivers/safari.md) (`SafariDriver`) | `io.appium:safari-driver` |
 | Firefox | [Gecko](docs/drivers/gecko.md) (`GeckoDriver`) | `io.appium:gecko-driver` |
 | Chrome, Edge | [Chromium](docs/drivers/chromium.md) (`ChromiumDriver`) | `io.appium:chromium-driver` |
-| Flutter apps | [Flutter Integration](docs/drivers/flutter-integration.md) (`FlutterAndroidDriver`, `FlutterIOSDriver`) | `io.appium:flutter-integration-driver` |
+| Flutter apps | [Flutter Integration](docs/drivers/flutter-integration.md) (`FlutterIntegrationDriver`) | `io.appium:flutter-integration-driver` |
 
 The clients of the Appium server plugins are artifacts too: [Storage](docs/plugins/storage.md) (`io.appium:storage-plugin`),
 [Images](docs/plugins/images.md) (`io.appium:images-plugin`) and [Execute driver](docs/plugins/execute-driver.md)

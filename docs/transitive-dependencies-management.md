@@ -61,7 +61,6 @@ You do not need to declare the core: every driver and plugin brings `io.appium:j
 |---|---|---|
 | `io.appium:java-client` | `org.seleniumhq.selenium:selenium-api` | `gson`, `byte-buddy`, `slf4j-api`, `jspecify` |
 | Drivers and plugins | `io.appium:java-client` | `jspecify`; `gson` for `xcuitest-driver`, `flutter-integration-driver` and `storage-plugin` |
-| `io.appium:flutter-integration-driver` | also `io.appium:uiautomator2-driver` and `io.appium:xcuitest-driver` | |
 | `io.appium:java-client-selenium-bridge` | `io.appium:java-client`, `org.seleniumhq.selenium:selenium-remote-driver` | `slf4j-api`, `jspecify` |
 
 The compile scope is what you can use in your code without declaring it. `selenium-api` comes with the core, so
@@ -139,14 +138,17 @@ Use the same version for every `org.seleniumhq.selenium` artifact of your build.
 
 ## Exclude What You Do Not Need
 
-The Flutter Integration driver brings both platform drivers. If you automate Android only, exclude the iOS one:
+Every driver brings the core and nothing else of this repository. To take the Selenium artifact from somewhere else
+entirely (a snapshot of your own, for example), exclude `org.seleniumhq.selenium:selenium-api` from the Appium artifact
+and declare it yourself.
 
 === "Gradle"
 
     ```gradle
-    implementation('io.appium:flutter-integration-driver') {
-        exclude group: 'io.appium', module: 'xcuitest-driver'
+    implementation('io.appium:uiautomator2-driver') {
+        exclude group: 'org.seleniumhq.selenium', module: 'selenium-api'
     }
+    implementation 'org.seleniumhq.selenium:selenium-api:A.B.C'
     ```
 
 === "Maven"
@@ -154,20 +156,16 @@ The Flutter Integration driver brings both platform drivers. If you automate And
     ```xml
     <dependency>
         <groupId>io.appium</groupId>
-        <artifactId>flutter-integration-driver</artifactId>
+        <artifactId>uiautomator2-driver</artifactId>
         <exclusions>
             <exclusion>
-                <groupId>io.appium</groupId>
-                <artifactId>xcuitest-driver</artifactId>
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-api</artifactId>
             </exclusion>
         </exclusions>
     </dependency>
     ```
 
-Then use `FlutterAndroidDriver` only.
-
-To take the Selenium artifact from somewhere else entirely (a snapshot of your own, for example), exclude
-`org.seleniumhq.selenium:selenium-api` from the Appium artifact in the same way and declare it yourself.
 Do not exclude the runtime dependencies of the core (`gson`, `byte-buddy`, `slf4j-api`): it needs them.
 
 ## Check What You Get

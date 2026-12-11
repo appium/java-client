@@ -68,6 +68,8 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
     private static final ErrorHandler ERROR_HANDLER = new ErrorHandler(new AppiumErrorCodes());
     // frequently used command parameters
     private final ExecuteMethod executeMethod;
+    // true for a driver that shares the session of another one and must not end it
+    private boolean sessionShared = false;
 
     /**
      * Creates a new instance based on command {@code executor} and {@code capabilities}.
@@ -218,6 +220,42 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
         super.setErrorHandler(ERROR_HANDLER);
 
         setSessionId(sessionAddress.getId());
+    }
+
+    /**
+     * Creates a driver for the <b>same session</b> as the given driver: it shares its command executor,
+     * so the HTTP client, its configuration and the direct connection are the same, and its session
+     * identifier. It is meant to use the commands of a driver that the given one embeds, for example
+     * of UiAutomator2 in a session of the Flutter Integration driver.
+     *
+     * <p>The new driver does not own the session: its {@link #quit()} throws, quit the given driver instead.</p>
+     *
+     * @param source the driver of the running session to share
+     */
+    public AppiumDriver(AppiumDriver source) {
+        super();
+        this.capabilities = source.getCapabilities();
+        setCommandExecutor(source.getCommandExecutor());
+        this.executeMethod = new AppiumExecutionMethod(this);
+        super.setErrorHandler(ERROR_HANDLER);
+        setSessionId(String.valueOf(source.getSessionId()));
+        this.sessionShared = true;
+    }
+
+    /**
+     * Ends the session. A driver that shares the session of another one does not own it
+     * and throws: quit the driver that owns the session.
+     *
+     * @throws UnsupportedOperationException if this driver shares the session of another one
+     */
+    @Override
+    public void quit() {
+        if (sessionShared) {
+            throw new UnsupportedOperationException(
+                    "This driver shares the session of another driver and does not own it: "
+                            + "call quit() on the driver that owns the session");
+        }
+        super.quit();
     }
 
     /**

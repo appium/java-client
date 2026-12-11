@@ -120,8 +120,8 @@ To add a driver or plugin module (see the extraction of `mac2-driver` and `uiaut
   platform, which `./gradlew check` verifies) and a `description`, an
   `Automatic-Module-Name` and the dependencies of the module to its `build.gradle`. A module with its own version
   depends on the published range of core (`api` on `io.appium:java-client` comes from the plugin), a build uses the
-  sources of core. A module that builds on another one (Flutter on UiAutomator2) names it with `requiresModule
-  'uiautomator2-driver'` in its `build.gradle`: the POM gets its range, and publishing needs its tag.
+  sources of core. A module that builds on another one names it with `requiresModule
+  '<module>-driver'` in its `build.gradle`: the POM gets its range, and publishing needs its tag.
 - Register the release unit in the `release { units }` block of the root `build.gradle`, named like the project (the
   tag prefix is `<project>-v`, `paths` and `changelogFile` point into the folder); `release.yml` and `publish.yml` publish a unit by its name.
 - Tests of the module live in the module; `testImplementation project(':testkit')` gives a stub Appium server (`StubAppiumServer`) for

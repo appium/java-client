@@ -1,8 +1,6 @@
 package io.appium.java_client.drivers.flutterintegration;
 
-import io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver;
 import io.appium.java_client.drivers.flutterintegration.commands.ScrollParameter;
-import io.appium.java_client.drivers.flutterintegration.ios.FlutterIOSDriver;
 import io.appium.java_client.drivers.uiautomator2.options.UiAutomator2Options;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
@@ -59,8 +57,8 @@ class BaseFlutterTest {
                 .setFlutterEnableMockCamera(true);
 
         if (IS_ANDROID) {
-            driver = new FlutterAndroidDriver(service.getUrl(), flutterOptions
-                    .setUiAutomator2Options(new UiAutomator2Options()
+            driver = new FlutterIntegrationDriver(service.getUrl(), flutterOptions
+                    .merge(new UiAutomator2Options()
                             .setApp(System.getProperty("flutterApp"))
                             .setAutoGrantPermissions(true))
             );
@@ -80,9 +78,9 @@ class BaseFlutterTest {
             if (PREBUILT_WDA_PATH != null) {
                 xcuiTestOptions.usePreinstalledWda().setPrebuiltWdaPath(PREBUILT_WDA_PATH);
             }
-            driver = new FlutterIOSDriver(
+            driver = new FlutterIntegrationDriver(
                     service.getUrl(),
-                    flutterOptions.setXCUITestOptions(xcuiTestOptions)
+                    flutterOptions.merge(xcuiTestOptions)
             );
         }
     }

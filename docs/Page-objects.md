@@ -107,11 +107,11 @@ serves several platforms.
 
 | Driver | Locators | Group strategy | Widget class |
 |---|---|---|---|
-| `UiAutomator2Driver`, `FlutterAndroidDriver` | `@UiAutomator2FindBy`, `@UiAutomator2FindBys`, `@UiAutomator2FindAll` | `@UiAutomator2HowToUseLocators` | `@UiAutomator2OverrideWidget` |
+| `UiAutomator2Driver` | `@UiAutomator2FindBy`, `@UiAutomator2FindBys`, `@UiAutomator2FindAll` | `@UiAutomator2HowToUseLocators` | `@UiAutomator2OverrideWidget` |
 | `EspressoDriver` | `@EspressoFindBy`, `@EspressoFindBys`, `@EspressoFindAll` | `@EspressoHowToUseLocators` | `@EspressoOverrideWidget` |
-| `XCUITestDriver`, `FlutterIOSDriver` | `@XCUITestFindBy`, `@XCUITestFindBys`, `@XCUITestFindAll` | `@XCUITestHowToUseLocators` | `@XCUITestOverrideWidget` |
+| `XCUITestDriver` | `@XCUITestFindBy`, `@XCUITestFindBys`, `@XCUITestFindAll` | `@XCUITestHowToUseLocators` | `@XCUITestOverrideWidget` |
 | `WincoreDriver` | none | none | `@WincoreOverrideWidget` |
-| `Mac2Driver`, `SafariDriver`, `GeckoDriver`, `ChromiumDriver` | none | none | none |
+| `Mac2Driver`, `FlutterIntegrationDriver`, `SafariDriver`, `GeckoDriver`, `ChromiumDriver` | none | none | none |
 
 The generic `@FindBy`, `@FindBys` and `@FindAll` of the core work with every driver. A driver without locator
 annotations can use them or a [custom locator annotation](page-objects/custom.md).

@@ -126,7 +126,7 @@ your build files.
 | `io.appium.java_client.mac.*`                                                                        | `io.appium.java_client.drivers.mac2.*`                                                            |
 | `io.appium.java_client.windows.*`, `WindowsDriver`, `WindowsOptions`                                 | `io.appium.java_client.drivers.wincore.*`, `WincoreDriver`, `WincoreOptions`                      |
 | `io.appium.java_client.{wincore,safari,gecko,chromium}.*`                                            | `io.appium.java_client.drivers.{wincore,safari,gecko,chromium}.*`                                 |
-| `io.appium.java_client.flutter.*`                                                                    | `io.appium.java_client.drivers.flutterintegration.*` (`FlutterAndroidDriver` and `FlutterIOSDriver` keep their names) |
+| `io.appium.java_client.flutter.*`                                                                    | `io.appium.java_client.drivers.flutterintegration.*` (`FlutterAndroidDriver` and `FlutterIOSDriver` are the single `FlutterIntegrationDriver`; `setUiAutomator2Options` and `setXCUITestOptions` of `FlutterDriverOptions` are `merge`) |
 
 Each driver is its own artifact, with its own version. The recipe renames the packages but does not change your build
 files: add the dependency of every driver you use (the artifact brings `java-client` with it).
@@ -162,7 +162,7 @@ option types it shared with `WindowsDriver` (`PowerShellData`, `SupportsAppArgum
 `SupportsSystemPortOption`) and `WindowsStart/StopScreenRecordingOptions` are removed.
 
 Constructors: the debugging constructor `UiAutomator2Driver(URL, String automationName)` is `UiAutomator2Driver(URL)` (the
-same for `EspressoDriver`; `FlutterAndroidDriver` keeps `(URL, String)`). The drivers add their own `automationName`, next
+same for `EspressoDriver`; the `(URL, String)` of `FlutterAndroidDriver` is `FlutterIntegrationDriver(URL, String platformName)`: its string is the platform now, not the automation name). The drivers add their own `automationName`, next
 to the `platformName`, when it is missing.
 
 ### The Plugins
@@ -345,4 +345,8 @@ as the Espresso driver does not have these features.
   `AppiumBy.FlutterByHierarchy` and `AppiumBy.ByImage` (now `ImagesBy`) are moved.
 - It marks, but does not rewrite, `@HowToUseLocators` and `@OverrideWidget` (the per-driver attributes are gone), the removed
   `GeneralServerFlag` constants and the removed XCUITest mixins.
+- It does not change calls of the platform drivers on `FlutterAndroidDriver` and `FlutterIOSDriver` (`installApp`,
+  `pressKey`, ...): `FlutterIntegrationDriver` has none of them, use `driver.unwrap(UiAutomator2Driver.class)` (or `XCUITestDriver.class`) or `executeScript("mobile: ...")` instead. It also does
+  not add the `platformName` that the old classes defaulted: `FlutterDriverOptions` needs the platform from the merged
+  `UiAutomator2Options`, `XCUITestOptions` or `Mac2Options`, or from `setPlatformName`.
 - It does not change the dependencies in your build files.

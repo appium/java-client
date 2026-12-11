@@ -1382,6 +1382,12 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.CanExecuteFlutterScripts
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.CanExecuteFlutterScripts
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.appium.java_client.flutter.FlutterDriverOptions setUiAutomator2Options(..)
+      newMethodName: merge
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.appium.java_client.flutter.FlutterDriverOptions setXCUITestOptions(..)
+      newMethodName: merge
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.FlutterDriverOptions
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions
@@ -1402,7 +1408,7 @@ recipeList:
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.SupportsWaitingForFlutterElements
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.android.FlutterAndroidDriver
-      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.android.FlutterAndroidDriver
+      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterIntegrationDriver
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.commands.DoubleClickParameter
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.commands.DoubleClickParameter
@@ -1423,7 +1429,7 @@ recipeList:
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.commands.WaitParameter
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.ios.FlutterIOSDriver
-      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.ios.FlutterIOSDriver
+      newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterIntegrationDriver
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.options.SupportsFlutterElementWaitTimeoutOption
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.options.SupportsFlutterElementWaitTimeoutOption

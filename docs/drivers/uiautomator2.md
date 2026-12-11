@@ -264,7 +264,7 @@ passed by its name.
 
 ## See Also
 
-- [Espresso driver](espresso.md), [Flutter Integration driver](flutter-integration.md), which builds on this driver
+- [Espresso driver](espresso.md), [Flutter Integration driver](flutter-integration.md), which runs this driver inside
 - [Page objects](../Page-objects.md), [Advanced `By` locators](../Advanced-By.md)
 - [Selenium interoperability](../selenium-bridge.md), [Event listeners](../The-event_firing.md)
 - [UiAutomator2 driver documentation](https://appium.github.io/appium-uiautomator2-driver/)
