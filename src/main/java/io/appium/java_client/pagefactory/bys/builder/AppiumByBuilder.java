@@ -115,7 +115,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .map(Method::getName)
                 .orElseThrow(() -> new IllegalArgumentException(
                         String.format("@%s: one of %s should be filled",
-                                mobileBy.getClass().getSimpleName(), Strategies.strategiesNames())
+                                mobileBy.annotationType().getSimpleName(), Strategies.strategiesNames())
                 ));
     }
 
@@ -126,7 +126,7 @@ public abstract class AppiumByBuilder extends AbstractAnnotations {
                 .map(strategy -> strategy.getBy(annotation))
                 .orElseThrow(() -> new IllegalArgumentException(
                         String.format("@%s: There is an unknown strategy %s",
-                                annotation.getClass().getSimpleName(), valueName)
+                                annotation.annotationType().getSimpleName(), valueName)
                 ));
     }
 

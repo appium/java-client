@@ -318,6 +318,11 @@ public class ByFieldDecorationTest {
         private By conflictingBy;
     }
 
+    public static class EmptyAndroidFindByPage {
+        @AndroidFindBy
+        private By emptyBy;
+    }
+
     public static class ConflictingSeleniumOnAppiumByPage {
         @FindBy(id = "one")
         @FindAll({@FindBy(id = "two"), @FindBy(id = "three")})
@@ -487,6 +492,18 @@ public class ByFieldDecorationTest {
         assertNull(page.xpathAssignedToAppiumBy);
         assertNull(page.chainedAssignedToAppiumBy);
         assertEquals(AppiumBy.id("valid_android"), page.validAppiumBy);
+    }
+
+    @Test
+    public void namesTheAnnotationThatHasNoLocatorInTheError() {
+        IllegalArgumentException e = assertThrows(
+                IllegalArgumentException.class,
+                () -> initElements(
+                        new AppiumFieldDecorator(new AbstractStubWebDriver.StubAndroidDriver()),
+                        new EmptyAndroidFindByPage()
+                )
+        );
+        assertTrue(e.getMessage().startsWith("@AndroidFindBy: one of "), e.getMessage());
     }
 
     @Test
