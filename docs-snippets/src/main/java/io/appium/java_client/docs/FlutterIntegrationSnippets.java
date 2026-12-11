@@ -28,7 +28,6 @@ class FlutterIntegrationSnippets {
     void androidSession() throws MalformedURLException {
         // --8<-- [start:android-session]
         var options = new FlutterDriverOptions()
-                .setPlatformName("Android")
                 .setFlutterElementWaitTimeout(Duration.ofSeconds(10))
                 .merge(new UiAutomator2Options()
                         .setApp("/path/to/app-debug.apk")
@@ -45,7 +44,6 @@ class FlutterIntegrationSnippets {
     void iosSession() throws MalformedURLException {
         // --8<-- [start:ios-session]
         var options = new FlutterDriverOptions()
-                .setPlatformName("iOS")
                 .merge(new XCUITestOptions()
                         .setApp("/path/to/Runner.app")
                         .setDeviceName("iPhone 15")
@@ -62,7 +60,6 @@ class FlutterIntegrationSnippets {
     FlutterIntegrationDriver macSession(URL server) {
         // --8<-- [start:mac-session]
         var options = new FlutterDriverOptions()
-                .setPlatformName("Mac")
                 .merge(new Mac2Options().setBundleId("com.example.myFlutterApp"));
         return new FlutterIntegrationDriver(server, options);
         // --8<-- [end:mac-session]

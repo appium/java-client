@@ -1382,6 +1382,12 @@ recipeList:
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.CanExecuteFlutterScripts
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.CanExecuteFlutterScripts
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.appium.java_client.flutter.FlutterDriverOptions setUiAutomator2Options(..)
+      newMethodName: merge
+  - org.openrewrite.java.ChangeMethodName:
+      methodPattern: io.appium.java_client.flutter.FlutterDriverOptions setXCUITestOptions(..)
+      newMethodName: merge
   - org.openrewrite.java.ChangeType:
       oldFullyQualifiedTypeName: io.appium.java_client.flutter.FlutterDriverOptions
       newFullyQualifiedTypeName: io.appium.java_client.drivers.flutterintegration.FlutterDriverOptions

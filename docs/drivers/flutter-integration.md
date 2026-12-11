@@ -79,8 +79,8 @@ class. To keep the dependency tree under control, see
 
 ## Start a Session
 
-Set the `platformName` and merge the options of the platform driver into `FlutterDriverOptions`. On Android, these are
-the options of UiAutomator2.
+The `platformName` is required and selects the platform driver: the client does not default it. Merging the options of
+UiAutomator2, XCUITest or Mac2 into `FlutterDriverOptions` sets it. On Android, these are the options of UiAutomator2.
 
 ```java
 --8<-- "FlutterIntegrationSnippets.java:android-session"
@@ -122,7 +122,7 @@ pass its URL to the driver. See
 [Flutter Integration driver](https://github.com/AppiumTestDistribution/appium-flutter-integration-driver). The options of the
 platform (app, device, permissions, ...) are set on `UiAutomator2Options`, `XCUITestOptions` or `Mac2Options`, see their
 pages, and merged in with `merge(Capabilities)`. It returns the merged options, so continue the chain with the returned
-object. Raw capabilities (a `Map` or `ImmutableCapabilities`) merge the same way, so the platform driver module is
+object. Raw `Capabilities` (for example `ImmutableCapabilities`) merge the same way, so the platform driver module is
 optional.
 
 ## Find Elements
