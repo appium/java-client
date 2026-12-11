@@ -7,10 +7,7 @@ import io.appium.java_client.remote.AppiumCommandExecutor;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.Capabilities;
-import org.openqa.selenium.WebDriverException;
 
-import java.net.MalformedURLException;
-import java.net.URI;
 import java.net.URL;
 import java.util.function.Function;
 
@@ -158,22 +155,17 @@ public class FlutterIntegrationDriver extends AppiumDriver implements FlutterInt
      * android.installApp("/path/to/app.apk");
      * </pre>
      *
-     * <p>The platform driver module has to be on your classpath. The returned driver does not
-     * own the session: do not call {@code quit()} on it, quit this driver instead. It uses the
-     * default HTTP client, not the one of this driver. A new instance is created on every call.</p>
+     * <p>The platform driver module has to be on your classpath. The returned driver shares the
+     * command executor of this driver, so it uses the same HTTP client and configuration. It does not
+     * own the session: do not call {@code quit()} on it, quit this driver instead. A new instance
+     * is created on every call.</p>
      *
-     * @param factory creates the driver from the address of the running session,
-     *                typically the {@code (URL)} constructor of the platform driver
+     * @param factory creates the platform driver from this driver, typically its
+     *                {@code (AppiumDriver)} constructor
      * @param <D> the type of the platform driver
      * @return the platform driver bound to the session of this driver
      */
-    public <D extends AppiumDriver> D nativeDriver(Function<URL, D> factory) {
-        try {
-            URL server = getRemoteAddress();
-            String base = server.toString().replaceAll("/+$", "");
-            return factory.apply(URI.create(base + "/session/" + getSessionId()).toURL());
-        } catch (MalformedURLException e) {
-            throw new WebDriverException(e);
-        }
+    public <D extends AppiumDriver> D nativeDriver(Function<AppiumDriver, D> factory) {
+        return factory.apply(this);
     }
 }

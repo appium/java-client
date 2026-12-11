@@ -6,6 +6,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 class FlutterIntegrationDriverTest {
     private final StubAppiumServer server = new StubAppiumServer("Android");
@@ -20,10 +21,11 @@ class FlutterIntegrationDriverTest {
         var options = new FlutterDriverOptions().setPlatformName("Android");
         var flutter = new FlutterIntegrationDriver(server.url(), options);
 
-        var nativeDriver = flutter.nativeDriver(url -> new AppiumDriver(url, "Android", "UiAutomator2"));
+        var nativeDriver = flutter.nativeDriver(AppiumDriver::new);
         server.respond("GET /session/s1/source", "{\"value\":\"<hierarchy/>\"}");
 
         assertEquals(flutter.getSessionId(), nativeDriver.getSessionId());
+        assertSame(flutter.getCommandExecutor(), nativeDriver.getCommandExecutor());
         assertEquals("<hierarchy/>", nativeDriver.getPageSource());
         assertEquals("GET /session/s1/source", server.lastRequest());
     }

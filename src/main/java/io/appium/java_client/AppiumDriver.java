@@ -221,6 +221,25 @@ public class AppiumDriver extends AppiumRemoteWebDriver implements
     }
 
     /**
+     * Creates a driver for the <b>same session</b> as the given driver: it shares its command executor,
+     * so the HTTP client, its configuration and the direct connection are the same, and its session
+     * identifier. It is meant to use the commands of a driver that the given one embeds, for example
+     * of UiAutomator2 in a session of the Flutter Integration driver.
+     *
+     * <p>The new driver does not own the session: quit the given driver, not this one.</p>
+     *
+     * @param source the driver of the running session to share
+     */
+    public AppiumDriver(AppiumDriver source) {
+        super();
+        this.capabilities = source.getCapabilities();
+        setCommandExecutor(source.getCommandExecutor());
+        this.executeMethod = new AppiumExecutionMethod(this);
+        super.setErrorHandler(ERROR_HANDLER);
+        setSessionId(String.valueOf(source.getSessionId()));
+    }
+
+    /**
      * Gets the remote server address to which commands are sent.
      *
      * @return the remote server URL, or {@code null} if not configured

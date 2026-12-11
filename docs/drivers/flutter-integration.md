@@ -201,15 +201,15 @@ Any other Flutter command can be sent with `executeFlutterCommand(name, paramete
 ### Call the Platform Driver
 
 To use the commands of UiAutomator2, XCUITest or Mac2 that `FlutterIntegrationDriver` does not have, create the platform
-driver for the same session with `nativeDriver`. It takes the `(URL)` constructor of the driver class, which attaches to a
-running session. The platform driver module has to be on your classpath.
+driver for the same session with `nativeDriver`. It takes the `(AppiumDriver)` constructor of the driver class, which
+shares the session and the command executor of the Flutter driver. The platform driver module has to be on your classpath.
 
 ```java
 --8<-- "FlutterIntegrationSnippets.java:native-driver"
 ```
 
-The returned driver does not own the session: quit the `FlutterIntegrationDriver`, not the returned one. It uses the
-default HTTP client, so the custom client of the Flutter driver is not applied to it. Each call creates a new instance.
+The returned driver does not own the session: quit the `FlutterIntegrationDriver`, not the returned one. It shares the
+HTTP client and its configuration with the Flutter driver. Each call creates a new instance.
 
 ### Interfaces of the Driver
 

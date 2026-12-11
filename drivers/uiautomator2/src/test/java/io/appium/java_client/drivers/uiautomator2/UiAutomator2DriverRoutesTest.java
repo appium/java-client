@@ -29,6 +29,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -44,6 +45,18 @@ class UiAutomator2DriverRoutesTest {
 
     private UiAutomator2Driver driver() {
         return new UiAutomator2Driver(server.url(), new UiAutomator2Options());
+    }
+
+    @Test
+    void sharesTheSessionOfAnotherDriver() {
+        var source = driver();
+        var shared = new UiAutomator2Driver(source);
+        server.respond("GET /session/s1/source", "{\"value\":\"<hierarchy/>\"}");
+
+        assertEquals(source.getSessionId(), shared.getSessionId());
+        assertSame(source.getCommandExecutor(), shared.getCommandExecutor());
+        assertEquals("<hierarchy/>", shared.getPageSource());
+        assertEquals("GET /session/s1/source", server.lastRequest());
     }
 
     @Test
