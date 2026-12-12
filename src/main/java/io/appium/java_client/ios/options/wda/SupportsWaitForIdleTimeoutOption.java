@@ -54,13 +54,13 @@ public interface SupportsWaitForIdleTimeoutOption<T extends BaseOptions<T>> exte
     }
 
     /**
-     * Get the maximum timeout to wait until WDA responds to HTTP requests.
+     * Get the time to wait until the application under test is idling.
      *
-     * @return Timeout value.
+     * @return Idle timeout.
      */
     default Optional<Duration> getWaitForIdleTimeout() {
         return Optional.ofNullable(getCapability(WAIT_FOR_IDLE_TIMEOUT_OPTION))
                 .map(CapabilityHelpers::toDouble)
-                .map(d -> toDuration((long) (d * 1000.0)));
+                .map(d -> toDuration(Math.round(d * 1000.0)));
     }
 }
