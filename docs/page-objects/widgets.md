@@ -35,6 +35,19 @@ on the field replaces it for that field.
 Each element that the locator finds becomes a widget. The widget is created when you first call it, and its fields
 are filled at that moment.
 
+## Use WebElement APIs
+
+Extend [`WebElementWidget`](../api/io/appium/java_client/pagefactory/WebElementWidget.html) when the widget itself
+needs to be a `WebElement`. Its element methods, such as `click`, `getText` and `getScreenshotAs`, act on its root.
+You can override them and pass the widget directly to Selenium conditions such as `elementToBeClickable`.
+
+```java
+--8<-- "PageObjectWidgetsSnippets.java:element-widget"
+```
+
+Initialize these widgets with `AppiumFieldDecorator`, like other widgets. Existing subclasses of `Widget` keep their
+existing method signatures and can use `getWrappedElement()` to access the root.
+
 ## Nest Widgets
 
 A widget can hold other widgets and lists of them. The inner ones are searched inside the root of the outer one.
