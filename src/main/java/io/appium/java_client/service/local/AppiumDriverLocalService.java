@@ -167,7 +167,7 @@ public final class AppiumDriverLocalService implements Closeable {
         return availabilityChecker.waitUntilAvailable(statusUrl, timeout);
     }
 
-    static URL fixBroadcastAddresses(URL url) {
+    private URL fixBroadcastAddresses(URL url) {
         var host = url.getHost();
         // The operating system will block direct access to the universal broadcast IP address
         if (host.equals(BROADCAST_IP4_ADDRESS)) {
