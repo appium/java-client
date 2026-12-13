@@ -53,6 +53,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SuppressWarnings("ConstantConditions")
@@ -316,5 +317,29 @@ public class OptionsBuildingTest {
 
         options.setCapability(PROXY_OPTION, "null");
         assertTrue(options.getProxy().isEmpty());
+
+        Proxy unspacedNoProxy = new Proxy().setNoProxy("localhost,127.0.0.1");
+        options.setCapability(PROXY_OPTION, unspacedNoProxy);
+        assertEquals("localhost, 127.0.0.1", options.getProxy().orElseThrow().getNoProxy());
+
+        Map<String, Object> deserializedMap = Map.of(
+                "proxyType", "manual",
+                "socksProxy", "127.0.0.1:1080",
+                "socksVersion", 5.0
+        );
+        SafariOptions copied = new SafariOptions(Map.of(PROXY_OPTION, deserializedMap));
+        assertEquals(Optional.of(expected), copied.getProxy());
+        SafariOptions merged = new SafariOptions().merge(new ImmutableCapabilities(PROXY_OPTION, deserializedMap));
+        assertEquals(Optional.of(expected), merged.getProxy());
+
+        SafariOptions badType = new SafariOptions(Map.of(
+                PROXY_OPTION, Map.of("proxyType", "http", "httpProxy", "h:1")
+        ));
+        IllegalArgumentException mapErr = assertThrows(IllegalArgumentException.class, badType::getProxy);
+        assertTrue(mapErr.getMessage().contains(PROXY_OPTION));
+
+        SafariOptions badJson = new SafariOptions(Map.of(PROXY_OPTION, "host:8080"));
+        IllegalArgumentException jsonErr = assertThrows(IllegalArgumentException.class, badJson::getProxy);
+        assertTrue(jsonErr.getMessage().contains(PROXY_OPTION));
     }
 }
