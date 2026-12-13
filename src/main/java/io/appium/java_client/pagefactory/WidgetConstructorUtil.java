@@ -37,7 +37,8 @@ class WidgetConstructorUtil {
             }
 
             Class<?> param = params[0];
-            if (WebElement.class.isAssignableFrom(param)) {
+            // A WebElementWidget copy constructor does not accept the underlying element.
+            if (WebElement.class.isAssignableFrom(param) && !WebElementWidget.class.isAssignableFrom(param)) {
                 constructor.setAccessible(true);
                 return (Constructor<? extends Widget>) constructor;
             }
