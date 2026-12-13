@@ -333,13 +333,17 @@ public class OptionsBuildingTest {
         assertEquals(Optional.of(expected), merged.getProxy());
 
         SafariOptions badType = new SafariOptions(Map.of(
-                PROXY_OPTION, Map.of("proxyType", "http", "httpProxy", "h:1")
+                PROXY_OPTION, Map.of("proxyType", "http", "httpProxy", "user:secret@h:1")
         ));
         IllegalArgumentException mapErr = assertThrows(IllegalArgumentException.class, badType::getProxy);
         assertTrue(mapErr.getMessage().contains(PROXY_OPTION));
+        assertFalse(mapErr.getMessage().contains("secret"));
+        assertNotNull(mapErr.getCause());
 
-        SafariOptions badJson = new SafariOptions(Map.of(PROXY_OPTION, "host:8080"));
+        SafariOptions badJson = new SafariOptions(Map.of(PROXY_OPTION, "http://user:secret@host:8080"));
         IllegalArgumentException jsonErr = assertThrows(IllegalArgumentException.class, badJson::getProxy);
         assertTrue(jsonErr.getMessage().contains(PROXY_OPTION));
+        assertFalse(jsonErr.getMessage().contains("secret"));
+        assertNotNull(jsonErr.getCause());
     }
 }

@@ -70,7 +70,7 @@ public interface SupportsProxyOption<T extends BaseOptions<T>> extends
                     } catch (IllegalArgumentException | IllegalStateException
                             | ClassCastException | JsonSyntaxException e) {
                         throw new IllegalArgumentException(
-                                String.format("Invalid '%s' capability value: %s", PROXY_OPTION, v),
+                                String.format("Invalid '%s' capability value", PROXY_OPTION),
                                 e
                         );
                     }
