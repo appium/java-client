@@ -17,6 +17,7 @@
 package io.appium.java_client.remote.options;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.Proxy;
 
@@ -25,8 +26,8 @@ import java.util.Optional;
 
 /**
  * Support for the {@code proxy} capability: the proxy configuration.
-  *
-  * @param <T> the concrete options type, returned for chaining
+ *
+ * @param <T> the concrete options type, returned for chaining
  */
 public interface SupportsProxyOption<T extends BaseOptions<T>> extends
         Capabilities, CanSetCapability<T> {
@@ -47,13 +48,32 @@ public interface SupportsProxyOption<T extends BaseOptions<T>> extends
 
     /**
      * Get the current session’s proxy configuration.
+     * Returns a defensive copy; {@code noProxy} entries are normalized to {@code ", "}
+     * when copied through {@link Proxy#toJson()}.
      *
      * @return Proxy config.
+     * @throws IllegalArgumentException if the stored {@code proxy} capability cannot be parsed as a {@link Proxy}.
      */
+    @SuppressWarnings("unchecked")
     default Optional<Proxy> getProxy() {
         return Optional.ofNullable(getCapability(PROXY_OPTION))
-                .map(String::valueOf)
-                .map(v -> new Gson().fromJson(v, Map.class))
-                .map(Proxy::new);
+                .map(v -> {
+                    try {
+                        if (v instanceof Proxy) {
+                            return new Proxy(((Proxy) v).toJson());
+                        }
+                        if (v instanceof Map<?, ?>) {
+                            return new Proxy((Map<String, ?>) v);
+                        }
+                        Map<String, ?> map = new Gson().fromJson(String.valueOf(v), Map.class);
+                        return map == null ? null : new Proxy(map);
+                    } catch (IllegalArgumentException | IllegalStateException
+                            | ClassCastException | JsonSyntaxException e) {
+                        throw new IllegalArgumentException(
+                                String.format("Invalid '%s' capability value", PROXY_OPTION),
+                                e
+                        );
+                    }
+                });
     }
 }
