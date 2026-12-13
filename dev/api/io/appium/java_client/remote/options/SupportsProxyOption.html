@@ -189,10 +189,14 @@ extends org.openqa.selenium.Capabilities, <a href="CanSetCapability.html" title=
 <section class="detail" id="getProxy()">
 <h3>getProxy</h3>
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;org.openqa.selenium.Proxy&gt;</span>&nbsp;<span class="element-name">getProxy</span>()</div>
-<div class="block">Get the current session’s proxy configuration.</div>
+<div class="block">Get the current session’s proxy configuration.
+ Returns a defensive copy; <code>noProxy</code> entries are normalized to <code>", "</code>
+ when copied through <code>Proxy.toJson()</code>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>Proxy config.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the stored <code>proxy</code> capability cannot be parsed as a <code>Proxy</code>.</dd>
 </dl>
 </section>
 </li>
