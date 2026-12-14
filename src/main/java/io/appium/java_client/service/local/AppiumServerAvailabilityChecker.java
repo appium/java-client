@@ -19,7 +19,6 @@ package io.appium.java_client.service.local;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -28,8 +27,6 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -108,6 +105,8 @@ public class AppiumServerAvailabilityChecker {
     @Getter
     public static class ConnectionError extends RuntimeException {
         private static final int MAX_PAYLOAD_LEN = 1024;
+        private static final int MAX_READ_CHARS = 64 * 1024;
+        private static final int READ_BUFFER_SIZE = 1024;
 
         /** The server status URL. */
         private final URL statusUrl;
@@ -134,45 +133,29 @@ public class AppiumServerAvailabilityChecker {
             if (is == null) {
                 return Optional.empty();
             }
-            try (var br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-                var result = new LinkedList<String>();
-                String currentLine;
-                var payloadSize = 0L;
+            try (var reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
+                var window = new StringBuilder(MAX_PAYLOAD_LEN * 2);
+                var buffer = new char[READ_BUFFER_SIZE];
                 var truncated = false;
-                while ((currentLine = br.readLine()) != null) {
-                    if (currentLine.isBlank()) {
-                        if (!result.isEmpty() && payloadSize < MAX_PAYLOAD_LEN) {
-                            result.addLast(currentLine);
-                            payloadSize += currentLine.length() + 1;
-                        }
-                        continue;
-                    }
-                    if (!result.isEmpty()) {
-                        payloadSize += 1;
-                    }
-                    result.addLast(currentLine);
-                    payloadSize += currentLine.length();
-                    while (payloadSize > MAX_PAYLOAD_LEN && result.size() > 1) {
-                        var removed = result.removeFirst();
-                        payloadSize -= removed.length() + 1;
-                        if (!removed.isBlank()) {
-                            truncated = true;
-                        }
+                var totalRead = 0;
+                int read;
+                while (totalRead < MAX_READ_CHARS && (read = reader.read(buffer)) != -1) {
+                    var toAppend = Math.min(read, MAX_READ_CHARS - totalRead);
+                    window.append(buffer, 0, toAppend);
+                    totalRead += toAppend;
+                    if (window.length() > MAX_PAYLOAD_LEN) {
+                        window.delete(0, window.length() - MAX_PAYLOAD_LEN);
+                        truncated = true;
                     }
                 }
-                var s = abbreviate(result, truncated);
-                return s.isEmpty() ? Optional.empty() : Optional.of(s);
+                var result = window.toString().trim();
+                if (result.isEmpty()) {
+                    return Optional.empty();
+                }
+                return Optional.of(truncated ? "…" + result : result);
             } catch (IOException e) {
                 return Optional.empty();
             }
-        }
-
-        private static String abbreviate(List<String> lines, boolean truncated) {
-            var result = String.join("\n", lines).trim();
-            if (result.length() > MAX_PAYLOAD_LEN) {
-                return "…" + result.substring(result.length() - MAX_PAYLOAD_LEN);
-            }
-            return truncated && !result.isEmpty() ? "…" + result : result;
         }
     }
 

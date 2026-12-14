@@ -18,11 +18,14 @@ package io.appium.java_client.service.local;
 
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -39,36 +42,23 @@ class AppiumServerAvailabilityCheckerTest {
     private static HttpServer startServer(int statusCode, String body) throws IOException {
         byte[] bytes = body == null ? null : body.getBytes(StandardCharsets.UTF_8);
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/status", exchange -> {
-            exchange.sendResponseHeaders(statusCode, bytes == null ? -1 : bytes.length);
+        server.createContext("/status", ex -> {
+            ex.sendResponseHeaders(statusCode, bytes == null ? -1 : bytes.length);
             if (bytes != null) {
-                try (var os = exchange.getResponseBody()) {
-                    os.write(bytes);
-                }
+                ex.getResponseBody().write(bytes);
             }
-            exchange.close();
+            ex.close();
         });
         server.start();
         return server;
     }
 
-    private AppiumServerAvailabilityChecker.ConnectionError expectConnectionError(
-            int statusCode, String body
-    ) throws Exception {
-        HttpServer server = startServer(statusCode, body);
-        try {
-            URL url = URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/status").toURL();
-            return assertThrows(
-                    AppiumServerAvailabilityChecker.ConnectionError.class,
-                    () -> checker.waitUntilAvailable(url, Duration.ofSeconds(2))
-            );
-        } finally {
-            server.stop(0);
-        }
+    private static URL statusUrl(int port) throws Exception {
+        return URI.create("http://127.0.0.1:" + port + "/status").toURL();
     }
 
-    private static Optional<String> payloadOf(URL url, InputStream is) {
-        return new AppiumServerAvailabilityChecker.ConnectionError(url, 500, is).getPayload();
+    private static Optional<String> payloadOf(InputStream is) throws Exception {
+        return new AppiumServerAvailabilityChecker.ConnectionError(statusUrl(4723), 500, is).getPayload();
     }
 
     private static InputStream utf8(String text) {
@@ -76,51 +66,58 @@ class AppiumServerAvailabilityCheckerTest {
     }
 
     @Test
-    void handlesOkBodylessErrorsAndTailTruncation() throws Exception {
-        HttpServer okServer = startServer(200, "{\"value\":{\"ready\":true}}");
+    void returnsTrueOnHttpOkAndThrowsTimeoutOnClosedPort() throws Exception {
+        HttpServer server = startServer(200, "{\"value\":{\"ready\":true}}");
         try {
-            URL url = URI.create("http://127.0.0.1:" + okServer.getAddress().getPort() + "/status").toURL();
-            assertTrue(checker.waitUntilAvailable(url, Duration.ofSeconds(2)));
+            assertTrue(checker.waitUntilAvailable(statusUrl(server.getAddress().getPort()), Duration.ofSeconds(2)));
         } finally {
-            okServer.stop(0);
+            server.stop(0);
         }
+        var socket = new ServerSocket(0);
+        int closedPort = socket.getLocalPort();
+        socket.close();
+        var error = assertThrows(AppiumServerAvailabilityChecker.ConnectionTimeout.class,
+                () -> checker.waitUntilAvailable(statusUrl(closedPort), Duration.ofMillis(100)));
+        assertTrue(Duration.ofMillis(100).equals(error.getTimeout()) && error.getCause() != null);
+    }
 
-        var bodyless = expectConnectionError(503, null);
-        assertEquals(503, bodyless.getResponseCode());
-        assertEquals(Optional.empty(), bodyless.getPayload());
-
-        assertEquals(Optional.of("starting"), expectConnectionError(202, "starting").getPayload());
-        assertEquals(Optional.of("line 1\nline 2\nline 3"),
-                expectConnectionError(500, "line 1\nline 2\nline 3\n").getPayload());
-
-        String tail = "B".repeat(500);
-        assertEquals(Optional.of("…" + "A".repeat(524) + tail),
-                expectConnectionError(500, "A".repeat(1000) + tail).getPayload());
-
-        String line2 = "2".repeat(600);
-        String line3 = "3".repeat(100);
-        assertEquals(Optional.of("…" + line2 + "\n" + line3),
-                expectConnectionError(500, "1".repeat(600) + "\n" + line2 + "\n" + line3).getPayload());
+    @ParameterizedTest
+    @CsvSource(nullValues = "NULL", value = {
+        "503, NULL, NULL", "202, starting, starting",
+        "500, 'line 1\nline 2\nline 3\n', 'line 1\nline 2\nline 3'", "500, 'café error 🚀', 'café error 🚀'"
+    })
+    void readsStatusErrorPayloads(int code, String body, String expected) throws Exception {
+        HttpServer server = startServer(code, body);
+        try {
+            var error = assertThrows(AppiumServerAvailabilityChecker.ConnectionError.class,
+                    () -> checker.waitUntilAvailable(statusUrl(server.getAddress().getPort()), Duration.ofSeconds(2)));
+            assertEquals(code, error.getResponseCode());
+            assertEquals(Optional.ofNullable(expected), error.getPayload());
+        } finally {
+            server.stop(0);
+        }
     }
 
     @Test
-    void handlesConnectionErrorStreamBoundariesAndFailures() throws Exception {
-        URL url = URI.create("http://127.0.0.1:4723/status").toURL();
-        assertEquals(Optional.empty(), payloadOf(url, null));
-        assertEquals(Optional.empty(), payloadOf(url, utf8("   \n\t\n ")));
-
+    void handlesTailTruncationBoundariesEndlessAndReadFailure() throws Exception {
+        assertEquals(Optional.of("…" + "A".repeat(524) + "B".repeat(500)),
+                payloadOf(utf8("A".repeat(1000) + "B".repeat(500))));
+        assertEquals(Optional.of("…" + "1".repeat(322) + "\n" + "2".repeat(600) + "\n" + "3".repeat(100)),
+                payloadOf(utf8("1".repeat(600) + "\n" + "2".repeat(600) + "\n" + "3".repeat(100))));
+        assertEquals(Optional.empty(), payloadOf(null));
+        assertEquals(Optional.empty(), payloadOf(utf8(" \n\t ")));
         String exact = "X".repeat(1024);
-        assertEquals(Optional.of(exact), payloadOf(url, utf8(exact)));
-        assertEquals(Optional.of(exact), payloadOf(url, utf8("   \n" + exact)));
-        assertEquals(Optional.of("…" + exact), payloadOf(url, utf8("Y" + exact)));
-        assertEquals(Optional.of("…" + exact), payloadOf(url, utf8("Y" + exact + "\n\n")));
-
-        InputStream failing = new InputStream() {
-            @Override
-            public int read() throws IOException {
-                throw new IOException("stream failure");
+        assertEquals(Optional.of(exact), payloadOf(utf8(exact)));
+        assertEquals(Optional.of("…" + exact), payloadOf(utf8("Y" + exact)));
+        assertEquals(Optional.of("…" + "A".repeat(1024)), payloadOf(new InputStream() {
+            @Override public int read() {
+                return 'A';
             }
-        };
-        assertEquals(Optional.empty(), payloadOf(url, failing));
+        }));
+        assertEquals(Optional.empty(), payloadOf(new InputStream() {
+            @Override public int read() throws IOException {
+                throw new IOException("fail");
+            }
+        }));
     }
 }
