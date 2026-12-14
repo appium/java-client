@@ -28,6 +28,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.function.LongSupplier;
 
 /**
  * Checks the availability of an Appium server by polling its status endpoint.
@@ -107,12 +108,13 @@ public class AppiumServerAvailabilityChecker {
         private static final int MAX_PAYLOAD_LEN = 1024;
         private static final int MAX_READ_CHARS = 64 * 1024;
         private static final int READ_BUFFER_SIZE = 1024;
+        private static final Duration MAX_READ_DURATION = Duration.ofSeconds(2);
 
         /** The server status URL. */
         private final URL statusUrl;
         /** The response code received from the status URL. */
         private final int responseCode;
-        /** The tail of the response body, if any. */
+        /** The tail of the first 64K chars of the response body, if any. */
         private final Optional<String> payload;
 
         /**
@@ -130,21 +132,33 @@ public class AppiumServerAvailabilityChecker {
         }
 
         private static Optional<String> readResponseStreamSafely(@Nullable InputStream is) {
+            return readResponseStreamSafely(is, MAX_READ_DURATION, System::nanoTime);
+        }
+
+        static Optional<String> readResponseStreamSafely(
+                @Nullable InputStream is, Duration maxReadDuration, LongSupplier nanoTime) {
             if (is == null) {
                 return Optional.empty();
             }
+            var startNanos = nanoTime.getAsLong();
+            var maxReadNanos = maxReadDuration.toNanos();
             try (var reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
                 var window = new StringBuilder(MAX_PAYLOAD_LEN * 2);
                 var buffer = new char[READ_BUFFER_SIZE];
                 var truncated = false;
                 var totalRead = 0;
                 int read;
-                while (totalRead < MAX_READ_CHARS && (read = reader.read(buffer)) != -1) {
+                while (totalRead < MAX_READ_CHARS
+                        && nanoTime.getAsLong() - startNanos < maxReadNanos
+                        && (read = reader.read(buffer)) != -1) {
                     var toAppend = Math.min(read, MAX_READ_CHARS - totalRead);
                     window.append(buffer, 0, toAppend);
                     totalRead += toAppend;
                     if (window.length() > MAX_PAYLOAD_LEN) {
                         window.delete(0, window.length() - MAX_PAYLOAD_LEN);
+                        if (window.length() > 0 && Character.isLowSurrogate(window.charAt(0))) {
+                            window.deleteCharAt(0);
+                        }
                         truncated = true;
                     }
                 }
