@@ -64,6 +64,10 @@ java {
     withSourcesJar()
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 ['jar', 'sourcesJar', 'javadocJar'].each { archiveTask ->
     tasks.named(archiveTask, Jar) {
         from(rootProject.files('LICENSE', 'NOTICE')) {
