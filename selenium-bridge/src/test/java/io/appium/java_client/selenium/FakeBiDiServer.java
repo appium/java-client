@@ -96,8 +96,10 @@ final class FakeBiDiServer implements AutoCloseable {
         try (socket) {
             var in = socket.getInputStream();
             var out = socket.getOutputStream();
-            handshake(in, out);
+            var key = readHandshakeKey(in);
+            // Count before the client can see the connection as open, or a test may read the count too early
             connections.incrementAndGet();
+            acceptHandshake(out, key);
             var data = new DataInputStream(in);
             while (true) {
                 var opcode = data.readUnsignedByte() & 0x0f;
@@ -117,7 +119,7 @@ final class FakeBiDiServer implements AutoCloseable {
         }
     }
 
-    private static void handshake(InputStream in, OutputStream out) throws IOException, NoSuchAlgorithmException {
+    private static String readHandshakeKey(InputStream in) throws IOException {
         var buffer = new ByteArrayOutputStream();
         while (!buffer.toString(StandardCharsets.US_ASCII).endsWith("\r\n\r\n")) {
             var b = in.read();
@@ -126,9 +128,12 @@ final class FakeBiDiServer implements AutoCloseable {
             }
             buffer.write(b);
         }
-        var key = buffer.toString(StandardCharsets.US_ASCII).lines()
+        return buffer.toString(StandardCharsets.US_ASCII).lines()
                 .filter(l -> l.toLowerCase().startsWith("sec-websocket-key:"))
                 .map(l -> l.substring(l.indexOf(':') + 1).trim()).findFirst().orElseThrow();
+    }
+
+    private static void acceptHandshake(OutputStream out, String key) throws IOException, NoSuchAlgorithmException {
         var accept = Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-1")
                 .digest((key + GUID).getBytes(StandardCharsets.US_ASCII)));
         out.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
