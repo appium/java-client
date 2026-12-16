@@ -1,0 +1,23 @@
+// CI only: use Google's Maven Central mirror, as the shared runner IPs get HTTP 429 from Central itself.
+def central = 'https://repo.maven.apache.org/maven2'
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+def redirect = { repos ->
+    repos.configureEach { repo ->
+        // the Ivy repository is the one of the API baseline (the released modules)
+        if ((repo instanceof MavenArtifactRepository || repo instanceof IvyArtifactRepository)
+                && repo.url.toString().startsWith(central)) {
+            repo.url = mirror
+        }
+    }
+}
+
+beforeSettings { settings ->
+    redirect(settings.pluginManagement.repositories)
+    redirect(settings.dependencyResolutionManagement.repositories)
+}
+
+allprojects {
+    redirect(buildscript.repositories)
+    redirect(repositories)
+}
