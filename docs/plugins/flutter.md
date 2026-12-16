@@ -246,8 +246,7 @@ failure. For a script that has no method, `executeFlutterScript(name, args...)` 
 
 - [Flutter plugin documentation](https://github.com/appium/appium-flutter-driver/tree/main/plugin): the
   [commands](https://github.com/appium/appium-flutter-driver/blob/main/plugin/docs/commands.md), the
-  [capabilities](https://github.com/appium/appium-flutter-driver/blob/main/plugin/docs/capabilities.md) and the
-  [migration from the Flutter driver](https://github.com/appium/appium-flutter-driver/blob/main/plugin/docs/migration.md)
+  [capabilities](https://github.com/appium/appium-flutter-driver/blob/main/plugin/docs/capabilities.md)
 - [UiAutomator2 driver](../drivers/uiautomator2.md), [XCUITest driver](../drivers/xcuitest.md)
 - [Local Appium server](../The-starting-of-an-app-using-Appium-node-server-started-programmatically.md)
 - [Storage plugin](storage.md), [Images plugin](images.md), [Execute driver plugin](execute-driver.md)

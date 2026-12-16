@@ -7,9 +7,10 @@ driver, its prerequisites and the preparation of the app are described there, an
 [Appium installation guide](https://appium.io/docs/en/latest/quickstart/install/).
 
 The Flutter Integration driver is not the older [Appium Flutter driver](https://github.com/appium/appium-flutter-driver)
-(`automationName` `Flutter`), which this module does not support. Its successor, the
-[Appium Flutter plugin](https://github.com/appium/appium-flutter-driver/tree/main/plugin) for UiAutomator2 and XCUITest
-sessions, has a client of its own: the [Flutter plugin](../plugins/flutter.md).
+(`automationName` `Flutter`), which this module does not support. The
+[Appium Flutter plugin](https://github.com/appium/appium-flutter-driver/tree/main/plugin) is a different thing again: it
+extends a UiAutomator2 or XCUITest session, which keeps its own capabilities. Its client is the
+[Flutter plugin](../plugins/flutter.md) module.
 
 ## At a Glance
 
