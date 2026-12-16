@@ -143,9 +143,11 @@ and `FlutterPlugin.element(finder)` makes the `WebElement` without a request. Th
 | `pageBack()` | The back button of the page |
 | `descendant(of, matching)`, `ancestor(of, matching)` | Widgets that match `matching` below, or above, those that match `of`; the variants with `matchRoot` and `firstMatchOnly` |
 
-A `FlutterElement` supports `click()`, `getText()`, `sendKeys(...)` (one string) and `clear()`, and the Flutter screenshot
-of the driver. The other element commands go to the host driver, which does not know the finder ids: use the scripts below.
-The page source of the `FLUTTER` context is not supported either: `getRenderTree()` gives the render tree.
+A `FlutterElement` supports `click()`, `getText()`, `sendKeys(...)` and `clear()`. The other element commands would reach
+the host driver, which does not know the finder ids, so they throw `UnsupportedOperationException`: use the scripts below,
+for example `getCenter` for the position. The screenshot of the Flutter view is the one of the session
+(`driver.getScreenshotAs`). The page source of the `FLUTTER` context is not supported: `getRenderTree()` gives the render
+tree.
 
 ## Scripts
 

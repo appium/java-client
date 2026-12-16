@@ -112,10 +112,7 @@ public final class ScrollUntilOptions {
          * @return this builder
          */
         public Builder duration(Duration duration) {
-            if (requireNonNull(duration, "Duration").isNegative()) {
-                throw new IllegalArgumentException("The duration must not be negative");
-            }
-            values.put("durationMilliseconds", duration.toMillis());
+            values.put("durationMilliseconds", FlutterArgs.millis(duration, "The duration"));
             return this;
         }
 
@@ -140,10 +137,12 @@ public final class ScrollUntilOptions {
          * @return this builder
          */
         public Builder waitTimeout(Duration timeout) {
-            if (requireNonNull(timeout, "Timeout").isNegative()) {
-                throw new IllegalArgumentException("The timeout must not be negative");
+            long millis = FlutterArgs.millis(timeout, "The timeout");
+            if (millis > FlutterArgs.MAX_TIMER_MILLIS) {
+                throw new IllegalArgumentException(
+                        "The timeout must not be longer than " + FlutterArgs.MAX_TIMER_MILLIS + " ms");
             }
-            values.put("waitTimeoutMilliseconds", timeout.toMillis());
+            values.put("waitTimeoutMilliseconds", millis);
             return this;
         }
 
@@ -169,10 +168,7 @@ public final class ScrollUntilOptions {
         }
 
         private static double finite(double value, String what) {
-            if (!Double.isFinite(value)) {
-                throw new IllegalArgumentException(what + " must be a finite number");
-            }
-            return value;
+            return FlutterArgs.finite(value, what);
         }
     }
 }

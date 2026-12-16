@@ -18,8 +18,6 @@ package io.appium.java_client.plugins.flutter;
 
 import org.openqa.selenium.MutableCapabilities;
 
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -122,13 +120,10 @@ public final class FlutterOptions {
          */
         public Builder vmServiceUrl(String url) {
             requireNonNull(url, "The VM service URL");
-            String scheme;
-            try {
-                scheme = new URI(url).getScheme();
-            } catch (URISyntaxException e) {
-                throw new IllegalArgumentException("The VM service URL is not valid: " + url, e);
-            }
-            if (scheme == null || !VM_SERVICE_SCHEMES.contains(scheme.toLowerCase(Locale.ROOT))) {
+            // only the scheme is checked: the plugin parses the rest, and accepts more than java.net.URI does
+            int colon = url.indexOf(':');
+            String scheme = colon > 0 ? url.substring(0, colon).toLowerCase(Locale.ROOT) : null;
+            if (scheme == null || !VM_SERVICE_SCHEMES.contains(scheme)) {
                 throw new IllegalArgumentException(
                         "The VM service URL must start with one of " + VM_SERVICE_SCHEMES + ": " + url);
             }
@@ -143,7 +138,7 @@ public final class FlutterOptions {
          * @return this builder
          */
         public Builder connectTimeout(Duration timeout) {
-            long millis = requireNonNull(timeout, "The timeout").toMillis();
+            long millis = FlutterArgs.millis(timeout, "The connect timeout");
             if (millis < 1) {
                 throw new IllegalArgumentException("The connect timeout must be at least one millisecond");
             }
@@ -229,10 +224,7 @@ public final class FlutterOptions {
         }
 
         private static String nonEmpty(String value, String what) {
-            if (requireNonNull(value, what).isEmpty()) {
-                throw new IllegalArgumentException(what + " must not be empty");
-            }
-            return value;
+            return FlutterArgs.notBlank(value, what);
         }
     }
 }

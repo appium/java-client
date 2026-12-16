@@ -21,6 +21,7 @@ import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.MutableCapabilities;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -73,7 +74,9 @@ class FlutterOptionsTest {
 
     @Test
     void acceptsTheSchemesOfTheVmService() {
-        for (var url : new String[]{"ws://h:1/ws", "wss://h:1/ws", "http://h:1/", "https://h:1/", "WS://h:1/ws"}) {
+        var urls = List.of("ws://h:1/ws", "wss://h:1/ws", "http://h:1/", "https://h:1/", "WS://h:1/ws",
+                "ws://127.0.0.1:8283/ws?token=a|b");
+        for (var url : urls) {
             assertEquals(Map.of("vmServiceUrl", url),
                     FlutterOptions.builder().vmServiceUrl(url).build().toCapabilityValue());
         }
@@ -88,10 +91,14 @@ class FlutterOptionsTest {
         assertThrows(IllegalArgumentException.class, () -> builder.vmServiceUrl("ftp://host/"));
         assertThrows(IllegalArgumentException.class, () -> builder.vmServiceUrl("localhost:8283"));
         assertThrows(IllegalArgumentException.class, () -> builder.vmServiceUrl("not a url"));
+        assertThrows(IllegalArgumentException.class, () -> builder.vmServiceUrl("://host"));
         assertThrows(IllegalArgumentException.class, () -> builder.connectTimeout(Duration.ZERO));
         assertThrows(IllegalArgumentException.class, () -> builder.isolateId(""));
-        assertThrows(IllegalArgumentException.class, () -> builder.appId(""));
-        assertThrows(IllegalArgumentException.class, () -> builder.remoteAdbHost(""));
+        assertThrows(IllegalArgumentException.class, () -> builder.isolateId("  "));
+        assertThrows(IllegalArgumentException.class, () -> builder.appId(" \t"));
+        assertThrows(IllegalArgumentException.class, () -> builder.remoteAdbHost(" "));
+        assertThrows(IllegalArgumentException.class,
+                () -> builder.connectTimeout(Duration.ofSeconds(Long.MAX_VALUE)));
         assertThrows(NullPointerException.class, () -> builder.initialContext(null));
     }
 

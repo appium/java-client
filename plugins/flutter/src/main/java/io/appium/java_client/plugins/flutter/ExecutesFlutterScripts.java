@@ -57,6 +57,7 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
     default <T> T executeFlutterScript(String name, Object... args) {
         List<Object> converted = new ArrayList<>();
         for (Object arg : args) {
+            requireNonNull(arg, "A script argument");
             converted.add(arg instanceof FlutterFinder ? ((FlutterFinder) arg).getId() : arg);
         }
         Map<String, Object> parameters = new LinkedHashMap<>();
@@ -387,6 +388,8 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      */
     default Map<String, Object> scroll(
             FlutterFinder scrollable, double dx, double dy, Duration duration, int frequency) {
+        FlutterArgs.finite(dx, "dx");
+        FlutterArgs.finite(dy, "dy");
         if (dx == 0 && dy == 0) {
             throw new IllegalArgumentException("One of dx and dy must be nonzero");
         }
@@ -419,7 +422,8 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      * @return the reply of the extension
      */
     default Map<String, Object> scrollIntoView(FlutterFinder finder, double alignment) {
-        return reply(executeFlutterScript("scrollIntoView", finder, Map.of("alignment", alignment)));
+        return reply(executeFlutterScript("scrollIntoView", finder,
+                Map.of("alignment", FlutterArgs.finite(alignment, "The alignment"))));
     }
 
     /**
@@ -432,7 +436,7 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      */
     default Map<String, Object> scrollIntoView(FlutterFinder finder, double alignment, Duration timeout) {
         Map<String, Object> options = new LinkedHashMap<>();
-        options.put("alignment", alignment);
+        options.put("alignment", FlutterArgs.finite(alignment, "The alignment"));
         options.put("timeout", millis(timeout));
         return reply(executeFlutterScript("scrollIntoView", finder, options));
     }
@@ -447,7 +451,8 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      * @throws org.openqa.selenium.TimeoutException if the item does not show up in time
      */
     default Map<String, Object> scrollUntilVisible(FlutterFinder scrollable, ScrollUntilOptions options) {
-        return reply(executeFlutterScript("scrollUntilVisible", scrollable, options.toMap()));
+        return reply(executeFlutterScript("scrollUntilVisible", scrollable,
+                requireNonNull(options, "Options").toMap()));
     }
 
     /**
@@ -460,7 +465,8 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      * @throws org.openqa.selenium.TimeoutException if the item does not become tappable in time
      */
     default Map<String, Object> scrollUntilTapable(FlutterFinder scrollable, ScrollUntilOptions options) {
-        return reply(executeFlutterScript("scrollUntilTapable", scrollable, options.toMap()));
+        return reply(executeFlutterScript("scrollUntilTapable", scrollable,
+                requireNonNull(options, "Options").toMap()));
     }
 
     // Geometry and diagnostics
@@ -742,6 +748,7 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
      * @return the reply of the extension
      */
     default Map<String, Object> getTextWithCommandExtension(String findBy) {
+        requireNonNull(findBy, "findBy");
         return reply(executeFlutterScript("getTextWithCommandExtension", Map.of("findBy", findBy)));
     }
 
@@ -765,15 +772,12 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
     default Map<String, Object> customCommandExtension(String command, Map<String, ?> arguments) {
         Map<String, Object> parameters = new LinkedHashMap<>();
         parameters.put("command", requireNonNull(command, "Command"));
-        parameters.put("args", arguments);
+        parameters.put("args", requireNonNull(arguments, "Arguments"));
         return reply(executeFlutterScript("customCommandExtension", parameters));
     }
 
     private static long millis(Duration duration) {
-        if (requireNonNull(duration, "Duration").isNegative()) {
-            throw new IllegalArgumentException("The duration must not be negative");
-        }
-        return duration.toMillis();
+        return FlutterArgs.millis(duration, "The duration");
     }
 
     private FlutterOffset offset(String script, FlutterFinder finder) {

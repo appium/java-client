@@ -21,7 +21,9 @@ import io.appium.java_client.testkit.StubAppiumServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.ImmutableCapabilities;
+import org.openqa.selenium.OutputType;
 import org.openqa.selenium.WebDriverException;
 
 import java.time.Duration;
@@ -40,6 +42,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class FlutterPluginTest {
     private static final String EXECUTE = "POST /session/s1/execute/sync";
     private static final FlutterFinder INCREMENT = FlutterFinder.byValueKey("increment");
+    // outside the basic multilingual plane
+    private static final String EMOJI = new String(Character.toChars(0x1F600));
     private static final FlutterFinder LIST = FlutterFinder.byType("ListView");
 
     private final StubAppiumServer server = new StubAppiumServer("Android");
@@ -155,6 +159,11 @@ class FlutterPluginTest {
                 Map.of("dx", 10.0, "dy", 0.0, "durationMilliseconds", 300.0, "frequency", 30.0));
         assertThrows(IllegalArgumentException.class, () -> flutter.scroll(LIST, 0, 0, Duration.ofMillis(300)));
         assertThrows(IllegalArgumentException.class, () -> flutter.scroll(LIST, 0, 1, Duration.ofMillis(300), 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> flutter.scroll(LIST, Double.NaN, 0, Duration.ofMillis(300)));
+        assertThrows(IllegalArgumentException.class,
+                () -> flutter.scroll(LIST, 0, Double.POSITIVE_INFINITY, Duration.ofMillis(300)));
+        assertThrows(IllegalArgumentException.class, () -> flutter.scrollIntoView(INCREMENT, Double.NaN));
 
         flutter.scrollIntoView(INCREMENT);
         assertScript("scrollIntoView", INCREMENT.getId());
@@ -189,6 +198,8 @@ class FlutterPluginTest {
         var builder = ScrollUntilOptions.builder(INCREMENT);
         assertThrows(IllegalStateException.class, builder::build);
         assertThrows(IllegalStateException.class, () -> builder.dxScroll(0).dyScroll(0).build());
+        assertThrows(IllegalArgumentException.class, () -> builder.waitTimeout(Duration.ofDays(30)));
+        assertThrows(IllegalArgumentException.class, () -> builder.duration(Duration.ofSeconds(Long.MAX_VALUE)));
         assertThrows(IllegalArgumentException.class, () -> builder.frequency(0));
         assertThrows(IllegalArgumentException.class, () -> builder.dxScroll(Double.NaN));
         assertThrows(IllegalArgumentException.class, () -> builder.waitTimeout(Duration.ofSeconds(-1)));
@@ -306,10 +317,39 @@ class FlutterPluginTest {
         element.click();
         assertEquals("POST /session/s1/element/" + INCREMENT.getId() + "/click", server.lastRequest());
         assertEquals("3", element.getText());
-        element.sendKeys("a", "b");
+        element.sendKeys("a", "b", EMOJI);
         assertEquals("POST /session/s1/element/" + INCREMENT.getId() + "/value", server.lastRequest());
+        assertEquals("ab" + EMOJI, server.lastBody().get("text"));
+        assertEquals(List.of("a", "b", EMOJI), server.lastBody().get("value"));
         element.clear();
         assertEquals("POST /session/s1/element/" + INCREMENT.getId() + "/clear", server.lastRequest());
+    }
+
+    @Test
+    void rejectsNullArgumentsWithAMessage() {
+        var nullPointer = assertThrows(NullPointerException.class, () -> flutter.getTextWithCommandExtension(null));
+        assertEquals("findBy", nullPointer.getMessage());
+        assertThrows(NullPointerException.class, () -> flutter.scrollUntilVisible(LIST, null));
+        assertThrows(NullPointerException.class, () -> flutter.scrollUntilTapable(LIST, null));
+        assertThrows(NullPointerException.class, () -> flutter.customCommandExtension("c", null));
+        assertThrows(NullPointerException.class, () -> flutter.waitFor((FlutterFinder) null));
+    }
+
+    @Test
+    void doesNotSendTheUnsupportedCommandsOfAnElementToTheHostDriver() {
+        var element = flutter.element(INCREMENT);
+        final var before = server.requests().size();
+
+        assertThrows(UnsupportedOperationException.class, element::isDisplayed);
+        assertThrows(UnsupportedOperationException.class, element::getRect);
+        assertThrows(UnsupportedOperationException.class, element::getLocation);
+        assertThrows(UnsupportedOperationException.class, element::getSize);
+        assertThrows(UnsupportedOperationException.class, element::isEnabled);
+        assertThrows(UnsupportedOperationException.class, element::submit);
+        assertThrows(UnsupportedOperationException.class, () -> element.getAttribute("a"));
+        assertThrows(UnsupportedOperationException.class, () -> element.findElement(By.id("a")));
+        assertThrows(UnsupportedOperationException.class, () -> element.getScreenshotAs(OutputType.BYTES));
+        assertEquals(before, server.requests().size());
     }
 
     @Test
