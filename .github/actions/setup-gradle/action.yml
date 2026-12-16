@@ -1,0 +1,20 @@
+name: Setup Gradle
+description: |
+  gradle/actions/setup-gradle with Maven Central redirected to Google's mirror,
+  since Central itself rate-limits (HTTP 429) the shared runner IPs.
+  Requires the repository to be checked out.
+inputs:
+  cache-read-only:
+    description: Whether the job only reads the Gradle cache (by default, unless it runs on the default branch)
+    default: ''
+runs:
+  using: composite
+  steps:
+  - name: Use the Maven Central mirror
+    shell: bash
+    run: |
+      mkdir -p "$HOME/.gradle/init.d"
+      cp "$GITHUB_WORKSPACE/.github/gradle/ci-maven-mirror.init.gradle" "$HOME/.gradle/init.d/"
+  - uses: gradle/actions/setup-gradle@v6.4.1
+    with:
+      cache-read-only: ${{ inputs.cache-read-only || github.ref_name != github.event.repository.default_branch }}
