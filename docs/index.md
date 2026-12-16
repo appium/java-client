@@ -55,8 +55,8 @@ once, and name the drivers (and plugins) you use without a version.
 | Flutter apps | `FlutterIntegrationDriver` | `io.appium:flutter-integration-driver` | [Flutter Integration](drivers/flutter-integration.md) |
 | Any other driver | `AppiumDriver` | `io.appium:java-client` | [Architecture](concepts/architecture.md) |
 
-The plugins of the Appium server have clients too: [Storage](plugins/storage.md), [Images](plugins/images.md) and
-[Execute driver](plugins/execute-driver.md). The
+The plugins of the Appium server have clients too: [Storage](plugins/storage.md), [Images](plugins/images.md),
+[Execute driver](plugins/execute-driver.md) and [Flutter](plugins/flutter.md). The
 [Selenium bridge](selenium-bridge.md) (`io.appium:java-client-selenium-bridge`) lets code that needs Selenium's
 `RemoteWebDriver` (the `Augmenter`, BiDi modules) work with an Appium session.
 

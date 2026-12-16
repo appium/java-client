@@ -62,6 +62,12 @@ release {
             paths = ['plugins/execute-driver']
             changelogFile = 'plugins/execute-driver/CHANGELOG.md'
         }
+        register('flutter-plugin') {
+            tagPrefix = 'flutter-plugin-v'
+            versionProperty = 'flutter-plugin.version'
+            paths = ['plugins/flutter']
+            changelogFile = 'plugins/flutter/CHANGELOG.md'
+        }
         register('xcuitest-driver') {
             tagPrefix = 'xcuitest-driver-v'
             versionProperty = 'xcuitest-driver.version'

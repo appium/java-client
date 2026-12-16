@@ -15,7 +15,7 @@ graph TD
         FLU[flutter-integration-driver]
     end
     subgraph "Plugin modules"
-        PL[storage / images / execute-driver]
+        PL[storage / images / execute-driver / flutter]
     end
     CORE[java-client: core]
     SEL[selenium-api]

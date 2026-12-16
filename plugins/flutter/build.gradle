@@ -1,0 +1,13 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Appium Flutter plugin'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.plugins.flutter')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    testImplementation project(':testkit')
+}
