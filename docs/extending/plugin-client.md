@@ -2,7 +2,7 @@
 
 A plugin client is a Java module for one Appium server plugin. The modules in this repository
 ([`images-plugin`](../plugins/images.md), [`execute-driver-plugin`](../plugins/execute-driver.md),
-[`storage-plugin`](../plugins/storage.md)) are plugin clients, and so can yours be, for a plugin that has no module here.
+[`storage-plugin`](../plugins/storage.md), [`flutter-plugin`](../plugins/flutter.md)) are plugin clients, and so can yours be, for a plugin that has no module here.
 
 A plugin client uses the same extension API as a [driver client](driver-client.md), with the same stability promise,
 so read the first sections of that page first. This page shows what is specific to plugins. The samples build a client
@@ -164,4 +164,4 @@ The same as for a [driver client](driver-client.md#packaging), with these differ
 - [Writing a driver client](driver-client.md)
 - The server side: [Build an Appium plugin](https://appium.io/docs/en/latest/developing/build-plugins/)
 - The plugin modules: [Images](../plugins/images.md), [Execute driver](../plugins/execute-driver.md),
-  [Storage](../plugins/storage.md)
+  [Storage](../plugins/storage.md), [Flutter](../plugins/flutter.md)

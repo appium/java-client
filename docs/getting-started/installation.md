@@ -81,7 +81,7 @@ driver module, for example with the generic `AppiumDriver`.
 | `io.appium:gecko-driver` | [Gecko](../drivers/gecko.md): Firefox and other Gecko browsers |
 | `io.appium:chromium-driver` | [Chromium](../drivers/chromium.md): Chrome and Edge |
 | `io.appium:flutter-integration-driver` | [Flutter Integration](../drivers/flutter-integration.md): Flutter apps (brings the UiAutomator2 and XCUITest drivers) |
-| `io.appium:storage-plugin`, `images-plugin`, `execute-driver-plugin` | Clients of the [Appium server plugins](../plugins/storage.md) |
+| `io.appium:storage-plugin`, `images-plugin`, `execute-driver-plugin`, `flutter-plugin` | Clients of the [Appium server plugins](../plugins/storage.md) |
 | `io.appium:java-client-selenium-bridge` | The [Selenium bridge](../selenium-bridge.md) for code that needs `RemoteWebDriver` |
 | `io.appium:bom` | The platform with the versions of all the above |
 

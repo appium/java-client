@@ -40,6 +40,7 @@ nav:
           - Storage: plugins/storage.md
           - Images: plugins/images.md
           - Execute Driver: plugins/execute-driver.md
+          - Flutter: plugins/flutter.md
   - API Reference: api/index.html
   - Guides:
       - Finding Elements: guides/locators.md
