@@ -211,10 +211,16 @@ public final class FlutterFinder {
         Map<String, Object> map = of(type);
         map.put("firstMatchOnly", String.valueOf(firstMatchOnly));
         map.put("matchRoot", String.valueOf(matchRoot));
-        // Flutter reads the nested finders as JSON strings
-        map.put("of", JSON.toJson(requireNonNull(of, "The 'of' finder").description));
-        map.put("matching", JSON.toJson(requireNonNull(matching, "The 'matching' finder").description));
+        map.put("of", nested(requireNonNull(of, "The 'of' finder")));
+        map.put("matching", nested(requireNonNull(matching, "The 'matching' finder")));
         return new FlutterFinder(map);
+    }
+
+    // Flutter decodes a nested finder as a Map<String, String>, so every value is a string
+    private static String nested(FlutterFinder finder) {
+        Map<String, String> strings = new LinkedHashMap<>();
+        finder.description.forEach((key, value) -> strings.put(key, String.valueOf(value)));
+        return JSON.toJson(strings);
     }
 
     /**

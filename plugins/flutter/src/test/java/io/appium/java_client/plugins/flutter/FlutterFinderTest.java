@@ -77,6 +77,26 @@ class FlutterFinderTest {
     }
 
     @Test
+    void nestsOnlyStringValues() {
+        var key = FlutterFinder.byValueKey(42);
+        var exact = FlutterFinder.bySemanticsLabel("Login");
+        var regex = FlutterFinder.bySemanticsLabel(Pattern.compile("Log.*"));
+        var keyJson = "{\"finderType\":\"ByValueKey\",\"keyValueString\":\"42\",\"keyValueType\":\"int\"}";
+        var exactJson = "{\"finderType\":\"BySemanticsLabel\",\"isRegExp\":\"false\",\"label\":\"Login\"}";
+        var regexJson = "{\"finderType\":\"BySemanticsLabel\",\"isRegExp\":\"true\",\"label\":\"Log.*\"}";
+
+        var descendant = decode(FlutterFinder.descendant(key, exact));
+        assertEquals(keyJson, descendant.get("of"));
+        assertEquals(exactJson, descendant.get("matching"));
+        var ancestor = decode(FlutterFinder.ancestor(regex, key));
+        assertEquals(regexJson, ancestor.get("of"));
+        assertEquals(keyJson, ancestor.get("matching"));
+        // the standalone ids keep the typed values
+        assertEquals(42.0, decode(key).get("keyValueString"));
+        assertEquals(Boolean.TRUE, decode(regex).get("isRegExp"));
+    }
+
+    @Test
     void isAValue() {
         assertEquals(FlutterFinder.byText("a"), FlutterFinder.byText("a"));
         assertEquals(FlutterFinder.byText("a").hashCode(), FlutterFinder.byText("a").hashCode());

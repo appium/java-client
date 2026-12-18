@@ -763,11 +763,12 @@ public interface ExecutesFlutterScripts extends ExecutesMethod {
     }
 
     /**
-     * Calls a command of a custom command extension of the app.
+     * Calls a command of a custom command extension of the app. Unlike the other extension methods it returns the
+     * response of the extension itself, without {@code isError}, and a failure of the command is an exception.
      *
      * @param command the name of the command
      * @param arguments the arguments of the command
-     * @return the response of the extension
+     * @return the response of the extension, empty if it has none
      */
     default Map<String, Object> customCommandExtension(String command, Map<String, ?> arguments) {
         Map<String, Object> parameters = new LinkedHashMap<>();

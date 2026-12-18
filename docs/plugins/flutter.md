@@ -204,8 +204,9 @@ work with the Dart VM service. The plugin reconnects by itself after a lost conn
 `requestData`, `getTextWithCommandExtension`, `dragAndDropWithCommandExtension` and `customCommandExtension` call the
 command extensions that the app registered.
 
-Methods that return a `Map` give the reply of the extension: `isError` and `response`, also when the extension reports a
-failure. For a script that has no method, `executeFlutterScript(name, args...)` runs `flutter:<name>`:
+`requestData`, `getTextWithCommandExtension` and `dragAndDropWithCommandExtension` give the whole reply of the extension:
+`isError` and `response`, also when the extension reports a failure. `customCommandExtension` is different: it returns the
+`response` of the extension only, and a failure of the command is thrown as an exception. For a script that has no method, `executeFlutterScript(name, args...)` runs `flutter:<name>`:
 
 ```java
 --8<-- "FlutterPluginSnippets.java:script"
