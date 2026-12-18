@@ -109,6 +109,9 @@
         <loc>https://appium.github.io/java-client/beta/plugins/execute-driver/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/plugins/flutter/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/plugins/images/</loc>
       </url>
       <url>

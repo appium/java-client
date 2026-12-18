@@ -82,6 +82,7 @@ io.appium.java_client.internal.process
 io.appium.java_client.internal.webdriver
 io.appium.java_client.pagefactory
 io.appium.java_client.plugins.executedriver
+io.appium.java_client.plugins.flutter
 io.appium.java_client.plugins.images
 io.appium.java_client.plugins.images.comparison
 io.appium.java_client.plugins.storage
