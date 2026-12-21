@@ -225,4 +225,18 @@ class XCUITestOptionsParityTest {
         var malformedJsonOptions = new XCUITestOptions(Map.of("appium:ignoredWebviewBundleIds", "not-json"));
         assertThrows(IllegalArgumentException.class, malformedJsonOptions::getIgnoredWebviewBundleIds);
     }
+
+    @Test
+    void fractionalSecondTimeoutsReadBackTheDurationTheyWereSetTo() {
+        // 1001 ms is sent as 1.001 seconds, and 1.001 * 1000.0 is 1000.9999999999999
+        var timeout = Duration.ofMillis(1001);
+        var options = new XCUITestOptions()
+                .setAppLaunchStateTimeoutSec(timeout)
+                .setWaitForIdleTimeout(timeout)
+                .setWdaEventloopIdleDelay(timeout);
+
+        assertEquals(Optional.of(timeout), options.getAppLaunchStateTimeoutSec());
+        assertEquals(Optional.of(timeout), options.getWaitForIdleTimeout());
+        assertEquals(Optional.of(timeout), options.getWdaEventloopIdleDelay());
+    }
 }
