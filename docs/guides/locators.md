@@ -39,6 +39,7 @@ you both the core and the module factories.
 | `io.appium:xcuitest-driver` | [`XCUITestLocators`](../api/io/appium/java_client/drivers/xcuitest/XCUITestLocators.html) | `iOSNsPredicateString`, `iOSClassChain` |
 | `io.appium:espresso-driver` | [`EspressoLocators`](../api/io/appium/java_client/drivers/espresso/EspressoLocators.html) | `androidDataMatcher`, `androidViewMatcher`, `androidViewTag`, `androidText` |
 | `io.appium:wincore-driver` | [`WincoreLocators`](../api/io/appium/java_client/drivers/wincore/WincoreLocators.html) | `windowsUIAutomation` |
+| `io.appium:linux-driver` | [`LinuxLocators`](../api/io/appium/java_client/drivers/linux/LinuxLocators.html) | `linuxPredicateString`, `linuxClassChain` |
 | `io.appium:flutter-integration-driver` | [`FlutterBy`](../api/io/appium/java_client/drivers/flutterintegration/FlutterBy.html) | `flutterKey`, `flutterType`, `flutterText`, `flutterTextContaining`, `flutterSemanticsLabel`, `flutterDescendant`, `flutterAncestor` |
 | `io.appium:images-plugin` | [`ImagesBy`](../api/io/appium/java_client/plugins/images/ImagesBy.html) | `image` |
 

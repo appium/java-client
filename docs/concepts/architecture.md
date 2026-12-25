@@ -11,7 +11,7 @@ graph TD
     subgraph "Driver modules"
         UIA[uiautomator2-driver]
         XCUI[xcuitest-driver]
-        OTH[espresso / mac2 / wincore / safari / gecko / chromium]
+        OTH[espresso / mac2 / wincore / linux / safari / gecko / chromium]
         FLU[flutter-integration-driver]
     end
     subgraph "Plugin modules"

@@ -38,6 +38,12 @@ release {
             paths = ['drivers/wincore']
             changelogFile = 'drivers/wincore/CHANGELOG.md'
         }
+        register('linux-driver') {
+            tagPrefix = 'linux-driver-v'
+            versionProperty = 'linux-driver.version'
+            paths = ['drivers/linux']
+            changelogFile = 'drivers/linux/CHANGELOG.md'
+        }
         register('flutter-integration-driver') {
             tagPrefix = 'flutter-integration-driver-v'
             versionProperty = 'flutter-integration-driver.version'

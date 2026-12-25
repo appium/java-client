@@ -81,6 +81,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 | `java-client` | `io.appium:java-client`, `io.appium:java-client-selenium-bridge` | `v<version>` | `appiumClient.version` |
 | `mac2-driver` | `io.appium:mac2-driver` | `mac2-driver-v<version>` | `mac2-driver.version` |
 | `wincore-driver` | `io.appium:wincore-driver` | `wincore-driver-v<version>` | `wincore-driver.version` |
+| `linux-driver` | `io.appium:linux-driver` | `linux-driver-v<version>` | `linux-driver.version` |
 | `flutter-integration-driver` | `io.appium:flutter-integration-driver` | `flutter-integration-driver-v<version>` | `flutter-integration-driver.version` |
 | `storage-plugin` | `io.appium:storage-plugin` | `storage-plugin-v<version>` | `storage-plugin.version` |
 | `images-plugin` | `io.appium:images-plugin` | `images-plugin-v<version>` | `images-plugin.version` |

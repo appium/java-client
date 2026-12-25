@@ -67,7 +67,7 @@ with their common superclass and name the class of each content:
 | Annotation | The widget class of |
 |---|---|
 | `@OverrideWidget(html = ...)` | A browser or a WebView |
-| `@UiAutomator2OverrideWidget`, `@EspressoOverrideWidget`, `@XCUITestOverrideWidget`, `@WincoreOverrideWidget` | The native content of that driver |
+| `@UiAutomator2OverrideWidget`, `@EspressoOverrideWidget`, `@XCUITestOverrideWidget`, `@WincoreOverrideWidget`, `@LinuxOverrideWidget` | The native content of that driver |
 
 ```java
 --8<-- "PageObjectWidgetsSnippets.java:override-widget"

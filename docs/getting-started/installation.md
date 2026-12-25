@@ -77,6 +77,7 @@ driver module, for example with the generic `AppiumDriver`.
 | `io.appium:xcuitest-driver` | [XCUITest](../drivers/xcuitest.md): iOS and tvOS |
 | `io.appium:mac2-driver` | [Mac2](../drivers/mac2.md): macOS applications |
 | `io.appium:wincore-driver` | [Wincore](../drivers/wincore.md): Windows applications |
+| `io.appium:linux-driver` | [Linux](../drivers/linux.md): Linux desktop applications |
 | `io.appium:safari-driver` | [Safari](../drivers/safari.md): desktop and iOS Safari |
 | `io.appium:gecko-driver` | [Gecko](../drivers/gecko.md): Firefox and other Gecko browsers |
 | `io.appium:chromium-driver` | [Chromium](../drivers/chromium.md): Chrome and Edge |

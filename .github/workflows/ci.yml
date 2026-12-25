@@ -202,6 +202,7 @@ jobs:
       with:
         driver-name: ${{ matrix.driver-name }}
         driver-package: ${{ matrix.driver-package }}
+        driver-source: ${{ matrix.driver-source }}
         plugins: ${{ matrix.plugins }}
         stable: ${{ matrix.stable }}
         extra-driver-package: ${{ matrix.extra-driver-package }}
@@ -225,6 +226,12 @@ jobs:
       with:
         xcode-version: ${{ env.XCODE_VERSION }}
 
+    - name: Prepare the Linux desktop
+      if: matrix.setup == 'linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends at-spi2-core dbus-user-session mutter gnome-calculator
+
     - name: Run the E2E tests on an Android emulator
       if: matrix.setup == 'android' && steps.appium.outputs.supported == 'true'
       uses: ./.github/actions/android-emulator
@@ -235,8 +242,13 @@ jobs:
         target: ${{ env.ANDROID_EMU_TARGET }}
 
     - name: Run the E2E tests
-      if: matrix.setup != 'android' && steps.appium.outputs.supported == 'true'
+      if: matrix.setup != 'android' && matrix.setup != 'linux' && steps.appium.outputs.supported == 'true'
       run: ./gradlew ${{ matrix.task }} ${{ matrix.gradle-args }}
+
+    # Appium, started by the tests, must run inside the session that owns the apps; so no daemon outside of it
+    - name: Run the E2E tests in a headless Linux desktop
+      if: matrix.setup == 'linux' && steps.appium.outputs.supported == 'true'
+      run: dbus-run-session -- .github/scripts/headless-linux.sh ./gradlew --no-daemon ${{ matrix.task }}
 
   # The required check: a skipped e2e job (nothing to run) would block the merge, this one always reports;
   # it also fails when the build does

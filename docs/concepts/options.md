@@ -25,6 +25,7 @@ The options of the other platforms look the same.
 | XCUITest | `io.appium.java_client.drivers.xcuitest.options.XCUITestOptions` | `XCuiTest` |
 | Mac2 | `io.appium.java_client.drivers.mac2.options.Mac2Options` | `Mac2` |
 | Wincore | `io.appium.java_client.drivers.wincore.options.WincoreOptions` | `Wincore` |
+| Linux | `io.appium.java_client.drivers.linux.options.LinuxOptions` | `Linux` |
 | Safari | `io.appium.java_client.drivers.safari.options.SafariOptions` | `Safari` |
 | Gecko | `io.appium.java_client.drivers.gecko.options.GeckoOptions` | `Gecko` |
 | Chromium | `io.appium.java_client.drivers.chromium.options.ChromiumOptions` | `Chromium` |

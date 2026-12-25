@@ -64,6 +64,7 @@ JitPack, and [Compatibility](docs/compatibility.md) for the supported Java, Sele
 | iOS, tvOS | [XCUITest](docs/drivers/xcuitest.md) (`XCUITestDriver`) | `io.appium:xcuitest-driver` |
 | macOS | [Mac2](docs/drivers/mac2.md) (`Mac2Driver`) | `io.appium:mac2-driver` |
 | Windows | [Wincore](docs/drivers/wincore.md) (`WincoreDriver`) | `io.appium:wincore-driver` |
+| Linux | [Linux](docs/drivers/linux.md) (`LinuxDriver`) | `io.appium:linux-driver` |
 | Safari | [Safari](docs/drivers/safari.md) (`SafariDriver`) | `io.appium:safari-driver` |
 | Firefox | [Gecko](docs/drivers/gecko.md) (`GeckoDriver`) | `io.appium:gecko-driver` |
 | Chrome, Edge | [Chromium](docs/drivers/chromium.md) (`ChromiumDriver`) | `io.appium:chromium-driver` |

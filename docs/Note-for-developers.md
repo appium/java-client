@@ -80,6 +80,7 @@ servers first.
 | `e2eSafariTest` | `safari` | macOS with Safari and the remote automation enabled (`sudo safaridriver --enable`) |
 | `e2eMac2Test` | `mac2` | macOS with Xcode and the Accessibility permission of Xcode Helper |
 | `e2eWincoreTest` | `wincore` | Windows |
+| `e2eLinuxTest` | `@appium/linux-driver` (`appium driver install --source=npm`) | Linux with GNOME Calculator in a desktop session, headless: `dbus-run-session -- .github/scripts/headless-linux.sh ./gradlew --no-daemon :linux-driver:e2eLinuxTest` |
 | `e2eGeckoTest`, `e2eChromiumTest` | `gecko`, `chromium` | The browser on the machine |
 | `e2eStorageTest` | plugin `storage` | `appium plugin install storage` |
 | `e2eExecuteDriverTest` | driver `chromium`, plugin `execute-driver` | Both installed |

@@ -49,6 +49,7 @@ once, and name the drivers (and plugins) you use without a version.
 | iOS, tvOS | `XCUITestDriver` | `io.appium:xcuitest-driver` | [XCUITest](drivers/xcuitest.md) |
 | macOS | `Mac2Driver` | `io.appium:mac2-driver` | [Mac2](drivers/mac2.md) |
 | Windows | `WincoreDriver` | `io.appium:wincore-driver` | [Wincore](drivers/wincore.md) |
+| Linux | `LinuxDriver` | `io.appium:linux-driver` | [Linux](drivers/linux.md) |
 | Safari | `SafariDriver` | `io.appium:safari-driver` | [Safari](drivers/safari.md) |
 | Firefox | `GeckoDriver` | `io.appium:gecko-driver` | [Gecko](drivers/gecko.md) |
 | Chrome, Edge | `ChromiumDriver` | `io.appium:chromium-driver` | [Chromium](drivers/chromium.md) |
