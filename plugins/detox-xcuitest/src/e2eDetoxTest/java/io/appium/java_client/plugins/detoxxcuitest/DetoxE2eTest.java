@@ -19,9 +19,13 @@ package io.appium.java_client.plugins.detoxxcuitest;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.plugins.detoxxcuitest.pagefactory.DetoxFindBy;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.service.local.flags.GeneralServerFlag;
+import io.appium.java_client.support.PageFactory;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebElement;
 
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -33,6 +37,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The green path of the client against the real plugin on a simulator. */
 class DetoxE2eTest {
+    static class DoubleTapScreen {
+        @DetoxFindBy(predicate = "id == 'doubleTapMe'")
+        WebElement button;
+    }
+
     @Test
     void runsAGestureInTheDetoxContext() throws MalformedURLException {
         var service = new AppiumServiceBuilder()
@@ -63,7 +72,9 @@ class DetoxE2eTest {
                 driver.findElement(AppiumBy.accessibilityId("doubleTap")).click();
 
                 var detox = new DetoxXcuitestPlugin<>(driver);
-                detox.multiTap(driver.findElement(DetoxBy.predicate("id == 'doubleTapMe'")), 2);
+                var screen = new DoubleTapScreen();
+                PageFactory.initElements(new AppiumFieldDecorator(detox.pageContext()), screen);
+                detox.multiTap(screen.button, 2);
 
                 // alerts are XCUITest's job
                 driver.context(DetoxContext.NATIVE_APP.getName());

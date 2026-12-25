@@ -3,7 +3,7 @@
 The [Appium Detox XCUITest plugin](https://github.com/appium/appium-ios/tree/main/packages/detox-plugin) adds a `DETOX`
 context to XCUITest sessions on **simulators**. In that context, commands are served by the
 [Detox](https://github.com/wix/Detox) framework inside the app, which waits for the app to be idle. The `NATIVE_APP`
-context keeps using XCUITest. `DetoxXcuitestPlugin`, `DetoxOptions` and `DetoxBy` are the Java side.
+context keeps using XCUITest. `DetoxXcuitestPlugin`, `DetoxOptions`, `DetoxBy` and `@DetoxFindBy` are the Java side.
 
 Install the plugin on the server and start the server with it:
 
@@ -101,6 +101,35 @@ enabled, rect and element screenshot. The locators are:
 
 Other locators fail. See [Elements](https://github.com/appium/appium-ios/blob/main/packages/detox-plugin/docs/elements.md)
 for how Detox elements behave, for example that an element is matched again on every command.
+
+## Page Objects
+
+The page factory treats the `DETOX` context of an `XCUITestDriver` as web content. With the driver it reads only
+`@FindBy` there: `@XCUITestFindBy` and fields without an annotation do not work.
+
+For a screen of the `DETOX` context, use `@DetoxFindBy` and give the page factory `detox.pageContext()` instead of
+the driver:
+
+```java
+--8<-- "DetoxXcuitestPluginSnippets.java:page"
+```
+
+```java
+--8<-- "DetoxXcuitestPluginSnippets.java:page-init"
+```
+
+`@DetoxFindBy` has the members `predicate`, `accessibility`, `id`, `name`, `className` and `xpath`.
+[`@DetoxFindBys` and `@DetoxFindAll`](../api/io/appium/java_client/plugins/detoxxcuitest/pagefactory/package-summary.html)
+chain or combine them. Keep two limits in mind:
+
+- Such a page object is for the `DETOX` context only: the annotations of the driver are ignored on it.
+- Fields inside a `Widget` still read only `@FindBy`.
+
+A screen that is used in both contexts can carry both kinds of annotations and be initialized with the driver:
+
+```java
+--8<-- "DetoxXcuitestPluginSnippets.java:both-contexts"
+```
 
 ## Gestures
 

@@ -18,6 +18,7 @@ package io.appium.java_client.plugins.detoxxcuitest;
 
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.remote.Response;
+import org.openqa.selenium.SearchContext;
 
 import java.util.Map;
 
@@ -59,6 +60,23 @@ public class DetoxXcuitestPlugin<D extends AppiumDriver> implements ExecutesDeto
      */
     public D driver() {
         return driver;
+    }
+
+    /**
+     * Returns the search context for page objects of the {@code DETOX} context. It makes the page factory use the
+     * {@code Detox*} annotations instead of the ones of the driver:
+     *
+     * <pre>
+     * PageFactory.initElements(new AppiumFieldDecorator(detox.pageContext()), page);
+     * </pre>
+     *
+     * <p>Switch to {@link DetoxContext#DETOX} before the elements are used. Fields inside a
+     * {@link io.appium.java_client.pagefactory.Widget} read only {@code @FindBy}.</p>
+     *
+     * @return the search context, the same one for every plugin client of the driver
+     */
+    public SearchContext pageContext() {
+        return DetoxPageContext.of(driver);
     }
 
     @Override

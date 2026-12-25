@@ -18,6 +18,8 @@ package io.appium.java_client.docs;
 
 import io.appium.java_client.drivers.xcuitest.XCUITestDriver;
 import io.appium.java_client.drivers.xcuitest.options.XCUITestOptions;
+import io.appium.java_client.drivers.xcuitest.pagefactory.XCUITestFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxBy;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxContext;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxDirection;
@@ -26,7 +28,10 @@ import io.appium.java_client.plugins.detoxxcuitest.DetoxOptions;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxSpeed;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxSwipeOptions;
 import io.appium.java_client.plugins.detoxxcuitest.DetoxXcuitestPlugin;
+import io.appium.java_client.plugins.detoxxcuitest.pagefactory.DetoxFindBy;
+import io.appium.java_client.support.PageFactory;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -77,5 +82,33 @@ class DetoxXcuitestPluginSnippets {
         detox.multiTap(row, 2);
         detox.adjustSlider(slider, 0.25);
         // --8<-- [end:gestures]
+    }
+
+    // --8<-- [start:page]
+    static class SettingsScreen {
+        @DetoxFindBy(predicate = "type == 'UIButton' AND label == 'Save'")
+        private WebElement save;
+
+        @DetoxFindBy(accessibility = "row")
+        private List<WebElement> rows;
+    }
+    // --8<-- [end:page]
+
+    // --8<-- [start:both-contexts]
+    static class LoginScreen {
+        @XCUITestFindBy(iOSNsPredicate = "name == 'login'")  // NATIVE_APP
+        @FindBy(id = "login")                                // DETOX: the testID
+        private WebElement login;
+    }
+    // --8<-- [end:both-contexts]
+
+    void pageObject(DetoxXcuitestPlugin<XCUITestDriver> detox) {
+        // --8<-- [start:page-init]
+        var screen = new SettingsScreen();
+        PageFactory.initElements(new AppiumFieldDecorator(detox.pageContext()), screen);
+
+        detox.driver().context(DetoxContext.DETOX.getName());
+        screen.save.click();
+        // --8<-- [end:page-init]
     }
 }
