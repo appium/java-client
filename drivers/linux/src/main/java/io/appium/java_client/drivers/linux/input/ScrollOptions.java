@@ -17,6 +17,8 @@
 package io.appium.java_client.drivers.linux.input;
 
 import io.appium.java_client.remote.AppiumWebElement;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WrapsElement;
 
 import java.time.Duration;
 import java.util.HashMap;
@@ -35,11 +37,19 @@ public final class ScrollOptions {
     /**
      * Counts the position from the element instead of the current window.
      *
-     * @param element the origin
+     * @param element the origin; may be wrapped by a decorator or a page object
      * @return self instance for chaining
+     * @throws IllegalArgumentException if it is not an element of an Appium driver
      */
-    public ScrollOptions setElement(AppiumWebElement element) {
-        arguments.put("elementId", element.getId());
+    public ScrollOptions setElement(WebElement element) {
+        var target = element;
+        while (target instanceof WrapsElement) {
+            target = ((WrapsElement) target).getWrappedElement();
+        }
+        if (!(target instanceof AppiumWebElement)) {
+            throw new IllegalArgumentException("Not an element of an Appium driver: " + element);
+        }
+        arguments.put("elementId", ((AppiumWebElement) target).getId());
         return this;
     }
 

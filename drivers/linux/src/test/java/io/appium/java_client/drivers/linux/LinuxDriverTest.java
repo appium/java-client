@@ -16,6 +16,7 @@
 
 package io.appium.java_client.drivers.linux;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.drivers.linux.appmanagement.AppTarget;
 import io.appium.java_client.drivers.linux.appmanagement.ApplicationState;
 import io.appium.java_client.drivers.linux.input.ScrollOptions;
@@ -28,6 +29,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Rectangle;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.events.EventFiringDecorator;
+import org.openqa.selenium.support.events.WebDriverListener;
 
 import java.time.Duration;
 import java.util.List;
@@ -182,6 +186,20 @@ class LinuxDriverTest {
         driver.scroll(new ScrollOptions().setOffset(1, 2).setDelta(0, 100).setDuration(Duration.ofSeconds(1)));
 
         assertScript("linux: scroll", Map.of("x", 1.0, "y", 2.0, "deltaX", 0.0, "deltaY", 100.0, "duration", 1000.0));
+    }
+
+    @Test
+    void scrollsFromAPlainOrDecoratedElement() {
+        var driver = driver();
+        server.respond("POST /session/s1/element",
+                "{\"value\":{\"element-6066-11e4-a52e-4f735466cecf\":\"e1\"}}");
+        var decorated = new EventFiringDecorator<>(WebDriver.class, new WebDriverListener() {}).decorate(driver);
+        var locator = AppiumBy.className("list");
+
+        for (var element : List.of(driver.findElement(locator), decorated.findElement(locator))) {
+            driver.scroll(new ScrollOptions().setElement(element));
+            assertScript("linux: scroll", Map.of("elementId", "e1"));
+        }
     }
 
     @Test

@@ -132,7 +132,8 @@ The typed methods call the [`linux:` execute methods](https://appium.github.io/a
 
 ### Scrolling and Clipboard
 
-Both need the [native helper](https://appium.github.io/appium-linux-driver/latest/getting-started/#native-helper) of the driver.
+Both need the [native helper](https://appium.github.io/appium-linux-driver/latest/getting-started/#native-helper) of the driver,
+and on GNOME also its [Shell extension](https://appium.github.io/appium-linux-driver/latest/guides/compositor-setup/#gnome-shell-extension).
 
 ```java
 --8<-- "LinuxSnippets.java:input"

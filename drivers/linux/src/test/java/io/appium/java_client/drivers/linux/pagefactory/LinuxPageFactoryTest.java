@@ -50,6 +50,8 @@ class LinuxPageFactoryTest {
 
         @LinuxFindBy(className = "button")
         WebElement className;
+
+        WebElement unannotated;
     }
 
     @AfterEach
@@ -74,5 +76,6 @@ class LinuxPageFactoryTest {
         assertFind(page.accessibility, "accessibility id", "b");
         assertFind(page.id, "id", "c");
         assertFind(page.className, "class name", "button");
+        assertFind(page.unannotated, "id", "unannotated");
     }
 }

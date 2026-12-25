@@ -36,8 +36,8 @@ public interface SupportsWebviewDevtoolsPortOption<T extends BaseOptions<T>> ext
     String WEBVIEW_DEVTOOLS_PORT_OPTION = "webviewDevtoolsPort";
 
     /**
-     * The debugging port of the web views. Required with {@code noReset} and {@code processId}; a free port in
-     * 10900-11000 is chosen by default.
+     * The debugging port of the web views. Required with {@code noReset} or {@code processId}; otherwise a free
+     * port in 10900-11000 is chosen by default.
      *
      * @param value the capability value.
      * @return self instance for chaining.

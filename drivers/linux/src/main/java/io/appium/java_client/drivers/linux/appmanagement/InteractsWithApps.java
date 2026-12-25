@@ -71,7 +71,8 @@ public interface InteractsWithApps extends ExecutesMethod {
     }
 
     /**
-     * Brings the application to the front and makes it the application under test. Starts it if needed.
+     * Brings the application to the front and makes it the application under test. A path target is started
+     * if it is not running; a process target must be running.
      *
      * @param app the application
      * @return the window handles of the application

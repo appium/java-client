@@ -8,6 +8,7 @@ jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.
 
 dependencies {
     testImplementation project(':testkit')
+    testImplementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
 }
 
 testing {

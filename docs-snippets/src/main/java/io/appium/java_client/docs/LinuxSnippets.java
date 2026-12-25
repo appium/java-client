@@ -12,7 +12,6 @@ import io.appium.java_client.drivers.linux.pagefactory.LinuxFindBy;
 import io.appium.java_client.drivers.linux.screenstream.ScreenStreamOptions;
 import io.appium.java_client.drivers.linux.screenstream.StreamKind;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 import io.appium.java_client.support.PageFactory;
 import org.openqa.selenium.OutputType;
@@ -114,7 +113,7 @@ class LinuxSnippets {
 
     void input(LinuxDriver driver) {
         // --8<-- [start:input]
-        var list = (AppiumWebElement) driver.findElement(AppiumBy.className("list"));
+        var list = driver.findElement(AppiumBy.className("list"));
         driver.scroll(new ScrollOptions()
                 .setElement(list)
                 .setDelta(0, 200)
@@ -126,8 +125,8 @@ class LinuxSnippets {
 
     void screenshots(LinuxDriver driver) {
         // --8<-- [start:screenshots]
-        for (var display : driver.listDisplays()) {
-            File picture = driver.takeDisplayScreenshot(display.getId()).getScreenshot(OutputType.FILE);
+        for (var screenshot : driver.takeDisplayScreenshots()) {
+            File picture = screenshot.getScreenshot(OutputType.FILE);
         }
         File window = driver.takeWindowScreenshot(OutputType.FILE);
         // --8<-- [end:screenshots]
