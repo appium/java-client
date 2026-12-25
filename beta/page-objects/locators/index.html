@@ -337,6 +337,8 @@
       
         
       
+        
+      
     
     
     
@@ -1001,6 +1003,8 @@
       
         
       
+        
+      
     
     
     
@@ -1168,6 +1172,33 @@
     
   
   Wincore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../drivers/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux
 
     
   </span>
@@ -3121,8 +3152,15 @@ add the locators of the platform to the common ones.</p>
 <td><code>drivers.xcuitest.pagefactory</code></td>
 <td><a href="../../api/io/appium/java_client/drivers/xcuitest/pagefactory/XCUITestFindBy.html"><code>XCUITestFindBy</code></a>, <code>XCUITestFindBys</code>, <code>XCUITestFindAll</code>, <code>XCUITestBy</code></td>
 </tr>
+<tr>
+<td>Linux</td>
+<td><code>drivers.linux.pagefactory</code></td>
+<td><a href="../../api/io/appium/java_client/drivers/linux/pagefactory/LinuxFindBy.html"><code>LinuxFindBy</code></a>, <code>LinuxFindBys</code>, <code>LinuxFindAll</code>, <code>LinuxBy</code></td>
+</tr>
 </tbody>
 </table>
+<p><code>LinuxFindBy</code> has <code>accessibility</code>, <code>id</code>, <code>className</code>, <code>xpath</code>, <code>linuxPredicate</code>, <code>linuxClassChain</code> and <code>priority</code>; the
+<a href="../../drivers/linux/#page-objects">Linux driver</a> page has an example.</p>
 <p>The decorator reads only the annotations of the driver in use. A <code>@XCUITestFindBy</code> on a field is ignored when the test
 runs on <code>UiAutomator2Driver</code>.</p>
 <div class="admonition warning">

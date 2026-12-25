@@ -55,6 +55,9 @@
         <loc>https://appium.github.io/java-client/beta/drivers/gecko/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/drivers/linux/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/drivers/mac2/</loc>
       </url>
       <url>

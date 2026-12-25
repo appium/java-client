@@ -337,6 +337,8 @@
       
         
       
+        
+      
     
     
     
@@ -1003,6 +1005,8 @@
       
         
       
+        
+      
     
     
     
@@ -1170,6 +1174,33 @@
     
   
   Wincore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drivers/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux
 
     
   </span>
@@ -3236,6 +3267,11 @@ servers first.</p>
 <td>Windows</td>
 </tr>
 <tr>
+<td><code>e2eLinuxTest</code></td>
+<td><code>@appium/linux-driver</code> (<code>appium driver install --source=npm</code>)</td>
+<td>Linux with GNOME Calculator in a desktop session, headless: <code>dbus-run-session -- .github/scripts/headless-linux.sh ./gradlew --no-daemon :linux-driver:e2eLinuxTest</code></td>
+</tr>
+<tr>
 <td><code>e2eGeckoTest</code>, <code>e2eChromiumTest</code></td>
 <td><code>gecko</code>, <code>chromium</code></td>
 <td>The browser on the machine</td>
@@ -3322,11 +3358,15 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 </tr>
 <tr>
 <td><code>setup</code></td>
-<td><code>android</code> (runs the task on an emulator), <code>ios</code> (Xcode, simulator, prebuilt WebDriverAgent), <code>safari</code> (enables the remote automation of desktop Safari), <code>mac2</code> (Xcode, the Accessibility permission of Xcode Helper) or <code>none</code> (the runner as it is, e.g. for the browser drivers)</td>
+<td><code>android</code> (runs the task on an emulator), <code>ios</code> (Xcode, simulator, prebuilt WebDriverAgent), <code>safari</code> (enables the remote automation of desktop Safari), <code>mac2</code> (Xcode, the Accessibility permission of Xcode Helper), <code>linux</code> (desktop packages, runs the task in a headless Wayland session) or <code>none</code> (the runner as it is, e.g. for the browser drivers)</td>
 </tr>
 <tr>
 <td><code>driver-name</code>, <code>driver-package</code></td>
 <td>The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver</td>
+</tr>
+<tr>
+<td><code>driver-source</code></td>
+<td><code>npm</code> installs <code>driver-package</code> from npm, for a driver that Appium does not know by name</td>
 </tr>
 <tr>
 <td><code>plugins</code></td>

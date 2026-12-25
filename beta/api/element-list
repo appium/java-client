@@ -26,6 +26,14 @@ io.appium.java_client.drivers.flutterintegration.commands
 io.appium.java_client.drivers.flutterintegration.options
 io.appium.java_client.drivers.gecko
 io.appium.java_client.drivers.gecko.options
+io.appium.java_client.drivers.linux
+io.appium.java_client.drivers.linux.appmanagement
+io.appium.java_client.drivers.linux.clipboard
+io.appium.java_client.drivers.linux.display
+io.appium.java_client.drivers.linux.input
+io.appium.java_client.drivers.linux.options
+io.appium.java_client.drivers.linux.pagefactory
+io.appium.java_client.drivers.linux.screenstream
 io.appium.java_client.drivers.mac2
 io.appium.java_client.drivers.mac2.options
 io.appium.java_client.drivers.mac2.screenrecording
