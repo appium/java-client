@@ -39,7 +39,6 @@ class DetoxOptionsTest {
                 .port(8099)
                 .maxTimerWait(Duration.ofMillis(1500))
                 .blacklistUrls(List.of(".*analytics.*"))
-                .synchronizationDisabled(false)
                 .build();
 
         assertEquals(Map.of(
@@ -47,8 +46,7 @@ class DetoxOptionsTest {
                 "port", 8099,
                 "syncSettings", Map.of(
                         "maxTimerWait", 1500L,
-                        "blacklistURLs", List.of(".*analytics.*"),
-                        "disabled", false)),
+                        "blacklistURLs", List.of(".*analytics.*"))),
                 options.toCapabilityValue());
     }
 

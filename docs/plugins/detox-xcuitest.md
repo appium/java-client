@@ -5,7 +5,7 @@ context to XCUITest sessions on **simulators**. In that context, commands are se
 [Detox](https://github.com/wix/Detox) framework inside the app, which waits for the app to be idle. The `NATIVE_APP`
 context keeps using XCUITest. `DetoxXcuitestPlugin`, `DetoxOptions`, `DetoxBy` and `@DetoxFindBy` are the Java side.
 
-Install the plugin on the server and start the server with it:
+The plugin needs Appium 4. Install it on the server and start the server with it:
 
 ```bash
 appium driver install xcuitest
@@ -123,7 +123,8 @@ the driver:
 chain or combine them. Keep two limits in mind:
 
 - Such a page object is for the `DETOX` context only: the annotations of the driver are ignored on it.
-- Fields inside a `Widget` still read only `@FindBy`.
+- Fields inside a `Widget` still read only `@FindBy`. A `@DetoxFindAll` field of the page that is typed as a widget
+  searches the nested fields in the first matched root only.
 
 A screen that is used in both contexts can carry both kinds of annotations and be initialized with the driver:
 

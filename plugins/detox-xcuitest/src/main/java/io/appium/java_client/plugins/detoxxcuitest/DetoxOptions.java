@@ -148,17 +148,6 @@ public final class DetoxOptions {
         }
 
         /**
-         * Turns the synchronization of Detox with the app off or on.
-         *
-         * @param disabled whether commands run without waiting for the app to be idle
-         * @return this builder
-         */
-        public Builder synchronizationDisabled(boolean disabled) {
-            syncSettings.put("disabled", disabled);
-            return this;
-        }
-
-        /**
          * Builds the options.
          *
          * @return the options
