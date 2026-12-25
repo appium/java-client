@@ -20,9 +20,11 @@ import io.appium.java_client.drivers.gecko.options.GeckoOptions;
 import io.appium.java_client.drivers.gecko.options.Verbosity;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Platform;
+import org.openqa.selenium.Proxy;
 
 import java.time.Duration;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -43,5 +45,11 @@ class GeckoOptionsTest {
         assertEquals(Verbosity.TRACE, options.getVerbosity().orElse(null));
         assertEquals("yolo", options.getMozFirefoxOptions().orElse(null)
                 .get("profile"));
+    }
+
+    @Test
+    void canRoundTripSocksProxy() {
+        Proxy socksProxy = new Proxy().setSocksProxy("127.0.0.1:1080").setSocksVersion(5);
+        assertEquals(Optional.of(socksProxy), new GeckoOptions().setProxy(socksProxy).getProxy());
     }
 }
