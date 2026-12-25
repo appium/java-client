@@ -72,7 +72,8 @@ JitPack, and [Compatibility](docs/compatibility.md) for the supported Java, Sele
 
 The clients of the Appium server plugins are artifacts too: [Storage](docs/plugins/storage.md) (`io.appium:storage-plugin`),
 [Images](docs/plugins/images.md) (`io.appium:images-plugin`), [Execute driver](docs/plugins/execute-driver.md)
-(`io.appium:execute-driver-plugin`) and [Flutter](docs/plugins/flutter.md) (`io.appium:flutter-plugin`). For a driver that has no module, use `AppiumDriver` from the core.
+(`io.appium:execute-driver-plugin`), [Flutter](docs/plugins/flutter.md) (`io.appium:flutter-plugin`) and
+[Detox XCUITest](docs/plugins/detox-xcuitest.md) (`io.appium:detox-xcuitest-plugin`). For a driver that has no module, use `AppiumDriver` from the core.
 A client for a driver or plugin that has no module is described in [Extending the client](docs/extending/index.md). Code that needs Selenium's `RemoteWebDriver` (the `Augmenter`, BiDi) can use [`io.appium:java-client-selenium-bridge`](docs/selenium-bridge.md).
 
 ## Usage Example

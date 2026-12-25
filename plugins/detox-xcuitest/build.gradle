@@ -1,0 +1,36 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Appium Detox XCUITest plugin'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.plugins.detoxxcuitest')
+
+dependencies {
+    implementation 'org.jspecify:jspecify:1.0.1'
+    testImplementation project(':testkit')
+}
+
+testing {
+    suites {
+        test {
+            dependencies {
+                implementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
+            }
+        }
+
+        e2eDetoxTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+                implementation project(':xcuitest-driver')
+                implementation project(':testkit')
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}

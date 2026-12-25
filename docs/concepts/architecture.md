@@ -15,7 +15,7 @@ graph TD
         FLU[flutter-integration-driver]
     end
     subgraph "Plugin modules"
-        PL[storage / images / execute-driver / flutter]
+        PL[storage / images / execute-driver / flutter / detox-xcuitest]
     end
     CORE[java-client: core]
     SEL[selenium-api]

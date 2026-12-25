@@ -154,6 +154,7 @@ the other workflows are ignored. The jobs are listed in `.github/e2e-matrix.json
 | `driver-name`, `driver-package` | The driver to install in Appium (name in Appium, npm package whose peer range picks the version); none for a plugin that needs no driver |
 | `driver-source` | `npm` installs `driver-package` from npm, for a driver that Appium does not know by name |
 | `plugins` | The plugins to install in Appium, separated by spaces (`storage`, `execute-driver`) |
+| `plugin-source` | `npm` installs the `plugins` from npm, for a plugin that Appium does not know by name |
 | `stable` | `true` forces the stable Appium server |
 | `extra-driver-package` | A second driver installed from npm (the Flutter driver); the job is skipped if no version supports the stable server |
 | `gradle-args` | Extra Gradle arguments, the shell expands the variables of the workflow |
