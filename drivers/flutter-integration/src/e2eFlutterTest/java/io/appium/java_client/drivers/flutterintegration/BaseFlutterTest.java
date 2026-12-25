@@ -73,6 +73,7 @@ class BaseFlutterTest {
                     .setApp(System.getProperty("flutterApp"))
                     .setDeviceName(deviceName)
                     .setPlatformVersion(platformVersion)
+                    .setIsHeadless(true)
                     .setWdaLaunchTimeout(Duration.ofMinutes(4))
                     .setSimulatorStartupTimeout(Duration.ofMinutes(5));
             if (PREBUILT_WDA_PATH != null) {
