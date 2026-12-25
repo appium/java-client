@@ -74,6 +74,12 @@ release {
             paths = ['plugins/flutter']
             changelogFile = 'plugins/flutter/CHANGELOG.md'
         }
+        register('detox-xcuitest-plugin') {
+            tagPrefix = 'detox-xcuitest-plugin-v'
+            versionProperty = 'detox-xcuitest-plugin.version'
+            paths = ['plugins/detox-xcuitest']
+            changelogFile = 'plugins/detox-xcuitest/CHANGELOG.md'
+        }
         register('xcuitest-driver') {
             tagPrefix = 'xcuitest-driver-v'
             versionProperty = 'xcuitest-driver.version'

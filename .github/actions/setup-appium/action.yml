@@ -17,6 +17,9 @@ inputs:
   plugins:
     description: The plugins to install, separated by spaces, for example `storage execute-driver`
     default: ''
+  plugin-source:
+    description: "'npm' installs the plugins by their packages, for plugins that the server does not know by name"
+    default: ''
   stable:
     description: "'true' forces the stable server (the Flutter tests)"
     default: ''
@@ -71,7 +74,7 @@ runs:
     shell: bash
     run: |
       for plugin in ${{ inputs.plugins }}; do
-        appium plugin install "$plugin"
+        appium plugin install ${{ inputs.plugin-source == 'npm' && '--source=npm' || '' }} "$plugin"
       done
 
   - name: Install ${{ inputs.extra-driver-package }}

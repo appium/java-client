@@ -87,6 +87,7 @@ publish prereleases of every unit that has releasable commits since its last tag
 | `images-plugin` | `io.appium:images-plugin` | `images-plugin-v<version>` | `images-plugin.version` |
 | `execute-driver-plugin` | `io.appium:execute-driver-plugin` | `execute-driver-plugin-v<version>` | `execute-driver-plugin.version` |
 | `flutter-plugin` | `io.appium:flutter-plugin` | `flutter-plugin-v<version>` | `flutter-plugin.version` |
+| `detox-xcuitest-plugin` | `io.appium:detox-xcuitest-plugin` | `detox-xcuitest-plugin-v<version>` | `detox-xcuitest-plugin.version` |
 | `xcuitest-driver` | `io.appium:xcuitest-driver` | `xcuitest-driver-v<version>` | `xcuitest-driver.version` |
 | `uiautomator2-driver` | `io.appium:uiautomator2-driver` | `uiautomator2-driver-v<version>` | `uiautomator2-driver.version` |
 | `espresso-driver` | `io.appium:espresso-driver` | `espresso-driver-v<version>` | `espresso-driver.version` |
