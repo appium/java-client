@@ -3132,12 +3132,8 @@ the driver:</p>
 </span></code></pre></div>
 <p><code>@DetoxFindBy</code> has the members <code>predicate</code>, <code>accessibility</code>, <code>id</code>, <code>name</code>, <code>className</code> and <code>xpath</code>.
 <a href="../../api/io/appium/java_client/plugins/detoxxcuitest/pagefactory/package-summary.html"><code>@DetoxFindBys</code> and <code>@DetoxFindAll</code></a>
-chain or combine them. Keep two limits in mind:</p>
-<ul>
-<li>Such a page object is for the <code>DETOX</code> context only: the annotations of the driver are ignored on it.</li>
-<li>Fields inside a <code>Widget</code> still read only <code>@FindBy</code>. A <code>@DetoxFindAll</code> field of the page that is typed as a widget
-  searches the nested fields in the first matched root only.</li>
-</ul>
+chain or combine them. Such a page object, including its widgets, is for the <code>DETOX</code> context only: the annotations
+of the driver are ignored on it.</p>
 <p>A screen that is used in both contexts can carry both kinds of annotations and be initialized with the driver:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">static</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LoginScreen</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nd">@XCUITestFindBy</span><span class="p">(</span><span class="n">iOSNsPredicate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"name == 'login'"</span><span class="p">)</span><span class="w">  </span><span class="c1">// NATIVE_APP</span>

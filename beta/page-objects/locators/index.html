@@ -3191,7 +3191,8 @@ add the locators of the platform to the common ones.</p>
 <p><code>LinuxFindBy</code> has <code>accessibility</code>, <code>id</code>, <code>className</code>, <code>xpath</code>, <code>linuxPredicate</code>, <code>linuxClassChain</code> and <code>priority</code>; the
 <a href="../../drivers/linux/#page-objects">Linux driver</a> page has an example.</p>
 <p>The decorator reads only the annotations of the driver in use. A <code>@XCUITestFindBy</code> on a field is ignored when the test
-runs on <code>UiAutomator2Driver</code>.</p>
+runs on <code>UiAutomator2Driver</code>. If a field has native annotations, but none applies and neither the field nor its
+widget class gives another locator, the decorator logs a warning once.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The annotations of a driver are ignored when the decorator gets a driver without native locators, for example a

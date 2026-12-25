@@ -101,11 +101,25 @@ implements <a href="locator/CacheableElementLocatorFactory.html" title="interfac
 <div class="col-last even-row-color">
 <div class="block">Creates a new element locator factory.</div>
 </div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.openqa.selenium.SearchContext,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder)" class="member-name-link">AppiumElementLocatorFactory</a><wbr>(org.openqa.selenium.SearchContext&nbsp;searchContext,
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.ref.WeakReference,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder,org.openqa.selenium.SearchContext)" class="member-name-link">AppiumElementLocatorFactory</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/WeakReference.html" title="class or interface in java.lang.ref" class="external-link">WeakReference</a>&lt;org.openqa.selenium.SearchContext&gt;&nbsp;searchContextReference,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="bys/builder/AppiumByBuilder.html" title="class in io.appium.java_client.internal.pagefactory.bys.builder">AppiumByBuilder</a>&nbsp;builder,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new element locator factory of a page object with its own content context.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.openqa.selenium.SearchContext,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder)" class="member-name-link">AppiumElementLocatorFactory</a><wbr>(org.openqa.selenium.SearchContext&nbsp;searchContext,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
  <a href="bys/builder/AppiumByBuilder.html" title="class in io.appium.java_client.internal.pagefactory.bys.builder">AppiumByBuilder</a>&nbsp;builder)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last even-row-color">
 <div class="block">Creates a new element locator factory.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(org.openqa.selenium.SearchContext,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder,org.openqa.selenium.SearchContext)" class="member-name-link">AppiumElementLocatorFactory</a><wbr>(org.openqa.selenium.SearchContext&nbsp;searchContext,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="bys/builder/AppiumByBuilder.html" title="class in io.appium.java_client.internal.pagefactory.bys.builder">AppiumByBuilder</a>&nbsp;builder,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a new element locator factory of a page object with its own content context.</div>
 </div>
 </div>
 </section>
@@ -171,6 +185,23 @@ implements <a href="locator/CacheableElementLocatorFactory.html" title="interfac
 </section>
 </li>
 <li>
+<section class="detail" id="&lt;init&gt;(org.openqa.selenium.SearchContext,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder,org.openqa.selenium.SearchContext)">
+<h3>AppiumElementLocatorFactory</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AppiumElementLocatorFactory</span><wbr><span class="parameters">(org.openqa.selenium.SearchContext&nbsp;searchContext,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="bys/builder/AppiumByBuilder.html" title="class in io.appium.java_client.internal.pagefactory.bys.builder">AppiumByBuilder</a>&nbsp;builder,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</span></div>
+<div class="block">Creates a new element locator factory of a page object with its own content context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>searchContext</code> - The context to use when finding the element</dd>
+<dd><code>duration</code> - timeout parameters for the elements to be found</dd>
+<dd><code>builder</code> - is handler of Appium-specific page object annotations</dd>
+<dd><code>contentContext</code> - decides the content type of nested lookups, or null</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(java.lang.ref.WeakReference,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder)">
 <h3>AppiumElementLocatorFactory</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AppiumElementLocatorFactory</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/WeakReference.html" title="class or interface in java.lang.ref" class="external-link">WeakReference</a>&lt;org.openqa.selenium.SearchContext&gt;&nbsp;searchContextReference,
@@ -182,6 +213,23 @@ implements <a href="locator/CacheableElementLocatorFactory.html" title="interfac
 <dd><code>searchContextReference</code> - The context reference to use when finding the element</dd>
 <dd><code>duration</code> - timeout parameters for the elements to be found</dd>
 <dd><code>builder</code> - is handler of Appium-specific page object annotations</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.ref.WeakReference,java.time.Duration,io.appium.java_client.internal.pagefactory.bys.builder.AppiumByBuilder,org.openqa.selenium.SearchContext)">
+<h3>AppiumElementLocatorFactory</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AppiumElementLocatorFactory</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/WeakReference.html" title="class or interface in java.lang.ref" class="external-link">WeakReference</a>&lt;org.openqa.selenium.SearchContext&gt;&nbsp;searchContextReference,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="bys/builder/AppiumByBuilder.html" title="class in io.appium.java_client.internal.pagefactory.bys.builder">AppiumByBuilder</a>&nbsp;builder,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</span></div>
+<div class="block">Creates a new element locator factory of a page object with its own content context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>searchContextReference</code> - The context reference to use when finding the element</dd>
+<dd><code>duration</code> - timeout parameters for the elements to be found</dd>
+<dd><code>builder</code> - is handler of Appium-specific page object annotations</dd>
+<dd><code>contentContext</code> - decides the content type of nested lookups, or null</dd>
 </dl>
 </section>
 </li>

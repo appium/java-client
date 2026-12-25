@@ -135,6 +135,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Creates the interceptor of a list of widgets.</div>
 </div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(io.appium.java_client.internal.pagefactory.locator.CacheableLocator,java.lang.ref.WeakReference,java.util.Map,java.lang.Class,java.time.Duration,io.appium.java_client.pagefactory.LocatorGroupStrategy,io.appium.java_client.pagefactory.NativeLocators,org.openqa.selenium.SearchContext)" class="member-name-link">WidgetListInterceptor</a><wbr>(@Nullable <a href="locator/CacheableLocator.html" title="interface in io.appium.java_client.internal.pagefactory.locator">CacheableLocator</a>&nbsp;locator,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/WeakReference.html" title="class or interface in java.lang.ref" class="external-link">WeakReference</a>&lt;org.openqa.selenium.WebDriver&gt;&nbsp;driver,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="bys/ContentType.html" title="enum class in io.appium.java_client.internal.pagefactory.bys">ContentType</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Constructor.html" title="class or interface in java.lang.reflect" class="external-link">Constructor</a>&lt;? extends <a href="../../pagefactory/Widget.html" title="class in io.appium.java_client.pagefactory">Widget</a>&gt;&gt;&nbsp;instantiationMap,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;declaredType,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="../../pagefactory/LocatorGroupStrategy.html" title="enum class in io.appium.java_client.pagefactory">LocatorGroupStrategy</a>&nbsp;defaultLocatorGroupStrategy,
+ @Nullable <a href="../../pagefactory/NativeLocators.html" title="class in io.appium.java_client.pagefactory">NativeLocators</a>&nbsp;nativeLocators,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates the interceptor of a list of widgets of a page object with its own content context.</div>
+</div>
 </div>
 </section>
 </li>
@@ -240,6 +251,31 @@ loadScripts(document, 'script');</script>
 <dd><code>duration</code> - the duration</dd>
 <dd><code>defaultLocatorGroupStrategy</code> - the default locator group strategy</dd>
 <dd><code>nativeLocators</code> - the native locators</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(io.appium.java_client.internal.pagefactory.locator.CacheableLocator,java.lang.ref.WeakReference,java.util.Map,java.lang.Class,java.time.Duration,io.appium.java_client.pagefactory.LocatorGroupStrategy,io.appium.java_client.pagefactory.NativeLocators,org.openqa.selenium.SearchContext)">
+<h3>WidgetListInterceptor</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">WidgetListInterceptor</span><wbr><span class="parameters">(@Nullable <a href="locator/CacheableLocator.html" title="interface in io.appium.java_client.internal.pagefactory.locator">CacheableLocator</a>&nbsp;locator,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/WeakReference.html" title="class or interface in java.lang.ref" class="external-link">WeakReference</a>&lt;org.openqa.selenium.WebDriver&gt;&nbsp;driver,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="bys/ContentType.html" title="enum class in io.appium.java_client.internal.pagefactory.bys">ContentType</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Constructor.html" title="class or interface in java.lang.reflect" class="external-link">Constructor</a>&lt;? extends <a href="../../pagefactory/Widget.html" title="class in io.appium.java_client.pagefactory">Widget</a>&gt;&gt;&nbsp;instantiationMap,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;declaredType,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration,
+ <a href="../../pagefactory/LocatorGroupStrategy.html" title="enum class in io.appium.java_client.pagefactory">LocatorGroupStrategy</a>&nbsp;defaultLocatorGroupStrategy,
+ @Nullable <a href="../../pagefactory/NativeLocators.html" title="class in io.appium.java_client.pagefactory">NativeLocators</a>&nbsp;nativeLocators,
+ @Nullable org.openqa.selenium.SearchContext&nbsp;contentContext)</span></div>
+<div class="block">Creates the interceptor of a list of widgets of a page object with its own content context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>locator</code> - the locator</dd>
+<dd><code>driver</code> - the driver</dd>
+<dd><code>instantiationMap</code> - the instantiation map</dd>
+<dd><code>declaredType</code> - the declared type</dd>
+<dd><code>duration</code> - the duration</dd>
+<dd><code>defaultLocatorGroupStrategy</code> - the default locator group strategy</dd>
+<dd><code>nativeLocators</code> - the native locators</dd>
+<dd><code>contentContext</code> - decides the content type instead of the widget elements, or null</dd>
 </dl>
 </section>
 </li>
