@@ -25,6 +25,8 @@ import io.appium.java_client.teststubs.alpha.StubAlphaBy;
 import io.appium.java_client.teststubs.alpha.StubAlphaFindAll;
 import io.appium.java_client.teststubs.alpha.StubAlphaFindBy;
 import io.appium.java_client.teststubs.alpha.StubAlphaPageFactory;
+import io.appium.java_client.teststubs.beta.StubBetaFindBy;
+import io.appium.java_client.teststubs.beta.StubBetaOverrideWidget;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.HasCapabilities;
@@ -159,6 +161,60 @@ class PageContextTest {
         }
     }
 
+    public static class Titled extends Widget {
+        @StubAlphaFindBy(id = "native")
+        @FindBy(id = "web")
+        private By title;
+
+        protected Titled(WebElement element) {
+            super(element);
+        }
+
+        public By title() {
+            return title;
+        }
+    }
+
+    private static class ByScreen {
+        @StubAlphaFindBy(id = "native")
+        @FindBy(id = "web")
+        By title;
+        @StubAlphaFindBy(id = "row")
+        Titled row;
+    }
+
+    @StubAlphaFindBy(id = "row")
+    public static class AlphaRow extends Widget {
+        protected AlphaRow(WebElement element) {
+            super(element);
+        }
+    }
+
+    private static class OverrideScreen {
+        @StubBetaOverrideWidget(AlphaRow.class)
+        AlphaRow otherOverride;
+        @StubBetaFindBy(id = "beta")
+        AlphaRow locatedByItsClass;
+    }
+
+    public static class Cross extends Widget {
+        @StubBetaFindBy(id = "beta")
+        private WebElement betaOnly;
+
+        protected Cross(WebElement element) {
+            super(element);
+        }
+
+        public void touch() {
+            // every call binds the widget and decorates its fields again
+        }
+    }
+
+    private static class CrossScreen {
+        @StubAlphaFindBy(id = "row")
+        List<Cross> rows;
+    }
+
     private static class Screen {
         @StubAlphaFindBy(id = "row")
         Row row;
@@ -212,20 +268,59 @@ class PageContextTest {
     }
 
     @Test
+    void byFieldsKeepTheContextOfThePage() {
+        var screen = init(new NativeContext(), new ByScreen());
+
+        screen.title.findElement(driver);
+        assertTrue(lastLookup().contains("By.id: native"), lastLookup());
+        screen.row.title().findElement(driver);
+        assertTrue(lastLookup().contains("By.id: native"), lastLookup());
+        init(driver, new ByScreen()).title.findElement(driver);
+        assertTrue(lastLookup().contains("By.id: web"), lastLookup());
+    }
+
+    @Test
     void warnsAboutAnnotationsOfAnotherContext() {
+        var output = logOf(() -> initWithoutNativeLocators(new ForeignScreen()));
+
+        assertTrue(output.contains("ForeignScreen.nativeOnly"), output);
+        assertFalse(output.contains("ForeignScreen.withFindBy"), output);
+        assertFalse(output.contains("ForeignScreen.unannotated"), output);
+    }
+
+    @Test
+    void doesNotWarnAboutAWidgetLocatedByItsClass() {
+        var output = logOf(() -> init(driver, new OverrideScreen()));
+
+        assertFalse(output.contains("OverrideScreen"), output);
+    }
+
+    @Test
+    void warnsOncePerField() {
+        var output = logOf(() -> {
+            var screen = init(driver, new CrossScreen());
+            screen.rows.forEach(Cross::touch);
+            screen.rows.forEach(Cross::touch);
+            init(driver, new CrossScreen()).rows.forEach(Cross::touch);
+        });
+
+        assertEquals(1, output.split("Cross.betaOnly", -1).length - 1, output);
+    }
+
+    private void initWithoutNativeLocators(Object page) {
+        PageFactory.initElements(new AppiumFieldDecorator(driver, AppiumFieldDecorator.DEFAULT_WAITING_TIMEOUT,
+                LocatorGroupStrategy.CHAIN, NativeLocators.NONE), page);
+    }
+
+    private static String logOf(Runnable action) {
         var log = new ByteArrayOutputStream();
         var stderr = System.err;
         System.setErr(new PrintStream(log, true, StandardCharsets.UTF_8));
         try {
-            PageFactory.initElements(new AppiumFieldDecorator(driver, AppiumFieldDecorator.DEFAULT_WAITING_TIMEOUT,
-                    LocatorGroupStrategy.CHAIN, NativeLocators.NONE), new ForeignScreen());
+            action.run();
         } finally {
             System.setErr(stderr);
         }
-
-        var output = log.toString(StandardCharsets.UTF_8);
-        assertTrue(output.contains("ForeignScreen.nativeOnly"), output);
-        assertFalse(output.contains("ForeignScreen.withFindBy"), output);
-        assertFalse(output.contains("ForeignScreen.unannotated"), output);
+        return log.toString(StandardCharsets.UTF_8);
     }
 }

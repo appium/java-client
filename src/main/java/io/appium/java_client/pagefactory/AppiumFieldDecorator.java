@@ -38,7 +38,6 @@ import io.appium.java_client.support.pagefactory.ByChained;
 import io.appium.java_client.support.pagefactory.DefaultFieldDecorator;
 import io.appium.java_client.support.pagefactory.ElementLocator;
 import io.appium.java_client.support.pagefactory.FieldDecorator;
-import io.appium.java_client.support.pagefactory.internal.PageFactoryFinderSupport;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
@@ -59,6 +58,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 import static io.appium.java_client.internal.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
@@ -94,6 +95,13 @@ public class AppiumFieldDecorator implements FieldDecorator {
     public static final Duration DEFAULT_WAITING_TIMEOUT = ofSeconds(1);
     private static final ThreadLocal<LocatorGroupStrategy> CURRENT_DEFAULT_STRATEGY =
             ThreadLocal.withInitial(() -> LocatorGroupStrategy.CHAIN);
+    // widgets decorate their fields again on every rebind, so each field is reported once
+    private static final ClassValue<Set<String>> WARNED_FIELDS = new ClassValue<>() {
+        @Override
+        protected Set<String> computeValue(Class<?> type) {
+            return ConcurrentHashMap.newKeySet();
+        }
+    };
     private final WeakReference<WebDriver> webDriverReference;
     private final ElementFieldDecorator defaultElementFieldDecorator;
     private final AppiumElementLocatorFactory widgetLocatorFactory;
@@ -322,34 +330,44 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 .findFirst();
     }
 
-    private void warnIfNativeLocatorsAreIgnored(Field field) {
+    private void warnIfNativeLocatorsAreIgnored(
+            Field field, @Nullable Class<?> pageClass, @Nullable Class<?> widgetType) {
+        var annotation = nativeAnnotationOf(field).orElse(null);
+        Set<String> warned = WARNED_FIELDS.get(field.getDeclaringClass());
+        if (annotation == null || warned.contains(field.getName())) {
+            return;
+        }
         if (nativeLocators == UNREGISTERED) {
-            nativeAnnotationOf(field).ifPresent(type -> LOG.warn(
-                    "The field '{}.{}' has @{}, but the driver does not provide native locators "
-                            + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
-                            + "to the AppiumFieldDecorator.",
-                    field.getDeclaringClass().getName(), field.getName(), type.getSimpleName()));
-        } else if (hasOnlyForeignNativeAnnotations(field)) {
-            LOG.warn("The field '{}.{}' has no locator annotation that this page object knows, so its "
-                            + "annotations are ignored. A custom context, such as a plugin page context, "
-                            + "has to be passed to the AppiumFieldDecorator instead of the driver.",
+            if (warned.add(field.getName())) {
+                LOG.warn("The field '{}.{}' has @{}, but the driver does not provide native locators "
+                                + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
+                                + "to the AppiumFieldDecorator.",
+                        field.getDeclaringClass().getName(), field.getName(), annotation.getSimpleName());
+            }
+        } else if (hasNativeLocatorAnnotation(field) && !hasLocator(field, pageClass, widgetType)
+                && warned.add(field.getName())) {
+            LOG.warn("The field '{}.{}' has native locator annotations, but none applies here, so they are ignored. "
+                            + "They may be meant for another driver, or for a custom context, which has to be passed "
+                            + "to the AppiumFieldDecorator instead of the driver.",
                     field.getDeclaringClass().getName(), field.getName());
         }
     }
 
-    private boolean hasOnlyForeignNativeAnnotations(Field field) {
-        if (nativeAnnotationOf(field).isEmpty()) {
-            return false;
-        }
-        boolean known = Stream.of(
-                        nativeLocators.singleLocator(),
-                        nativeLocators.chainedLocator(),
-                        nativeLocators.allLocator(),
-                        nativeLocators.widgetOverrideAnnotation())
-                .flatMap(Optional::stream)
-                .anyMatch(type -> field.getAnnotationsByType(type).length > 0);
-        // @FindBy and its variants still locate the field
-        return !known && PageFactoryFinderSupport.buildBy(field, false) == null;
+    private static boolean hasNativeLocatorAnnotation(Field field) {
+        return Arrays.stream(field.getAnnotations())
+                .anyMatch(x -> x.annotationType().isAnnotationPresent(NativeLocator.class));
+    }
+
+    /** Whether the field, or its widget class, has a locator that applies here. */
+    @SuppressWarnings("unchecked")
+    private boolean hasLocator(Field field, @Nullable Class<?> pageClass, @Nullable Class<?> widgetType) {
+        DefaultElementByBuilder builder = widgetType == null
+                ? new DefaultElementByBuilder(nativeLocators, defaultLocatorGroupStrategy)
+                : new WidgetByBuilder(nativeLocators, defaultLocatorGroupStrategy);
+        builder.setAnnotated(field);
+        builder.setDecorationContext(pageClass, widgetType == null || widgetType.isInterface()
+                ? null : (Class<? extends Widget>) widgetType);
+        return builder.buildNativeBy() != null || builder.buildDefaultBy() != null;
     }
 
     @NonNull
@@ -538,11 +556,11 @@ public class AppiumFieldDecorator implements FieldDecorator {
         LocatorGroupStrategy previous = CURRENT_DEFAULT_STRATEGY.get();
         CURRENT_DEFAULT_STRATEGY.set(defaultLocatorGroupStrategy);
         try {
-            warnIfNativeLocatorsAreIgnored(field);
             Class<?> pageClass = PageFactory.getCurrentPageClass();
             List<Class<?>> fieldClasses = ElementFieldDecorator.resolveSingleFieldClasses(field, pageClass);
             List<Class<?>> listElementClasses = ElementFieldDecorator.resolveListClasses(field, pageClass);
             Class<?> widgetClass = declaredWidgetType(field, fieldClasses, listElementClasses);
+            warnIfNativeLocatorsAreIgnored(field, pageClass, widgetClass);
             Object result = decorateWidget(field, widgetClass, pageClass);
             if (result == null) {
                 result = decorateBy(field, pageClass);
@@ -583,7 +601,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
             return null;
         }
         if (type.isAssignableFrom(ContentMappedBy.class)) {
-            return builder.buildMappedBy(defaultBy, nativeBy);
+            By mapped = builder.buildMappedBy(defaultBy, nativeBy);
+            return contentContext == null ? mapped : ((ContentMappedBy) mapped).withContentContext(contentContext);
         }
 
         By result = coerceToType(type, nativeBy);
