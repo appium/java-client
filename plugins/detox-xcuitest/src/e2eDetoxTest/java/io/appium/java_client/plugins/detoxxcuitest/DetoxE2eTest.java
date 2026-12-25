@@ -55,6 +55,7 @@ class DetoxE2eTest {
             var options = new XCUITestOptions()
                     .setPlatformVersion(Optional.ofNullable(System.getenv("IOS_PLATFORM_VERSION")).orElse("26.0"))
                     .setDeviceName(Optional.ofNullable(System.getenv("IOS_DEVICE_NAME")).orElse("iPhone 17"))
+                    .setIsHeadless(true)
                     .setApp(URI.create(IOS_SIM_VODQA_RELEASE_URL).toURL())
                     .setCommandTimeouts(Duration.ofSeconds(240))
                     .setWdaLaunchTimeout(Duration.ofMinutes(4));

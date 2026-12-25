@@ -43,6 +43,7 @@ class StartingAppLocallyIosTest {
         XCUITestOptions options = new XCUITestOptions()
                 .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
                 .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
+                .setIsHeadless(true)
                 .setApp(appUrl)
                 .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
         XCUITestDriver driver = new XCUITestDriver(options);
@@ -65,6 +66,7 @@ class StartingAppLocallyIosTest {
         XCUITestOptions options = new XCUITestOptions()
                 .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
                 .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
+                .setIsHeadless(true)
                 .setApp(appUrl)
                 .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
 
@@ -89,6 +91,7 @@ class StartingAppLocallyIosTest {
         XCUITestOptions serverOptions = new XCUITestOptions()
                 .setPlatformVersion(BaseXCUITestTest.PLATFORM_VERSION)
                 .setDeviceName(BaseXCUITestTest.DEVICE_NAME)
+                .setIsHeadless(true)
                 .setWdaLaunchTimeout(BaseXCUITestTest.WDA_LAUNCH_TIMEOUT);
 
         XCUITestOptions clientOptions = new XCUITestOptions()
