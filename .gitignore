@@ -22,3 +22,6 @@ classes/
 # MkDocs / mike scratch output
 /site/
 /docs/api/
+
+# Python caches of the docs extension
+__pycache__/
