@@ -41,7 +41,7 @@ runs:
       # erasing the device would drop the services disabled above
       erase_before_boot: false
       settle_timeout_seconds: 60
-      settle_cpu_threshold_percent: 30
+      settle_cpu_threshold_percent: 70
       shutdown_after_job: false
 
   - name: Download the prebuilt WDA
