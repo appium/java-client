@@ -74,7 +74,7 @@ native locators in the native one, the web ones (CSS selectors, XPath, `By.cssSe
 
 The drivers that have contexts implement
 [`SupportsContextSwitching`](../api/io/appium/java_client/contexts/SupportsContextSwitching.html) in the package
-`io.appium.java_client.contexts`: the UiAutomator2, Espresso, XCUITest and Wincore drivers.
+`io.appium.java_client.contexts`: the UiAutomator2, Espresso, XCUITest, Wincore and Linux drivers.
 
 | Method | Meaning |
 |---|---|

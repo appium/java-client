@@ -1,0 +1,28 @@
+plugins {
+    id 'io.appium.java-module'
+}
+
+description = 'Appium Java client for the Linux driver'
+
+jar.manifest.attributes('Automatic-Module-Name': 'io.appium.java_client.drivers.linux')
+
+dependencies {
+    testImplementation project(':testkit')
+    testImplementation "org.seleniumhq.selenium:selenium-support:${rootProject.property('selenium.version')}"
+}
+
+testing {
+    suites {
+        e2eLinuxTest(JvmTestSuite) {
+            dependencies {
+                implementation project()
+            }
+
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter(test)
+                }
+            }
+        }
+    }
+}

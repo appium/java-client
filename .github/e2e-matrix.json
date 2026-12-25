@@ -25,6 +25,8 @@
     "driver-name": "mac2", "driver-package": "appium-mac2-driver" },
   { "platform": "windows-latest", "e2e-tests": "wincore", "task": "e2eWincoreTest", "setup": "none",
     "driver-name": "wincore", "driver-package": "appium-wincore-driver" },
+  { "platform": "ubuntu-latest", "e2e-tests": "linux", "task": "e2eLinuxTest", "setup": "linux",
+    "driver-name": "linux", "driver-package": "@appium/linux-driver", "driver-source": "npm" },
   { "platform": "ubuntu-latest", "e2e-tests": "espresso", "task": "e2eEspressoTest", "setup": "android",
     "driver-name": "espresso", "driver-package": "appium-espresso-driver" }
 ]

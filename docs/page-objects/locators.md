@@ -71,6 +71,10 @@ The annotations are in `io.appium.java_client.drivers.<driver>.pagefactory`:
 | UiAutomator2 | `drivers.uiautomator2.pagefactory` | [`UiAutomator2FindBy`](../api/io/appium/java_client/drivers/uiautomator2/pagefactory/UiAutomator2FindBy.html), `UiAutomator2FindBys`, `UiAutomator2FindAll`, `UiAutomator2By` |
 | Espresso | `drivers.espresso.pagefactory` | [`EspressoFindBy`](../api/io/appium/java_client/drivers/espresso/pagefactory/EspressoFindBy.html), `EspressoFindBys`, `EspressoFindAll`, `EspressoBy` |
 | XCUITest | `drivers.xcuitest.pagefactory` | [`XCUITestFindBy`](../api/io/appium/java_client/drivers/xcuitest/pagefactory/XCUITestFindBy.html), `XCUITestFindBys`, `XCUITestFindAll`, `XCUITestBy` |
+| Linux | `drivers.linux.pagefactory` | [`LinuxFindBy`](../api/io/appium/java_client/drivers/linux/pagefactory/LinuxFindBy.html), `LinuxFindBys`, `LinuxFindAll`, `LinuxBy` |
+
+`LinuxFindBy` has `accessibility`, `id`, `className`, `xpath`, `linuxPredicate`, `linuxClassChain` and `priority`; the
+[Linux driver](../drivers/linux.md#page-objects) page has an example.
 
 The decorator reads only the annotations of the driver in use. A `@XCUITestFindBy` on a field is ignored when the test
 runs on `UiAutomator2Driver`.

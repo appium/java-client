@@ -110,6 +110,7 @@ serves several platforms.
 | `UiAutomator2Driver` | `@UiAutomator2FindBy`, `@UiAutomator2FindBys`, `@UiAutomator2FindAll` | `@UiAutomator2HowToUseLocators` | `@UiAutomator2OverrideWidget` |
 | `EspressoDriver` | `@EspressoFindBy`, `@EspressoFindBys`, `@EspressoFindAll` | `@EspressoHowToUseLocators` | `@EspressoOverrideWidget` |
 | `XCUITestDriver` | `@XCUITestFindBy`, `@XCUITestFindBys`, `@XCUITestFindAll` | `@XCUITestHowToUseLocators` | `@XCUITestOverrideWidget` |
+| `LinuxDriver` | `@LinuxFindBy`, `@LinuxFindBys`, `@LinuxFindAll` | `@LinuxHowToUseLocators` | `@LinuxOverrideWidget` |
 | `WincoreDriver` | none | none | `@WincoreOverrideWidget` |
 | `Mac2Driver`, `FlutterIntegrationDriver`, `SafariDriver`, `GeckoDriver`, `ChromiumDriver` | none | none | none |
 

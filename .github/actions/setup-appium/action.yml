@@ -11,6 +11,9 @@ inputs:
   driver-package:
     description: The npm package of the driver, its peer range picks the version; empty means no driver
     default: ''
+  driver-source:
+    description: "'npm' installs the driver by its package, for a driver that the server does not know by name"
+    default: ''
   plugins:
     description: The plugins to install, separated by spaces, for example `storage execute-driver`
     default: ''
@@ -59,7 +62,9 @@ runs:
   - name: Install the ${{ inputs.driver-name }} driver
     if: inputs.driver-name != '' && steps.extra.outputs.supported != 'false'
     shell: bash
-    run: appium driver install ${{ inputs.driver-name }}@${{ steps.versions.outputs.driver }}
+    run: >-
+      appium driver install
+      ${{ inputs.driver-source == 'npm' && format('--source=npm {0}', inputs.driver-package) || inputs.driver-name }}@${{ steps.versions.outputs.driver }}
 
   - name: Install the plugins
     if: inputs.plugins != ''

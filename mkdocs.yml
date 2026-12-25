@@ -32,6 +32,7 @@ nav:
           - XCUITest: drivers/xcuitest.md
           - Mac2: drivers/mac2.md
           - Wincore: drivers/wincore.md
+          - Linux: drivers/linux.md
           - Safari: drivers/safari.md
           - Gecko: drivers/gecko.md
           - Chromium: drivers/chromium.md
