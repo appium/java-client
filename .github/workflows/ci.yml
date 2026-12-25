@@ -208,6 +208,11 @@ jobs:
         stable: ${{ matrix.stable }}
         extra-driver-package: ${{ matrix.extra-driver-package }}
 
+    # before the simulator or emulator boots, so the two do not compete for the CPU and the disk
+    - name: Compile the E2E tests
+      if: steps.appium.outputs.supported == 'true'
+      run: ./gradlew ${{ matrix.task }}Classes ${{ matrix.gradle-args }}
+
     - name: Prepare the iOS simulator
       if: matrix.setup == 'ios' && steps.appium.outputs.supported == 'true'
       uses: ./.github/actions/ios-simulator
