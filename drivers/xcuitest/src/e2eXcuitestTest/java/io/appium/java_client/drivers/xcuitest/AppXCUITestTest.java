@@ -46,6 +46,7 @@ public class AppXCUITestTest extends BaseXCUITestTest {
         XCUITestOptions options = new XCUITestOptions()
                 .setPlatformVersion(PLATFORM_VERSION)
                 .setDeviceName(DEVICE_NAME)
+                .setIsHeadless(true)
                 .setCommandTimeouts(Duration.ofSeconds(240))
                 .setApp(new URL(IOS_SIM_VODQA_RELEASE_URL))
                 .enableBiDi()
