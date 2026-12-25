@@ -18,6 +18,7 @@ package io.appium.java_client.pagefactory;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.annotations.Internal;
+import io.appium.java_client.contexts.HasBrowserCheck;
 import io.appium.java_client.internal.pagefactory.AppiumElementLocatorFactory;
 import io.appium.java_client.internal.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.internal.pagefactory.ElementInterceptor;
@@ -37,6 +38,7 @@ import io.appium.java_client.support.pagefactory.ByChained;
 import io.appium.java_client.support.pagefactory.DefaultFieldDecorator;
 import io.appium.java_client.support.pagefactory.ElementLocator;
 import io.appium.java_client.support.pagefactory.FieldDecorator;
+import io.appium.java_client.support.pagefactory.internal.PageFactoryFinderSupport;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
@@ -96,6 +98,9 @@ public class AppiumFieldDecorator implements FieldDecorator {
     private final ElementFieldDecorator defaultElementFieldDecorator;
     private final AppiumElementLocatorFactory widgetLocatorFactory;
     private final NativeLocators nativeLocators;
+    // a custom page context that answers isBrowser itself; nested widgets keep its answer
+    @Nullable
+    private final SearchContext contentContext;
     private final Duration duration;
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
 
@@ -162,6 +167,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
     ) {
         this.webDriverReference = requireWebDriverReference(context);
         this.nativeLocators = requireNonNull(nativeLocators, "Native locators must not be null");
+        this.contentContext = contentContextOf(context);
         this.duration = duration;
         this.defaultLocatorGroupStrategy = requireNonNull(
                 defaultLocatorGroupStrategy,
@@ -172,12 +178,14 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 new AppiumElementLocatorFactory(
                         context,
                         duration,
-                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
+                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy),
+                        contentContext
                 ),
                 this.webDriverReference
         );
         widgetLocatorFactory = new AppiumElementLocatorFactory(
-                context, duration, new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
+                context, duration, new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy),
+                contentContext
         );
     }
 
@@ -247,7 +255,28 @@ public class AppiumFieldDecorator implements FieldDecorator {
             LocatorGroupStrategy defaultLocatorGroupStrategy,
             @Nullable NativeLocators explicitNativeLocators
     ) {
+        this(contextReference, duration, defaultLocatorGroupStrategy, explicitNativeLocators, null);
+    }
+
+    /**
+     * For the library internals only.
+     *
+     * @param contextReference the value
+     * @param duration the value
+     * @param defaultLocatorGroupStrategy the value
+     * @param explicitNativeLocators the value
+     * @param parentContentContext the content context of the enclosing page object
+     */
+    @Internal
+    public AppiumFieldDecorator(
+            WeakReference<SearchContext> contextReference,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators explicitNativeLocators,
+            @Nullable SearchContext parentContentContext
+    ) {
         var cr = contextReference.get();
+        this.contentContext = parentContentContext != null ? parentContentContext : contentContextOf(cr);
         this.webDriverReference = requireWebDriverReference(cr);
         this.nativeLocators = explicitNativeLocators != null ? explicitNativeLocators : resolveNativeLocators(cr);
         this.duration = duration;
@@ -260,15 +289,23 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 new AppiumElementLocatorFactory(
                         contextReference,
                         duration,
-                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
+                        new DefaultElementByBuilder(nativeLocators, this.defaultLocatorGroupStrategy),
+                        contentContext
                 ),
                 this.webDriverReference
         );
         widgetLocatorFactory = new AppiumElementLocatorFactory(
                 contextReference,
                 duration,
-                new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy)
+                new WidgetByBuilder(nativeLocators, this.defaultLocatorGroupStrategy),
+                contentContext
         );
+    }
+
+    @Nullable
+    private static SearchContext contentContextOf(@Nullable SearchContext context) {
+        // drivers and elements are resolved per lookup
+        return context instanceof HasBrowserCheck && !(context instanceof WebDriver) ? context : null;
     }
 
     private static NativeLocators resolveNativeLocators(@Nullable SearchContext searchContext) {
@@ -292,7 +329,27 @@ public class AppiumFieldDecorator implements FieldDecorator {
                             + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
                             + "to the AppiumFieldDecorator.",
                     field.getDeclaringClass().getName(), field.getName(), type.getSimpleName()));
+        } else if (hasOnlyForeignNativeAnnotations(field)) {
+            LOG.warn("The field '{}.{}' has no locator annotation that this page object knows, so its "
+                            + "annotations are ignored. A custom context, such as a plugin page context, "
+                            + "has to be passed to the AppiumFieldDecorator instead of the driver.",
+                    field.getDeclaringClass().getName(), field.getName());
         }
+    }
+
+    private boolean hasOnlyForeignNativeAnnotations(Field field) {
+        if (nativeAnnotationOf(field).isEmpty()) {
+            return false;
+        }
+        boolean known = Stream.of(
+                        nativeLocators.singleLocator(),
+                        nativeLocators.chainedLocator(),
+                        nativeLocators.allLocator(),
+                        nativeLocators.widgetOverrideAnnotation())
+                .flatMap(Optional::stream)
+                .anyMatch(type -> field.getAnnotationsByType(type).length > 0);
+        // @FindBy and its variants still locate the field
+        return !known && PageFactoryFinderSupport.buildBy(field, false) == null;
     }
 
     @NonNull
@@ -609,7 +666,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
                             widgetType,
                             duration,
                             defaultLocatorGroupStrategy,
-                            nativeLocators
+                            nativeLocators,
+                            contentContext
                     )
             );
         }
@@ -621,7 +679,8 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 map,
                 duration,
                 defaultLocatorGroupStrategy,
-                nativeLocators
+                nativeLocators,
+                contentContext
         );
         if (widgetType.isInterface()) {
             return getEnhancedInterfaceProxy(widgetType, interceptor);

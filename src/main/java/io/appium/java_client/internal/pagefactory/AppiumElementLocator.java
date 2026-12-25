@@ -23,6 +23,7 @@ import io.appium.java_client.internal.pagefactory.locator.FurtherRoots;
 import io.appium.java_client.support.pagefactory.ByAll;
 import io.appium.java_client.support.pagefactory.ByChained;
 import io.appium.java_client.support.ui.FluentWait;
+import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.SearchContext;
@@ -59,6 +60,9 @@ public class AppiumElementLocator implements CacheableLocator {
     private final Duration duration;
     private final WeakReference<SearchContext> searchContextReference;
     private final SearchContext searchContext;
+    // decides the content type instead of the search context, if set
+    @Nullable
+    private final SearchContext contentContext;
 
     private WebElement cachedElement;
     private List<WebElement> cachedElementList;
@@ -80,6 +84,27 @@ public class AppiumElementLocator implements CacheableLocator {
             boolean shouldCache,
             Duration duration
     ) {
+        this(searchContextReference, by, shouldCache, duration, null);
+    }
+
+    /**
+     * Creates a new element locator of a page object with its own content context.
+     *
+     * @param searchContextReference     The context reference to use when finding the element
+     * @param by                         a By locator strategy
+     * @param shouldCache                is the flag that signalizes that elements which
+     *                                   are found once should be cached
+     * @param duration                   timeout parameter for the element to be found
+     * @param contentContext             decides the content type of nested lookups, or null
+     */
+    AppiumElementLocator(
+            WeakReference<SearchContext> searchContextReference,
+            By by,
+            boolean shouldCache,
+            Duration duration,
+            @Nullable SearchContext contentContext
+    ) {
+        this.contentContext = contentContext;
         this.searchContextReference = searchContextReference;
         this.searchContext = null;
         this.shouldCache = shouldCache;
@@ -104,6 +129,17 @@ public class AppiumElementLocator implements CacheableLocator {
             boolean shouldCache,
             Duration duration
     ) {
+        this(searchContext, by, shouldCache, duration, null);
+    }
+
+    AppiumElementLocator(
+            SearchContext searchContext,
+            By by,
+            boolean shouldCache,
+            Duration duration,
+            @Nullable SearchContext contentContext
+    ) {
+        this.contentContext = contentContext;
         this.searchContextReference = null;
         this.searchContext = searchContext;
         this.shouldCache = shouldCache;
@@ -127,12 +163,13 @@ public class AppiumElementLocator implements CacheableLocator {
      * @param currentContent is an instance of some subclass of the {@link SearchContext}.
      * @return the corrected {@link By} for the further searching
      */
-    private static By getBy(By currentBy, SearchContext currentContent) {
+    private By getBy(By currentBy, SearchContext currentContent) {
         if (!ContentMappedBy.class.isAssignableFrom(currentBy.getClass())) {
             return currentBy;
         }
 
-        return ((ContentMappedBy) currentBy).useContent(getCurrentContentType(currentContent));
+        return ((ContentMappedBy) currentBy).useContent(
+                getCurrentContentType(contentContext == null ? currentContent : contentContext));
     }
 
     private <T> T waitFor(Supplier<T> supplier) {

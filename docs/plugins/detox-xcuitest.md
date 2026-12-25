@@ -120,11 +120,8 @@ the driver:
 
 `@DetoxFindBy` has the members `predicate`, `accessibility`, `id`, `name`, `className` and `xpath`.
 [`@DetoxFindBys` and `@DetoxFindAll`](../api/io/appium/java_client/plugins/detoxxcuitest/pagefactory/package-summary.html)
-chain or combine them. Keep two limits in mind:
-
-- Such a page object is for the `DETOX` context only: the annotations of the driver are ignored on it.
-- Fields inside a `Widget` still read only `@FindBy`. A `@DetoxFindAll` field of the page that is typed as a widget
-  searches the nested fields in the first matched root only.
+chain or combine them. Such a page object, including its widgets, is for the `DETOX` context only: the annotations
+of the driver are ignored on it.
 
 A screen that is used in both contexts can carry both kinds of annotations and be initialized with the driver:
 

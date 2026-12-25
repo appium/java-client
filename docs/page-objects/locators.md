@@ -77,7 +77,8 @@ The annotations are in `io.appium.java_client.drivers.<driver>.pagefactory`:
 [Linux driver](../drivers/linux.md#page-objects) page has an example.
 
 The decorator reads only the annotations of the driver in use. A `@XCUITestFindBy` on a field is ignored when the test
-runs on `UiAutomator2Driver`.
+runs on `UiAutomator2Driver`. If none of the native annotations of a field is known and it has no `@FindBy`,
+the decorator logs a warning.
 
 !!! warning
     The annotations of a driver are ignored when the decorator gets a driver without native locators, for example a

@@ -39,6 +39,8 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
     private final WeakReference<SearchContext> searchContextReference;
     private final Duration duration;
     private final AppiumByBuilder builder;
+    @Nullable
+    private final SearchContext contentContext;
 
     /**
      * Creates a new element locator factory.
@@ -52,6 +54,24 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
             Duration duration,
             AppiumByBuilder builder
     ) {
+        this(searchContext, duration, builder, null);
+    }
+
+    /**
+     * Creates a new element locator factory of a page object with its own content context.
+     *
+     * @param searchContext     The context to use when finding the element
+     * @param duration          timeout parameters for the elements to be found
+     * @param builder           is handler of Appium-specific page object annotations
+     * @param contentContext    decides the content type of nested lookups, or null
+     */
+    public AppiumElementLocatorFactory(
+            SearchContext searchContext,
+            Duration duration,
+            AppiumByBuilder builder,
+            @Nullable SearchContext contentContext
+    ) {
+        this.contentContext = contentContext;
         this.searchContext = searchContext;
         this.searchContextReference = null;
         this.duration = duration;
@@ -70,6 +90,24 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
             Duration duration,
             AppiumByBuilder builder
     ) {
+        this(searchContextReference, duration, builder, null);
+    }
+
+    /**
+     * Creates a new element locator factory of a page object with its own content context.
+     *
+     * @param searchContextReference     The context reference to use when finding the element
+     * @param duration                   timeout parameters for the elements to be found
+     * @param builder                    is handler of Appium-specific page object annotations
+     * @param contentContext             decides the content type of nested lookups, or null
+     */
+    public AppiumElementLocatorFactory(
+            WeakReference<SearchContext> searchContextReference,
+            Duration duration,
+            AppiumByBuilder builder,
+            @Nullable SearchContext contentContext
+    ) {
+        this.contentContext = contentContext;
         this.searchContextReference = searchContextReference;
         this.searchContext = null;
         this.duration = duration;
@@ -138,8 +176,10 @@ public class AppiumElementLocatorFactory implements CacheableElementLocatorFacto
                     .map(by -> {
                         var isLookupCached = builder.isLookupCached();
                         return searchContextReference != null
-                            ? new AppiumElementLocator(searchContextReference, by, isLookupCached, customDuration)
-                            : new AppiumElementLocator(searchContext, by, isLookupCached, customDuration);
+                            ? new AppiumElementLocator(
+                                    searchContextReference, by, isLookupCached, customDuration, contentContext)
+                            : new AppiumElementLocator(
+                                    searchContext, by, isLookupCached, customDuration, contentContext);
                     })
                     .orElse(null);
         } finally {
