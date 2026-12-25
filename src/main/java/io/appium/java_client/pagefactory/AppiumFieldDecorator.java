@@ -340,16 +340,17 @@ public class AppiumFieldDecorator implements FieldDecorator {
         if (nativeLocators == UNREGISTERED) {
             if (warned.add(field.getName())) {
                 LOG.warn("The field '{}.{}' has @{}, but the driver does not provide native locators "
-                                + "(HasNativeLocators), so it is ignored. Use a driver class or pass NativeLocators "
-                                + "to the AppiumFieldDecorator.",
-                        field.getDeclaringClass().getName(), field.getName(), annotation.getSimpleName());
+                                + "({}), so it is ignored. Use a driver class or pass {} to the {}.",
+                        field.getDeclaringClass().getName(), field.getName(), annotation.getSimpleName(),
+                        HasNativeLocators.class.getSimpleName(), NativeLocators.class.getSimpleName(),
+                        AppiumFieldDecorator.class.getSimpleName());
             }
         } else if (hasNativeLocatorAnnotation(field) && !hasLocator(field, pageClass, widgetType)
                 && warned.add(field.getName())) {
             LOG.warn("The field '{}.{}' has native locator annotations, but none applies here, so they are ignored. "
                             + "They may be meant for another driver, or for a custom context, which has to be passed "
-                            + "to the AppiumFieldDecorator instead of the driver.",
-                    field.getDeclaringClass().getName(), field.getName());
+                            + "to the {} instead of the driver.",
+                    field.getDeclaringClass().getName(), field.getName(), AppiumFieldDecorator.class.getSimpleName());
         }
     }
 
