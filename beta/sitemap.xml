@@ -109,6 +109,9 @@
         <loc>https://appium.github.io/java-client/beta/page-objects/widgets/</loc>
       </url>
       <url>
+        <loc>https://appium.github.io/java-client/beta/plugins/detox-xcuitest/</loc>
+      </url>
+      <url>
         <loc>https://appium.github.io/java-client/beta/plugins/execute-driver/</loc>
       </url>
       <url>

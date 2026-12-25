@@ -1347,6 +1347,8 @@
       
         
       
+        
+      
     
     
     
@@ -1487,6 +1489,33 @@
     
   
   Flutter
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/detox-xcuitest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Detox XCUITest
 
     
   </span>
@@ -3373,6 +3402,10 @@ the other workflows are ignored. The jobs are listed in <code>.github/e2e-matrix
 <td>The plugins to install in Appium, separated by spaces (<code>storage</code>, <code>execute-driver</code>)</td>
 </tr>
 <tr>
+<td><code>plugin-source</code></td>
+<td><code>npm</code> installs the <code>plugins</code> from npm, for a plugin that Appium does not know by name</td>
+</tr>
+<tr>
 <td><code>stable</code></td>
 <td><code>true</code> forces the stable Appium server</td>
 </tr>
@@ -3452,7 +3485,7 @@ cache (and fetches Python if needed), so there is no virtual environment to mana
 <li><code>./gradlew docsCheck</code> compiles the samples and fails for a new <code>java</code> block of more than three lines that is not an include. The
   pages that still have inline blocks are listed in <code>gradle/docs-legacy-inline-code.txt</code>; never add a page to it.</li>
 <li>Use <code>URI.create("http://127.0.0.1:4723").toURL()</code> for the server URL (<code>new URL(String)</code> is deprecated).</li>
-<li>Never write the version of the BOM in an install sample: use <code>12.0.0-beta.1</code>. The site build replaces it with the
+<li>Never write the version of the BOM in an install sample: use <code>12.0.0-beta.2</code>. The site build replaces it with the
   version of the latest <code>bom-v*</code> tag (<code>gradle/docs-ext/docs_versions.py</code>, fed by <code>gradle/docs.gradle</code>), so a release
   updates the docs by itself. Versions in statements like "the first beta" are facts and stay literal.</li>
 <li>Show Gradle and Maven side by side with tabs (<code>=== "Gradle"</code>); dependencies are written without a version,
