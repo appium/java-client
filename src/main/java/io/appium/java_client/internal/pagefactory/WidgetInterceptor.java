@@ -26,6 +26,7 @@ import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.support.PageFactory;
 import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
@@ -63,6 +64,8 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
     @Nullable
     private final NativeLocators nativeLocators;
+    @Nullable
+    private final SearchContext contentContext;
     private WeakReference<WebElement> cachedElementReference;
     // Interface list proxies do not store the element. Hold it until the widget, which keeps it, exists.
     private WebElement elementUntilWidgetCreated;
@@ -136,7 +139,34 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
             LocatorGroupStrategy defaultLocatorGroupStrategy,
             @Nullable NativeLocators nativeLocators
     ) {
+        this(locator, driverReference, cachedElementReference, instantiationMap, duration,
+                defaultLocatorGroupStrategy, nativeLocators, null);
+    }
+
+    /**
+     * Creates the interceptor of a widget of a page object with its own content context.
+     *
+     * @param locator the locator
+     * @param driverReference the driver reference
+     * @param cachedElementReference the cached element reference
+     * @param instantiationMap the instantiation map
+     * @param duration the duration
+     * @param defaultLocatorGroupStrategy the default locator group strategy
+     * @param nativeLocators the native locators
+     * @param contentContext decides the content type instead of the widget element, or null
+     */
+    public WidgetInterceptor(
+            @Nullable CacheableLocator locator,
+            WeakReference<WebDriver> driverReference,
+            @Nullable WeakReference<WebElement> cachedElementReference,
+            Map<ContentType, Constructor<? extends Widget>> instantiationMap,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators nativeLocators,
+            @Nullable SearchContext contentContext
+    ) {
         super(locator, driverReference);
+        this.contentContext = contentContext;
         this.nativeLocators = nativeLocators;
         this.cachedElementReference = cachedElementReference;
         this.elementUntilWidgetCreated = cachedElementReference == null ? null : cachedElementReference.get();
@@ -147,7 +177,7 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
 
     @Override
     public Object getObject(WebElement element, Method method, Object[] args) throws Throwable {
-        ContentType type = getCurrentContentType(element);
+        ContentType type = getCurrentContentType(contentContext == null ? element : contentContext);
         if (!isCached(type)) {
             rejectAbstractWidget(type);
             bind(type, element);
@@ -189,8 +219,8 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
                 : root;
         Widget widget = instantiationMap.get(type).newInstance(widgetRoot);
         PageFactory.initElements(
-                new AppiumFieldDecorator(
-                        new WeakReference<>(widget), duration, defaultLocatorGroupStrategy, nativeLocators),
+                new AppiumFieldDecorator(new WeakReference<>(widget), duration, defaultLocatorGroupStrategy,
+                        nativeLocators, contentContext),
                 widget
         );
         cachedElementReference = new WeakReference<>(root);

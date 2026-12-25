@@ -24,6 +24,7 @@ import io.appium.java_client.pagefactory.LocatorGroupStrategy;
 import io.appium.java_client.pagefactory.NativeLocators;
 import io.appium.java_client.pagefactory.Widget;
 import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.SearchContext;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
@@ -48,6 +49,8 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
     private final LocatorGroupStrategy defaultLocatorGroupStrategy;
     @Nullable
     private final NativeLocators nativeLocators;
+    @Nullable
+    private final SearchContext contentContext;
     private final WeakReference<WebDriver> driver;
     private final List<WeakReference<WebElement>> cachedElementReferences = new ArrayList<>();
 
@@ -119,7 +122,34 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
             LocatorGroupStrategy defaultLocatorGroupStrategy,
             @Nullable NativeLocators nativeLocators
     ) {
+        this(locator, driver, instantiationMap, declaredType, duration, defaultLocatorGroupStrategy,
+                nativeLocators, null);
+    }
+
+    /**
+     * Creates the interceptor of a list of widgets of a page object with its own content context.
+     *
+     * @param locator the locator
+     * @param driver the driver
+     * @param instantiationMap the instantiation map
+     * @param declaredType the declared type
+     * @param duration the duration
+     * @param defaultLocatorGroupStrategy the default locator group strategy
+     * @param nativeLocators the native locators
+     * @param contentContext decides the content type instead of the widget elements, or null
+     */
+    public WidgetListInterceptor(
+            @Nullable CacheableLocator locator,
+            WeakReference<WebDriver> driver,
+            Map<ContentType, Constructor<? extends Widget>> instantiationMap,
+            Class<?> declaredType,
+            Duration duration,
+            LocatorGroupStrategy defaultLocatorGroupStrategy,
+            @Nullable NativeLocators nativeLocators,
+            @Nullable SearchContext contentContext
+    ) {
         super(locator);
+        this.contentContext = contentContext;
         this.nativeLocators = nativeLocators;
         this.instantiationMap = instantiationMap;
         this.declaredType = declaredType;
@@ -147,7 +177,8 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
                             instantiationMap,
                             duration,
                             defaultLocatorGroupStrategy,
-                            nativeLocators
+                            nativeLocators,
+                            contentContext
                     );
                     if (declaredType.isInterface()) {
                         cachedWidgets.add(getEnhancedInterfaceProxy(declaredType, interceptor));

@@ -52,6 +52,9 @@ import static java.util.Objects.requireNonNull;
 @EqualsAndHashCode(callSuper = true)
 public class ContentMappedBy extends By {
     private final Map<ContentType, By> map;
+    // decides the content type instead of the search context, if set
+    @Nullable
+    private final SearchContext contentContext;
     @EqualsAndHashCode.Exclude
     private final ThreadLocal<ContentType> currentContent = new ThreadLocal<>();
 
@@ -61,7 +64,22 @@ public class ContentMappedBy extends By {
      * @param map the locators mapped by the content type
      */
     public ContentMappedBy(Map<ContentType, By> map) {
+        this(map, null);
+    }
+
+    private ContentMappedBy(Map<ContentType, By> map, @Nullable SearchContext contentContext) {
         this.map = map;
+        this.contentContext = contentContext;
+    }
+
+    /**
+     * Returns a copy that takes the content type from the context of a page object.
+     *
+     * @param context decides the content type instead of the searched context
+     * @return the copy
+     */
+    public ContentMappedBy withContentContext(SearchContext context) {
+        return new ContentMappedBy(map, requireNonNull(context));
     }
 
     /**
@@ -132,6 +150,6 @@ public class ContentMappedBy extends By {
 
     private ContentType resolveContentType(SearchContext context) {
         ContentType pinned = currentContent.get();
-        return pinned != null ? pinned : getCurrentContentType(context);
+        return pinned != null ? pinned : getCurrentContentType(contentContext == null ? context : contentContext);
     }
 }

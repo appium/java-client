@@ -54,7 +54,7 @@ class DetoxPageFactoryTest {
     }
 
     public static class Row extends Widget {
-        @DetoxFindBy(id = "ignored")
+        @DetoxFindBy(id = "detoxTitle")
         @FindBy(id = "title")
         WebElement title;
 
@@ -134,10 +134,10 @@ class DetoxPageFactoryTest {
     }
 
     @Test
-    void readsOnlyFindByInsideAWidget() {
+    void readsTheDetoxAnnotationsInsideAWidget() {
         screen().row.tapTitle();
 
-        assertEquals(Map.of("using", "id", "value", "title", "id", "e1"), lastSearch());
+        assertEquals(Map.of("using", "id", "value", "detoxTitle", "id", "e1"), lastSearch());
     }
 
     @Test
