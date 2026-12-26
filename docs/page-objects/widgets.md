@@ -14,8 +14,8 @@ the root.
 --8<-- "PageObjectWidgetsSnippets.java:row-widget"
 ```
 
-- The class needs a constructor with one parameter of the type `WebElement` (or a subtype). Its visibility does not
-  matter. Without it the page factory fails with `NoSuchMethodError`. A non-static inner class has no such
+- The class needs a constructor that accepts the root element proxy. Use a single `WebElement` parameter. Its visibility
+  does not matter. Without it the page factory fails with `NoSuchMethodError`. A non-static inner class has no such
   constructor, as the compiler adds the outer instance to it: declare a widget as a top-level or a `static` class.
 - The page factory creates a subclass of the widget, so the class must not be `final`.
 - `getWrappedElement()` is the root element, `getWrappedDriver()` is the driver, and `findElement` and `findElements`
@@ -34,6 +34,25 @@ on the field replaces it for that field.
 
 Each element that the locator finds becomes a widget. The widget is created when you first call it, and its fields
 are filled at that moment.
+
+## Use WebElement APIs
+
+Extend [`WebElementWidget`](../api/io/appium/java_client/pagefactory/WebElementWidget.html) when the widget itself
+needs to be a `WebElement`. Its element methods, such as `click`, `getText` and `getScreenshotAs`, act on its root.
+You can override them and pass the widget directly to Selenium conditions such as `elementToBeClickable`.
+
+```java
+--8<-- "PageObjectWidgetsSnippets.java:element-widget"
+```
+
+Use `AppiumFieldDecorator` to initialize the widget and its nested fields. A default element decorator
+cannot create a concrete widget. A custom interface that extends `WebElement` can use `@OverrideWidget`
+to select a widget implementation for each platform.
+
+Each poll of a condition on an uncached widget can resolve the current context, locate the root and
+initialize nested fields again. For frequent polling, consider waiting on the root locator before
+using the widget. Existing subclasses of `Widget` keep their method signatures and can use
+`getWrappedElement()` to access the root.
 
 ## Nest Widgets
 

@@ -550,7 +550,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
     }
 
     /**
-     * True when {@code type} is a widget contract rather than a {@link WebElement}.
+     * A custom widget contract can itself extend {@link WebElement}.
      * {@code @OverrideWidget} on an element field keeps the normal element proxy.
      *
      * @param type the field type, or the list element type
@@ -559,7 +559,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
      */
     static boolean isOverriddenWidgetInterface(Class<?> type, Field field) {
         return type.isInterface()
-                && !WebElement.class.isAssignableFrom(type)
+                && type != WebElement.class
                 && field.isAnnotationPresent(OverrideWidget.class);
     }
 

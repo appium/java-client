@@ -32,12 +32,13 @@ class WidgetConstructorUtil {
         Constructor<?>[] constructors = clazz.getDeclaredConstructors();
         for (Constructor<?> constructor : constructors) {
             Class<?>[] params = constructor.getParameterTypes();
-            if (constructor.getParameterTypes().length != 1) {
+            if (params.length != 1) {
                 continue;
             }
 
             Class<?> param = params[0];
-            if (WebElement.class.isAssignableFrom(param)) {
+            // Lists may supply a specialized element, but a widget copy constructor cannot take the root.
+            if (WebElement.class.isAssignableFrom(param) && !Widget.class.isAssignableFrom(param)) {
                 constructor.setAccessible(true);
                 return (Constructor<? extends Widget>) constructor;
             }
