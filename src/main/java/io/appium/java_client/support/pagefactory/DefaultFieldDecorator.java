@@ -72,7 +72,9 @@ public class DefaultFieldDecorator implements FieldDecorator {
         }
 
         if (isElement) {
-            return proxyForLocator(loader, locator);
+            // An element proxy cannot stand in for a concrete widget that implements WebElement.
+            WebElement proxy = proxyForLocator(loader, locator);
+            return field.getType().isInstance(proxy) ? proxy : null;
         } else if (List.class.isAssignableFrom(field.getType())) {
             return proxyForListLocator(loader, locator);
         } else {

@@ -17,12 +17,18 @@
 package io.appium.java_client.pagefactory;
 
 import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.SearchContext;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackWebDriverFromSearchContext;
 
 /**
  * A widget that can be used as a {@link WebElement}.
@@ -39,6 +45,18 @@ public abstract class WebElementWidget extends Widget implements WebElement {
      */
     protected WebElementWidget(WebElement element) {
         super(element);
+    }
+
+    @Override public WebElement findElement(By by) {
+        return getWrappedElement().findElement(by);
+    }
+
+    @Override public List<WebElement> findElements(By by) {
+        return getWrappedElement().findElements(by);
+    }
+
+    @Override public WebDriver getWrappedDriver() {
+        return unpackWebDriverFromSearchContext(getWrappedElement());
     }
 
     @Override public void click() {
@@ -73,11 +91,11 @@ public abstract class WebElementWidget extends Widget implements WebElement {
         return getWrappedElement().getAttribute(name);
     }
 
-    @Override public String getAriaRole() {
+    @Override public @Nullable String getAriaRole() {
         return getWrappedElement().getAriaRole();
     }
 
-    @Override public String getAccessibleName() {
+    @Override public @Nullable String getAccessibleName() {
         return getWrappedElement().getAccessibleName();
     }
 

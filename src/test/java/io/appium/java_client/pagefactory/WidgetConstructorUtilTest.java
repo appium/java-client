@@ -28,9 +28,9 @@ class WidgetConstructorUtilTest {
     }
 
     @Test
-    void keepsExistingWidgetTypedRootConstructorSelection() {
-        assertEquals(DefaultStubWidget.class, WidgetConstructorUtil.findConvenientConstructor(LegacyRootWidget.class)
-                .getParameterTypes()[0]);
+    void rejectsAWidgetParameterEvenForHandWrittenWebElements() {
+        assertThrows(NoSuchMethodError.class,
+                () -> WidgetConstructorUtil.findConvenientConstructor(LegacyRootWidget.class));
     }
 
     public static class LegacyRootWidget extends Widget {

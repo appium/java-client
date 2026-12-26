@@ -2,6 +2,7 @@ package io.appium.java_client.pagefactory_tests.widget.tests.combined;
 
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.WebElementWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
@@ -42,22 +43,21 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class WebElementWidgetTest {
     @Test
     void acceptsAnOptedInWidgetInSeleniumElementConditions() {
-        var driver = new AbstractStubWebDriver.StubAndroidDriver();
-        var root = new StubWebElement(driver, By.id("widget")) {
-            @Override
-            public boolean isDisplayed() {
-                return true;
-            }
+        var driver = new WidgetDriver();
+        var page = new Page();
+        initElements(new AppiumFieldDecorator(driver), page);
 
-            @Override
-            public boolean isEnabled() {
-                return true;
-            }
-        };
-        var widget = new PlainWidget(root);
+        assertSame(page.widget, new WebDriverWait(driver, Duration.ofSeconds(1))
+                .until(ExpectedConditions.elementToBeClickable(page.widget)));
+    }
 
-        assertSame(widget, new WebDriverWait(driver, Duration.ofMillis(10))
-                .until(ExpectedConditions.elementToBeClickable(widget)));
+    @Test
+    void decoratesAnOverriddenWidgetInterfaceThatExtendsWebElement() {
+        var page = new InterfacePage();
+        initElements(new AppiumFieldDecorator(new WidgetDriver()), page);
+
+        assertEquals("root content", page.widget.getText());
+        assertEquals("nested content", page.widget.nested().getText());
     }
 
     static Stream<Arguments> elementCommands() {
@@ -76,6 +76,8 @@ class WebElementWidgetTest {
                 Arguments.of("getAttribute", new Object[]{"missing"}, null),
                 Arguments.of("getAriaRole", new Object[0], "button"),
                 Arguments.of("getAccessibleName", new Object[0], "Continue"),
+                Arguments.of("getAriaRole", new Object[0], null),
+                Arguments.of("getAccessibleName", new Object[0], null),
                 Arguments.of("isSelected", new Object[0], true),
                 Arguments.of("isEnabled", new Object[0], false),
                 Arguments.of("getText", new Object[0], "Content"),
@@ -146,7 +148,7 @@ class WebElementWidgetTest {
     void preservesAManualWidgetWithTheDefaultDecorator() {
         var root = new StubWebElement(new AbstractStubWebDriver.StubAndroidDriver(), By.id("root"));
         var page = new MixedPage();
-        page.widget = new LegacyWidget(root);
+        page.widget = new PlainWidget(root);
         var original = page.widget;
         ElementLocator locator = new ElementLocator() {
             @Override
@@ -167,7 +169,7 @@ class WebElementWidgetTest {
     }
 
     private static class MixedPage {
-        private LegacyWidget widget;
+        private PlainWidget widget;
         private WebElement element;
     }
 
@@ -181,8 +183,19 @@ class WebElementWidgetTest {
     @Test
     void preservesOverridesAndTheInheritedRootAccessor() {
         var driver = new AbstractStubWebDriver.StubAndroidDriver();
-        var constructorRoot = new StubWebElement(driver, By.id("constructor"));
+        var constructorRoot = new StubWebElement(new WidgetDriver(), By.id("constructor"));
+        var child = new StubWebElement(driver, By.id("child"));
         var exposedRoot = new StubWebElement(driver, By.id("exposed")) {
+            @Override
+            public StubWebElement findElement(By by) {
+                return child;
+            }
+
+            @Override
+            public List<WebElement> findElements(By by) {
+                return List.of(child);
+            }
+
             @Override
             public String getAccessibleName() {
                 return "exposed root";
@@ -202,6 +215,9 @@ class WebElementWidgetTest {
 
         assertEquals("subclass override", widget.getText());
         assertEquals("exposed root", widget.getAccessibleName());
+        assertSame(child, widget.findElement(By.id("child")));
+        assertEquals(List.of(child), widget.findElements(By.id("child")));
+        assertSame(driver, widget.getWrappedDriver());
     }
 
     public static class LegacyWidget extends Widget {
@@ -228,6 +244,16 @@ class WebElementWidgetTest {
 
         private StubWebElement root(By by) {
             return new StubWebElement(this, by) {
+                @Override
+                public boolean isDisplayed() {
+                    return true;
+                }
+
+                @Override
+                public boolean isEnabled() {
+                    return true;
+                }
+
                 @Override
                 public String getText() {
                     return "root content";
@@ -267,7 +293,17 @@ class WebElementWidgetTest {
         private List<PlainWidget> widgets;
     }
 
-    public static class PlainWidget extends WebElementWidget {
+    public interface ElementRow extends WebElement {
+        WebElement nested();
+    }
+
+    private static class InterfacePage {
+        @AndroidFindBy(id = "widget")
+        @OverrideWidget(androidUIAutomator = PlainWidget.class)
+        private ElementRow widget;
+    }
+
+    public static class PlainWidget extends WebElementWidget implements ElementRow {
         @AndroidFindBy(id = "nested")
         private WebElement nested;
 
@@ -279,6 +315,7 @@ class WebElementWidgetTest {
             super(element);
         }
 
+        @Override
         public WebElement nested() {
             return nested;
         }
