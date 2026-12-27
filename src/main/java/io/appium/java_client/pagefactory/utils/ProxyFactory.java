@@ -16,9 +16,12 @@
 
 package io.appium.java_client.pagefactory.utils;
 
+import io.appium.java_client.pagefactory.WidgetInterceptor;
 import io.appium.java_client.proxy.MethodCallListener;
 import net.bytebuddy.description.method.MethodDescription;
 import net.bytebuddy.matcher.ElementMatcher;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WrapsElement;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -121,6 +124,11 @@ public final class ProxyFactory {
         }
         @SuppressWarnings("unchecked")
         Class<Object> type = (Class<Object>) iface;
+        if (listener instanceof WidgetInterceptor && WebElement.class.isAssignableFrom(iface)
+                && !WrapsElement.class.isAssignableFrom(iface)) {
+            return createProxy(type, new Object[] {}, new Class<?>[] {}, Collections.singletonList(listener),
+                    INTERFACE_METHODS, WrapsElement.class);
+        }
         return createProxy(type, new Object[] {}, new Class<?>[] {}, Collections.singletonList(listener),
                 INTERFACE_METHODS);
     }

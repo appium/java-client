@@ -32,8 +32,11 @@ import java.lang.reflect.Modifier;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Callable;
 
+import static io.appium.java_client.internal.ElementHelpers.sameElement;
+import static io.appium.java_client.internal.ElementHelpers.unwrapElement;
 import static io.appium.java_client.pagefactory.ThrowableUtil.extractReadableException;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
 
@@ -165,6 +168,15 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
 
     @Override
     public Object call(Object obj, Method method, Object[] args, Callable<?> original) throws Throwable {
+        // WebElement interface proxies inherit Object's identity methods, including list items.
+        if (obj instanceof WebElement && method.getDeclaringClass() == Object.class) {
+            if ("equals".equals(method.getName())) {
+                return sameElement(obj, args[0]);
+            }
+            if ("hashCode".equals(method.getName())) {
+                return Objects.hashCode(unwrapElement(obj));
+            }
+        }
         WebElement element = referencedElement();
         return locator == null && element != null
                 ? getObject(element, method, args)

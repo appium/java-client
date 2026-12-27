@@ -16,6 +16,8 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.support.pagefactory.DefaultFieldDecorator;
+
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -34,6 +36,7 @@ import java.lang.annotation.Target;
  * - https://code.google.com/p/selenium/wiki/PageObjects
  * - https://code.google.com/p/selenium/wiki/PageFactory
  */
+@DefaultFieldDecorator.Skip
 @Retention(RetentionPolicy.RUNTIME) @Target({ElementType.FIELD}) public @interface OverrideWidget {
     /**
      * This property is designed for HTML (browser or web view) content.

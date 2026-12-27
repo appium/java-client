@@ -7,6 +7,11 @@ import io.appium.java_client.pagefactory.WebElementWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
+import io.appium.java_client.proxy.MethodCallListener;
+import io.appium.java_client.remote.AppiumRemoteWebDriver;
+import io.appium.java_client.remote.AppiumWebElement;
+import io.appium.java_client.remote.CommandPayload;
+import io.appium.java_client.remote.Response;
 import io.appium.java_client.support.pagefactory.DefaultFieldDecorator;
 import io.appium.java_client.support.pagefactory.ElementLocator;
 import org.junit.jupiter.api.Test;
@@ -21,6 +26,7 @@ import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsElement;
+import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -30,13 +36,16 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
+import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.support.PageFactory.initElements;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -58,6 +67,53 @@ class WebElementWidgetTest {
 
         assertEquals("root content", page.widget.getText());
         assertEquals("nested content", page.widget.nested().getText());
+    }
+
+    @Test
+    void sendsInterfaceWidgetsAsElementReferencesInScripts() {
+        var driver = new ScriptDriver();
+        var page = new InterfacePage();
+        initElements(new AppiumFieldDecorator(driver), page);
+
+        var first = Map.of(AppiumWebElement.ELEMENT_KEY, "appium-el-1");
+        var second = Map.of(AppiumWebElement.ELEMENT_KEY, "appium-el-2");
+        assertEquals(List.of(first, second),
+                driver.executeScript("return arguments", page.widget, page.widgets.get(1)));
+        assertEquals(List.of(List.of(first, second)), driver.executeScript("return arguments", page.widgets));
+
+        var root = driver.findElement(By.id("widget"));
+        for (var widget : List.of(page.widget, page.widgets.get(0))) {
+            assertEquals(root, widget);
+            assertEquals(widget, root);
+            assertEquals(root.hashCode(), widget.hashCode());
+            assertEquals(root, PointerInput.Origin.fromElement(widget).asArg());
+        }
+    }
+
+    @Test
+    void keepsOrdinaryInterfaceProxiesSeparateFromWidgetProxies() {
+        var plain = getEnhancedInterfaceProxy(ElementRow.class, new MethodCallListener() { });
+        var page = new InterfacePage();
+        initElements(new AppiumFieldDecorator(new ScriptDriver()), page);
+
+        assertFalse(plain instanceof WrapsElement);
+        assertInstanceOf(WrapsElement.class, page.widget);
+    }
+
+    @Test
+    void comparesManualAndListWidgetsByTheirRootElement() {
+        var driver = new ScriptDriver();
+        var page = new Page();
+        initElements(new AppiumFieldDecorator(driver), page);
+        var root = driver.findElement(By.id("widget"));
+        var manual = new PlainWidget(root);
+
+        for (var widget : List.of(manual, page.widgets.get(0))) {
+            assertEquals(root, widget);
+            assertEquals(widget, root);
+            assertEquals(root.hashCode(), widget.hashCode());
+            assertNotEquals(widget, page.widgets.get(1));
+        }
     }
 
     static Stream<Arguments> elementCommands() {
@@ -145,10 +201,11 @@ class WebElementWidgetTest {
     }
 
     @Test
-    void preservesAManualWidgetWithTheDefaultDecorator() {
+    void defaultDecoratorSkipsWidgetsButRejectsIncompatibleElementFields() {
         var root = new StubWebElement(new AbstractStubWebDriver.StubAndroidDriver(), By.id("root"));
         var page = new MixedPage();
         page.widget = new PlainWidget(root);
+        page.row = page.widget;
         var original = page.widget;
         ElementLocator locator = new ElementLocator() {
             @Override
@@ -165,11 +222,21 @@ class WebElementWidgetTest {
         initElements(new DefaultFieldDecorator(field -> locator), page);
 
         assertSame(original, page.widget);
+        assertSame(original, page.row);
         assertSame(root, assertInstanceOf(WrapsElement.class, page.element).getWrappedElement());
+
+        class IncompatiblePage {
+            private AppiumWebElement element;
+        }
+
+        assertThrows(IllegalArgumentException.class,
+                () -> initElements(new DefaultFieldDecorator(field -> locator), new IncompatiblePage()));
     }
 
     private static class MixedPage {
         private PlainWidget widget;
+        @OverrideWidget(html = PlainWidget.class)
+        private ElementRow row;
         private WebElement element;
     }
 
@@ -231,6 +298,32 @@ class WebElementWidgetTest {
 
         private void click() {
             // A pre-existing domain method, unrelated to WebElement.
+        }
+    }
+
+    private static class ScriptDriver extends AppiumRemoteWebDriver {
+        private AppiumWebElement element(String id) {
+            var element = new AppiumWebElement();
+            element.setId(id);
+            element.setParent(this);
+            return element;
+        }
+
+        @Override
+        public WebElement findElement(By by) {
+            return element("appium-el-1");
+        }
+
+        @Override
+        public List<WebElement> findElements(By by) {
+            return List.of(element("appium-el-1"), element("appium-el-2"));
+        }
+
+        @Override
+        protected Response execute(CommandPayload payload) {
+            var response = new Response();
+            response.setValue(payload.getParameters().get("args"));
+            return response;
         }
     }
 
@@ -299,8 +392,12 @@ class WebElementWidgetTest {
 
     private static class InterfacePage {
         @AndroidFindBy(id = "widget")
-        @OverrideWidget(androidUIAutomator = PlainWidget.class)
+        @OverrideWidget(androidUIAutomator = PlainWidget.class, html = PlainWidget.class)
         private ElementRow widget;
+
+        @AndroidFindBy(id = "widgets")
+        @OverrideWidget(androidUIAutomator = PlainWidget.class, html = PlainWidget.class)
+        private List<ElementRow> widgets;
     }
 
     public static class PlainWidget extends WebElementWidget implements ElementRow {

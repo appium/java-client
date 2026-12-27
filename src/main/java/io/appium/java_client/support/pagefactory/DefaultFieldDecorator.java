@@ -25,6 +25,11 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsElement;
 import org.openqa.selenium.interactions.Locatable;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.ParameterizedType;
@@ -33,6 +38,7 @@ import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -44,6 +50,13 @@ import java.util.List;
  * (Apache License 2.0).
  */
 public class DefaultFieldDecorator implements FieldDecorator {
+
+    /** Marks a field type or a field annotation that requires a custom decorator. */
+    @Inherited
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.TYPE)
+    public @interface Skip {
+    }
 
     /** The factory of element locators. */
     protected ElementLocatorFactory factory;
@@ -66,15 +79,17 @@ public class DefaultFieldDecorator implements FieldDecorator {
             return null;
         }
 
+        if (field.getType().isAnnotationPresent(Skip.class) || Arrays.stream(field.getAnnotations())
+                .anyMatch(annotation -> annotation.annotationType().isAnnotationPresent(Skip.class))) {
+            return null;
+        }
         ElementLocator locator = factory.createLocator(field);
         if (locator == null) {
             return null;
         }
 
         if (isElement) {
-            // An element proxy cannot stand in for a concrete widget that implements WebElement.
-            WebElement proxy = proxyForLocator(loader, locator);
-            return field.getType().isInstance(proxy) ? proxy : null;
+            return proxyForLocator(loader, locator);
         } else if (List.class.isAssignableFrom(field.getType())) {
             return proxyForListLocator(loader, locator);
         } else {

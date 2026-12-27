@@ -27,7 +27,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
+import java.util.Objects;
 
+import static io.appium.java_client.internal.ElementHelpers.sameElement;
+import static io.appium.java_client.internal.ElementHelpers.unwrapElement;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackWebDriverFromSearchContext;
 
 /**
@@ -45,6 +48,14 @@ public abstract class WebElementWidget extends Widget implements WebElement {
      */
     protected WebElementWidget(WebElement element) {
         super(element);
+    }
+
+    @Override public boolean equals(@Nullable Object other) {
+        return this == other || other instanceof WebElement && sameElement(getWrappedElement(), other);
+    }
+
+    @Override public int hashCode() {
+        return Objects.hashCode(unwrapElement(getWrappedElement()));
     }
 
     @Override public WebElement findElement(By by) {
