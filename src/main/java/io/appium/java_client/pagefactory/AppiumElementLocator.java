@@ -44,6 +44,8 @@ import static io.appium.java_client.internal.ElementHelpers.sameElement;
 import static io.appium.java_client.pagefactory.ThrowableUtil.extractReadableException;
 import static io.appium.java_client.pagefactory.ThrowableUtil.isInvalidSelectorRootCause;
 import static io.appium.java_client.pagefactory.ThrowableUtil.isStaleElementReferenceException;
+import static io.appium.java_client.pagefactory.bys.ContentType.HTML_OR_DEFAULT;
+import static io.appium.java_client.pagefactory.bys.ContentType.NATIVE_MOBILE_SPECIFIC;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
 import static java.lang.String.format;
 
@@ -125,11 +127,22 @@ class AppiumElementLocator implements CacheableLocator {
      * @return the corrected {@link By} for the further searching
      */
     private static By getBy(By currentBy, SearchContext currentContent) {
-        if (!ContentMappedBy.class.isAssignableFrom(currentBy.getClass())) {
-            return currentBy;
-        }
+        return dependsOnContent(currentBy)
+                ? ((ContentMappedBy) currentBy).useContent(getCurrentContentType(currentContent))
+                : currentBy;
+    }
 
-        return ((ContentMappedBy) currentBy).useContent(getCurrentContentType(currentContent));
+    private static boolean dependsOnContent(By by) {
+        if (!(by instanceof ContentMappedBy)) {
+            return false;
+        }
+        ContentMappedBy mappedBy = (ContentMappedBy) by;
+        // By.equals only compares the string representation, which is not unique for custom locators
+        return mappedBy.locatorFor(HTML_OR_DEFAULT) != mappedBy.locatorFor(NATIVE_MOBILE_SPECIFIC);
+    }
+
+    boolean dependsOnContent() {
+        return dependsOnContent(by);
     }
 
     private <T> T waitFor(Supplier<T> supplier) {

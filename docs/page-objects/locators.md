@@ -90,7 +90,7 @@ every search and picks the locator:
 
 - In a native context (`NATIVE_APP`) it uses the annotations of the platform.
 - In a WebView or a browser it uses `@FindBy`, `@FindBys` or `@FindAll`.
-- A field with only generic annotations uses them in both contexts.
+- A field with only generic annotations uses them in both contexts, so the decorator does not ask for the context.
 - A field with only platform annotations is searched in a WebView by the name of the field, as an id or a name.
 
 ```java
