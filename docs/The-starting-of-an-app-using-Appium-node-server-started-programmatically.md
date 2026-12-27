@@ -186,10 +186,12 @@ something else.
 ## Start, Stop and Timeouts
 
 - `start()` runs the server and waits until `/status` answers. It returns at once if the server is running already.
-  It throws if another process already listens at the address, or as soon as the server process exits.
-  The wait is limited by `withTimeout` (20 seconds by default). On failure the process is destroyed and
-  `AppiumServerHasNotBeenStartedLocallyException` is thrown. Its message has the URL, the response of the server
-  if there was one, the path to Node.js, the arguments and the tail of the server output.
+  The wait is limited by `withTimeout` (20 seconds by default) and ends as soon as the server process exits. On failure
+  `AppiumServerHasNotBeenStartedLocallyException` is thrown, and the process is destroyed if this call started it. The
+  message has the URL, the response of the server if there was one, the path to Node.js, the arguments and the tail of
+  the server output.
+- `start()` logs a warning if another process already listens at the address, because the driver then uses that process.
+  The next major version will throw an exception instead.
 - `isRunning()` is true if the process is alive and answers `/status`.
 - `stop()` asks the process to end and waits for up to 60 seconds, then forces it. It does nothing if the server
   is not running.

@@ -16,12 +16,15 @@
 
 package io.appium.java_client.service.local;
 
+import io.appium.java_client.service.local.flags.GeneralServerFlag;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.nio.file.Files;
@@ -36,13 +39,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AppiumDriverLocalServiceTest {
     private static final File JAVA = new File(System.getProperty("java.home"), "bin/java");
-    // Answers /status, but only after 3 seconds if the file "busy" exists; the arguments are --port <port>
+    // Answers after 3 seconds if the file "busy" exists, and with an error while the file "broken" exists.
+    // The arguments are --port <port>
     private static final String SERVER = "var server = com.sun.net.httpserver.HttpServer.create("
             + "new java.net.InetSocketAddress(\"127.0.0.1\", Integer.parseInt(args[1])), 0);"
-            + "var busy = new java.io.File(\"%s\");"
-            + "server.createContext(\"/status\", exchange -> {"
+            + "var busy = new java.io.File(\"%1$s/busy\"); var broken = new java.io.File(\"%1$s/broken\");"
+            + "server.createContext(\"/\", exchange -> {"
             + "  if (busy.delete()) { try { Thread.sleep(3000); } catch (InterruptedException e) { } }"
-            + "  exchange.sendResponseHeaders(200, -1); exchange.close(); });"
+            + "  exchange.sendResponseHeaders(broken.exists() ? 500 : 200, 2);"
+            + "  exchange.getResponseBody().write(\"{}\".getBytes()); exchange.close(); });"
             + "server.start();";
 
     @TempDir
@@ -69,19 +74,42 @@ class AppiumDriverLocalServiceTest {
     }
 
     private String serverSource() {
-        return String.format(SERVER, tempDir.resolve("busy").toString().replace("\\", "/"));
+        return String.format(SERVER, tempDir.toString().replace("\\", "/"));
     }
 
     @Test
-    void failsToStartIfAnotherServerListensAtTheSameAddress() throws IOException {
+    void warnsIfAnotherServerListensAtTheSameAddress() throws IOException {
         var first = build(newBuilder(serverSource()));
         first.start();
-        var second = build(newBuilder(serverSource()).usingPort(first.getUrl().getPort()));
+        var port = first.getUrl().getPort();
+        var second = build(newBuilder(serverSource()).withIPAddress("0.0.0.0").usingPort(port)
+                .withArgument(GeneralServerFlag.BASEPATH, "/wd/hub"));
+        Files.createFile(tempDir.resolve("busy"));
 
-        var error = assertThrows(AppiumServerHasNotBeenStartedLocallyException.class, second::start);
+        var log = new ByteArrayOutputStream();
+        var originalErr = System.err;
+        System.setErr(new PrintStream(log, true));
+        try {
+            second.start();
+        } finally {
+            System.setErr(originalErr);
+        }
 
-        assertTrue(error.getMessage().contains("another process already listens at " + first.getUrl()));
+        assertTrue(log.toString().contains(
+                "Another process already listens at http://127.0.0.1:" + port + "/wd/hub/"), log::toString);
         assertTrue(first.isRunning());
+    }
+
+    @Test
+    void keepsTheServerProcessOfAnEarlierStartIfItAnswersWithAnError() throws IOException {
+        var service = build(newBuilder(serverSource()));
+        service.start();
+        var broken = Files.createFile(tempDir.resolve("broken"));
+
+        assertThrows(AppiumServerHasNotBeenStartedLocallyException.class, service::start);
+
+        Files.delete(broken);
+        assertTrue(service.isRunning());
     }
 
     @Test
