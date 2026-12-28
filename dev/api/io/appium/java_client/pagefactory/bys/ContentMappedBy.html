@@ -87,7 +87,7 @@ loadScripts(document, 'script');</script>
  <p>When a content type is explicitly pinned on the current thread via
  <a href="#useContent(io.appium.java_client.pagefactory.bys.ContentType)"><code>useContent(ContentType)</code></a>, <a href="#findElement(org.openqa.selenium.SearchContext)"><code>findElement(SearchContext)</code></a>,
  <a href="#findElements(org.openqa.selenium.SearchContext)"><code>findElements(SearchContext)</code></a>, and <a href="#toString()"><code>toString()</code></a> use that pinned entry.
- When no content type has been set on the current thread,
+ When no content type has been set on the current thread and the locators differ,
  <a href="#findElement(org.openqa.selenium.SearchContext)"><code>findElement(SearchContext)</code></a> and <a href="#findElements(org.openqa.selenium.SearchContext)"><code>findElements(SearchContext)</code></a>
  auto-detect the content type from the target <code>SearchContext</code> via
  <a href="../utils/WebDriverUnpackUtility.html#getCurrentContentType(org.openqa.selenium.SearchContext)"><code>WebDriverUnpackUtility.getCurrentContentType(SearchContext)</code></a>

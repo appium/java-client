@@ -3075,7 +3075,8 @@ every search and picks the locator:</p>
 <ul>
 <li>In a native context (<code>NATIVE_APP</code>) it uses the annotations of the platform.</li>
 <li>In a WebView or a browser it uses <code>@FindBy</code>, <code>@FindBys</code> or <code>@FindAll</code>.</li>
-<li>A field with only generic annotations uses them in both contexts.</li>
+<li>A field with only generic annotations uses them in both contexts. The decorator does not ask for the context if both
+  contexts have the same locator and the same widget class.</li>
 <li>A field with only platform annotations is searched in a WebView by the name of the field, as an id or a name.</li>
 </ul>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CrossPlatformPage</span><span class="w"> </span><span class="p">{</span>
