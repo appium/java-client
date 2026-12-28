@@ -37,6 +37,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.BiConsumer;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -149,9 +150,10 @@ public final class AppiumDriverLocalService implements Closeable {
             }
 
             try {
-                return ping(IS_RUNNING_PING_TIMEOUT);
+                return ping(IS_RUNNING_PING_TIMEOUT, process::isAlive);
             } catch (AppiumServerAvailabilityChecker.ConnectionTimeout
-                     | AppiumServerAvailabilityChecker.ConnectionError e) {
+                     | AppiumServerAvailabilityChecker.ConnectionError
+                     | AppiumServerAvailabilityChecker.ServerExited e) {
                 return false;
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
@@ -161,10 +163,10 @@ public final class AppiumDriverLocalService implements Closeable {
         }
     }
 
-    private boolean ping(Duration timeout) throws InterruptedException {
+    private boolean ping(Duration timeout, BooleanSupplier isServerAlive) throws InterruptedException {
         var baseURL = fixBroadcastAddresses(getUrl());
         var statusUrl = addSuffix(baseURL, "/status");
-        return availabilityChecker.waitUntilAvailable(statusUrl, timeout);
+        return availabilityChecker.waitUntilAvailable(statusUrl, timeout, isServerAlive);
     }
 
     private URL fixBroadcastAddresses(URL url) {
@@ -181,6 +183,8 @@ public final class AppiumDriverLocalService implements Closeable {
 
     /**
      * Starts the defined appium server.
+     * Logs a warning if another process already listens at the address of this service. The next major version
+     * will throw an exception if the driver would connect to that process.
      *
      * @throws AppiumServerHasNotBeenStartedLocallyException If an error occurs on Appium server startup.
      * @see #stop()
@@ -192,22 +196,29 @@ public final class AppiumDriverLocalService implements Closeable {
                 return;
             }
 
-            try {
-                var processBuilder = ExternalProcess.builder()
-                        .command(this.nodeJSExec.getCanonicalPath(), nodeJSArgs)
-                        .copyOutputTo(stream);
-                nodeJSEnvironment.forEach(processBuilder::environment);
-                process = processBuilder.start();
-            } catch (IOException e) {
-                throw new AppiumServerHasNotBeenStartedLocallyException(e);
+            // A server that is too busy to answer in time must not get a second process
+            var isNewProcess = process == null || !process.isAlive();
+            var isAddressInUse = isNewProcess && availabilityChecker.isListening(fixBroadcastAddresses(url));
+            if (isAddressInUse) {
+                LOG.warn("Another process already listens at {}, so the Appium server of this service may not be "
+                        + "able to use this address and the driver may connect to the other process. "
+                        + "The next major version will throw an exception if the driver would do so. "
+                        + "If the other process is the server you want to use, pass its URL to the driver. "
+                        + "Otherwise use a different port, for example with usingAnyFreePort().",
+                        fixBroadcastAddresses(getUrl()));
+            }
+            if (isNewProcess) {
+                startProcess();
             }
 
             var didPingSucceed = false;
             try {
-                ping(startupTimeout);
+                // The other process may still answer after the new one has exited
+                ping(startupTimeout, () -> isAddressInUse || process.isAlive());
                 didPingSucceed = true;
             } catch (AppiumServerAvailabilityChecker.ConnectionTimeout
-                     | AppiumServerAvailabilityChecker.ConnectionError e) {
+                     | AppiumServerAvailabilityChecker.ConnectionError
+                     | AppiumServerAvailabilityChecker.ServerExited e) {
                 var errorLines = new ArrayList<>(generateDetailedErrorMessagePrefix(e));
                 errorLines.addAll(retrieveServerDebugInfo());
                 throw new AppiumServerHasNotBeenStartedLocallyException(
@@ -216,7 +227,7 @@ public final class AppiumDriverLocalService implements Closeable {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             } finally {
-                if (!didPingSucceed) {
+                if (!didPingSucceed && isNewProcess) {
                     destroyProcess();
                 }
             }
@@ -225,9 +236,25 @@ public final class AppiumDriverLocalService implements Closeable {
         }
     }
 
+    private void startProcess() {
+        try {
+            var processBuilder = ExternalProcess.builder()
+                    .command(this.nodeJSExec.getCanonicalPath(), nodeJSArgs)
+                    .copyOutputTo(stream);
+            nodeJSEnvironment.forEach(processBuilder::environment);
+            process = processBuilder.start();
+        } catch (IOException e) {
+            throw new AppiumServerHasNotBeenStartedLocallyException(e);
+        }
+    }
+
     private List<String> generateDetailedErrorMessagePrefix(RuntimeException e) {
         var errorLines = new ArrayList<String>();
-        if (e instanceof AppiumServerAvailabilityChecker.ConnectionTimeout) {
+        if (e instanceof AppiumServerAvailabilityChecker.ServerExited) {
+            errorLines.add(String.format(
+                    "The Appium server process has exited before it started to listen at %s. "
+                            + "Check the server log for the reason.", getUrl()));
+        } else if (e instanceof AppiumServerAvailabilityChecker.ConnectionTimeout) {
             errorLines.add(String.format(
                     "Appium HTTP server is not listening at %s after %s ms timeout. "
                             + "Consider increasing the server startup timeout value and "
@@ -255,8 +282,9 @@ public final class AppiumDriverLocalService implements Closeable {
         var result = new ArrayList<String>();
         result.add(String.format("Node.js executable path: %s", nodeJSExec.getAbsolutePath()));
         result.add(String.format("Arguments: %s", nodeJSArgs));
-        ofNullable(process)
-                .map(ExternalProcess::getOutput)
+        // Makes the output complete if the process has exited
+        process.waitFor(Duration.ZERO);
+        ofNullable(process.getOutput())
                 .filter(o -> !isNullOrEmpty(o))
                 .ifPresent(o -> result.add(String.format("Server log: %s", o)));
         return result;
