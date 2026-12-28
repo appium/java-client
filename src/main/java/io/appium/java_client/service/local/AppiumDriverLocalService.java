@@ -184,7 +184,7 @@ public final class AppiumDriverLocalService implements Closeable {
     /**
      * Starts the defined appium server.
      * Logs a warning if another process already listens at the address of this service. The next major version
-     * will throw an exception in this case.
+     * will throw an exception if the driver would connect to that process.
      *
      * @throws AppiumServerHasNotBeenStartedLocallyException If an error occurs on Appium server startup.
      * @see #stop()
@@ -200,10 +200,10 @@ public final class AppiumDriverLocalService implements Closeable {
             var isNewProcess = process == null || !process.isAlive();
             var isAddressInUse = isNewProcess && availabilityChecker.isListening(fixBroadcastAddresses(url));
             if (isAddressInUse) {
-                LOG.warn("Another process already listens at {}, so the Appium server of this service cannot use this "
-                        + "address and the driver will connect to the other process. "
-                        + "This will be an error in the next major version. "
-                        + "If this is the server you want to use, pass its URL to the driver. "
+                LOG.warn("Another process already listens at {}, so the Appium server of this service may not be "
+                        + "able to use this address and the driver may connect to the other process. "
+                        + "The next major version will throw an exception if the driver would do so. "
+                        + "If the other process is the server you want to use, pass its URL to the driver. "
                         + "Otherwise use a different port, for example with usingAnyFreePort().",
                         fixBroadcastAddresses(getUrl()));
             }
