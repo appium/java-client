@@ -54,6 +54,12 @@ initialize nested fields again. For frequent polling, consider waiting on the ro
 using the widget. Existing subclasses of `Widget` keep their method signatures and can use
 `getWrappedElement()` to access the root.
 
+These widgets are equal when their root elements are, like the element proxies of the page factory. `equals` and
+`hashCode` of an uncached field look the root up, so adding the widget to a `HashSet` costs a lookup and throws
+`NoSuchElementException` if the root is absent. When the type of the field or of the list items is an interface that
+extends `WebElement`, the comparison always uses the root element and ignores `equals` and `hashCode` overrides of
+the widget class. Declare the concrete class if you need your own comparison.
+
 ## Nest Widgets
 
 A widget can hold other widgets and lists of them. The inner ones are searched inside the root of the outer one.

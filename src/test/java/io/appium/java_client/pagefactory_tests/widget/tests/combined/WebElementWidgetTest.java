@@ -12,6 +12,7 @@ import io.appium.java_client.remote.AppiumRemoteWebDriver;
 import io.appium.java_client.remote.AppiumWebElement;
 import io.appium.java_client.remote.CommandPayload;
 import io.appium.java_client.remote.Response;
+import io.appium.java_client.support.FindBy;
 import io.appium.java_client.support.pagefactory.DefaultFieldDecorator;
 import io.appium.java_client.support.pagefactory.ElementLocator;
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -98,6 +100,16 @@ class WebElementWidgetTest {
 
         assertFalse(plain instanceof WrapsElement);
         assertInstanceOf(WrapsElement.class, page.widget);
+    }
+
+    @Test
+    void addsRequestedInterfacesToAnInterfaceProxy() {
+        var listener = new MethodCallListener() { };
+
+        assertInstanceOf(WrapsElement.class,
+                getEnhancedInterfaceProxy(ElementRow.class, listener, WrapsElement.class));
+        assertInstanceOf(WrappedRow.class,
+                getEnhancedInterfaceProxy(WrappedRow.class, listener, WrapsElement.class));
     }
 
     @Test
@@ -231,6 +243,46 @@ class WebElementWidgetTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> initElements(new DefaultFieldDecorator(field -> locator), new IncompatiblePage()));
+    }
+
+    @Test
+    void defaultDecoratorKeepsPlainElementFieldsWithAnOverride() {
+        var root = new StubWebElement(new AbstractStubWebDriver.StubAndroidDriver(), By.id("root"));
+        ElementLocator locator = new ElementLocator() {
+            @Override
+            public WebElement findElement() {
+                return root;
+            }
+
+            @Override
+            public List<WebElement> findElements() {
+                return List.of(root);
+            }
+        };
+        var page = new OverriddenElementPage();
+
+        initElements(new DefaultFieldDecorator(field -> locator), page);
+
+        assertSame(root, assertInstanceOf(WrapsElement.class, page.element).getWrappedElement());
+        assertEquals(List.of(root), page.elements);
+        assertNull(page.row);
+        assertNull(page.genericRow);
+    }
+
+    private abstract static class GenericRowPage<T extends WebElement> {
+        @OverrideWidget(html = PlainWidget.class)
+        protected T genericRow;
+    }
+
+    private static class OverriddenElementPage extends GenericRowPage<ElementRow> {
+        @FindBy(id = "x")
+        @OverrideWidget(html = PlainWidget.class)
+        private WebElement element;
+        @FindBy(id = "x")
+        @OverrideWidget(html = PlainWidget.class)
+        private List<WebElement> elements;
+        @OverrideWidget(html = PlainWidget.class)
+        private ElementRow row;
     }
 
     private static class MixedPage {
@@ -388,6 +440,9 @@ class WebElementWidgetTest {
 
     public interface ElementRow extends WebElement {
         WebElement nested();
+    }
+
+    public interface WrappedRow extends ElementRow, WrapsElement {
     }
 
     private static class InterfacePage {

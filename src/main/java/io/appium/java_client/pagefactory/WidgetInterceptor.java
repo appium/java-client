@@ -24,6 +24,7 @@ import io.appium.java_client.support.PageFactory;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WrapsElement;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
@@ -38,6 +39,7 @@ import java.util.concurrent.Callable;
 import static io.appium.java_client.internal.ElementHelpers.sameElement;
 import static io.appium.java_client.internal.ElementHelpers.unwrapElement;
 import static io.appium.java_client.pagefactory.ThrowableUtil.extractReadableException;
+import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.getCurrentContentType;
 
 /**
@@ -106,6 +108,16 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
         this.defaultLocatorGroupStrategy = defaultLocatorGroupStrategy;
     }
 
+    /**
+     * Creates a proxy for a widget declared as an interface.
+     * If the interface is a {@link WebElement} then the proxy also gives access to the widget root.
+     */
+    static Object createInterfaceProxy(Class<?> widgetType, WidgetInterceptor interceptor) {
+        return WebElement.class.isAssignableFrom(widgetType)
+                ? getEnhancedInterfaceProxy(widgetType, interceptor, WrapsElement.class)
+                : getEnhancedInterfaceProxy(widgetType, interceptor);
+    }
+
     @Override
     protected Object getObject(WebElement element, Method method, Object[] args) throws Throwable {
         ContentType type = getCurrentContentType(element);
@@ -169,6 +181,7 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
     @Override
     public Object call(Object obj, Method method, Object[] args, Callable<?> original) throws Throwable {
         // WebElement interface proxies inherit Object's identity methods, including list items.
+        // They are compared by the root element, without creating the widget.
         if (obj instanceof WebElement && method.getDeclaringClass() == Object.class) {
             if ("equals".equals(method.getName())) {
                 return sameElement(obj, args[0]);

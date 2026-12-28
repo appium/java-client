@@ -39,6 +39,10 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unp
  * <p>Element operations delegate to {@link #getWrappedElement()} and may be overridden by subclasses.
  * Use {@link AppiumFieldDecorator} to initialize its root and nested elements.
  * Existing {@link Widget} subclasses keep their existing API.
+ *
+ * <p>{@link #equals(Object)} and {@link #hashCode()} compare the root element, as element proxies do.
+ * On a field that is not cached they look the root up, so adding such a widget to a {@code HashSet}
+ * costs a lookup and throws {@link org.openqa.selenium.NoSuchElementException} if the root is absent.
  */
 public abstract class WebElementWidget extends Widget implements WebElement {
     /**

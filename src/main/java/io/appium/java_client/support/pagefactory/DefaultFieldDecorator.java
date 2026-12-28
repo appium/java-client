@@ -20,16 +20,12 @@ import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.internal.LocatingElementHandler;
 import io.appium.java_client.support.pagefactory.internal.LocatingElementListHandler;
 import io.appium.java_client.support.pagefactory.internal.PageFactoryFinderSupport;
+import io.appium.java_client.support.pagefactory.internal.SkipDefaultDecorator;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsElement;
 import org.openqa.selenium.interactions.Locatable;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Inherited;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.ParameterizedType;
@@ -50,13 +46,6 @@ import java.util.List;
  * (Apache License 2.0).
  */
 public class DefaultFieldDecorator implements FieldDecorator {
-
-    /** Marks a field type or a field annotation that requires a custom decorator. */
-    @Inherited
-    @Retention(RetentionPolicy.RUNTIME)
-    @Target(ElementType.TYPE)
-    public @interface Skip {
-    }
 
     /** The factory of element locators. */
     protected ElementLocatorFactory factory;
@@ -79,8 +68,7 @@ public class DefaultFieldDecorator implements FieldDecorator {
             return null;
         }
 
-        if (field.getType().isAnnotationPresent(Skip.class) || Arrays.stream(field.getAnnotations())
-                .anyMatch(annotation -> annotation.annotationType().isAnnotationPresent(Skip.class))) {
+        if (requiresAnotherDecorator(field, pageClass)) {
             return null;
         }
         ElementLocator locator = factory.createLocator(field);
@@ -95,6 +83,18 @@ public class DefaultFieldDecorator implements FieldDecorator {
         } else {
             return null;
         }
+    }
+
+    private static boolean requiresAnotherDecorator(Field field, @Nullable Class<?> pageClass) {
+        if (field.getType().isAnnotationPresent(SkipDefaultDecorator.class)) {
+            return true;
+        }
+        List<Class<?>> elementClasses = List.class.isAssignableFrom(field.getType())
+                ? resolveListElementClasses(field, pageClass)
+                : resolveFieldClasses(field, pageClass);
+        return elementClasses.stream().anyMatch(elementClass -> elementClass != WebElement.class)
+                && Arrays.stream(field.getAnnotations()).anyMatch(annotation ->
+                        annotation.annotationType().isAnnotationPresent(SkipDefaultDecorator.class));
     }
 
     private boolean isDecoratableElement(Field field, @Nullable Class<?> pageClass) {

@@ -141,6 +141,7 @@ public class Helpers {
 
     /**
      * Creates a proxy whose listeners also handle methods declared on additional interfaces.
+     * !!! This API is designed for private usage.
      *
      * @param <T> type to proxy
      * @param cls class or interface to proxy

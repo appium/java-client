@@ -32,7 +32,6 @@ import java.util.List;
 import java.util.Map;
 
 import static io.appium.java_client.pagefactory.ThrowableUtil.extractReadableException;
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 
 /** Proxy interceptor class for lists of widgets. */
@@ -108,7 +107,7 @@ public class WidgetListInterceptor extends InterceptorOfAListOfElements {
                             defaultLocatorGroupStrategy
                     );
                     if (declaredType.isInterface()) {
-                        cachedWidgets.add(getEnhancedInterfaceProxy(declaredType, interceptor));
+                        cachedWidgets.add(WidgetInterceptor.createInterfaceProxy(declaredType, interceptor));
                     } else {
                         cachedWidgets.add(proxyWidget(declaredType, params, element, interceptor));
                     }

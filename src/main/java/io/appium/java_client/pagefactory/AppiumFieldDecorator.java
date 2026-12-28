@@ -50,7 +50,6 @@ import java.util.Map;
 
 import static io.appium.java_client.internal.ElementHelpers.findInSearchContextChain;
 import static io.appium.java_client.internal.Preconditions.checkNotNull;
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
 import static io.appium.java_client.remote.options.SupportsAutomationNameOption.AUTOMATION_NAME_OPTION;
@@ -535,7 +534,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 defaultLocatorGroupStrategy
         );
         if (widgetType.isInterface()) {
-            return getEnhancedInterfaceProxy(widgetType, interceptor);
+            return WidgetInterceptor.createInterfaceProxy(widgetType, interceptor);
         }
 
         //noinspection unchecked
