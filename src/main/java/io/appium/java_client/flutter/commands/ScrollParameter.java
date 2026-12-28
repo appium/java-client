@@ -25,6 +25,10 @@ public class ScrollParameter extends FlutterCommandParameter {
     private Integer delta;
     private Integer maxScrolls;
     private Integer settleBetweenScrollsTimeout;
+    /**
+     * How long each drag of the scroll lasts. It is sent in whole milliseconds, so a fraction of a
+     * millisecond is dropped.
+     */
     private Duration dragDuration;
 
     private ScrollParameter() {
@@ -67,8 +71,9 @@ public class ScrollParameter extends FlutterCommandParameter {
                 .ifPresent(timeout -> params.put("settleBetweenScrollsTimeout", settleBetweenScrollsTimeout));
         Optional.ofNullable(scrollDirection)
                 .ifPresent(direction -> params.put("scrollDirection", direction.getDirection()));
+        // The server takes the drag duration in milliseconds
         Optional.ofNullable(dragDuration)
-                .ifPresent(direction -> params.put("dragDuration", dragDuration.getSeconds()));
+                .ifPresent(dragDuration -> params.put("dragDuration", dragDuration.toMillis()));
 
         return Collections.unmodifiableMap(params);
     }
