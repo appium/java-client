@@ -3122,7 +3122,8 @@ form when one server serves several sessions.</p>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>A driver created without a URL or a service, <code>new AndroidDriver(options)</code>, starts a default service
-(<code>AppiumDriverLocalService.buildDefaultService()</code>), so it listens on port 4723.</p>
+(<code>AppiumDriverLocalService.buildDefaultService()</code>), so it listens on port 4723. If your own server already uses this
+port, pass its URL to the driver.</p>
 <h2 id="logs">Logs<a class="headerlink" href="#logs" title="Permanent link">&para;</a></h2>
 <p>The output of the server (stdout and stderr together) goes to <code>System.out</code>. Change it with the output stream
 methods.</p>
@@ -3151,9 +3152,13 @@ something else.</p>
 <h2 id="start-stop-and-timeouts">Start, Stop and Timeouts<a class="headerlink" href="#start-stop-and-timeouts" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>start()</code> runs the server and waits until <code>/status</code> answers. It returns at once if the server is running already.
-  The wait is limited by <code>withTimeout</code> (20 seconds by default). On failure the process is destroyed and
-  <code>AppiumServerHasNotBeenStartedLocallyException</code> is thrown. Its message has the URL, the response of the server
-  if there was one, the path to Node.js, the arguments and the tail of the server output.</li>
+  The wait is limited by <code>withTimeout</code> (20 seconds by default) and ends as soon as the server process exits, unless
+  another process already listened at the address before the start. On failure
+  <code>AppiumServerHasNotBeenStartedLocallyException</code> is thrown, and the process is destroyed if this call started it. The
+  message has the URL, the response of the server if there was one, the path to Node.js, the arguments and the tail of
+  the server output.</li>
+<li><code>start()</code> logs a warning if another process already listens at the address, because the driver may then use that
+  process. The next major version will throw an exception if the driver would do so.</li>
 <li><code>isRunning()</code> is true if the process is alive and answers <code>/status</code>.</li>
 <li><code>stop()</code> asks the process to end and waits for up to 60 seconds, then forces it. It does nothing if the server
   is not running.</li>

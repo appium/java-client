@@ -264,7 +264,9 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
 <h3>start</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">start</span>()
            throws <span class="exceptions"><a href="AppiumServerHasNotBeenStartedLocallyException.html" title="class in io.appium.java_client.service.local">AppiumServerHasNotBeenStartedLocallyException</a></span></div>
-<div class="block">Starts the defined appium server.</div>
+<div class="block">Starts the defined appium server.
+ Logs a warning if another process already listens at the address of this service. The next major version
+ will throw an exception if the driver would connect to that process.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="AppiumServerHasNotBeenStartedLocallyException.html" title="class in io.appium.java_client.service.local">AppiumServerHasNotBeenStartedLocallyException</a></code> - If an error occurs on Appium server startup.</dd>
