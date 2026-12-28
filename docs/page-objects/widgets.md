@@ -14,9 +14,10 @@ the root.
 --8<-- "PageObjectWidgetsSnippets.java:row-widget"
 ```
 
-- The class needs a constructor that accepts the root element proxy. Use a single `WebElement` parameter. Its visibility
-  does not matter. Without it the page factory fails with `NoSuchMethodError`. A non-static inner class has no such
-  constructor, as the compiler adds the outer instance to it: declare a widget as a top-level or a `static` class.
+- The class needs a constructor with a single `WebElement` parameter, which receives the root element. The visibility
+  of the constructor does not matter. Without one the page factory fails with `NoSuchMethodError`. A non-static inner
+  class has no such constructor, as the compiler adds the outer instance to it: declare a widget as a top-level or a
+  `static` class.
 - The page factory creates a subclass of the widget, so the class must not be `final`.
 - `getWrappedElement()` is the root element, `getWrappedDriver()` is the driver, and `findElement` and `findElements`
   search inside the root.
@@ -54,14 +55,14 @@ initialize nested fields again. For frequent polling, consider waiting on the ro
 using the widget. Existing subclasses of `Widget` keep their method signatures and can use
 `getWrappedElement()` to access the root.
 
-These widgets are equal when their root elements are, like the element proxies of the page factory. `equals` and
-`hashCode` of an uncached field look the root up, so adding the widget to a `HashSet` costs a lookup and throws
-`NoSuchElementException` if the root is absent.
+When the declared type of a field, or of the items of a list, is a class that extends `WebElementWidget` or an
+interface that extends `WebElement`, the widgets are equal if their root elements are, like the element proxies of
+the page factory. `equals` and `hashCode` of an uncached field look the root up, so adding the widget to a `HashSet`
+costs a lookup and throws `NoSuchElementException` if the root is absent.
 
-Your own `equals` and `hashCode` in the widget class only apply to the items of a list declared with a class, and to
-widgets you create yourself. A single field is always compared by its root element, whatever its type is, and so are
-the items of a list declared with an interface that extends `WebElement`. To compare such widgets by their text or
-another value, compare that value directly.
+With these types, `equals` and `hashCode` overrides in the widget class are only used by the items of a list declared
+with a class, and by widgets you create yourself. A single field and the items of a list declared with an interface
+ignore them and compare the root element.
 
 ## Nest Widgets
 

@@ -6,6 +6,7 @@ import io.appium.java_client.pagefactory.OverrideWidget;
 import io.appium.java_client.pagefactory.WebElementWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory_tests.widget.tests.AbstractStubWebDriver;
+import io.appium.java_client.pagefactory_tests.widget.tests.DefaultStubWidget;
 import io.appium.java_client.pagefactory_tests.widget.tests.StubWebElement;
 import io.appium.java_client.proxy.MethodCallListener;
 import io.appium.java_client.remote.AppiumRemoteWebDriver;
@@ -126,6 +127,32 @@ class WebElementWidgetTest {
             assertEquals(root.hashCode(), widget.hashCode());
             assertNotEquals(widget, page.widgets.get(1));
         }
+    }
+
+    @Test
+    void usesOwnComparisonOnlyForClassListItemsAndManualWidgets() {
+        var driver = new ScriptDriver();
+        var page = new KeyPage();
+        initElements(new AppiumFieldDecorator(driver), page);
+        var root = driver.findElement(By.id("widget"));
+
+        for (var widget : List.of(page.classItems.get(0), new KeyWidget(root))) {
+            assertEquals(KeyWidget.HASH, widget.hashCode());
+            assertNotEquals(widget, root);
+        }
+        for (var widget : List.of(page.classField, page.interfaceField, page.interfaceItems.get(0))) {
+            assertEquals(root.hashCode(), widget.hashCode());
+            assertEquals(widget, root);
+        }
+    }
+
+    @Test
+    void keepsIdentityOfWidgetsThatImplementWebElementThemselves() {
+        var page = new HandWrittenPage();
+        initElements(new AppiumFieldDecorator(new ScriptDriver()), page);
+
+        assertEquals(System.identityHashCode(page.row), page.row.hashCode());
+        assertNotEquals(page.row, page.sameRow);
     }
 
     static Stream<Arguments> elementCommands() {
@@ -351,6 +378,48 @@ class WebElementWidgetTest {
         private void click() {
             // A pre-existing domain method, unrelated to WebElement.
         }
+    }
+
+    public static class KeyWidget extends PlainWidget {
+        private static final int HASH = 4242;
+
+        protected KeyWidget(WebElement element) {
+            super(element);
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof KeyWidget;
+        }
+
+        @Override
+        public int hashCode() {
+            return HASH;
+        }
+    }
+
+    private static class KeyPage {
+        @AndroidFindBy(id = "widget")
+        private KeyWidget classField;
+
+        @AndroidFindBy(id = "widgets")
+        private List<KeyWidget> classItems;
+
+        @AndroidFindBy(id = "widget")
+        @OverrideWidget(androidUIAutomator = KeyWidget.class, html = KeyWidget.class)
+        private ElementRow interfaceField;
+
+        @AndroidFindBy(id = "widgets")
+        @OverrideWidget(androidUIAutomator = KeyWidget.class, html = KeyWidget.class)
+        private List<ElementRow> interfaceItems;
+    }
+
+    private static class HandWrittenPage {
+        @AndroidFindBy(id = "row")
+        private DefaultStubWidget row;
+
+        @AndroidFindBy(id = "row")
+        private DefaultStubWidget sameRow;
     }
 
     private static class ScriptDriver extends AppiumRemoteWebDriver {
