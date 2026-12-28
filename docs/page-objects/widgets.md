@@ -56,9 +56,12 @@ using the widget. Existing subclasses of `Widget` keep their method signatures a
 
 These widgets are equal when their root elements are, like the element proxies of the page factory. `equals` and
 `hashCode` of an uncached field look the root up, so adding the widget to a `HashSet` costs a lookup and throws
-`NoSuchElementException` if the root is absent. When the type of the field or of the list items is an interface that
-extends `WebElement`, the comparison always uses the root element and ignores `equals` and `hashCode` overrides of
-the widget class. Declare the concrete class if you need your own comparison.
+`NoSuchElementException` if the root is absent.
+
+Your own `equals` and `hashCode` in the widget class only apply to the items of a list declared with a class, and to
+widgets you create yourself. A single field is always compared by its root element, whatever its type is, and so are
+the items of a list declared with an interface that extends `WebElement`. To compare such widgets by their text or
+another value, compare that value directly.
 
 ## Nest Widgets
 

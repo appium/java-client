@@ -181,7 +181,7 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
     @Override
     public Object call(Object obj, Method method, Object[] args, Callable<?> original) throws Throwable {
         // WebElement interface proxies inherit Object's identity methods, including list items.
-        // They are compared by the root element, without creating the widget.
+        // They are compared by the root element.
         if (obj instanceof WebElement && method.getDeclaringClass() == Object.class) {
             if ("equals".equals(method.getName())) {
                 return sameElement(obj, args[0]);
