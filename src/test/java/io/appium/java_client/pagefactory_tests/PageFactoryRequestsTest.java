@@ -46,6 +46,7 @@ class PageFactoryRequestsTest {
     private final List<String> requests = new CopyOnWriteArrayList<>();
     private final Page page = new Page();
     private HttpServer server;
+    private AndroidDriver driver;
 
     public static class Row extends Widget {
         protected Row(WebElement element) {
@@ -73,13 +74,14 @@ class PageFactoryRequestsTest {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", this::handle);
         server.start();
-        var driver = new AndroidDriver(
+        driver = new AndroidDriver(
                 new URL("http://127.0.0.1:" + server.getAddress().getPort()), new UiAutomator2Options());
         PageFactory.initElements(new AppiumFieldDecorator(driver), page);
     }
 
     @AfterEach
-    void stopServer() {
+    void closePage() {
+        driver.quit();
         server.stop(0);
     }
 
