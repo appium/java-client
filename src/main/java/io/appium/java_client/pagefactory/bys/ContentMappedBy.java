@@ -40,7 +40,7 @@ import static java.util.Objects.requireNonNull;
  * <p>When a content type is explicitly pinned on the current thread via
  * {@link #useContent(ContentType)}, {@link #findElement(SearchContext)},
  * {@link #findElements(SearchContext)}, and {@link #toString()} use that pinned entry.
- * When no content type has been set on the current thread,
+ * When no content type has been set on the current thread and the locators differ,
  * {@link #findElement(SearchContext)} and {@link #findElements(SearchContext)}
  * auto-detect the content type from the target {@link SearchContext} via
  * {@link io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility#getCurrentContentType(SearchContext)}
@@ -132,6 +132,11 @@ public class ContentMappedBy extends By {
 
     private ContentType resolveContentType(SearchContext context) {
         ContentType pinned = currentContent.get();
-        return pinned != null ? pinned : getCurrentContentType(context);
+        if (pinned != null) {
+            return pinned;
+        }
+        return map.get(HTML_OR_DEFAULT) == map.get(NATIVE_MOBILE_SPECIFIC)
+                ? NATIVE_MOBILE_SPECIFIC
+                : getCurrentContentType(context);
     }
 }
