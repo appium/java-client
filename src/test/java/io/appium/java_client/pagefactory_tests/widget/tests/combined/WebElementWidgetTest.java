@@ -114,35 +114,56 @@ class WebElementWidgetTest {
     }
 
     @Test
-    void comparesManualAndListWidgetsByTheirRootElement() {
+    void comparesAllWidgetsByTheirRootElement() {
         var driver = new ScriptDriver();
         var page = new Page();
+        var interfacePage = new InterfacePage();
         initElements(new AppiumFieldDecorator(driver), page);
+        initElements(new AppiumFieldDecorator(driver), interfacePage);
         var root = driver.findElement(By.id("widget"));
-        var manual = new PlainWidget(root);
+        var sameRoot = List.of(root, new PlainWidget(root), page.widget, page.widgets.get(0),
+                interfacePage.widget, interfacePage.widgets.get(0));
 
-        for (var widget : List.of(manual, page.widgets.get(0))) {
-            assertEquals(root, widget);
-            assertEquals(widget, root);
-            assertEquals(root.hashCode(), widget.hashCode());
-            assertNotEquals(widget, page.widgets.get(1));
+        for (var first : sameRoot) {
+            for (var second : sameRoot) {
+                assertEquals(first, second);
+                assertEquals(first.hashCode(), second.hashCode());
+            }
+            for (var other : List.of(page.widgets.get(1), interfacePage.widgets.get(1))) {
+                assertNotEquals(first, other);
+                assertNotEquals(other, first);
+            }
         }
     }
 
     @Test
-    void usesOwnComparisonOnlyForClassListItemsAndManualWidgets() {
+    void comparesAnOverriddenRoot() {
+        var page = new MovedRootPage();
+        initElements(new AppiumFieldDecorator(new ScriptDriver()), page);
+
+        for (var widget : List.of(page.widget, page.widgets.get(0))) {
+            assertEquals(page.expected.get(1), widget);
+            assertEquals(widget, page.expected.get(1));
+            assertEquals(page.expected.get(1).hashCode(), widget.hashCode());
+            assertNotEquals(widget, page.expected.get(0));
+        }
+    }
+
+    @Test
+    void doesNotEqualPlainWidgetsWithTheSameRoot() {
         var driver = new ScriptDriver();
-        var page = new KeyPage();
+        var page = new Page();
+        var interfacePage = new InterfacePage();
         initElements(new AppiumFieldDecorator(driver), page);
+        initElements(new AppiumFieldDecorator(driver), interfacePage);
         var root = driver.findElement(By.id("widget"));
 
-        for (var widget : List.of(page.classItems.get(0), new KeyWidget(root))) {
-            assertEquals(KeyWidget.HASH, widget.hashCode());
-            assertNotEquals(widget, root);
-        }
-        for (var widget : List.of(page.classField, page.interfaceField, page.interfaceItems.get(0))) {
-            assertEquals(root.hashCode(), widget.hashCode());
-            assertEquals(widget, root);
+        for (var plain : List.of(page.legacy, new LegacyWidget(root))) {
+            for (var widget : List.of(page.widget, page.widgets.get(0), new PlainWidget(root),
+                    interfacePage.widget, interfacePage.widgets.get(0))) {
+                assertNotEquals(widget, plain);
+                assertNotEquals(plain, widget);
+            }
         }
     }
 
@@ -380,38 +401,27 @@ class WebElementWidgetTest {
         }
     }
 
-    public static class KeyWidget extends PlainWidget {
-        private static final int HASH = 4242;
-
-        protected KeyWidget(WebElement element) {
+    public static class MovedRootWidget extends PlainWidget {
+        protected MovedRootWidget(WebElement element) {
             super(element);
         }
 
         @Override
-        public boolean equals(Object other) {
-            return other instanceof KeyWidget;
-        }
-
-        @Override
-        public int hashCode() {
-            return HASH;
+        public WebElement getWrappedElement() {
+            var element = (AppiumWebElement) super.getWrappedElement();
+            return ((ScriptDriver) element.getWrappedDriver()).element("appium-el-2");
         }
     }
 
-    private static class KeyPage {
+    private static class MovedRootPage {
         @AndroidFindBy(id = "widget")
-        private KeyWidget classField;
+        private MovedRootWidget widget;
 
         @AndroidFindBy(id = "widgets")
-        private List<KeyWidget> classItems;
-
-        @AndroidFindBy(id = "widget")
-        @OverrideWidget(androidUIAutomator = KeyWidget.class, html = KeyWidget.class)
-        private ElementRow interfaceField;
+        private List<MovedRootWidget> widgets;
 
         @AndroidFindBy(id = "widgets")
-        @OverrideWidget(androidUIAutomator = KeyWidget.class, html = KeyWidget.class)
-        private List<ElementRow> interfaceItems;
+        private List<PlainWidget> expected;
     }
 
     private static class HandWrittenPage {

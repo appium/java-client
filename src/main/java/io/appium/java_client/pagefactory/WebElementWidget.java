@@ -41,8 +41,10 @@ import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unp
  * Existing {@link Widget} subclasses keep their existing API.
  *
  * <p>{@link #equals(Object)} and {@link #hashCode()} compare the root element, as element proxies do.
- * On a field that is not cached they look the root up, so adding such a widget to a {@code HashSet}
- * costs a lookup and throws {@link org.openqa.selenium.NoSuchElementException} if the root is absent.
+ * They are final, so all proxies of a widget and the widgets created manually give the same answer.
+ * On a field that is not cached they look the root up and create the widget again, like any other call.
+ * Adding such a widget to a {@code HashSet} costs that lookup and throws
+ * {@link org.openqa.selenium.NoSuchElementException} if the root is absent.
  */
 public abstract class WebElementWidget extends Widget implements WebElement {
     /**
@@ -54,11 +56,11 @@ public abstract class WebElementWidget extends Widget implements WebElement {
         super(element);
     }
 
-    @Override public boolean equals(@Nullable Object other) {
+    @Override public final boolean equals(@Nullable Object other) {
         return this == other || other instanceof WebElement && sameElement(getWrappedElement(), other);
     }
 
-    @Override public int hashCode() {
+    @Override public final int hashCode() {
         return Objects.hashCode(unwrapElement(getWrappedElement()));
     }
 

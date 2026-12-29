@@ -194,7 +194,7 @@ public class WidgetInterceptor extends InterceptorOfASingleElement {
         // They are compared by the root element. Widget classes keep the methods they have.
         if (obj instanceof WebElement && !(obj instanceof Widget) && method.getDeclaringClass() == Object.class) {
             if ("equals".equals(method.getName())) {
-                return sameElement(obj, args[0]);
+                return args[0] instanceof WebElement && sameElement(obj, args[0]);
             }
             if ("hashCode".equals(method.getName())) {
                 return Objects.hashCode(unwrapElement(obj));

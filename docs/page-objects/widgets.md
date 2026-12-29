@@ -57,16 +57,12 @@ Existing subclasses of `Widget` keep their method signatures and can use `getWra
 
 When the declared type of a field, or of the items of a list, is a class that extends `WebElementWidget` or an
 interface that extends `WebElement`, the widgets are equal if their root elements are, like the element proxies of
-the page factory. `equals` and `hashCode` of an uncached field look the root up, so adding the widget to a `HashSet`
-costs a lookup and throws `NoSuchElementException` if the root is absent.
+the page factory. `equals` and `hashCode` of an uncached field look the root up and create the widget again, like any
+other call on it. Adding the widget to a `HashSet` costs that lookup, can ask for the current context, and throws
+`NoSuchElementException` if the root is absent.
 
-With these types, `equals` and `hashCode` overrides in the widget class are only used by the items of a list declared
-with a class, and by widgets you create yourself. A single field and the items of a list declared with an interface
-ignore them and compare the root element.
-
-Such an `equals` can get a generated subclass of the widget to compare with, for example in
-`rows.contains(rows.get(0))`. Its annotated fields are `null`, so check the type with `instanceof` instead of
-`getClass()` and read the other widget through its methods.
+`WebElementWidget` does not let you override `equals` and `hashCode`. To compare widgets by their content, for
+example by the title of a row, add a method for it to the widget class.
 
 ## Nest Widgets
 
