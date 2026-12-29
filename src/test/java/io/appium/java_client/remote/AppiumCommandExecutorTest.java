@@ -8,6 +8,7 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.http.ClientConfig;
 import io.appium.java_client.http.Contents;
 import io.appium.java_client.http.HttpClient;
+import io.appium.java_client.http.HttpMethod;
 import io.appium.java_client.http.HttpRequest;
 import io.appium.java_client.http.HttpResponse;
 import io.appium.java_client.http.Message;
@@ -27,9 +28,12 @@ import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.ImmutableCapabilities;
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.SessionNotCreatedException;
+import org.openqa.selenium.WebDriverException;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.ConnectException;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
@@ -41,12 +45,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,6 +71,8 @@ class AppiumCommandExecutorTest {
         private final String sessionCapabilitiesJson;
         private final List<String> socketUris = new ArrayList<>();
         private final List<String> sessionRequestBodies = new ArrayList<>();
+        private @Nullable Function<HttpRequest, HttpResponse> deleteHandler;
+        private @Nullable Runnable closeHook;
 
         RecordingHttpClient(ClientConfig config, String sessionCapabilitiesJson) {
             this.config = config;
@@ -74,6 +83,9 @@ class AppiumCommandExecutorTest {
         public HttpResponse execute(HttpRequest request) {
             if ("/session".equals(request.getUri())) {
                 sessionRequestBodies.add(Contents.string(request));
+            }
+            if (HttpMethod.DELETE.equals(request.getMethod()) && deleteHandler != null) {
+                return deleteHandler.apply(request);
             }
             String body = "/session".equals(request.getUri())
                     ? "{\"value\":{\"sessionId\":\"s1\",\"capabilities\":" + sessionCapabilitiesJson + "}}"
@@ -102,6 +114,9 @@ class AppiumCommandExecutorTest {
         @Override
         public void close() {
             closed.set(true);
+            if (closeHook != null) {
+                closeHook.run();
+            }
         }
     }
 
@@ -684,5 +699,137 @@ class AppiumCommandExecutorTest {
         } finally {
             driver.quit();
         }
+    }
+
+    @Test
+    void quitClosesHttpClientWhenTransportFails() throws MalformedURLException {
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            client.deleteHandler = req -> {
+                throw new UncheckedIOException(new ConnectException("Connection refused"));
+            };
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
+        );
+        AndroidDriver driver = new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+
+        WebDriverException thrown = assertThrows(WebDriverException.class, driver::quit);
+
+        assertInstanceOf(ConnectException.class, thrown.getCause());
+        assertNull(driver.getSessionId());
+        assertTrue(clients.get(0).closed.get());
+    }
+
+    @Test
+    void quitClosesHttpClientWhenResponseDecodeFails() throws MalformedURLException {
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            client.deleteHandler = req -> new HttpResponse()
+                    .setStatus(500)
+                    .setHeader("Content-Type", "application/json; charset=utf-8")
+                    .setContent(Contents.utf8String(""));
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
+        );
+        AndroidDriver driver = new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+
+        assertThrows(WireJson.WireJsonException.class, driver::quit);
+
+        assertNull(driver.getSessionId());
+        assertTrue(clients.get(0).closed.get());
+    }
+
+    @Test
+    void quitPreservesPrimaryFailureAndSuppressesClientCloseFailure() throws MalformedURLException {
+        IllegalStateException closeFailure = new IllegalStateException("close failed");
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            client.deleteHandler = req -> {
+                throw new UncheckedIOException(new ConnectException("Connection refused"));
+            };
+            client.closeHook = () -> {
+                throw closeFailure;
+            };
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
+        );
+        AndroidDriver driver = new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+
+        WebDriverException thrown = assertThrows(WebDriverException.class, driver::quit);
+
+        assertInstanceOf(ConnectException.class, thrown.getCause());
+        assertEquals(1, thrown.getSuppressed().length);
+        assertSame(closeFailure, thrown.getSuppressed()[0]);
+        assertNull(driver.getSessionId());
+        assertTrue(clients.get(0).closed.get());
+    }
+
+    @Test
+    void quitPropagatesClientCloseFailureWhenQuitRequestSucceeds() throws MalformedURLException {
+        IllegalStateException closeFailure = new IllegalStateException("close failed");
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            client.closeHook = () -> {
+                throw closeFailure;
+            };
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
+        );
+        AndroidDriver driver = new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu"));
+
+        UnreachableBrowserException thrown = assertThrows(UnreachableBrowserException.class, driver::quit);
+
+        assertSame(closeFailure, thrown.getCause());
+        assertNull(driver.getSessionId());
+        assertTrue(clients.get(0).closed.get());
+    }
+
+    @Test
+    void quitWithNullSessionIdDoesNotCloseHttpClient() throws MalformedURLException {
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, "{\"platformName\":\"Android\"}");
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL))
+        );
+
+        Response response = executor.execute(new Command(null, DriverCommand.QUIT));
+
+        assertNotNull(response);
+        assertFalse(clients.get(0).closed.get());
     }
 }

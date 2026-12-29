@@ -371,31 +371,21 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             serviceOptional.ifPresent(AppiumDriverLocalService::start);
         }
 
+        boolean isQuit = DriverCommand.QUIT.equals(command.getName());
+        Throwable primaryFailure = null;
         try {
             return DriverCommand.NEW_SESSION.equals(command.getName())
                     ? createSession(command) : executeInSession(command);
         } catch (Throwable t) {
-            Throwable rootCause = getRootCause(t);
-            if (rootCause instanceof ConnectException
-                    && String.valueOf(rootCause.getMessage()).contains("Connection refused")) {
-                throw serviceOptional.map(service -> {
-                    if (service.isRunning()) {
-                        return new WebDriverException("The session is closed!", rootCause);
-                    }
-
-                    return new WebDriverException("The appium server has accidentally died!", rootCause);
-                }).orElseGet(() -> new WebDriverException(rootCause.getMessage(), rootCause));
+            try {
+                primaryFailure = translateFailure(t);
+            } catch (RuntimeException | Error translationFailure) {
+                primaryFailure = recordCleanupFailure(translationFailure, t);
             }
-            if (t instanceof RuntimeException) {
-                throw (RuntimeException) t;
-            }
-            if (t instanceof Error) {
-                throw (Error) t;
-            }
-            throw new WebDriverException(t);
+            throw rethrow(primaryFailure);
         } finally {
-            if (DriverCommand.QUIT.equals(command.getName())) {
-                serviceOptional.ifPresent(AppiumDriverLocalService::stop);
+            if (isQuit) {
+                closeAfterQuit(command.getSessionId() != null, primaryFailure);
             }
         }
     }
@@ -428,9 +418,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
                 // Spam in the session id from the request
                 response.setSessionId(command.getSessionId().toString());
             }
-            if (DriverCommand.QUIT.equals(command.getName())) {
-                activeClient.close();
-            }
             return response;
         } catch (UnsupportedCommandException e) {
             if (e.getMessage() == null || e.getMessage().isEmpty()) {
@@ -439,6 +426,65 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             }
             throw e;
         }
+    }
+
+    private Throwable translateFailure(Throwable t) {
+        Throwable rootCause = getRootCause(t);
+        if (rootCause instanceof ConnectException
+                && String.valueOf(rootCause.getMessage()).contains("Connection refused")) {
+            return serviceOptional.map(service -> {
+                if (service.isRunning()) {
+                    return new WebDriverException("The session is closed!", rootCause);
+                }
+
+                return new WebDriverException("The appium server has accidentally died!", rootCause);
+            }).orElseGet(() -> new WebDriverException(rootCause.getMessage(), rootCause));
+        }
+        if (t instanceof RuntimeException || t instanceof Error) {
+            return t;
+        }
+        return new WebDriverException(t);
+    }
+
+    private void closeAfterQuit(boolean closeClient, @Nullable Throwable primaryFailure) {
+        Throwable failure = primaryFailure;
+        if (closeClient) {
+            try {
+                getClient().close();
+            } catch (RuntimeException | Error closeFailure) {
+                failure = recordCleanupFailure(failure, closeFailure);
+            }
+        }
+        if (serviceOptional.isPresent()) {
+            try {
+                serviceOptional.get().stop();
+            } catch (RuntimeException | Error stopFailure) {
+                failure = recordCleanupFailure(failure, stopFailure);
+            }
+        }
+        if (primaryFailure == null && failure != null) {
+            throw rethrow(failure);
+        }
+    }
+
+    private static Throwable recordCleanupFailure(@Nullable Throwable existing, Throwable next) {
+        if (existing == null) {
+            return next;
+        }
+        if (next != existing) {
+            existing.addSuppressed(next);
+        }
+        return existing;
+    }
+
+    private static RuntimeException rethrow(Throwable t) {
+        if (t instanceof RuntimeException) {
+            throw (RuntimeException) t;
+        }
+        if (t instanceof Error) {
+            throw (Error) t;
+        }
+        throw new WebDriverException(t);
     }
 
     private static Throwable getRootCause(Throwable throwable) {
