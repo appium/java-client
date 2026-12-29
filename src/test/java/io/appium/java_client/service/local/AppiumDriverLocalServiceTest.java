@@ -31,8 +31,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTimeout;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -135,5 +140,37 @@ class AppiumDriverLocalServiceTest {
         service.stop();
         // Fails with "Address already in use" if the server still runs
         new ServerSocket(service.getUrl().getPort(), 1, InetAddress.getByName("127.0.0.1")).close();
+    }
+
+    @Test
+    void namesSlf4jLoggersAfterTheModulesOfTheServerLog() throws IOException, InterruptedException {
+        // The server colors the prefixes by default and puts the session signature before the module
+        var loggersOfLines = new LinkedHashMap<String, String>();
+        loggersOfLines.put("\u001b[38;5;112m[Appium]\u001b[0m Welcome to Appium v4.2.0", "appium.service.appium INFO");
+        loggersOfLines.put("\u001b[38;5;32m[edec93be]\u001b[0m\u001b[38;5;166m[FakeDriver@a82b]\u001b[0m Started",
+                "appium.service.fakedriver@a82b INFO");
+        loggersOfLines.put("[edec93be][HTTP] --> GET /status", "appium.service.http INFO");
+        loggersOfLines.put("[HTTP] <-- GET /status 200", "appium.service.http INFO");
+        loggersOfLines.put("[debug] [ADB] Getting connected devices", "appium.service.adb DEBUG");
+        loggersOfLines.put("[edec93be] has no module", "appium.service INFO");
+        loggersOfLines.put("at a line [without] a module", "appium.service INFO");
+        var printedLines = new StringBuilder();
+        loggersOfLines.keySet().forEach(line -> printedLines
+                .append("System.out.println(\"").append(line.replace("\u001b", "\\u001b")).append("\");"));
+        var service = build(newBuilder(printedLines + serverSource()));
+        var actualLoggers = new ConcurrentHashMap<String, String>();
+        var allLinesLogged = new CountDownLatch(loggersOfLines.size());
+        service.clearOutPutStreams();
+        service.addSlf4jLogMessageConsumer((message, context) -> {
+            if (loggersOfLines.containsKey(message.strip())
+                    && actualLoggers.put(message.strip(), context.getName() + " " + context.getLevel()) == null) {
+                allLinesLogged.countDown();
+            }
+        });
+
+        service.start();
+
+        assertTrue(allLinesLogged.await(30, TimeUnit.SECONDS), actualLoggers::toString);
+        assertEquals(loggersOfLines, actualLoggers);
     }
 }
