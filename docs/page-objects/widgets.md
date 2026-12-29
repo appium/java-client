@@ -64,6 +64,10 @@ With these types, `equals` and `hashCode` overrides in the widget class are only
 with a class, and by widgets you create yourself. A single field and the items of a list declared with an interface
 ignore them and compare the root element.
 
+Such an `equals` can get a generated subclass of the widget to compare with, for example in
+`rows.contains(rows.get(0))`. Its annotated fields are `null`, so check the type with `instanceof` instead of
+`getClass()` and read the other widget through its methods.
+
 ## Nest Widgets
 
 A widget can hold other widgets and lists of them. The inner ones are searched inside the root of the outer one.
