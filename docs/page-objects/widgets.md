@@ -50,10 +50,10 @@ Use `AppiumFieldDecorator` to initialize the widget and its nested fields. A def
 cannot create a concrete widget. A custom interface that extends `WebElement` can use `@OverrideWidget`
 to select a widget implementation for each platform.
 
-Each poll of a condition on an uncached widget can resolve the current context, locate the root and
-initialize nested fields again. For frequent polling, consider waiting on the root locator before
-using the widget. Existing subclasses of `Widget` keep their method signatures and can use
-`getWrappedElement()` to access the root.
+Each poll of a condition on an uncached widget can locate the root and initialize nested fields again. It also
+asks for the current context if the [native and web content](locators.md#web-and-native-content) have different
+locators or widget classes. For frequent polling, consider waiting on the root locator before using the widget.
+Existing subclasses of `Widget` keep their method signatures and can use `getWrappedElement()` to access the root.
 
 When the declared type of a field, or of the items of a list, is a class that extends `WebElementWidget` or an
 interface that extends `WebElement`, the widgets are equal if their root elements are, like the element proxies of
