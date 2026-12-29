@@ -23,11 +23,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import java.util.function.LongSupplier;
 
 /**
@@ -61,6 +64,11 @@ public class AppiumServerAvailabilityChecker {
      *         but non-200 error code was received.
      */
     public boolean waitUntilAvailable(URL serverStatusUrl, Duration timeout) throws InterruptedException {
+        return waitUntilAvailable(serverStatusUrl, timeout, () -> true);
+    }
+
+    boolean waitUntilAvailable(
+            URL serverStatusUrl, Duration timeout, BooleanSupplier isServerAlive) throws InterruptedException {
         var interval = MIN_POLL_INTERVAL;
         var start = Instant.now();
         IOException lastError = null;
@@ -74,11 +82,23 @@ public class AppiumServerAvailabilityChecker {
             } finally {
                 Optional.ofNullable(connection).ifPresent(HttpURLConnection::disconnect);
             }
+            if (!isServerAlive.getAsBoolean()) {
+                throw new ServerExited(lastError);
+            }
             //noinspection BusyWait
             Thread.sleep(interval.toMillis());
             interval = interval.compareTo(MAX_POLL_INTERVAL) >= 0 ? interval : interval.multipliedBy(2);
         }
         throw new ConnectionTimeout(timeout, lastError);
+    }
+
+    boolean isListening(URL url) {
+        try (var socket = new Socket()) {
+            socket.connect(new InetSocketAddress(url.getHost(), url.getPort()), (int) CONNECT_TIMEOUT.toMillis());
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     private HttpURLConnection connectToUrl(URL url) throws IOException {
@@ -98,6 +118,12 @@ public class AppiumServerAvailabilityChecker {
                 ? connection.getInputStream()
                 : connection.getErrorStream();
         throw new ConnectionError(connection.getURL(), responseCode, is);
+    }
+
+    static class ServerExited extends RuntimeException {
+        ServerExited(Throwable cause) {
+            super(ServerExited.class.getSimpleName(), cause);
+        }
     }
 
     /**

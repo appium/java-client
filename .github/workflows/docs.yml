@@ -74,7 +74,7 @@ jobs:
         java-version: '17'
         distribution: 'zulu'
     - uses: astral-sh/setup-uv@v10.4.2
-    - uses: gradle/actions/setup-gradle@v6.4.1
+    - uses: gradle/actions/setup-gradle@v6.5.0
     - name: Build docs (strict)
       run: ./gradlew docsCheck
 
@@ -99,7 +99,7 @@ jobs:
         java-version: '17'
         distribution: 'zulu'
     - uses: astral-sh/setup-uv@v10.4.2
-    - uses: gradle/actions/setup-gradle@v6.4.1
+    - uses: gradle/actions/setup-gradle@v6.5.0
     - name: Configure git identity for mike
       run: |
         git config user.name "github-actions[bot]"
