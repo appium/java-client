@@ -22,6 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -37,7 +38,7 @@ class ExternalProcessTest {
     @TempDir
     Path tempDir;
 
-    private ExternalProcess startSource(String body, ByteArrayOutputStream copy) throws IOException {
+    private ExternalProcess startSource(String body, OutputStream copy) throws IOException {
         Path source = tempDir.resolve("Main.java");
         Files.writeString(source, "public class Main { public static void main(String[] a) throws Exception { "
                 + body + " } }");
@@ -65,6 +66,29 @@ class ExternalProcessTest {
 
         assertTrue(process.getOutput().endsWith("END"));
         assertTrue(process.getOutput().length() <= 32768);
+    }
+
+    @Test
+    void keepsDrainingTheOutputWhenTheCopyTargetFails() throws IOException {
+        for (var failure : List.of(new IOException("Stream Closed"), new IllegalStateException("Broken target"))) {
+            var target = new OutputStream() {
+                @Override
+                public void write(int b) throws IOException {
+                    if (failure instanceof IOException) {
+                        throw (IOException) failure;
+                    }
+                    throw (RuntimeException) failure;
+                }
+            };
+            // The output is bigger than an OS pipe buffer, so the process can only exit if somebody reads it
+            var process = startSource("System.out.print(\"x\".repeat(1000000) + \"END\");", target);
+            try {
+                assertTrue(process.waitFor(Duration.ofSeconds(20)), "The process is blocked after " + failure);
+                assertTrue(process.getOutput().endsWith("END"));
+            } finally {
+                process.shutdown();
+            }
+        }
     }
 
     @Test

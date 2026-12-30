@@ -267,12 +267,22 @@ public final class ExternalProcess {
             // The process output must always be drained, otherwise the process may block
             InputStream input = process.getInputStream();
             var chunk = new byte[8192];
+            var didTargetFail = false;
             try {
                 int count;
                 while ((count = input.read(chunk)) != -1) {
                     buffer.write(chunk, 0, count);
-                    if (target != null) {
+                    if (target == null) {
+                        continue;
+                    }
+                    try {
                         target.write(chunk, 0, count);
+                    } catch (IOException | RuntimeException e) {
+                        // Only log the first failure, the target may fail for every chunk
+                        if (!didTargetFail) {
+                            LOG.warn("Failed to forward the output of process {}", process.pid(), e);
+                            didTargetFail = true;
+                        }
                     }
                 }
             } catch (IOException e) {
