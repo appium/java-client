@@ -144,11 +144,14 @@ class AppiumDriverLocalServiceTest {
 
     @Test
     void namesSlf4jLoggersAfterTheModulesOfTheServerLog() throws IOException, InterruptedException {
-        // The server colors the prefixes by default and puts the session signature before the module
+        // The server colors the prefixes by default and puts the session signature before the module.
+        // A driver module ends with an instance id
         var loggersOfLines = new LinkedHashMap<String, String>();
         loggersOfLines.put("\u001b[38;5;112m[Appium]\u001b[0m Welcome to Appium v4.2.0", "appium.service.appium INFO");
         loggersOfLines.put("\u001b[38;5;32m[edec93be]\u001b[0m\u001b[38;5;166m[FakeDriver@a82b]\u001b[0m Started",
-                "appium.service.fakedriver@a82b INFO");
+                "appium.service.fakedriver INFO");
+        loggersOfLines.put("[debug] [FakeDriver@4c1e] Stopped", "appium.service.fakedriver DEBUG");
+        loggersOfLines.put("[user@example] Own prefix", "appium.service.user@example INFO");
         loggersOfLines.put("[edec93be][HTTP] --> GET /status", "appium.service.http INFO");
         loggersOfLines.put("[HTTP] <-- GET /status 200", "appium.service.http INFO");
         loggersOfLines.put("[debug] [ADB] Getting connected devices", "appium.service.adb DEBUG");
