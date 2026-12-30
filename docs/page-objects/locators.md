@@ -1,7 +1,7 @@
 # Locator Annotations
 
-A locator annotation on a field tells the page factory how to find the element. There are two families: the generic
-annotations for web content, and the annotations of a platform for its native content.
+A locator annotation on a field tells the page factory how to find the element. Generic annotations locate web content.
+Native locators can be shared across platforms or specific to one platform.
 
 ## Generic Annotations
 
@@ -21,8 +21,21 @@ names and the attributes of the Selenium annotations.
 Set exactly one locator in each `@FindBy`. A field can have only one of `@FindBy`, `@FindBys`, `@FindAll` and a
 [custom finder annotation](custom.md#custom-locator-annotations): two of them throw `IllegalArgumentException`.
 
-The generic annotations locate HTML in a browser or a WebView. A field that has no annotation of the platform uses
+The generic annotations locate HTML in a browser or a WebView. A field without a matching native locator uses
 them in native content too.
+
+## Shared Accessibility IDs
+
+Use [`@AccessibilityId`](../api/io/appium/java_client/pagefactory/AccessibilityId.html) when Android and iOS
+use the same accessibility ID. It also applies to tvOS. The ID must not be blank.
+
+```java
+--8<-- "PageObjectLocatorsSnippets.java:shared-accessibility"
+```
+
+Here, both native apps locate **Save** by accessibility ID. A WebView uses `save-web` instead.
+A platform-specific locator on the same field or widget class takes precedence over the shared ID.
+Android therefore locates **Cancel** by resource ID, while iOS uses the accessibility ID.
 
 ## Annotations of a Platform
 

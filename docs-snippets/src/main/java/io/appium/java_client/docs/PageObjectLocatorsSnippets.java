@@ -1,6 +1,7 @@
 package io.appium.java_client.docs;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.pagefactory.AccessibilityId;
 import io.appium.java_client.pagefactory.AndroidBy;
 import io.appium.java_client.pagefactory.AndroidFindAll;
 import io.appium.java_client.pagefactory.AndroidFindBy;
@@ -38,6 +39,18 @@ class PageObjectLocatorsSnippets {
         private WebElement ok;
     }
     // --8<-- [end:find-by]
+
+    // --8<-- [start:shared-accessibility]
+    public class CheckoutPage {
+        @AccessibilityId("Save")
+        @FindBy(id = "save-web")
+        private WebElement save;
+
+        @AccessibilityId("Cancel")
+        @AndroidFindBy(id = "com.example.app:id/cancel")
+        private WebElement cancel;
+    }
+    // --8<-- [end:shared-accessibility]
 
     // --8<-- [start:android]
     public class AndroidPage {

@@ -16,6 +16,7 @@
 
 package io.appium.java_client.pagefactory;
 
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.bys.ContentMappedBy;
 import io.appium.java_client.pagefactory.bys.ContentType;
 import io.appium.java_client.pagefactory.bys.builder.AppiumByBuilder;
@@ -117,13 +118,23 @@ public class DefaultElementByBuilder extends AppiumByBuilder {
 
     private By[] getBys(Class<? extends Annotation> singleLocator, Class<? extends Annotation> chainedLocator,
                         Class<? extends Annotation> allLocator) {
-        AnnotationComparator comparator = new AnnotationComparator();
         AnnotatedElement annotatedElement = annotatedElementContainer.getAnnotated();
 
         List<Annotation> annotations = new ArrayList<>(asList(annotatedElement.getAnnotationsByType(singleLocator)));
         annotations.addAll(asList(annotatedElement.getAnnotationsByType(chainedLocator)));
         annotations.addAll(asList(annotatedElement.getAnnotationsByType(allLocator)));
 
+        if (annotations.isEmpty()) {
+            AccessibilityId shared = annotatedElement.getAnnotation(AccessibilityId.class);
+            if (shared != null) {
+                if (shared.value().isBlank()) {
+                    throw new IllegalArgumentException("@AccessibilityId requires a non-blank value");
+                }
+                return new By[]{AppiumBy.accessibilityId(shared.value())};
+            }
+        }
+
+        AnnotationComparator comparator = new AnnotationComparator();
         annotations.sort(comparator);
         List<By> result = new ArrayList<>();
 
