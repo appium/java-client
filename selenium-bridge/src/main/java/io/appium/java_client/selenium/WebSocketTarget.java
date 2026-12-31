@@ -18,60 +18,97 @@ package io.appium.java_client.selenium;
 
 import io.appium.java_client.internal.DirectConnectUrlSafety;
 import org.jspecify.annotations.Nullable;
-import org.openqa.selenium.SessionNotCreatedException;
 
+import java.net.Inet6Address;
 import java.net.InetAddress;
-import java.net.MalformedURLException;
 import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URL;
 import java.net.UnknownHostException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * How far the {@code webSocketUrl} that the server returned can be trusted.
  */
 enum WebSocketTarget {
     /** The host of the Appium server: connect with the credentials of the client. */
-    SERVER_HOST,
-    /** Another host: connect without the credentials. */
-    OTHER_HOST,
+    WITH_CREDENTIALS,
+    /** Connect without the credentials. */
+    WITHOUT_CREDENTIALS,
     /** Do not connect. */
     REFUSED;
 
-    static WebSocketTarget of(String webSocketUrl, @Nullable URI serverUrl) {
-        URI target;
-        try {
-            target = new URI(webSocketUrl.trim());
-        } catch (URISyntaxException e) {
-            // Selenium does not connect to such URLs either
+    static WebSocketTarget of(String webSocketUrl, List<URL> serverUrls) {
+        return of(webSocketUrl, serverUrls, WebSocketTarget::resolve);
+    }
+
+    static WebSocketTarget of(String webSocketUrl, List<URL> serverUrls,
+                              Function<String, List<InetAddress>> resolver) {
+        var url = webSocketUrl.trim();
+        // Selenium takes other spellings, like WS://, for relative paths and connects to another host
+        if (!url.startsWith("ws://") && !url.startsWith("wss://")) {
             return REFUSED;
         }
-        var host = target.getHost();
+        var host = parseHost(url);
         if (host == null) {
             return REFUSED;
         }
-        var serverHost = serverUrl == null ? null : serverUrl.getHost();
-        if (serverHost != null && (host.equalsIgnoreCase(serverHost) || isSameMachine(serverHost, host))) {
-            return SERVER_HOST;
+        var isServerHost = false;
+        for (var serverUrl : serverUrls) {
+            if (isSameHost(serverUrl.getHost(), host, resolver)) {
+                isServerHost = true;
+                // The credentials of an https server must not be sent in clear text
+                if (url.startsWith("wss://") || !"https".equalsIgnoreCase(serverUrl.getProtocol())) {
+                    return WITH_CREDENTIALS;
+                }
+            }
         }
+        return isServerHost || isAllowedHost(host, serverUrls, resolver) ? WITHOUT_CREDENTIALS : REFUSED;
+    }
+
+    /**
+     * Returns the parts of the URL that are safe to log.
+     */
+    static String redact(String webSocketUrl) {
         try {
-            DirectConnectUrlSafety.requireSafeOverrideTarget(new URI("http", null, host, -1, null, null, null)
-                    .toURL());
-            return OTHER_HOST;
-        } catch (SessionNotCreatedException | URISyntaxException | MalformedURLException e) {
-            return REFUSED;
+            var url = new URI(webSocketUrl.trim());
+            return url.getHost() == null ? "<invalid URL>"
+                    : new URI(url.getScheme(), null, url.getHost(), url.getPort(), null, null, null).toString();
+        } catch (URISyntaxException e) {
+            return "<invalid URL>";
+        }
+    }
+
+    @Nullable
+    private static String parseHost(String url) {
+        try {
+            return new URI(url).getHost();
+        } catch (URISyntaxException e) {
+            return null;
         }
     }
 
     // Appium advertises an address of its machine, which can differ from the one the client uses
-    private static boolean isSameMachine(String serverHost, String host) {
-        var server = resolve(serverHost);
-        var target = resolve(host);
-        return !server.isEmpty() && !target.isEmpty()
-                && (server.containsAll(target) || areLocal(server) && areLocal(target));
+    private static boolean isSameHost(String serverHost, String host, Function<String, List<InetAddress>> resolver) {
+        return host.equalsIgnoreCase(serverHost)
+                || isThisMachine(resolver.apply(serverHost)) && isThisMachine(resolver.apply(host));
+    }
+
+    private static boolean isAllowedHost(String host, List<URL> serverUrls,
+                                         Function<String, List<InetAddress>> resolver) {
+        var addresses = resolver.apply(host);
+        // A machine name can have IPv6 link-local addresses next to the one that the client uses
+        var isServerMachine = serverUrls.stream()
+                .anyMatch(serverUrl -> !Collections.disjoint(resolver.apply(serverUrl.getHost()), addresses));
+        return !addresses.isEmpty() && addresses.stream()
+                .filter(address -> !(isServerMachine
+                        && address instanceof Inet6Address && address.isLinkLocalAddress()))
+                .noneMatch(DirectConnectUrlSafety::isDisallowed);
     }
 
     private static List<InetAddress> resolve(String host) {
@@ -82,8 +119,8 @@ enum WebSocketTarget {
         }
     }
 
-    private static boolean areLocal(List<InetAddress> addresses) {
-        return addresses.stream().allMatch(WebSocketTarget::isLocal);
+    private static boolean isThisMachine(List<InetAddress> addresses) {
+        return !addresses.isEmpty() && addresses.stream().allMatch(WebSocketTarget::isLocal);
     }
 
     private static boolean isLocal(InetAddress address) {

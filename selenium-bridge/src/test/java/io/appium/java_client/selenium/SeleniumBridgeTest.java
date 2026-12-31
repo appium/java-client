@@ -490,6 +490,8 @@ class SeleniumBridgeTest {
         try {
             assertEquals(URI.create("https://203.0.113.1:4443/wd/hub"),
                     seleniumDriver.getClientConfig().baseUri());
+            // The webSocketUrl points to the configured server, which is still trusted
+            assertEquals(webSocketUrl, seleniumDriver.getCapabilities().getCapability("webSocketUrl"));
         } finally {
             seleniumDriver.closeBiDi();
             ((AppiumCommandExecutor) appiumDriver.getCommandExecutor()).close();

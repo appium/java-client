@@ -28,15 +28,22 @@ import org.openqa.selenium.remote.http.HttpClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.net.URL;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 /**
  * A Selenium {@link RemoteWebDriver} that works in the session of an Appium driver. Commands go through the
  * command executor of the Appium driver. If the session was created with the {@code webSocketUrl} capability,
  * the BiDi connection is made by Selenium itself when the bridge is created, so Selenium BiDi modules and the
  * {@code Augmenter} can be used.
  *
- * <p>The {@code webSocketUrl} comes from the server, so it is checked first. If it points to another host, the
- * credentials of the client are not used, and the host must not resolve to a loopback, link-local,
- * unspecified or multicast address, otherwise there is no BiDi connection.
+ * <p>The {@code webSocketUrl} comes from the server, so it is checked first. It must start with {@code ws://}
+ * or {@code wss://}. The credentials of the client are only used if it points to the host of the server.
+ * Another host must not resolve to a loopback, link-local, unspecified or multicast address, otherwise there
+ * is no BiDi connection.
  *
  * <p>The BiDi connection stays open until {@link #closeBiDi()} or {@link #quit()}. Quitting the bridge quits
  * the session of the Appium driver. Elements are not interchangeable between the drivers.
@@ -61,7 +68,7 @@ public class BridgedRemoteWebDriver extends RemoteWebDriver implements WrapsDriv
     private BridgedRemoteWebDriver(AppiumRemoteWebDriver delegate, @Nullable WebSocketTarget target,
                                    WebSocketClients webSocketClients) {
         this(delegate, new SeleniumCommandExecutor(delegate, target != WebSocketTarget.REFUSED), webSocketClients,
-                toSeleniumConfig(delegate, target != WebSocketTarget.OTHER_HOST));
+                toSeleniumConfig(delegate, target != WebSocketTarget.WITHOUT_CREDENTIALS));
     }
 
     private BridgedRemoteWebDriver(AppiumRemoteWebDriver delegate, SeleniumCommandExecutor executor,
@@ -129,15 +136,22 @@ public class BridgedRemoteWebDriver extends RemoteWebDriver implements WrapsDriv
         if (!(webSocketUrl instanceof String)) {
             return null;
         }
-        var executor = delegate.getCommandExecutor();
-        var serverUrl = executor instanceof AppiumCommandExecutor
-                ? ((AppiumCommandExecutor) executor).getAppiumClientConfig().baseUri()
-                : null;
-        var target = WebSocketTarget.of((String) webSocketUrl, serverUrl);
+        var target = WebSocketTarget.of((String) webSocketUrl, serverUrls(delegate));
         if (target == WebSocketTarget.REFUSED) {
-            LOG.warn("BiDi is not available: refusing to connect to the webSocketUrl '{}'", webSocketUrl);
+            LOG.warn("BiDi is not available: refusing to connect to the webSocketUrl {}",
+                    WebSocketTarget.redact((String) webSocketUrl));
         }
         return target;
+    }
+
+    private static List<URL> serverUrls(AppiumRemoteWebDriver delegate) {
+        if (!(delegate.getCommandExecutor() instanceof AppiumCommandExecutor)) {
+            return List.of();
+        }
+        var executor = (AppiumCommandExecutor) delegate.getCommandExecutor();
+        return Stream.of(executor.getAddressOfRemoteServer(), executor.getInitialServerUrl())
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
     }
 
     private static ClientConfig toSeleniumConfig(AppiumRemoteWebDriver delegate, boolean withCredentials) {

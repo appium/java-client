@@ -85,12 +85,18 @@ Start the session with the `webSocketUrl` capability (`options.enableBiDi()`), t
 BiDi module. Selenium opens the WebSocket connection when the bridge is created. It uses the timeouts, the proxy,
 the SSL context and the HTTP version of the `AppiumClientConfig` of the driver.
 
-The server chooses the `webSocketUrl`, so the bridge checks it:
+The server chooses the `webSocketUrl`, so the bridge checks it. It must start with `ws://` or `wss://`.
 
-- If it points to the host of the server URL, the credentials of the `AppiumClientConfig` are used. Addresses of the
-  local machine count as one host, and so does a name that only resolves to addresses of the server host.
-- Another host gets no credentials. It must resolve, and not to a loopback, link-local, unspecified or multicast
-  address. Otherwise the bridge logs a warning and has no BiDi connection.
+- If it points to the host of the server URL (the configured one, or the one of `directConnect`), the credentials
+  of the `AppiumClientConfig` are used. Addresses of the local machine count as one host. A `ws://` URL gets no
+  credentials from an `https` server.
+- Another host, including another name of the server, gets no credentials. It must resolve, and not to a loopback,
+  link-local, unspecified or multicast address. A name that also has an address of the server may have IPv6
+  link-local ones.
+- Otherwise the bridge logs a warning and has no BiDi connection.
+
+The `SSLContext` is used for every host, so a client certificate in it is presented to the host that the server chose.
+If the driver does not use an `AppiumCommandExecutor`, the server host is unknown and every host counts as another one.
 
 This listens to the log events of the session with the `LogInspector` of Selenium:
 

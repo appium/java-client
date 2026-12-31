@@ -59,7 +59,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
     @Getter
     private final Factory httpClientFactory;
     private final Object clientStateLock = new Object();
-    @Deprecated(since = "11.1.0", forRemoval = true)
     private final @Nullable URL initialServerUrl;
     private volatile ClientState clientState;
     private @Nullable CommandCodec commandCodec;
@@ -225,9 +224,13 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
         return clientState.remoteServer;
     }
 
+    /**
+     * The server address the executor was created with, which {@code directConnect} does not change.
+     *
+     * @return the initial base URL of the client configuration
+     */
     @Nullable
-    @Deprecated(since = "11.1.0", forRemoval = true)
-    URL getInitialServerUrl() {
+    public URL getInitialServerUrl() {
         return initialServerUrl;
     }
 

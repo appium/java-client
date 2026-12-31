@@ -69,7 +69,13 @@ public final class DirectConnectUrlSafety {
         }
     }
 
-    private static boolean isDisallowed(InetAddress address) {
+    /**
+     * Tells whether the address is loopback, link-local, unspecified, or multicast.
+     *
+     * @param address the resolved address of a host
+     * @return true if the server must not direct the client to this address
+     */
+    public static boolean isDisallowed(InetAddress address) {
         return address.isLoopbackAddress()
                 || address.isLinkLocalAddress()
                 || address.isAnyLocalAddress()
