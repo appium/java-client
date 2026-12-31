@@ -61,9 +61,10 @@ public final class AppiumDriverLocalService implements Closeable {
     // The server colors the prefixes of its log lines by default, even if its output is not a terminal
     private static final Pattern COLOR_CODE_PATTERN = Pattern.compile("\\u001B\\[[\\d;]*m");
     // The optional debug marker, the optional session signature (8 hex digits) and the module name.
-    // The instance id that ends the name of a driver module (@ and 4 hex digits) changes with every session
+    // The instance id after the name of a driver or plugin (@ and 4 hex digits) changes with every session,
+    // and so does the driver that follows a plugin: [FakePlugin@1a2b <FakeDriver@3c4d>]
     private static final Pattern LOGGER_CONTEXT_PATTERN =
-            Pattern.compile("^(\\[debug\\] )?(?:\\[[0-9a-f]{8}\\])?+\\[(.+?)(?:@[0-9a-f]{4})?\\]");
+            Pattern.compile("^(\\[debug\\] )?(?:\\[[0-9a-f]{8}\\])?+\\[(.+?)(?:@[0-9a-f]{4}(?: <[^\\]]*>)?)?\\]");
     private static final String APPIUM_SERVICE_SLF4J_LOGGER_PREFIX = "appium.service";
     private static final Duration DESTROY_TIMEOUT = Duration.ofSeconds(60);
     private static final Duration IS_RUNNING_PING_TIMEOUT = Duration.ofMillis(1500);
