@@ -41,9 +41,9 @@ import java.util.stream.Stream;
  * {@code Augmenter} can be used.
  *
  * <p>The {@code webSocketUrl} comes from the server, so it is checked first. It must start with {@code ws://}
- * or {@code wss://}. The credentials of the client are only used if it points to the host of the server.
- * Another host must not resolve to a loopback, link-local, unspecified or multicast address, otherwise there
- * is no BiDi connection.
+ * or {@code wss://}. The BiDi connection only uses the credentials of the client if it points to the host of
+ * the server. Another host must not resolve to a loopback, link-local, unspecified or multicast address,
+ * otherwise there is no BiDi connection.
  *
  * <p>The BiDi connection stays open until {@link #closeBiDi()} or {@link #quit()}. Quitting the bridge quits
  * the session of the Appium driver. Elements are not interchangeable between the drivers.
@@ -62,13 +62,15 @@ public class BridgedRemoteWebDriver extends RemoteWebDriver implements WrapsDriv
     }
 
     BridgedRemoteWebDriver(AppiumRemoteWebDriver delegate, HttpClient.Factory webSocketClientFactory) {
-        this(delegate, checkWebSocketUrl(delegate), new WebSocketClients(webSocketClientFactory));
+        this(delegate, checkWebSocketUrl(delegate), webSocketClientFactory);
     }
 
     private BridgedRemoteWebDriver(AppiumRemoteWebDriver delegate, @Nullable WebSocketTarget target,
-                                   WebSocketClients webSocketClients) {
-        this(delegate, new SeleniumCommandExecutor(delegate, target != WebSocketTarget.REFUSED), webSocketClients,
-                toSeleniumConfig(delegate, target != WebSocketTarget.WITHOUT_CREDENTIALS));
+                                   HttpClient.Factory webSocketClientFactory) {
+        this(delegate, new SeleniumCommandExecutor(delegate, target != WebSocketTarget.REFUSED),
+                new WebSocketClients(target == WebSocketTarget.WITHOUT_CREDENTIALS
+                        ? withoutCredentials(delegate, webSocketClientFactory) : webSocketClientFactory),
+                toSeleniumConfig(delegate, true));
     }
 
     private BridgedRemoteWebDriver(AppiumRemoteWebDriver delegate, SeleniumCommandExecutor executor,
@@ -152,6 +154,13 @@ public class BridgedRemoteWebDriver extends RemoteWebDriver implements WrapsDriv
         return Stream.of(executor.getAddressOfRemoteServer(), executor.getInitialServerUrl())
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
+    }
+
+    // Only BiDi is affected: the config of the driver keeps the credentials, e.g. for DevTools
+    private static HttpClient.Factory withoutCredentials(AppiumRemoteWebDriver delegate,
+                                                         HttpClient.Factory factory) {
+        var config = toSeleniumConfig(delegate, false);
+        return webSocketConfig -> factory.createClient(config.baseUri(webSocketConfig.baseUri()));
     }
 
     private static ClientConfig toSeleniumConfig(AppiumRemoteWebDriver delegate, boolean withCredentials) {

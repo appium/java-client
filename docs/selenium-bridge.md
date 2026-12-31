@@ -101,6 +101,9 @@ cache, can lead the connection to another one.
 The `SSLContext` is used for every host, so a client certificate in it is presented to the host that the server chose.
 If the driver does not use an `AppiumCommandExecutor`, the server host is unknown and every host counts as another one.
 
+Only the `webSocketUrl` is checked, and only BiDi goes without the credentials. `getClientConfig()` of the bridge keeps
+them, so a DevTools connection (`getDevTools()` after the `Augmenter`) uses them, wherever the server points it.
+
 This listens to the log events of the session with the `LogInspector` of Selenium:
 
 ```java

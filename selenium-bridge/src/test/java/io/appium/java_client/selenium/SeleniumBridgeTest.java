@@ -34,6 +34,7 @@ import org.openqa.selenium.bidi.HasBiDi;
 import org.openqa.selenium.bidi.log.GenericLogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;
 import org.openqa.selenium.devtools.HasDevTools;
+import org.openqa.selenium.devtools.SeleniumCdpConnection;
 import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.RemoteWebElement;
@@ -45,6 +46,7 @@ import org.openqa.selenium.remote.http.WebSocket;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URL;
@@ -433,6 +435,46 @@ class SeleniumBridgeTest {
 
         assertEquals(URI.create(webSocketUrl), config.baseUri());
         assertNull(config.credentials());
+    }
+
+    @Test
+    void keepsTheCredentialsForDevToolsOfTheServerHost() throws IOException {
+        webSocketUrl = "ws://203.0.113.5:4723/session/s1";
+        extraCapabilities = "\"se:cdp\":\"ws://127.0.0.1:" + server.getAddress().getPort() + "/se/cdp\",";
+        var biDiConfig = new AtomicReference<ClientConfig>();
+        var seleniumDriver = SeleniumBridge.asRemoteWebDriver(newAppiumDriverWithCredentials(),
+                unreachableClientFactory(biDiConfig));
+        var cdpConfig = new AtomicReference<ClientConfig>();
+
+        // What DevToolsProvider of Selenium does
+        assertThrows(UncheckedIOException.class, () -> SeleniumCdpConnection.create(
+                unreachableClientFactory(cdpConfig), seleniumDriver.getCapabilities(),
+                seleniumDriver.getClientConfig()));
+
+        assertNull(biDiConfig.get().credentials());
+        assertNotNull(cdpConfig.get().credentials());
+    }
+
+    private static HttpClient.Factory unreachableClientFactory(AtomicReference<ClientConfig> captured) {
+        return config -> {
+            captured.set(config);
+            return new HttpClient() {
+                @Override
+                public WebSocket openSocket(HttpRequest request, WebSocket.Listener listener) {
+                    throw new UncheckedIOException(new IOException("unreachable"));
+                }
+
+                @Override
+                public HttpResponse execute(HttpRequest req) {
+                    throw new UncheckedIOException(new IOException("unreachable"));
+                }
+
+                @Override
+                public void close() {
+                    // Nothing to close
+                }
+            };
+        };
     }
 
     @Test
