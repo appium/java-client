@@ -95,6 +95,8 @@ The server chooses the `webSocketUrl`, so the bridge checks it. It must start wi
   link-local ones.
 - Otherwise the bridge logs a warning and has no BiDi connection.
 
+The check resolves the name before Selenium does. The JVM normally caches the address, but a proxy, or a disabled DNS
+cache, can lead the connection to another one.
 The `SSLContext` is used for every host, so a client certificate in it is presented to the host that the server chose.
 If the driver does not use an `AppiumCommandExecutor`, the server host is unknown and every host counts as another one.
 

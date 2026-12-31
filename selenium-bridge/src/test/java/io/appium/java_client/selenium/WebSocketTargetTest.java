@@ -87,6 +87,18 @@ class WebSocketTargetTest {
                 WebSocketTarget.of("ws://hub.test/bidi/s1", serverUrls, WebSocketTargetTest::resolve));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "http://hub.test,  https://hub.test",
+        "https://hub.test, http://hub.test",
+    })
+    void withholdsCredentialsIfAnyMatchingServerUrlIsHttps(String first, String second) {
+        var serverUrls = List.of(toUrl(first), toUrl(second));
+
+        assertEquals(WebSocketTarget.WITHOUT_CREDENTIALS,
+                WebSocketTarget.of("ws://hub.test/bidi/s1", serverUrls, WebSocketTargetTest::resolve));
+    }
+
     @Test
     void redactsTheUrl() {
         assertEquals("ws://hub.test:80", WebSocketTarget.redact("ws://user:secret@hub.test:80/s1?token=t"));

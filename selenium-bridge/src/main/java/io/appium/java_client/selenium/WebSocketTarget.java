@@ -31,6 +31,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * How far the {@code webSocketUrl} that the server returned can be trusted.
@@ -58,17 +59,16 @@ enum WebSocketTarget {
         if (host == null) {
             return REFUSED;
         }
-        var isServerHost = false;
-        for (var serverUrl : serverUrls) {
-            if (isSameHost(serverUrl.getHost(), host, resolver)) {
-                isServerHost = true;
-                // The credentials of an https server must not be sent in clear text
-                if (url.startsWith("wss://") || !"https".equalsIgnoreCase(serverUrl.getProtocol())) {
-                    return WITH_CREDENTIALS;
-                }
-            }
+        var matches = serverUrls.stream()
+                .filter(serverUrl -> isSameHost(serverUrl.getHost(), host, resolver))
+                .collect(Collectors.toList());
+        if (matches.isEmpty()) {
+            return isAllowedHost(host, serverUrls, resolver) ? WITHOUT_CREDENTIALS : REFUSED;
         }
-        return isServerHost || isAllowedHost(host, serverUrls, resolver) ? WITHOUT_CREDENTIALS : REFUSED;
+        // The credentials of an https server must not be sent in clear text
+        var downgrade = url.startsWith("ws://")
+                && matches.stream().anyMatch(serverUrl -> "https".equalsIgnoreCase(serverUrl.getProtocol()));
+        return downgrade ? WITHOUT_CREDENTIALS : WITH_CREDENTIALS;
     }
 
     /**
