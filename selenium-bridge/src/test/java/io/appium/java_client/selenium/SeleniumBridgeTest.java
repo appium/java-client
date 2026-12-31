@@ -27,12 +27,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.UsernameAndPassword;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.bidi.BiDiException;
 import org.openqa.selenium.bidi.HasBiDi;
 import org.openqa.selenium.bidi.log.GenericLogEntry;
 import org.openqa.selenium.bidi.module.LogInspector;
 import org.openqa.selenium.devtools.HasDevTools;
+import org.openqa.selenium.devtools.SeleniumCdpConnection;
 import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.RemoteWebElement;
@@ -44,6 +46,7 @@ import org.openqa.selenium.remote.http.WebSocket;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.UncheckedIOException;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URL;
@@ -417,6 +420,104 @@ class SeleniumBridgeTest {
     }
 
     @Test
+    void usesTheCredentialsForTheBiDiConnectionToTheServerHost() throws IOException {
+        var config = captureBiDiClientConfig(newAppiumDriverWithCredentials());
+
+        assertEquals(URI.create(webSocketUrl), config.baseUri());
+        assertNotNull(config.credentials());
+    }
+
+    @Test
+    void doesNotSendTheCredentialsToAnotherHost() throws IOException {
+        webSocketUrl = "ws://203.0.113.5:4723/session/s1";
+
+        var config = captureBiDiClientConfig(newAppiumDriverWithCredentials());
+
+        assertEquals(URI.create(webSocketUrl), config.baseUri());
+        assertNull(config.credentials());
+    }
+
+    @Test
+    void keepsTheCredentialsForDevToolsOfTheServerHost() throws IOException {
+        webSocketUrl = "ws://203.0.113.5:4723/session/s1";
+        extraCapabilities = "\"se:cdp\":\"ws://127.0.0.1:" + server.getAddress().getPort() + "/se/cdp\",";
+        var biDiConfig = new AtomicReference<ClientConfig>();
+        var seleniumDriver = SeleniumBridge.asRemoteWebDriver(newAppiumDriverWithCredentials(),
+                unreachableClientFactory(biDiConfig));
+        var cdpConfig = new AtomicReference<ClientConfig>();
+
+        // What DevToolsProvider of Selenium does
+        assertThrows(UncheckedIOException.class, () -> SeleniumCdpConnection.create(
+                unreachableClientFactory(cdpConfig), seleniumDriver.getCapabilities(),
+                seleniumDriver.getClientConfig()));
+
+        assertNull(biDiConfig.get().credentials());
+        assertNotNull(cdpConfig.get().credentials());
+    }
+
+    private static HttpClient.Factory unreachableClientFactory(AtomicReference<ClientConfig> captured) {
+        return config -> {
+            captured.set(config);
+            return new HttpClient() {
+                @Override
+                public WebSocket openSocket(HttpRequest request, WebSocket.Listener listener) {
+                    throw new UncheckedIOException(new IOException("unreachable"));
+                }
+
+                @Override
+                public HttpResponse execute(HttpRequest req) {
+                    throw new UncheckedIOException(new IOException("unreachable"));
+                }
+
+                @Override
+                public void close() {
+                    // Nothing to close
+                }
+            };
+        };
+    }
+
+    @Test
+    void keepsTheCredentialsWithoutAWebSocketUrl() throws IOException {
+        webSocketUrl = null;
+
+        var seleniumDriver = SeleniumBridge.asRemoteWebDriver(newAppiumDriverWithCredentials());
+
+        assertNotNull(seleniumDriver.getClientConfig().credentials());
+    }
+
+    @Test
+    void doesNotConnectToARefusedWebSocketUrl() throws IOException {
+        webSocketUrl = "ws://169.254.169.254/session/s1";
+        var appiumDriver = newAppiumDriver();
+
+        var seleniumDriver = SeleniumBridge.asRemoteWebDriver(appiumDriver, config -> {
+            throw new AssertionError("Must not connect to " + config.baseUri());
+        });
+
+        assertThrows(BiDiException.class, seleniumDriver::getHandle);
+        assertNull(seleniumDriver.getCapabilities().getCapability("webSocketUrl"));
+        assertEquals("A title", seleniumDriver.getTitle());
+    }
+
+    private AndroidDriver newAppiumDriverWithCredentials() {
+        var config = AppiumClientConfig.defaultConfig()
+                .baseUri(URI.create("http://127.0.0.1:" + server.getAddress().getPort()))
+                .authenticateAs(new UsernameAndPassword("user", "secret"));
+        return new AndroidDriver(config, new UiAutomator2Options().setDeviceName("Android Emulator"));
+    }
+
+    // Fails the factory, so that no connection is made
+    private static ClientConfig captureBiDiClientConfig(AndroidDriver appiumDriver) {
+        var captured = new AtomicReference<ClientConfig>();
+        assertThrows(IllegalStateException.class, () -> SeleniumBridge.asRemoteWebDriver(appiumDriver, config -> {
+            captured.set(config);
+            throw new IllegalStateException("no connection");
+        }));
+        return captured.get();
+    }
+
+    @Test
     void propagatesDirectConnectServerUrlToSeleniumClientConfig() throws IOException {
         extraCapabilities = "\"appium:directConnectProtocol\":\"https\","
                 + "\"appium:directConnectHost\":\"203.0.113.1\","
@@ -431,6 +532,8 @@ class SeleniumBridgeTest {
         try {
             assertEquals(URI.create("https://203.0.113.1:4443/wd/hub"),
                     seleniumDriver.getClientConfig().baseUri());
+            // The webSocketUrl points to the configured server, which is still trusted
+            assertEquals(webSocketUrl, seleniumDriver.getCapabilities().getCapability("webSocketUrl"));
         } finally {
             seleniumDriver.closeBiDi();
             ((AppiumCommandExecutor) appiumDriver.getCommandExecutor()).close();
