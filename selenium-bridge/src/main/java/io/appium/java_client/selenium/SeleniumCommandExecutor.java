@@ -36,10 +36,12 @@ import static java.util.Objects.requireNonNull;
  */
 final class SeleniumCommandExecutor implements CommandExecutor {
     private final AppiumRemoteWebDriver delegate;
+    private final boolean exposeWebSocketUrl;
     private volatile boolean quitEnabled;
 
-    SeleniumCommandExecutor(AppiumRemoteWebDriver delegate) {
+    SeleniumCommandExecutor(AppiumRemoteWebDriver delegate, boolean exposeWebSocketUrl) {
         this.delegate = delegate;
+        this.exposeWebSocketUrl = exposeWebSocketUrl;
     }
 
     /**
@@ -84,6 +86,9 @@ final class SeleniumCommandExecutor implements CommandExecutor {
         // The Selenium driver parses the platform name from a string
         capabilities.computeIfPresent("platformName",
                 (key, value) -> value instanceof Platform ? ((Platform) value).name() : value);
+        if (!exposeWebSocketUrl) {
+            capabilities.remove("webSocketUrl");
+        }
         var response = new Response(new org.openqa.selenium.remote.SessionId(
                 requireNonNull(delegate.getSessionId(), "The Appium driver does not have a session").toString()));
         response.setState("success");

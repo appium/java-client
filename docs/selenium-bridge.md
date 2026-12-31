@@ -83,7 +83,14 @@ The Selenium commands that Appium does not serve, like downloads, are not availa
 
 Start the session with the `webSocketUrl` capability (`options.enableBiDi()`), then pass the Selenium driver to a
 BiDi module. Selenium opens the WebSocket connection when the bridge is created. It uses the timeouts, the proxy,
-the credentials, the SSL context and the HTTP version of the `AppiumClientConfig` of the driver.
+the SSL context and the HTTP version of the `AppiumClientConfig` of the driver.
+
+The server chooses the `webSocketUrl`, so the bridge checks it:
+
+- If it points to the host of the server URL, the credentials of the `AppiumClientConfig` are used. Addresses of the
+  local machine count as one host, and so does a name that only resolves to addresses of the server host.
+- Another host gets no credentials. It must resolve, and not to a loopback, link-local, unspecified or multicast
+  address. Otherwise the bridge logs a warning and has no BiDi connection.
 
 This listens to the log events of the session with the `LogInspector` of Selenium:
 
