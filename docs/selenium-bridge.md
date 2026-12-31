@@ -90,7 +90,8 @@ The server chooses the `webSocketUrl`, so the bridge checks it. It must start wi
 - If it points to the host of the server URL (the configured one, or the one of `directConnect`), the credentials
   of the `AppiumClientConfig` are used. Addresses of the local machine count as one host. A `ws://` URL gets no
   credentials from an `https` server.
-- Another host, including another name of the server, gets no credentials. It must resolve, and not to a loopback,
+- Another host, including another name of the server, gets no credentials of the `AppiumClientConfig`. A user name and
+  password in the `webSocketUrl` itself are still sent. It must resolve, and not to a loopback,
   link-local, unspecified or multicast address. A name that also has an address of the server may have IPv6
   link-local ones.
 - Otherwise the bridge logs a warning and has no BiDi connection.

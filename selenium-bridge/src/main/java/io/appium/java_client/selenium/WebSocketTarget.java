@@ -28,7 +28,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.UnknownHostException;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -95,16 +94,25 @@ enum WebSocketTarget {
 
     // Appium advertises an address of its machine, which can differ from the one the client uses
     private static boolean isSameHost(String serverHost, String host, Function<String, List<InetAddress>> resolver) {
-        return host.equalsIgnoreCase(serverHost)
-                || isThisMachine(resolver.apply(serverHost)) && isThisMachine(resolver.apply(host));
+        if (host.equalsIgnoreCase(serverHost)) {
+            return true;
+        }
+        var target = resolver.apply(host);
+        // Supported servers do not advertise the unspecified address
+        return isThisMachine(resolver.apply(serverHost)) && isThisMachine(target)
+                && target.stream().noneMatch(InetAddress::isAnyLocalAddress);
     }
 
     private static boolean isAllowedHost(String host, List<URL> serverUrls,
                                          Function<String, List<InetAddress>> resolver) {
         var addresses = resolver.apply(host);
         // A machine name can have IPv6 link-local addresses next to the one that the client uses
-        var isServerMachine = serverUrls.stream()
-                .anyMatch(serverUrl -> !Collections.disjoint(resolver.apply(serverUrl.getHost()), addresses));
+        var serverAddresses = serverUrls.stream()
+                .flatMap(serverUrl -> resolver.apply(serverUrl.getHost()).stream())
+                .collect(Collectors.toSet());
+        var isServerMachine = addresses.stream()
+                .anyMatch(address -> serverAddresses.contains(address)
+                        && !DirectConnectUrlSafety.isDisallowed(address));
         return !addresses.isEmpty() && addresses.stream()
                 .filter(address -> !(isServerMachine
                         && address instanceof Inet6Address && address.isLinkLocalAddress()))

@@ -40,6 +40,7 @@ class WebSocketTargetTest {
             "tenant.test", "203.0.113.1",
             "machine.test", "203.0.113.1 fe80::1",
             "linklocal.test", "fe80::1",
+            "remotelinklocal.test", "fe80::dead:beef",
             "metadata.test", "203.0.113.1 169.254.169.254",
             "unknown.test", "");
 
@@ -50,6 +51,9 @@ class WebSocketTargetTest {
         "http://127.0.0.1:4723,    ws://[::1]:4723/bidi/s1,         WITH_CREDENTIALS",
         "http://0.0.0.0:4723,      ws://127.0.0.1:4723/bidi/s1,     WITH_CREDENTIALS",
         "http://[::]:4723,         ws://[::1]:4723/bidi/s1,         WITH_CREDENTIALS",
+        "http://0.0.0.0:4723,      ws://0.0.0.0:4723/bidi/s1,       WITH_CREDENTIALS",
+        "http://127.0.0.1:4723,    ws://0.0.0.0:9222/bidi/s1,       REFUSED",
+        "http://[fe80::dead:beef], ws://remotelinklocal.test/,      REFUSED",
         "http://hub.test/wd,       wss://HUB.test/bidi/s1,          WITH_CREDENTIALS",
         "https://hub.test,         wss://hub.test/bidi/s1,          WITH_CREDENTIALS",
         "https://hub.test,         ws://hub.test/bidi/s1,           WITHOUT_CREDENTIALS",
