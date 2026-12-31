@@ -100,9 +100,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#requireSafeOverrideTarget(java.net.URL)" class="member-name-link">requireSafeOverrideTarget</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;url)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isDisallowed(java.net.InetAddress)" class="member-name-link">isDisallowed</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&nbsp;address)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Tells whether the address is loopback, link-local, unspecified, or multicast.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#requireSafeOverrideTarget(java.net.URL)" class="member-name-link">requireSafeOverrideTarget</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;url)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Ensures the given URL's host does not resolve to loopback, link-local, unspecified, or
  multicast addresses (see class documentation for what is still allowed).</div>
 </div>
@@ -136,6 +141,19 @@ loadScripts(document, 'script');</script>
 <dt>Throws:</dt>
 <dd><code>org.openqa.selenium.SessionNotCreatedException</code> - if the host is missing, cannot be resolved, or resolves
          to any address in the disallowed categories</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isDisallowed(java.net.InetAddress)">
+<h3>isDisallowed</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isDisallowed</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/InetAddress.html" title="class or interface in java.net" class="external-link">InetAddress</a>&nbsp;address)</span></div>
+<div class="block">Tells whether the address is loopback, link-local, unspecified, or multicast.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>address</code> - the resolved address of a host</dd>
+<dt>Returns:</dt>
+<dd>true if the server must not direct the client to this address</dd>
 </dl>
 </section>
 </li>

@@ -90,6 +90,11 @@ implements org.openqa.selenium.WrapsDriver</span></div>
  the BiDi connection is made by Selenium itself when the bridge is created, so Selenium BiDi modules and the
  <code>Augmenter</code> can be used.
 
+ <p>The <code>webSocketUrl</code> comes from the server, so it is checked first. It must start with <code>ws://</code>
+ or <code>wss://</code>. The BiDi connection only uses the credentials of the client if it points to the host of
+ the server. Another host must not resolve to a loopback, link-local, unspecified or multicast address,
+ otherwise there is no BiDi connection.
+
  <p>The BiDi connection stays open until <a href="#closeBiDi()"><code>closeBiDi()</code></a> or <a href="#quit()"><code>quit()</code></a>. Quitting the bridge quits
  the session of the Appium driver. Elements are not interchangeable between the drivers.</div>
 </section>

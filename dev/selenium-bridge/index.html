@@ -2876,7 +2876,24 @@ other one, for example as a script argument. Find it again with the driver that 
 <h2 id="bidi">BiDi<a class="headerlink" href="#bidi" title="Permanent link">&para;</a></h2>
 <p>Start the session with the <code>webSocketUrl</code> capability (<code>options.enableBiDi()</code>), then pass the Selenium driver to a
 BiDi module. Selenium opens the WebSocket connection when the bridge is created. It uses the timeouts, the proxy,
-the credentials, the SSL context and the HTTP version of the <code>AppiumClientConfig</code> of the driver.</p>
+the SSL context and the HTTP version of the <code>AppiumClientConfig</code> of the driver.</p>
+<p>The server chooses the <code>webSocketUrl</code>, so the bridge checks it. It must start with <code>ws://</code> or <code>wss://</code>.</p>
+<ul>
+<li>If it points to the host of the server URL (the configured one, or the one of <code>directConnect</code>), the credentials
+  of the <code>AppiumClientConfig</code> are used. Addresses of the local machine count as one host. A <code>ws://</code> URL gets no
+  credentials from an <code>https</code> server.</li>
+<li>Another host, including another name of the server, gets no credentials of the <code>AppiumClientConfig</code>. A user name and
+  password in the <code>webSocketUrl</code> itself are still sent. It must resolve, and not to a loopback,
+  link-local, unspecified or multicast address. A name that also has an address of the server may have IPv6
+  link-local ones.</li>
+<li>Otherwise the bridge logs a warning and has no BiDi connection.</li>
+</ul>
+<p>The check resolves the name before Selenium does. The JVM normally caches the address, but a proxy, or a disabled DNS
+cache, can lead the connection to another one.
+The <code>SSLContext</code> is used for every host, so a client certificate in it is presented to the host that the server chose.
+If the driver does not use an <code>AppiumCommandExecutor</code>, the server host is unknown and every host counts as another one.</p>
+<p>Only the <code>webSocketUrl</code> is checked, and only BiDi goes without the credentials. <code>getClientConfig()</code> of the bridge keeps
+them, so a DevTools connection (<code>getDevTools()</code> after the <code>Augmenter</code>) uses them, wherever the server points it.</p>
 <p>This listens to the log events of the session with the <code>LogInspector</code> of Selenium:</p>
 <div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">var</span><span class="w"> </span><span class="n">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AndroidDriver</span><span class="p">(</span><span class="n">serverUrl</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">.</span><span class="na">enableBiDi</span><span class="p">());</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kd">var</span><span class="w"> </span><span class="n">selenium</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SeleniumBridge</span><span class="p">.</span><span class="na">asRemoteWebDriver</span><span class="p">(</span><span class="n">driver</span><span class="p">);</span>

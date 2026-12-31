@@ -196,24 +196,29 @@ implements <a href="CommandExecutor.html" title="interface in io.appium.java_cli
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the codec used to encode commands.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#overrideServerUrl(java.net.URL)" class="member-name-link">overrideServerUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;serverUrl)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInitialServerUrl()" class="member-name-link">getInitialServerUrl</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The server address the executor was created with, which <code>directConnect</code> does not change.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#overrideServerUrl(java.net.URL)" class="member-name-link">overrideServerUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;serverUrl)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Override the http client with a new http client instance with the given URL.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshAdditionalCommands()" class="member-name-link">refreshAdditionalCommands</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refreshAdditionalCommands()" class="member-name-link">refreshAdditionalCommands</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Re-registers the additional commands in the current command codec.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCommandCodec(io.appium.java_client.remote.CommandCodec)" class="member-name-link">setCommandCodec</a><wbr>(<a href="CommandCodec.html" title="interface in io.appium.java_client.remote">CommandCodec</a>&nbsp;newCodec)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCommandCodec(io.appium.java_client.remote.CommandCodec)" class="member-name-link">setCommandCodec</a><wbr>(<a href="CommandCodec.html" title="interface in io.appium.java_client.remote">CommandCodec</a>&nbsp;newCodec)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the codec used to encode commands.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setResponseCodec(io.appium.java_client.remote.ResponseCodec)" class="member-name-link">setResponseCodec</a><wbr>(<a href="ResponseCodec.html" title="interface in io.appium.java_client.remote">ResponseCodec</a>&nbsp;codec)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setResponseCodec(io.appium.java_client.remote.ResponseCodec)" class="member-name-link">setResponseCodec</a><wbr>(<a href="ResponseCodec.html" title="interface in io.appium.java_client.remote">ResponseCodec</a>&nbsp;codec)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the codec used to decode responses.</div>
 </div>
 </div>
@@ -387,6 +392,17 @@ implements <a href="CommandExecutor.html" title="interface in io.appium.java_cli
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the base URL of the client configuration</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getInitialServerUrl()">
+<h3>getInitialServerUrl</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a></span>&nbsp;<span class="element-name">getInitialServerUrl</span>()</div>
+<div class="block">The server address the executor was created with, which <code>directConnect</code> does not change.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the initial base URL of the client configuration</dd>
 </dl>
 </section>
 </li>
