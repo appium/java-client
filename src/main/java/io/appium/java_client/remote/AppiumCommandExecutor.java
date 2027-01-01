@@ -374,31 +374,32 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             serviceOptional.ifPresent(AppiumDriverLocalService::start);
         }
 
-        try {
-            return DriverCommand.NEW_SESSION.equals(command.getName())
-                    ? createSession(command) : executeInSession(command);
-        } catch (Throwable t) {
-            Throwable rootCause = getRootCause(t);
-            if (rootCause instanceof ConnectException
-                    && String.valueOf(rootCause.getMessage()).contains("Connection refused")) {
-                throw serviceOptional.map(service -> {
-                    if (service.isRunning()) {
-                        return new WebDriverException("The session is closed!", rootCause);
-                    }
+        boolean isQuit = DriverCommand.QUIT.equals(command.getName());
+        try (@Nullable UncheckedCloseable serviceCloser = isQuit ? this::stopService : null;
+                @Nullable UncheckedCloseable clientCloser = isQuit && command.getSessionId() != null
+                        ? () -> getClient().close() : null) {
+            try {
+                return DriverCommand.NEW_SESSION.equals(command.getName())
+                        ? createSession(command) : executeInSession(command);
+            } catch (Throwable t) {
+                Throwable rootCause = getRootCause(t);
+                if (rootCause instanceof ConnectException
+                        && String.valueOf(rootCause.getMessage()).contains("Connection refused")) {
+                    throw serviceOptional.map(service -> {
+                        if (service.isRunning()) {
+                            return new WebDriverException("The session is closed!", rootCause);
+                        }
 
-                    return new WebDriverException("The appium server has accidentally died!", rootCause);
-                }).orElseGet(() -> new WebDriverException(rootCause.getMessage(), rootCause));
-            }
-            if (t instanceof RuntimeException) {
-                throw (RuntimeException) t;
-            }
-            if (t instanceof Error) {
-                throw (Error) t;
-            }
-            throw new WebDriverException(t);
-        } finally {
-            if (DriverCommand.QUIT.equals(command.getName())) {
-                serviceOptional.ifPresent(AppiumDriverLocalService::stop);
+                        return new WebDriverException("The appium server has accidentally died!", rootCause);
+                    }).orElseGet(() -> new WebDriverException(rootCause.getMessage(), rootCause));
+                }
+                if (t instanceof RuntimeException) {
+                    throw (RuntimeException) t;
+                }
+                if (t instanceof Error) {
+                    throw (Error) t;
+                }
+                throw new WebDriverException(t);
             }
         }
     }
@@ -431,9 +432,6 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
                 // Spam in the session id from the request
                 response.setSessionId(command.getSessionId().toString());
             }
-            if (DriverCommand.QUIT.equals(command.getName())) {
-                activeClient.close();
-            }
             return response;
         } catch (UnsupportedCommandException e) {
             if (e.getMessage() == null || e.getMessage().isEmpty()) {
@@ -442,6 +440,15 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
             }
             throw e;
         }
+    }
+
+    void stopService() {
+        serviceOptional.ifPresent(AppiumDriverLocalService::stop);
+    }
+
+    private interface UncheckedCloseable extends AutoCloseable {
+        @Override
+        void close();
     }
 
     private static Throwable getRootCause(Throwable throwable) {
