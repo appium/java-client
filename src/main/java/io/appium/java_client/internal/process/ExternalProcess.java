@@ -47,11 +47,13 @@ public final class ExternalProcess {
     private final Process process;
     private final TailBuffer output;
     private final Thread worker;
+    private final AtomicBoolean isWorkerStopped;
 
-    private ExternalProcess(Process process, TailBuffer output, Thread worker) {
+    private ExternalProcess(Process process, TailBuffer output, Thread worker, AtomicBoolean isWorkerStopped) {
         this.process = process;
         this.output = output;
         this.worker = worker;
+        this.isWorkerStopped = isWorkerStopped;
     }
 
     /**
@@ -174,6 +176,7 @@ public final class ExternalProcess {
     private void stopWorker(AtomicBoolean interrupts) {
         joinWorker(Duration.ofSeconds(8), interrupts);
         // No-op if the worker has finished, otherwise unblocks it
+        isWorkerStopped.set(true);
         worker.interrupt();
         joinWorker(Duration.ofSeconds(2), interrupts);
     }
@@ -249,13 +252,14 @@ public final class ExternalProcess {
             var process = builder.start();
             try {
                 var buffer = new TailBuffer(OUTPUT_BUFFER_SIZE);
+                var isWorkerStopped = new AtomicBoolean();
                 var worker = new Thread(
-                        () -> forwardOutput(process, buffer, copyOutputTo),
+                        () -> forwardOutput(process, buffer, copyOutputTo, isWorkerStopped),
                         "External Process Output Forwarder - " + builder.command().get(0)
                 );
                 worker.setDaemon(true);
                 worker.start();
-                return new ExternalProcess(process, buffer, worker);
+                return new ExternalProcess(process, buffer, worker, isWorkerStopped);
             } catch (Throwable t) {
                 // Do not leak the process if the worker could not be started
                 process.destroyForcibly();
@@ -263,7 +267,9 @@ public final class ExternalProcess {
             }
         }
 
-        private static void forwardOutput(Process process, TailBuffer buffer, @Nullable OutputStream target) {
+        private static void forwardOutput(
+                Process process, TailBuffer buffer, @Nullable OutputStream target, AtomicBoolean isStopped
+        ) {
             // The process output must always be drained, otherwise the process may block
             InputStream input = process.getInputStream();
             var chunk = new byte[8192];
@@ -282,6 +288,10 @@ public final class ExternalProcess {
                         if (!didTargetFail) {
                             LOG.warn("Failed to forward the output of process {}", process.pid(), e);
                             didTargetFail = true;
+                        }
+                        if (isStopped.get()) {
+                            // The interrupt has unblocked the target, the next chunk could block it again
+                            break;
                         }
                     }
                 }

@@ -17,6 +17,7 @@
 package io.appium.java_client.service.local;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.util.List;
 import java.util.Optional;
@@ -73,24 +74,30 @@ class ListOutputStream extends OutputStream {
 
     /**
      * Applies the action to every stream, even if it fails for some of them.
-     *
-     * @throws IOException the first failure, the other ones are suppressed
+     * An interrupt ends it early, otherwise the next stream could block again.
+     * The first failure is thrown, the other ones are suppressed.
      */
     private void forEachStream(StreamAction action) throws IOException {
-        IOException first = null;
+        Exception first = null;
         for (OutputStream stream : streams) {
             try {
                 action.accept(stream);
-            } catch (IOException e) {
+            } catch (IOException | RuntimeException e) {
                 if (first == null) {
                     first = e;
                 } else if (first != e) {
                     first.addSuppressed(e);
                 }
+                if (e instanceof InterruptedIOException) {
+                    break;
+                }
             }
         }
+        if (first instanceof IOException) {
+            throw (IOException) first;
+        }
         if (first != null) {
-            throw first;
+            throw (RuntimeException) first;
         }
     }
 

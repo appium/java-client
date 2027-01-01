@@ -20,23 +20,32 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ListOutputStreamTest {
-    private static OutputStream failingWith(IOException error) {
+    private static OutputStream failingWith(Exception error) {
         return new OutputStream() {
             @Override
             public void write(int b) throws IOException {
-                throw error;
+                fail();
             }
 
             @Override
             public void flush() throws IOException {
-                throw error;
+                fail();
+            }
+
+            private void fail() throws IOException {
+                if (error instanceof IOException) {
+                    throw (IOException) error;
+                }
+                throw (RuntimeException) error;
             }
         };
     }
@@ -53,6 +62,30 @@ class ListOutputStreamTest {
         assertSame(error, assertThrows(IOException.class, stream::flush));
 
         assertEquals("abcde", healthy.toString());
+    }
+
+    @Test
+    void writesToTheRemainingStreamsWhenOneThrowsARuntimeException() {
+        var ioError = new IOException("Stream Closed");
+        var runtimeError = new IllegalStateException("Broken stream");
+        var healthy = new ByteArrayOutputStream();
+        var stream = new ListOutputStream().add(failingWith(runtimeError)).add(failingWith(ioError)).add(healthy);
+
+        assertSame(runtimeError, assertThrows(IllegalStateException.class, () -> stream.write('a')));
+
+        assertEquals("a", healthy.toString());
+        assertArrayEquals(new Throwable[] {ioError}, runtimeError.getSuppressed());
+    }
+
+    @Test
+    void doesNotWriteToTheRemainingStreamsAfterAnInterrupt() {
+        var error = new InterruptedIOException();
+        var next = new ByteArrayOutputStream();
+        var stream = new ListOutputStream().add(failingWith(error)).add(next);
+
+        assertSame(error, assertThrows(IOException.class, () -> stream.write('a')));
+
+        assertEquals("", next.toString());
     }
 
     @Test

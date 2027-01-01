@@ -23,10 +23,13 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -89,6 +92,25 @@ class ExternalProcessTest {
                 process.shutdown();
             }
         }
+    }
+
+    @Test
+    void stopsForwardingWhenTheCopyTargetIsBlocked() throws IOException {
+        var forwarder = new AtomicReference<Thread>();
+        // Nobody reads the other end, so the writer blocks once its buffer is full
+        var target = new PipedOutputStream(new PipedInputStream()) {
+            @Override
+            public void write(byte[] b, int off, int len) throws IOException {
+                forwarder.set(Thread.currentThread());
+                super.write(b, off, len);
+            }
+        };
+        // Several chunks, but less than an OS pipe buffer
+        var process = startSource("System.out.print(\"x\".repeat(30000));", target);
+
+        assertTrue(process.waitFor(Duration.ofSeconds(60)));
+
+        assertFalse(forwarder.get().isAlive());
     }
 
     @Test
