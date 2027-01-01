@@ -451,7 +451,10 @@ public final class AppiumDriverLocalService implements Closeable {
      * used as logger name.</li>
      * <li>the color codes of the log message, the session signature that the
      * server puts before the sub module name and the instance id at the end of
-     * a driver name (e.g. {@code @a1b2}) are skipped while parsing.
+     * a driver or plugin name (e.g. {@code @a1b2}) are skipped while parsing.
+     * The driver that follows a plugin name is skipped too, so
+     * {@code [FakePlugin@1a2b <FakeDriver@3c4d>]} is logged by
+     * {@code appium.service.fakeplugin}.
      * The log message itself is passed unchanged.</li>
      * </ul>
      * Example log-message: "[ADB] Cannot read version codes of " is logged by

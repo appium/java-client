@@ -176,8 +176,10 @@ To route the lines to your SLF4J logging, use `enableDefaultSlf4jLoggingOfOutput
 the logger `appium.service.<module>`, where `<module>` is the first bracketed word of the line in lower case (for
 example `[ADB]` is logged by `appium.service.adb`), and `appium.service` for the lines without one. The colors of
 the line, the session signature that the server puts before the module, as in `[1a2b3c4d][ADB]`, and the instance id
-of a driver, as in `[XCUITestDriver@a1b2]`, are skipped. The lines that start with `[debug]` are logged at the DEBUG
-level, the others at INFO. The server must not print timestamps (the default) for this parsing to work.
+of a driver or plugin, as in `[XCUITestDriver@a1b2]`, are skipped. The driver that follows a plugin name is skipped
+too, so `[FakePlugin@1a2b <FakeDriver@3c4d>]` is logged by `appium.service.fakeplugin`. The lines that start with
+`[debug]` are logged at the DEBUG level, the others at INFO. The server must not print timestamps (the default) for
+this parsing to work.
 `addSlf4jLogMessageConsumer` gives you the line and the logger to do something else.
 
 ```java
