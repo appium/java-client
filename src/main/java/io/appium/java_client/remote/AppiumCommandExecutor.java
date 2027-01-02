@@ -307,10 +307,40 @@ public class AppiumCommandExecutor implements CommandExecutor, Closeable {
         setResponseCodec(new AppiumW3CHttpResponseCodec());
         Response response = result.createResponse();
         if (getAppiumClientConfig().isDirectConnectEnabled()) {
-            setDirectConnect(response);
+            try {
+                setDirectConnect(response);
+            } catch (RuntimeException | Error e) {
+                cleanupFailedSession(response.getSessionId(), e);
+                throw e;
+            }
         }
 
         return response;
+    }
+
+    private void cleanupFailedSession(@Nullable String sessionId, Throwable primaryFailure) {
+        try {
+            if (sessionId != null && !sessionId.isEmpty()) {
+                try {
+                    executeInSession(new Command(new SessionId(sessionId), DriverCommand.QUIT));
+                } catch (Throwable quitError) {
+                    primaryFailure.addSuppressed(quitError);
+                }
+            }
+        } finally {
+            this.commandCodec = null;
+            this.responseCodec = null;
+            try {
+                getClient().close();
+            } catch (Throwable closeError) {
+                primaryFailure.addSuppressed(closeError);
+            }
+            try {
+                stopService();
+            } catch (Throwable stopError) {
+                primaryFailure.addSuppressed(stopError);
+            }
+        }
     }
 
     /** Re-registers the additional commands in the current command codec. */

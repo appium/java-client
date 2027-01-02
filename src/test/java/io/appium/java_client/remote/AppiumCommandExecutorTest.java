@@ -813,4 +813,87 @@ class AppiumCommandExecutorTest {
         assertFalse(clients.get(0).closed.get());
         assertTrue(serviceStopped.get());
     }
+
+    @Test
+    void directConnectFailureTerminatesCreatedSessionAndCleansUp() throws MalformedURLException {
+        String caps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+                + "\"appium:directConnectProtocol\":\"http\","
+                + "\"appium:directConnectHost\":\"203.0.113.1\","
+                + "\"appium:directConnectPort\":4443,"
+                + "\"appium:directConnectPath\":\"/wd/hub\"}";
+        List<String> deleteUris = new ArrayList<>();
+        AtomicBoolean serviceStopped = new AtomicBoolean();
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, caps);
+            client.deleteHandler = req -> {
+                deleteUris.add(req.getUri());
+                return new HttpResponse()
+                        .setStatus(200)
+                        .setHeader("Content-Type", "application/json; charset=utf-8")
+                        .setContent(Contents.utf8String("{\"value\":null}"));
+            };
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL)).directConnect(true)
+        ) {
+            @Override
+            void stopService() {
+                serviceStopped.set(true);
+            }
+        };
+
+        assertThrows(SessionNotCreatedException.class,
+                () -> new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu")));
+        assertEquals(List.of("/session/s1"), deleteUris);
+        assertNull(executor.getCommandCodec());
+        assertTrue(clients.get(0).closed.get());
+        assertTrue(serviceStopped.get());
+    }
+
+    @Test
+    void directConnectFailurePreservesPrimaryExceptionWhenCleanupFails() throws MalformedURLException {
+        String caps = "{\"platformName\":\"Android\",\"appium:automationName\":\"UiAutomator2\","
+                + "\"appium:directConnectProtocol\":\"https\","
+                + "\"appium:directConnectHost\":\"127.0.0.1\","
+                + "\"appium:directConnectPort\":4443,"
+                + "\"appium:directConnectPath\":\"/wd/hub\"}";
+        IllegalStateException closeFailure = new IllegalStateException("close failed");
+        IllegalStateException stopFailure = new IllegalStateException("stop failed");
+        List<RecordingHttpClient> clients = new ArrayList<>();
+        HttpClient.Factory factory = cfg -> {
+            RecordingHttpClient client = new RecordingHttpClient(cfg, caps);
+            client.deleteHandler = AppiumCommandExecutorTest::connectionRefused;
+            client.closeHook = () -> {
+                throw closeFailure;
+            };
+            clients.add(client);
+            return client;
+        };
+        AppiumCommandExecutor executor = new AppiumCommandExecutor(
+                MobileCommand.commandRepository,
+                null,
+                factory,
+                AppiumClientConfig.defaultConfig().baseUrl(new URL(APPIUM_URL)).directConnect(true)
+        ) {
+            @Override
+            void stopService() {
+                throw stopFailure;
+            }
+        };
+
+        SessionNotCreatedException thrown = assertThrows(SessionNotCreatedException.class,
+                () -> new AndroidDriver(executor, new UiAutomator2Options().setDeviceName("emu")));
+        assertTrue(thrown.getMessage().contains("127.0.0.1"));
+        assertEquals(3, thrown.getSuppressed().length);
+        assertSame(closeFailure, thrown.getSuppressed()[1]);
+        assertSame(stopFailure, thrown.getSuppressed()[2]);
+        assertNull(executor.getCommandCodec());
+        assertTrue(clients.get(0).closed.get());
+    }
 }
