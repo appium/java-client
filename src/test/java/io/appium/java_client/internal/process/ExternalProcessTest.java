@@ -22,10 +22,14 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.OutputStream;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -37,7 +41,7 @@ class ExternalProcessTest {
     @TempDir
     Path tempDir;
 
-    private ExternalProcess startSource(String body, ByteArrayOutputStream copy) throws IOException {
+    private ExternalProcess startSource(String body, OutputStream copy) throws IOException {
         Path source = tempDir.resolve("Main.java");
         Files.writeString(source, "public class Main { public static void main(String[] a) throws Exception { "
                 + body + " } }");
@@ -65,6 +69,48 @@ class ExternalProcessTest {
 
         assertTrue(process.getOutput().endsWith("END"));
         assertTrue(process.getOutput().length() <= 32768);
+    }
+
+    @Test
+    void keepsDrainingTheOutputWhenTheCopyTargetFails() throws IOException {
+        for (var failure : List.of(new IOException("Stream Closed"), new IllegalStateException("Broken target"))) {
+            var target = new OutputStream() {
+                @Override
+                public void write(int b) throws IOException {
+                    if (failure instanceof IOException) {
+                        throw (IOException) failure;
+                    }
+                    throw (RuntimeException) failure;
+                }
+            };
+            // The output is bigger than an OS pipe buffer, so the process can only exit if somebody reads it
+            var process = startSource("System.out.print(\"x\".repeat(1000000) + \"END\");", target);
+            try {
+                assertTrue(process.waitFor(Duration.ofSeconds(20)), "The process is blocked after " + failure);
+                assertTrue(process.getOutput().endsWith("END"));
+            } finally {
+                process.shutdown();
+            }
+        }
+    }
+
+    @Test
+    void stopsForwardingWhenTheCopyTargetIsBlocked() throws IOException {
+        var forwarder = new AtomicReference<Thread>();
+        // Nobody reads the other end, so the writer blocks once its buffer is full
+        var target = new PipedOutputStream(new PipedInputStream()) {
+            @Override
+            public void write(byte[] b, int off, int len) throws IOException {
+                forwarder.set(Thread.currentThread());
+                super.write(b, off, len);
+            }
+        };
+        // Several chunks, but less than an OS pipe buffer
+        var process = startSource("System.out.print(\"x\".repeat(30000));", target);
+
+        assertTrue(process.waitFor(Duration.ofSeconds(60)));
+
+        assertFalse(forwarder.get().isAlive());
     }
 
     @Test
