@@ -17,11 +17,13 @@
 package io.appium.java_client.pagefactory_tests;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.pagefactory.AccessibilityId;
 import io.appium.java_client.pagefactory.AndroidBy;
 import io.appium.java_client.pagefactory.AndroidFindAll;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AndroidFindBys;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.DefaultElementByBuilder;
 import io.appium.java_client.pagefactory.HowToUseLocators;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.WithTimeout;
@@ -190,6 +192,70 @@ public class ByFieldDecorationTest {
         lookup.run();
         List<By> bys = recorder.recordedBys();
         return bys.get(bys.size() - 1);
+    }
+
+    public static class SharedPage {
+        @AccessibilityId("Save")
+        @FindBy(id = "save-web")
+        private By save;
+
+        @AccessibilityId("Cancel")
+        @AndroidFindBy(id = "cancel_android")
+        private AppiumBy cancel;
+
+        @AccessibilityId("Back")
+        @iOSXCUITFindBy(accessibility = "Go back")
+        private AppiumBy back;
+    }
+
+    @Test
+    public void sharedLocatorUsesAndroidOverrideAndSwitchesToWeb() {
+        ContextSwitchingAndroidDriver driver = new ContextSwitchingAndroidDriver();
+        SharedPage page = new SharedPage();
+        initElements(new AppiumFieldDecorator(driver), page);
+
+        assertEquals(AppiumBy.id("cancel_android"), page.cancel);
+        assertEquals(AppiumBy.accessibilityId("Back"), page.back);
+        assertEquals(new ByChained(new By[]{AppiumBy.accessibilityId("Save")}).toString(),
+                lastRecordedBy(driver, () -> driver.findElement(page.save)).toString());
+        driver.context("WEBVIEW_1");
+        assertEquals(By.id("save-web"), lastRecordedBy(driver, () -> driver.findElement(page.save)));
+    }
+
+    @Test
+    public void sharedLocatorUsesIosOverrideAndIgnoresAndroidOverride() {
+        RecordingIOSDriver driver = new RecordingIOSDriver();
+        SharedPage page = new SharedPage();
+        initElements(new AppiumFieldDecorator(driver), page);
+
+        assertEquals(AppiumBy.accessibilityId("Cancel"), page.cancel);
+        assertEquals(AppiumBy.accessibilityId("Go back"), page.back);
+        assertEquals(new ByChained(new By[]{AppiumBy.accessibilityId("Save")}).toString(),
+                lastRecordedBy(driver, () -> driver.findElement(page.save)).toString());
+    }
+
+    @Test
+    public void sharedLocatorIsNativeOnTvOsButDoesNotReplaceDesktopLocators() throws NoSuchFieldException {
+        var save = SharedPage.class.getDeclaredField("save");
+        var tv = new DefaultElementByBuilder("tvOS", "XCUITest");
+        tv.setAnnotated(save);
+        var desktop = new DefaultElementByBuilder("Windows", "Windows");
+        desktop.setAnnotated(save);
+
+        assertEquals(new ByChained(new By[]{AppiumBy.accessibilityId("Save")}).toString(),
+                ((ContentMappedBy) tv.buildBy()).locatorFor(NATIVE_MOBILE_SPECIFIC).toString());
+        assertEquals(By.id("save-web"), ((ContentMappedBy) desktop.buildBy()).locatorFor(NATIVE_MOBILE_SPECIFIC));
+    }
+
+    @Test
+    public void rejectsBlankSharedAccessibilityId() {
+        class InvalidPage {
+            @AccessibilityId("  ")
+            private By invalid;
+        }
+
+        assertThrows(IllegalArgumentException.class, () ->
+                initElements(new AppiumFieldDecorator(new RecordingIOSDriver()), new InvalidPage()));
     }
 
     public static class CrossPlatformByPage {

@@ -21,6 +21,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.pagefactory.AccessibilityId;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.support.FindBy;
@@ -44,6 +45,7 @@ class PageFactoryRequestsTest {
     private static final Map<String, String> ELEMENT = Map.of("element-6066-11e4-a52e-4f735466cecf", "e1");
 
     private final List<String> requests = new CopyOnWriteArrayList<>();
+    private final List<Map<?, ?>> lookups = new CopyOnWriteArrayList<>();
     private final Page page = new Page();
     private HttpServer server;
     private AndroidDriver driver;
@@ -59,6 +61,11 @@ class PageFactoryRequestsTest {
     }
 
     public static class Page {
+        @AccessibilityId("Save")
+        private WebElement save;
+        @AccessibilityId("Result")
+        private List<WebElement> results;
+
         @FindBy(xpath = "//any")
         private WebElement element;
         @FindBy(xpath = "//any")
@@ -89,6 +96,10 @@ class PageFactoryRequestsTest {
         var request = exchange.getRequestMethod() + " "
                 + exchange.getRequestURI().getPath().replace("/session/s1", "");
         requests.add(request);
+        if (request.equals("POST /element") || request.equals("POST /elements")) {
+            String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            lookups.add(new Gson().fromJson(body, Map.class));
+        }
         Object value;
         switch (request) {
             case "POST /session":
@@ -119,6 +130,16 @@ class PageFactoryRequestsTest {
         requests.clear();
         action.run();
         assertEquals(List.of(expected), requests);
+    }
+
+    @Test
+    void sendsAccessibilityIdForElementsAndLists() {
+        page.save.getText();
+        assertEquals(1, page.results.size());
+        assertEquals(List.of(
+                Map.of("using", "accessibility id", "value", "Save"),
+                Map.of("using", "accessibility id", "value", "Result")
+        ), lookups);
     }
 
     @Test
