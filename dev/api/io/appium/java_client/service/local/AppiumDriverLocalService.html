@@ -431,6 +431,13 @@ implements <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base
  logger name (prefixed with "appium.service.", all lower case, spaces
  removed). If no appium sub module is detected then "appium.service" is
  used as logger name.</li>
+ <li>the color codes of the log message, the session signature that the
+ server puts before the sub module name and the instance id at the end of
+ a driver or plugin name (e.g. <code>@a1b2</code>) are skipped while parsing.
+ The driver that follows a plugin name is skipped too, so
+ <code>[FakePlugin@1a2b &lt;FakeDriver@3c4d&gt;]</code> is logged by
+ <code>appium.service.fakeplugin</code>.
+ The log message itself is passed unchanged.</li>
  </ul>
  Example log-message: "[ADB] Cannot read version codes of " is logged by
  <code>appium.service.adb</code> at level <code>INFO</code> <br>
