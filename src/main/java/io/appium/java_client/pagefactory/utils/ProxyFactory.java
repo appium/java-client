@@ -113,6 +113,23 @@ public final class ProxyFactory {
      * @return a proxy that implements {@code iface}
      */
     public static Object getEnhancedInterfaceProxy(Class<?> iface, MethodCallListener listener) {
+        return getEnhancedInterfaceProxy(iface, listener, new Class<?>[0]);
+    }
+
+    /**
+     * Creates a proxy that implements {@code iface} together with {@code additionalInterfaces}
+     * and forwards their public methods to {@code listener}. {@code iface} has the same requirements as in
+     * {@link #getEnhancedInterfaceProxy(Class, MethodCallListener)}.
+     * !!! This API is designed for private usage.
+     *
+     * @param iface an interface type
+     * @param listener receives the proxied calls
+     * @param additionalInterfaces interfaces to implement if {@code iface} does not extend them already
+     * @return a proxy that implements {@code iface} and {@code additionalInterfaces}
+     */
+    public static Object getEnhancedInterfaceProxy(
+            Class<?> iface, MethodCallListener listener, Class<?>... additionalInterfaces
+    ) {
         if (iface == null || !iface.isInterface()) {
             throw new IllegalArgumentException("Expected an interface, got " + iface);
         }
@@ -121,7 +138,10 @@ public final class ProxyFactory {
         }
         @SuppressWarnings("unchecked")
         Class<Object> type = (Class<Object>) iface;
+        Class<?>[] missingInterfaces = Arrays.stream(additionalInterfaces)
+                .filter(additional -> !additional.isAssignableFrom(iface))
+                .toArray(Class<?>[]::new);
         return createProxy(type, new Object[] {}, new Class<?>[] {}, Collections.singletonList(listener),
-                INTERFACE_METHODS);
+                INTERFACE_METHODS, missingInterfaces);
     }
 }

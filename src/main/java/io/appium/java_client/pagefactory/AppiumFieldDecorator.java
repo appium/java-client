@@ -50,7 +50,6 @@ import java.util.Map;
 
 import static io.appium.java_client.internal.ElementHelpers.findInSearchContextChain;
 import static io.appium.java_client.internal.Preconditions.checkNotNull;
-import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedInterfaceProxy;
 import static io.appium.java_client.pagefactory.utils.ProxyFactory.getEnhancedProxy;
 import static io.appium.java_client.pagefactory.utils.WebDriverUnpackUtility.unpackObjectFromSearchContext;
 import static io.appium.java_client.remote.options.SupportsAutomationNameOption.AUTOMATION_NAME_OPTION;
@@ -535,7 +534,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
                 defaultLocatorGroupStrategy
         );
         if (widgetType.isInterface()) {
-            return getEnhancedInterfaceProxy(widgetType, interceptor);
+            return WidgetInterceptor.createInterfaceProxy(widgetType, interceptor);
         }
 
         //noinspection unchecked
@@ -550,7 +549,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
     }
 
     /**
-     * True when {@code type} is a widget contract rather than a {@link WebElement}.
+     * A custom widget contract can itself extend {@link WebElement}.
      * {@code @OverrideWidget} on an element field keeps the normal element proxy.
      *
      * @param type the field type, or the list element type
@@ -559,7 +558,7 @@ public class AppiumFieldDecorator implements FieldDecorator {
      */
     static boolean isOverriddenWidgetInterface(Class<?> type, Field field) {
         return type.isInterface()
-                && !WebElement.class.isAssignableFrom(type)
+                && type != WebElement.class
                 && field.isAnnotationPresent(OverrideWidget.class);
     }
 

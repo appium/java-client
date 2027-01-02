@@ -14,9 +14,10 @@ the root.
 --8<-- "PageObjectWidgetsSnippets.java:row-widget"
 ```
 
-- The class needs a constructor with one parameter of the type `WebElement` (or a subtype). Its visibility does not
-  matter. Without it the page factory fails with `NoSuchMethodError`. A non-static inner class has no such
-  constructor, as the compiler adds the outer instance to it: declare a widget as a top-level or a `static` class.
+- The class needs a constructor with a single `WebElement` parameter, which receives the root element. The visibility
+  of the constructor does not matter. Without one the page factory fails with `NoSuchMethodError`. A non-static inner
+  class has no such constructor, as the compiler adds the outer instance to it: declare a widget as a top-level or a
+  `static` class.
 - The page factory creates a subclass of the widget, so the class must not be `final`.
 - `getWrappedElement()` is the root element, `getWrappedDriver()` is the driver, and `findElement` and `findElements`
   search inside the root.
@@ -34,6 +35,34 @@ on the field replaces it for that field.
 
 Each element that the locator finds becomes a widget. The widget is created when you first call it, and its fields
 are filled at that moment.
+
+## Use WebElement APIs
+
+Extend [`WebElementWidget`](../api/io/appium/java_client/pagefactory/WebElementWidget.html) when the widget itself
+needs to be a `WebElement`. Its element methods, such as `click`, `getText` and `getScreenshotAs`, act on its root.
+You can override them and pass the widget directly to Selenium conditions such as `elementToBeClickable`.
+
+```java
+--8<-- "PageObjectWidgetsSnippets.java:element-widget"
+```
+
+Use `AppiumFieldDecorator` to initialize the widget and its nested fields. A default element decorator
+cannot create a concrete widget. A custom interface that extends `WebElement` can use `@OverrideWidget`
+to select a widget implementation for each platform.
+
+Each poll of a condition on an uncached widget can locate the root and initialize nested fields again. It also
+asks for the current context if the [native and web content](locators.md#web-and-native-content) have different
+locators or widget classes. For frequent polling, consider waiting on the root locator before using the widget.
+Existing subclasses of `Widget` keep their method signatures and can use `getWrappedElement()` to access the root.
+
+When the declared type of a field, or of the items of a list, is a class that extends `WebElementWidget` or an
+interface that extends `WebElement`, the widgets are equal if their root elements are, like the element proxies of
+the page factory. `equals` and `hashCode` of an uncached field look the root up and create the widget again, like any
+other call on it. Adding the widget to a `HashSet` costs that lookup, can ask for the current context, and throws
+`NoSuchElementException` if the root is absent.
+
+`WebElementWidget` does not let you override `equals` and `hashCode`. To compare widgets by their content, for
+example by the title of a row, add a method for it to the widget class.
 
 ## Nest Widgets
 

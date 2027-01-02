@@ -2,11 +2,16 @@ package io.appium.java_client.docs;
 
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.OverrideWidget;
+import io.appium.java_client.pagefactory.WebElementWidget;
 import io.appium.java_client.pagefactory.Widget;
 import io.appium.java_client.pagefactory.iOSXCUITFindBy;
 import io.appium.java_client.support.FindBy;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 @SuppressWarnings("unused")
@@ -64,6 +69,22 @@ class PageObjectWidgetsSnippets {
         }
     }
     // --8<-- [end:rows-page]
+
+    // --8<-- [start:element-widget]
+    @AndroidFindBy(id = "com.example.app:id/row")
+    @iOSXCUITFindBy(iOSClassChain = "**/XCUIElementTypeCell")
+    public static class ElementRow extends WebElementWidget {
+        protected ElementRow(WebElement root) {
+            super(root);
+        }
+    }
+
+    public static void openWhenReady(WebDriver driver, ElementRow row) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(row))
+                .click();
+    }
+    // --8<-- [end:element-widget]
 
     // --8<-- [start:nested-widgets]
     @AndroidFindBy(id = "com.example.app:id/products")

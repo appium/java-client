@@ -20,6 +20,7 @@ import io.appium.java_client.support.PageFactory;
 import io.appium.java_client.support.pagefactory.internal.LocatingElementHandler;
 import io.appium.java_client.support.pagefactory.internal.LocatingElementListHandler;
 import io.appium.java_client.support.pagefactory.internal.PageFactoryFinderSupport;
+import io.appium.java_client.support.pagefactory.internal.SkipDefaultDecorator;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WrapsElement;
@@ -33,6 +34,7 @@ import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
 import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -66,6 +68,9 @@ public class DefaultFieldDecorator implements FieldDecorator {
             return null;
         }
 
+        if (requiresAnotherDecorator(field, pageClass)) {
+            return null;
+        }
         ElementLocator locator = factory.createLocator(field);
         if (locator == null) {
             return null;
@@ -78,6 +83,18 @@ public class DefaultFieldDecorator implements FieldDecorator {
         } else {
             return null;
         }
+    }
+
+    private static boolean requiresAnotherDecorator(Field field, @Nullable Class<?> pageClass) {
+        if (field.getType().isAnnotationPresent(SkipDefaultDecorator.class)) {
+            return true;
+        }
+        List<Class<?>> elementClasses = List.class.isAssignableFrom(field.getType())
+                ? resolveListElementClasses(field, pageClass)
+                : resolveFieldClasses(field, pageClass);
+        return elementClasses.stream().anyMatch(elementClass -> elementClass != WebElement.class)
+                && Arrays.stream(field.getAnnotations()).anyMatch(annotation ->
+                        annotation.annotationType().isAnnotationPresent(SkipDefaultDecorator.class));
     }
 
     private boolean isDecoratableElement(Field field, @Nullable Class<?> pageClass) {

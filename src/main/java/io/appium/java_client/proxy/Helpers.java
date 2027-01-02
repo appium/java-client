@@ -136,6 +136,30 @@ public class Helpers {
             Collection<MethodCallListener> listeners,
             @Nullable ElementMatcher<MethodDescription> extraMethodMatcher
     ) {
+        return createProxy(cls, constructorArgs, constructorArgTypes, listeners, extraMethodMatcher, new Class<?>[0]);
+    }
+
+    /**
+     * Creates a proxy whose listeners also handle methods declared on additional interfaces.
+     * !!! This API is designed for private usage.
+     *
+     * @param <T> type to proxy
+     * @param cls class or interface to proxy
+     * @param constructorArgs constructor arguments
+     * @param constructorArgTypes constructor parameter types
+     * @param listeners method call listeners
+     * @param extraMethodMatcher optional filter for the public methods to intercept
+     * @param additionalInterfaces interfaces to implement alongside the proxied type
+     * @return a proxy of the requested type
+     */
+    public static <T> T createProxy(
+            Class<T> cls,
+            Object[] constructorArgs,
+            Class<?>[] constructorArgTypes,
+            Collection<MethodCallListener> listeners,
+            @Nullable ElementMatcher<MethodDescription> extraMethodMatcher,
+            Class<?>... additionalInterfaces
+    ) {
         requireNonNull(cls, "Class must not be null");
         if (cls.isInterface()) {
             Preconditions.checkArgument(Modifier.isPublic(cls.getModifiers()), String.format(
@@ -146,7 +170,8 @@ public class Helpers {
             Preconditions.checkArgument(constructorArgs.length == 0 && constructorArgTypes.length == 0,
                     cls.getName() + " is an interface, so the proxy has no constructor arguments");
         }
-        var signature = ProxyClassSignature.of(cls, constructorArgTypes, extraMethodMatcher);
+        var signature = ProxyClassSignature.of(
+                cls, constructorArgTypes, extraMethodMatcher, additionalInterfaces.clone());
         var proxyClass = CACHED_PROXY_CLASSES.computeIfAbsent(signature, k -> {
             Preconditions.checkArgument(constructorArgs.length == constructorArgTypes.length,
                     String.format(
@@ -157,7 +182,8 @@ public class Helpers {
             Preconditions.checkArgument(!listeners.isEmpty(), "The collection of listeners must not be empty");
 
             ElementMatcher.Junction<MethodDescription> matcher = ElementMatchers.isPublic();
-            return defineProxyClass(cls, extraMethodMatcher == null ? matcher : matcher.and(extraMethodMatcher));
+            return defineProxyClass(cls, extraMethodMatcher == null ? matcher : matcher.and(extraMethodMatcher),
+                    k.additionalInterfaces);
         });
 
         try {
@@ -253,13 +279,17 @@ public class Helpers {
      */
     private static <T> Class<? extends T> defineProxyClass(
             Class<T> cls,
-            ElementMatcher<? super MethodDescription> methodMatcher
+            ElementMatcher<? super MethodDescription> methodMatcher,
+            Class<?>[] additionalInterfaces
     ) {
         boolean interfaceProxy = cls.isInterface();
         ClassLoader loader = interfaceProxy ? loaderForInterfaceProxy(cls) : Helpers.class.getClassLoader();
         var byteBuddy = new ByteBuddy();
         var subclassed = byteBuddy.subclass(interfaceProxy ? Object.class : cls);
         var instrumented = interfaceProxy ? subclassed.implement(cls) : subclassed;
+        if (additionalInterfaces.length > 0) {
+            instrumented = instrumented.implement(additionalInterfaces);
+        }
         //noinspection resource
         return instrumented
                 .method(methodMatcher)
@@ -317,5 +347,6 @@ public class Helpers {
         Class<?> cls;
         Class<?>[] constructorArgTypes;
         ElementMatcher<MethodDescription> extraMethodMatcher;
+        Class<?>[] additionalInterfaces;
     }
 }
