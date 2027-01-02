@@ -58,7 +58,13 @@ public final class AppiumDriverLocalService implements Closeable {
 
     private static final String URL_MASK = "http://%s:%d/";
     private static final Logger LOG = LoggerFactory.getLogger(AppiumDriverLocalService.class);
-    private static final Pattern LOGGER_CONTEXT_PATTERN = Pattern.compile("^(\\[debug\\] )?\\[(.+?)\\]");
+    // The server colors the prefixes of its log lines by default, even if its output is not a terminal
+    private static final Pattern COLOR_CODE_PATTERN = Pattern.compile("\\u001B\\[[\\d;]*m");
+    // The optional debug marker, the optional session signature (8 hex digits) and the module name.
+    // The instance id after the name of a driver or plugin (@ and 4 hex digits) changes with every session,
+    // and so does the driver that follows a plugin: [FakePlugin@1a2b <FakeDriver@3c4d>]
+    private static final Pattern LOGGER_CONTEXT_PATTERN =
+            Pattern.compile("^(\\[debug\\] )?(?:\\[[0-9a-f]{8}\\])?+\\[(.+?)(?:@[0-9a-f]{4}(?: <[^\\]]*>)?)?\\]");
     private static final String APPIUM_SERVICE_SLF4J_LOGGER_PREFIX = "appium.service";
     private static final Duration DESTROY_TIMEOUT = Duration.ofSeconds(60);
     private static final Duration IS_RUNNING_PING_TIMEOUT = Duration.ofMillis(1500);
@@ -443,6 +449,13 @@ public final class AppiumDriverLocalService implements Closeable {
      * logger name (prefixed with "appium.service.", all lower case, spaces
      * removed). If no appium sub module is detected then "appium.service" is
      * used as logger name.</li>
+     * <li>the color codes of the log message, the session signature that the
+     * server puts before the sub module name and the instance id at the end of
+     * a driver or plugin name (e.g. {@code @a1b2}) are skipped while parsing.
+     * The driver that follows a plugin name is skipped too, so
+     * {@code [FakePlugin@1a2b <FakeDriver@3c4d>]} is logged by
+     * {@code appium.service.fakeplugin}.
+     * The log message itself is passed unchanged.</li>
      * </ul>
      * Example log-message: "[ADB] Cannot read version codes of " is logged by
      * {@code appium.service.adb} at level {@code INFO} <br>
@@ -461,7 +474,7 @@ public final class AppiumDriverLocalService implements Closeable {
     }
 
     private static Slf4jLogMessageContext parseSlf4jContextFromLogMessage(String logMessage) {
-        Matcher m = LOGGER_CONTEXT_PATTERN.matcher(logMessage);
+        Matcher m = LOGGER_CONTEXT_PATTERN.matcher(COLOR_CODE_PATTERN.matcher(logMessage).replaceAll(""));
         String loggerName = APPIUM_SERVICE_SLF4J_LOGGER_PREFIX;
         Level level = INFO;
         if (m.find()) {
